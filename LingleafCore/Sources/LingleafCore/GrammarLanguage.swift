@@ -9,8 +9,9 @@ public enum GrammarLanguage: String, Sendable {
     public static let settingKey = "grammarInSpanish"
 
     /// `setting` is what the settings store holds for `grammarInSpanish` (`Settings.grammarInSpanish`, an optional
-    /// Boolean that only a real boolean sets), or nil. A value read as `Any` from `UserDefaults` is judged the same way. Only a real boolean counts (not an NSNumber 1 or 0, a string, a decimal, null, an array, an object):
-    /// true is `es`, false is `en`. Absent: `es` when the translation language is Spanish and the interface is
+    /// Boolean that only a real boolean sets), or nil. A value read as `Any` from
+    /// `UserDefaults` is judged the same way: only a real boolean counts (not an NSNumber 1 or 0, a string, a decimal,
+    /// null, an array, an object); true is `es`, false is `en`. Absent: `es` when the translation language is Spanish and the interface is
     /// English, else the interface language (`es` or `en`), and `en` for any other interface language. Language
     /// codes may carry a region ("es-419", "pt_BR"): only the language part counts.
     public static func effective(setting: Any?, translationLanguage: String?, interfaceLanguage: String) -> GrammarLanguage {
