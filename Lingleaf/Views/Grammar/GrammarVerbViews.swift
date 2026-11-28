@@ -77,6 +77,7 @@ struct IrregularVerbsView: View {
                 IrregularVerbResults(verbs: IrregularVerbSearch.search(query, in: table), translator: translator)
             }
         }
+        .modifier(GrammarScrollEdge())
         .navigationTitle("Irregular verbs")
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search verbs"))
         .grammarTranslations(translator, texts: table.verbs.map { "to " + $0.base }, model: model)
@@ -137,6 +138,7 @@ struct VerbPageView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .modifier(GrammarScrollEdge())
         .navigationTitle(verb.base)
         .navigationBarTitleDisplayMode(.inline)
     }

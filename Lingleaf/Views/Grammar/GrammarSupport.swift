@@ -105,3 +105,16 @@ struct PinnedBar<Bar: View>: ViewModifier {
         }
     }
 }
+
+/// The bottom edge of Grammar's scrolling screens (iOS 26): a hard edge. The default soft edge fades whatever scrolls
+/// toward the bars, and text there (a level line, a translation, both in the secondary colour) measures below 4.5:1 in the
+/// fade; a hard edge ends the bar's effect at the bar, so text above it keeps its colour. Before iOS 26 there is no such edge.
+struct GrammarScrollEdge: ViewModifier {
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.scrollEdgeEffectStyle(.hard, for: .bottom)
+        } else {
+            content
+        }
+    }
+}

@@ -18,6 +18,7 @@ struct GrammarView: View {
                     results(rules)
                 }
             }
+            .modifier(GrammarScrollEdge())
             .navigationTitle("Grammar")
             .searchable(text: $query, prompt: Text("Search rules and verbs"))
             .navigationDestination(for: GrammarRoute.self) { route in
@@ -114,6 +115,7 @@ struct GrammarCategoryView: View {
         List {
             ForEach(rules, id: \.id) { GrammarRuleRow(rule: $0) }
         }
+        .modifier(GrammarScrollEdge())
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }

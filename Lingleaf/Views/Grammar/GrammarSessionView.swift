@@ -45,6 +45,7 @@ struct GrammarSessionView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .modifier(GrammarScrollEdge())
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(tabBarIsHidden ? .hidden : .automatic, for: .tabBar)
         .modifier(PinnedBar(isPinned: !isInline) { bottomBar })

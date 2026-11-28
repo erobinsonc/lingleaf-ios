@@ -78,6 +78,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .modifier(GrammarScrollEdge())
     }
 
     // MARK: The pretest
@@ -109,6 +110,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .modifier(GrammarScrollEdge())
         .toolbar {
             if currentStage == .pretest && typeSize.isAccessibilitySize {
                 ToolbarItem(placement: .topBarTrailing) { skipButton }
