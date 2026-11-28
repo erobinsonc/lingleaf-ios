@@ -86,18 +86,22 @@ struct GrammarRound: Hashable {
 }
 
 /// Pins its content to the bottom edge, under the content's scroll edge: the system scroll-edge effect on iOS 26, a bar
-/// material before it. When not pinned the content is not shown here (the caller places it inline).
+/// material before it. When not pinned the bar is empty here (the caller places its content inline). The modifier is the
+/// same either way: the scroll view keeps its identity (and its position) when the text size changes and the button moves
+/// between the bar and the content.
 struct PinnedBar<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
 
     func body(content: Content) -> some View {
-        if !isPinned {
-            content
-        } else if #available(iOS 26, *) {
-            content.safeAreaBar(edge: .bottom) { bar() }
+        if #available(iOS 26, *) {
+            content.safeAreaBar(edge: .bottom) {
+                if isPinned { bar() }
+            }
         } else {
-            content.safeAreaInset(edge: .bottom) { bar().background(.bar) }
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar().background(.bar) }
+            }
         }
     }
 }
