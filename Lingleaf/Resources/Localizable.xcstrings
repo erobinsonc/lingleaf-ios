@@ -372,7 +372,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cómo está algo"
+            "value": "Un estado (cómo es o está algo)"
           }
         }
       }
@@ -532,7 +532,8 @@
             "value": "Forma base"
           }
         }
-      }
+      },
+      "comment": "Label of the dictionary form of a verb (take)."
     },
     "Before now": {
       "localizations": {
@@ -760,7 +761,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Lo que le hacen a algo"
+            "value": "Algo que le ocurre a alguien"
           }
         }
       }
@@ -906,7 +907,8 @@
             "value": "Formas"
           }
         }
-      }
+      },
+      "comment": "Heading on an irregular verb's page: its word forms (take, took, taken...)."
     },
     "Free classics from Project Gutenberg.": {
       "localizations": {
@@ -1316,7 +1318,8 @@
             "value": "Nueva"
           }
         }
-      }
+      },
+      "comment": "A grammar rule the learner has not practiced yet (list state, read by a screen reader as the row's value)."
     },
     "Next": {
       "localizations": {
@@ -1383,7 +1386,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ninguna regla coincide. Prueba con una palabra más corta, como in, on o at."
+            "value": "No hay reglas que coincidan. Prueba con una palabra más corta, como in, on o at."
           }
         }
       }
@@ -1424,16 +1427,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "No disponible"
-          }
-        }
-      }
-    },
-    "Not quite:": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No es esa:"
           }
         }
       }
@@ -1516,7 +1509,8 @@
             "value": "Pasado"
           }
         }
-      }
+      },
+      "comment": "Label of the simple past form of an irregular verb (took)."
     },
     "Past participle": {
       "localizations": {
@@ -1566,7 +1560,8 @@
             "value": "Practicada"
           }
         }
-      }
+      },
+      "comment": "State of a grammar rule: right answers on 2 different days."
     },
     "Practiced: right answers on 2 different days.": {
       "localizations": {
@@ -1603,7 +1598,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Experto"
+            "value": "Dominio"
           }
         }
       }
@@ -1772,7 +1767,8 @@
             "value": "Recientes"
           }
         }
-      }
+      },
+      "comment": "Section of the Grammar list: the last rules opened."
     },
     "Recommended books are public domain worldwide.": {
       "localizations": {
@@ -1946,16 +1942,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ahora mismo"
-          }
-        }
-      }
-    },
-    "Right:": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Correcto:"
           }
         }
       }
@@ -2220,22 +2206,12 @@
         }
       }
     },
-    "That's okay. Right:": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No pasa nada. Correcto:"
-          }
-        }
-      }
-    },
     "The language wasn't downloaded. Try again later.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se descargó el idioma. Inténtalo más tarde."
+            "value": "No se pudo descargar el idioma. Revisa tu conexión e inténtalo de nuevo."
           }
         }
       }
@@ -3069,6 +3045,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "“would” + verbo: lo que pasaría (iría, haría…) o un pedido amable."
+          }
+        }
+      }
+    },
+    "Nothing matches. Try a shorter word, like in, on or at, or a verb, like go or ir.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay coincidencias. Prueba con una palabra más corta, como in, on o at, o con un verbo, como go o ir."
+          }
+        }
+      }
+    },
+    "That's okay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No pasa nada."
+          }
+        }
+      }
+    },
+    "Right.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correcto."
+          }
+        }
+      }
+    },
+    "Not quite.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aún no."
           }
         }
       }

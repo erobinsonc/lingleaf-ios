@@ -157,6 +157,27 @@ final class GrammarPracticeTests: XCTestCase {
         XCTAssertFalse(second.contains("i1"))
     }
 
+    /// The rule page keeps every item answered on this opening out of the later rounds (view state): a round is never offered
+    /// that repeats an item the learner answered a moment ago, and with nothing left there is no round at all.
+    func testALaterRoundOnTheSameOpeningNeverRepeatsAnAnsweredItem() {
+        let rule = rule(six)
+        var excluded: Set<String> = ["i1"]
+        var saved = progress([:])
+        var answered: [String] = []
+        for expected in [["i2", "i3", "i4"], ["i5", "i6"], []] {
+            let round = draw(rule, saved, excluding: excluded, 3)
+            XCTAssertEqual(round, expected)
+            for id in round {
+                var counts = saved.items[id] ?? ItemProgress()
+                counts.seen += 1
+                saved.items[id] = counts
+            }
+            answered += round
+            excluded.formUnion(round)
+        }
+        XCTAssertEqual(Set(answered).count, answered.count, "no item twice")
+    }
+
     func testEveryBundledRuleKeepsEnoughItemsForTheDraw() throws {
         for rule in grammar.rules {
             let first = try XCTUnwrap(rule.practice.first)

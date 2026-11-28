@@ -46,7 +46,7 @@ final class GrammarPracticeUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Not sure"].exists, "the pretest has no Not sure")
         XCTAssertFalse(app.staticTexts["Examples"].exists, "the rule is hidden")
         XCTAssertTrue(app.buttons["grammar-option-0"].exists, "the options show with no answer")
-        XCTAssertFalse(element(startingWith: "Right:").exists)
+        XCTAssertFalse(app.descendants(matching: .any)["grammar-feedback"].exists, "nothing shown before the answer")
     }
 
     func testAnsweringThePretestShowsWhyAndThenTheRule() {
@@ -54,7 +54,10 @@ final class GrammarPracticeUITests: XCTestCase {
         openRule("His, her, its")
         app.buttons["grammar-option-0"].tap()
         XCTAssertTrue(app.buttons["See the rule"].waitForExistence(timeout: 5))
-        XCTAssertTrue(element(startingWith: "Right:").exists || element(startingWith: "Not quite:").exists, "why, at once")
+        let why = app.descendants(matching: .any)["grammar-feedback"]
+        XCTAssertTrue(why.exists, "why, at once")
+        XCTAssertTrue(why.label.hasPrefix("Right.") || why.label.hasPrefix("Not quite."), "a screen reader hears the verdict first")
+        XCTAssertFalse(app.staticTexts["Your answer"].exists || app.staticTexts["Right answer"].exists, "no captions on the rows")
         XCTAssertFalse(app.buttons["grammar-option-0"].exists, "after an answer the options are plain rows, not buttons")
         app.buttons["See the rule"].tap()
         XCTAssertTrue(app.staticTexts["Examples"].waitForExistence(timeout: 5))
@@ -102,7 +105,7 @@ final class GrammarPracticeUITests: XCTestCase {
         app.buttons["Try it"].tap()
         XCTAssertTrue(app.buttons["Not sure"].waitForExistence(timeout: 5))
         app.buttons["Not sure"].tap()
-        XCTAssertTrue(element(startingWith: "That's okay. Right:").waitForExistence(timeout: 5))
+        XCTAssertTrue(element(startingWith: "That's okay.").waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["Next"].exists)
     }
 
@@ -127,5 +130,47 @@ final class GrammarPracticeUITests: XCTestCase {
             app.staticTexts["You've finished today's practice for this rule. Try another rule, or come back tomorrow."]
                 .waitForExistence(timeout: 5)
         )
+    }
+
+    // MARK: After an answer the why and Next are in view
+
+    /// Opens His, her, its, skips the question first, starts the round and answers the first item.
+    func answerTheFirstItem(_ arguments: [String]) {
+        continueAfterFailure = false
+        app = XCUIApplication()
+        app.launchArguments = ["-ui-testing"] + arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        app.tabBars.buttons["Grammar"].tap()
+        openRule("His, her, its")
+        app.buttons["grammar-skip-pretest"].tap()
+        let start = app.buttons["Try it"]
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        start.tap()
+        XCTAssertTrue(app.buttons["grammar-option-0"].waitForExistence(timeout: 5))
+        app.buttons["grammar-option-0"].tap()
+    }
+
+    func assertWhyAndNextAreInView() {
+        let window = app.windows.firstMatch.frame
+        let why = app.descendants(matching: .any)["grammar-feedback"]
+        XCTAssertTrue(why.waitForExistence(timeout: 5))
+        let next = app.buttons["grammar-next"]
+        XCTAssertTrue(next.waitForExistence(timeout: 5))
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "grammar-why-and-next-in-view"
+        shot.lifetime = .keepAlways
+        add(shot)
+        XCTAssertTrue(window.contains(why.frame), "the why is on screen: \(why.frame) in \(window)")
+        XCTAssertTrue(next.isHittable, "Next can be tapped without scrolling")
+    }
+
+    func testAtTheDefaultSizeTheWhyAndNextAreInViewAfterAnAnswer() {
+        answerTheFirstItem([])
+        assertWhyAndNextAreInView()
+    }
+
+    func testAtAccessibilitySize3TheWhyAndNextAreInViewAfterAnAnswer() {
+        answerTheFirstItem(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXL"])
+        assertWhyAndNextAreInView()
     }
 }

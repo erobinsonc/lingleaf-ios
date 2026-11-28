@@ -20,7 +20,7 @@ struct ListenButton: View {
     }
 }
 
-/// One verb in a list: Listen at the leading edge (the three forms), then every form of each slot and the meanings.
+/// One verb in a list: every form of each slot and the meanings. Listen is on the verb's page.
 struct IrregularVerbRow: View {
     @Environment(AppModel.self) private var model
     let verb: IrregularVerb
@@ -32,20 +32,17 @@ struct IrregularVerbRow: View {
         // The table's Spanish meanings for a Spanish translation language, else the translation of "to take" (only when that
         // language is installed on the device), else nothing.
         let meanings = model.targetLanguage == "es" ? IrregularVerbLine.meanings(verb) : translated
-        HStack(alignment: .top, spacing: 4) {
-            ListenButton(text: GrammarSpeech.verbForms(verb).text, name: verb.base)
-            NavigationLink(value: GrammarRoute.verb(verb.base)) {
-                VStack(alignment: .leading, spacing: 2) {
-                    LangText(forms, language: "en").font(.headline)
-                    if let meanings {
-                        LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    }
+        NavigationLink(value: GrammarRoute.verb(verb.base)) {
+            VStack(alignment: .leading, spacing: 2) {
+                LangText(forms, language: "en").font(.headline)
+                if let meanings {
+                    LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                 }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(Text(verbatim: forms.replacingOccurrences(of: " · ", with: ", ")))
-                .accessibilityValue(Text(verbatim: meanings ?? ""))
-                .accessibilityIdentifier("grammar-verb-row")
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(LangText.attributed(forms.replacingOccurrences(of: " · ", with: ", "), language: "en")))
+            .accessibilityValue(Text(LangText.attributed(meanings ?? "", language: model.targetLanguage ?? "es")))
+            .accessibilityIdentifier("grammar-verb-row")
         }
     }
 }
@@ -67,7 +64,9 @@ struct IrregularVerbsView: View {
                         }
                     } header: {
                         // The group's title and its example are one heading.
-                        Text(verbatim: "\(groupTitle(section.group)) · \(section.group.example)")
+                        // The rows of the group that has all three forms alike repeat its example: only its title shows.
+                        Text(verbatim: section.group.id == "aaa" ? groupTitle(section.group)
+                            : "\(groupTitle(section.group)) · \(section.group.example)")
                             .foregroundStyle(Brand.secondaryText)
                             .accessibilityElement(children: .combine)
                             .accessibilityAddTraits(.isHeader)
@@ -77,7 +76,6 @@ struct IrregularVerbsView: View {
                 IrregularVerbResults(verbs: IrregularVerbSearch.search(query, in: table), translator: translator)
             }
         }
-        .modifier(GrammarScrollEdge())
         .navigationTitle("Irregular verbs")
         .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: Text("Search verbs"))
         .grammarTranslations(translator, texts: table.verbs.map { "to " + $0.base }, model: model)
@@ -110,6 +108,8 @@ struct IrregularVerbResults: View {
 /// forms under its own heading. The sentences and Save word come with the sentences data.
 struct VerbPageView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
+    @State private var translator = GrammarTranslations()
     let verb: IrregularVerb
 
     var body: some View {
@@ -120,6 +120,10 @@ struct VerbPageView: View {
                     Text(verbatim: GrammarLabels.level(verb.level))
                         .foregroundStyle(Brand.secondaryText)
                         .accessibilityLabel(Text(verbatim: GrammarLabels.levelSpoken(verb.level)))
+                    // The same meanings as the verb's row in the list.
+                    if let meanings {
+                        LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    }
                 }
                 heading("Forms")
                 formRow("Base form", forms: [verb.base], slot: .base)
@@ -138,9 +142,14 @@ struct VerbPageView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .modifier(GrammarScrollEdge())
         .navigationTitle(verb.base)
         .navigationBarTitleDisplayMode(.inline)
+        .grammarTranslations(translator, texts: ["to " + verb.base], model: model)
+    }
+
+    /// The table's Spanish meanings for a Spanish translation language, else the translation of "to take" when it is there.
+    private var meanings: String? {
+        model.targetLanguage == "es" ? IrregularVerbLine.meanings(verb) : translator.translations["to " + verb.base]
     }
 
     // MARK: In sentences
@@ -157,7 +166,7 @@ struct VerbPageView: View {
                     HStack(alignment: .top, spacing: 8) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(sentence.slot.label).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                            Text(bolded(sentence.en, form: sentence.form)).environment(\.locale, Locale(identifier: "en"))
+                            Text(bolded(sentence.en, form: sentence.form))
                             if model.targetLanguage == "es" {
                                 LangText(sentence.es, language: "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                             }
@@ -173,8 +182,12 @@ struct VerbPageView: View {
 
     /// The sentence with the verb's form in bold (the first whole word that is it).
     private func bolded(_ text: String, form: String) -> AttributedString {
-        var result = AttributedString(text)
-        if let range = result.range(of: form, options: .caseInsensitive) { result[range].font = .body.bold() }
+        var result = LangText.attributed(text, language: "en")
+        if let found = VerbSentenceText.boldRange(of: form, in: text),
+           let lower = AttributedString.Index(found.lowerBound, within: result),
+           let upper = AttributedString.Index(found.upperBound, within: result) {
+            result[lower..<upper].font = .body.bold()
+        }
         return result
     }
 
@@ -184,15 +197,20 @@ struct VerbPageView: View {
 
     /// A form with its label, the hint under it when there is one, and a Listen for each form of the slot.
     private func formRow(_ label: LocalizedStringKey, forms: [String], slot: VerbFormSlot, hint: String? = nil) -> some View {
-        HStack(alignment: .center, spacing: 8) {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
+            : AnyLayout(HStackLayout(alignment: .center, spacing: 8))
+        return layout {
             VStack(alignment: .leading, spacing: 2) {
                 Text(label).font(.subheadline).foregroundStyle(Brand.secondaryText)
                 LangText(forms.joined(separator: " / "), language: "en").font(.title3.bold())
                 if let hint { LangText(hint, language: "en").font(.footnote).foregroundStyle(Brand.secondaryText) }
             }
-            Spacer(minLength: 0)
-            ForEach(forms.indices, id: \.self) { index in
-                ListenButton(text: GrammarSpeech.verbForm(verb, slot: slot, index: index)?.text ?? forms[index], name: forms[index])
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+            HStack(spacing: 0) {
+                ForEach(forms.indices, id: \.self) { index in
+                    ListenButton(text: GrammarSpeech.verbForm(verb, slot: slot, index: index)?.text ?? forms[index], name: forms[index])
+                }
             }
         }
         .accessibilityElement(children: .contain)
@@ -201,7 +219,9 @@ struct VerbPageView: View {
     /// The regular verb with the same base ("lied", "hanged"): its forms and what it means.
     private func homonym(_ twin: IrregularVerb.Homonym) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(verbatim: "\(twin.past.first ?? verb.base) — \(twin.es.joined(separator: ", "))")
+            // The twin's Spanish meaning only for a Spanish translation language.
+            Text(verbatim: model.targetLanguage == "es" ? "\(twin.past.first ?? verb.base) — \(twin.es.joined(separator: ", "))"
+                : (twin.past.first ?? verb.base))
                 .font(.title3.bold())
                 .accessibilityAddTraits(.isHeader)
             LangText(([verb.base] + twin.past + twin.participle + [twin.ing, twin.s]).joined(separator: " · "), language: "en")

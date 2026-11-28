@@ -171,3 +171,38 @@ final class IrregularVerbLineTests: XCTestCase {
         }
     }
 }
+
+/// The word a verb page bolds in a sentence.
+final class VerbSentenceTextTests: XCTestCase {
+    private func bold(_ form: String, _ text: String) -> String? {
+        VerbSentenceText.boldRange(of: form, in: text).map { String(text[$0]) }
+    }
+
+    private func offset(_ form: String, _ text: String) -> Int? {
+        VerbSentenceText.boldRange(of: form, in: text).map { text.distance(from: text.startIndex, to: $0.lowerBound) }
+    }
+
+    func testOnlyAWholeWordIsBolded() {
+        XCTAssertEqual(offset("put", "I put the output down."), 2, "not the put in output")
+        XCTAssertEqual(offset("put", "The output was put away."), 15, "the first whole word, after output")
+        XCTAssertNil(bold("take", "She takes her dog out."), "takes is another form")
+        XCTAssertNil(bold("lie", "They lied to me."))
+        XCTAssertNil(bold("did", "He didn't go."), "an apostrophe keeps it inside the longer word")
+        XCTAssertNil(bold("did", "He didn\u{2019}t go."))
+        XCTAssertEqual(bold("do", "We didn't do it."), "do")
+        XCTAssertEqual(offset("do", "We didn't do it."), 10)
+    }
+
+    func testCaseDoesNotMatterAndTheOriginalSpellingIsKept() {
+        XCTAssertEqual(bold("took", "Took it yesterday."), "Took")
+        XCTAssertEqual(bold("TAKE", "Please take a seat."), "take")
+    }
+
+    func testPunctuationEndsAWordAndEmptyOrMissingFormsGiveNothing() {
+        XCTAssertEqual(bold("go", "Where did you go?"), "go")
+        XCTAssertEqual(bold("go", "\"Go,\" she said."), "Go")
+        XCTAssertNil(bold("", "Anything"))
+        XCTAssertNil(bold("run", ""))
+        XCTAssertNil(bold("run", "No such word here."))
+    }
+}

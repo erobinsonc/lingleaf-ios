@@ -70,8 +70,9 @@ device (and in your iCloud/device backup, if you use one). Lingleaf is for ages 
 always over HTTPS.
 
 Translation runs on the device with Apple Translation; iOS downloads each language
-from Apple the first time (it asks you first). Words and sentences are translated on
-the device; only the English word you tap is sent to the dictionary to fetch its
+from Apple the first time (it asks you first). Words and sentences, and the examples
+and verb meanings of the Grammar tab (for a translation language other than Spanish),
+are translated on the device; only the English word you tap is sent to the dictionary to fetch its
 definition. The app ships a privacy manifest declaring no tracking and no data
 collection. Full policy: [PRIVACY.md](PRIVACY.md), also linked in the app (Settings → About).
 

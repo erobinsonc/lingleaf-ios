@@ -10,11 +10,12 @@ enum GrammarRoute: Hashable {
     case verb(String)
 }
 
-/// Every content text of Grammar (a rule line, an example, a form) goes through here with the language it is
-/// written in, so the system can read it in that language: English sentences and forms are "en" even on a
-/// Spanish page, the Spanish rule text and translations are "es" (SPEC S21; PR2-DESIGN-v4.1 §2.6).
-/// The way SwiftUI exposes a speech language is an exit criterion of the PR (a device spike): until then the
-/// language is the text's locale, and this is the one place to change.
+/// Every content text of Grammar (a rule line, an example, a form) goes through here with the language it is written in,
+/// so VoiceOver reads it with that language's voice: English sentences and forms are "en" even on a Spanish page, the Spanish
+/// rule text and translations are "es" (SPEC S21). The language is marked on the text itself (`languageIdentifier` of the
+/// attributed string); the locale of the environment does not change the voice. Whether VoiceOver switches voice for
+/// each run is confirmed on the maintainer's iPhone (it cannot be tested in the simulator tests); this is the one place
+/// to change if it needs another attribute.
 struct LangText: View {
     let text: String
     let language: String
@@ -24,8 +25,13 @@ struct LangText: View {
         self.language = language
     }
 
-    var body: some View {
-        Text(verbatim: text).environment(\.locale, Locale(identifier: language))
+    var body: some View { Text(Self.attributed(text, language: language)) }
+
+    /// `text` with its language marked, for a `Text` or an accessibility label.
+    static func attributed(_ text: String, language: String) -> AttributedString {
+        var result = AttributedString(text)
+        result.languageIdentifier = language
+        return result
     }
 }
 
@@ -102,19 +108,6 @@ struct PinnedBar<Bar: View>: ViewModifier {
             content.safeAreaInset(edge: .bottom) {
                 if isPinned { bar().background(.bar) }
             }
-        }
-    }
-}
-
-/// The bottom edge of Grammar's scrolling screens (iOS 26): a hard edge. The default soft edge fades whatever scrolls
-/// toward the bars, and text there (a level line, a translation, both in the secondary colour) measures below 4.5:1 in the
-/// fade; a hard edge ends the bar's effect at the bar, so text above it keeps its colour. Before iOS 26 there is no such edge.
-struct GrammarScrollEdge: ViewModifier {
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            content.scrollEdgeEffectStyle(.hard, for: .bottom)
-        } else {
-            content
         }
     }
 }

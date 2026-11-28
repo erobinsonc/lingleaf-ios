@@ -108,5 +108,10 @@ extension View {
             .onChange(of: translator.justFinished) { _, finished in
                 if finished { AccessibilityNotification.Announcement(String(localized: "Translations ready")).post() }
             }
+            .onChange(of: translator.downloadFailed) { _, failed in
+                if failed {
+                    AccessibilityNotification.Announcement(String(localized: "The language wasn't downloaded. Try again later.")).post()
+                }
+            }
     }
 }

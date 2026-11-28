@@ -1,14 +1,16 @@
 import SwiftUI
 import LingleafCore
 
-/// One practice item (SPEC S22): the learner chooses before anything is shown (no answer, no colour), the options in
-/// the shuffled order of `GrammarOptionOrder`; then why, in the language of the rule text, with a cross or a check as
-/// well as a colour. An item is a `gap` (a sentence with one "___") or a `choose` (the instruction `ask` and a visible
-/// stimulus `text`). "Not sure" counts as wrong. Recording the answer is the caller's: this view only says right or not.
+/// One practice item (SPEC S22): the learner chooses before anything is shown (no answer, no colour), the options in the
+/// shuffled order of `GrammarOptionOrder`; then why, in the language of the rule text: one sentence in a box, and a cross or
+/// a check on the rows as well as a colour. An item is a `gap` (a sentence with one "___") or a `choose` (the instruction `ask`
+/// and a visible stimulus `text`). "Not sure" counts as wrong and is asked for by the session (`notSureRequest`). Recording
+/// the answer is the caller's: this view only says right or not.
 struct GrammarItemView: View {
     let item: PracticeItem
     let language: GrammarLanguage
-    let allowsNotSure: Bool
+    /// The session's "Not sure" button counts this up.
+    let notSureRequest: Int
     /// The item was shown (`seen` + 1), once, when it appears.
     let onShown: () -> Void
     /// The answer, once: whether it was right ("Not sure" is wrong).
@@ -23,12 +25,12 @@ struct GrammarItemView: View {
     @AccessibilityFocusState private var verdictFocused: Bool
 
     init(
-        item: PracticeItem, language: GrammarLanguage, allowsNotSure: Bool, seenBefore: Int,
+        item: PracticeItem, language: GrammarLanguage, notSureRequest: Int = 0, seenBefore: Int,
         onShown: @escaping () -> Void, onAnswered: @escaping (Bool) -> Void
     ) {
         self.item = item
         self.language = language
-        self.allowsNotSure = allowsNotSure
+        self.notSureRequest = notSureRequest
         self.onShown = onShown
         self.onAnswered = onAnswered
         _order = State(initialValue: GrammarOptionOrder.order(for: item, seen: seenBefore))
@@ -44,14 +46,7 @@ struct GrammarItemView: View {
             VStack(spacing: 12) {
                 ForEach(order, id: \.self) { index in optionRow(index) }
             }
-            if isAnswered {
-                feedbackBlock
-            } else if allowsNotSure {
-                Button("Not sure") { answerUnsure() }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .frame(maxWidth: .infinity)
-            }
+            if isAnswered { feedbackBlock }
         }
         .sensoryFeedback(.selection, trigger: chosen)
         .onAppear {
@@ -59,6 +54,7 @@ struct GrammarItemView: View {
             hasShown = true
             onShown()
         }
+        .onChange(of: notSureRequest) { _, _ in answerUnsure() }
     }
 
     // MARK: The question
@@ -102,13 +98,20 @@ struct GrammarItemView: View {
         }
     }
 
-    /// After an answer the options are plain rows, not disabled controls: the chosen one says "Your answer", the right
-    /// one "Right answer" when it was not chosen; a cross or a check says it too, never the colour alone.
+    /// Why an option that was not the answer is not (shown under it, once the learner asks or after a wrong answer).
+    private func note(_ index: Int) -> String? {
+        let isOther = index != chosen && index != item.answer
+        return isOther && (!isRight || showsOthers) ? feedback(index) : nil
+    }
+
+    /// After an answer the options are plain rows, not disabled controls: a check marks the right one, a cross the chosen
+    /// wrong one (never the colour alone); a screen reader hears "Your answer" or "Right answer" as the row's value.
     private func answeredRow(_ index: Int) -> some View {
         let isChosen = chosen == index
         let isAnswer = index == item.answer
-        let note: String? = isChosen ? (isAnswer ? String(localized: "Your answer, right") : String(localized: "Your answer"))
-            : (isAnswer ? String(localized: "Right answer") : nil)
+        let note = note(index)
+        let spoken: String = isChosen ? (isAnswer ? String(localized: "Your answer, right") : String(localized: "Your answer"))
+            : (isAnswer ? String(localized: "Right answer") : (note ?? ""))
         return HStack(alignment: .top, spacing: 10) {
             if isAnswer || isChosen {
                 Image(systemName: isAnswer ? "checkmark.circle.fill" : "xmark.circle.fill")
@@ -117,16 +120,17 @@ struct GrammarItemView: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 LangText(optionText(index), language: "en").font(.body)
-                if let note { Text(verbatim: note).font(.caption).foregroundStyle(Brand.secondaryText) }
+                if let note { LangText(note, language: rule).font(.footnote).foregroundStyle(Brand.secondaryText) }
             }
             Spacer(minLength: 0)
         }
         .padding(.horizontal)
+        .padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .background(Color(uiColor: .secondarySystemBackground), in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text(verbatim: optionText(index)))
-        .accessibilityValue(Text(verbatim: note ?? ""))
+        .accessibilityLabel(Text(LangText.attributed(optionText(index), language: "en")))
+        .accessibilityValue(isChosen || isAnswer ? Text(verbatim: spoken) : Text(LangText.attributed(spoken, language: rule)))
         .accessibilityAddTraits(isChosen ? .isSelected : [])
     }
 
@@ -153,21 +157,27 @@ struct GrammarItemView: View {
 
     private func feedback(_ index: Int) -> String { item.feedback[index].text(for: rule) }
 
-    /// Right: only the chosen option's reason, the others one tap away. Wrong: the chosen reason, the right one, then every
-    /// other. Not sure: "That's okay", the right one, then the others.
+    /// One sentence of why, in the language of the rule text: for a right answer why it is right, for a wrong one why that
+    /// option is not (the right one shows on its row and in the filled sentence), for "Not sure" why the right one is. No
+    /// prefix is drawn; a screen reader says "Right", "Not quite" or "That's okay" first.
     private var feedbackBlock: some View {
-        let others = item.options.indices.filter { $0 != chosen && $0 != item.answer }
-        let verdict: String = isUnsure ? String(localized: "That's okay. Right:") + " " + feedback(item.answer)
-            : isRight ? String(localized: "Right:") + " " + feedback(item.answer)
-            : String(localized: "Not quite:") + " " + feedback(chosen ?? 0)
-        return VStack(alignment: .leading, spacing: 10) {
-            line(icon: isRight ? "checkmark.circle.fill" : (isUnsure ? "info.circle.fill" : "xmark.circle.fill"),
-                 color: isRight ? "GrammarRight" : (isUnsure ? nil : "GrammarWrong"), text: verdict)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityFocused($verdictFocused)
-            if !isRight && !isUnsure {
-                line(icon: "checkmark.circle.fill", color: "GrammarRight", text: String(localized: "Right:") + " " + feedback(item.answer))
+        let why = isUnsure || isRight ? feedback(item.answer) : feedback(chosen ?? item.answer)
+        let spokenStart = isUnsure ? String(localized: "That's okay.")
+            : (isRight ? String(localized: "Right.") : String(localized: "Not quite."))
+        let spoken = AttributedString(spokenStart + " ") + LangText.attributed(why, language: rule)
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(alignment: .top, spacing: 8) {
+                Image(systemName: isRight ? "checkmark.circle.fill" : (isUnsure ? "info.circle.fill" : "xmark.circle.fill"))
+                    .foregroundStyle(isRight ? Color("GrammarRight") : (isUnsure ? Brand.secondaryText : Color("GrammarWrong")))
+                    .accessibilityHidden(true)
+                LangText(why, language: rule)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(spoken))
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier("grammar-feedback")
+            .accessibilityFocused($verdictFocused)
             if isRight {
                 Button { showsOthers.toggle() } label: {
                     Label("Why not the others?", systemImage: showsOthers ? "chevron.up" : "chevron.down")
@@ -176,31 +186,10 @@ struct GrammarItemView: View {
                 .buttonStyle(.borderless)
                 .accessibilityValue(showsOthers ? Text("expanded") : Text("collapsed"))
             }
-            if !isRight || showsOthers {
-                ForEach(isUnsure ? item.options.indices.filter { $0 != item.answer } : others, id: \.self) { index in
-                    Text(other(index)).frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
         }
         .padding()
         .frame(maxWidth: .infinity, alignment: .leading)
         .background((isRight ? Color("GrammarRight") : (isUnsure ? Color.secondary : Color("GrammarWrong"))).opacity(0.12),
                     in: RoundedRectangle(cornerRadius: 12))
-    }
-
-    private func line(icon: String, color: String?, text: String) -> some View {
-        HStack(alignment: .top, spacing: 8) {
-            Image(systemName: icon).foregroundStyle(color.map { Color($0) } ?? Brand.secondaryText).accessibilityHidden(true)
-            LangText(text, language: rule)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .accessibilityElement(children: .combine)
-    }
-
-    /// "<option in bold>: <why not>"
-    private func other(_ index: Int) -> AttributedString {
-        var name = AttributedString(optionText(index))
-        name.font = .body.bold()
-        return name + AttributedString(": " + feedback(index))
     }
 }

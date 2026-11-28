@@ -7,6 +7,7 @@ struct GrammarView: View {
     @Environment(AppModel.self) private var model
     @Environment(GrammarModel.self) private var grammar
     @State private var query = ""
+    @State private var translator = GrammarTranslations()
 
     var body: some View {
         let rules = grammar.grammar
@@ -18,7 +19,7 @@ struct GrammarView: View {
                     results(rules)
                 }
             }
-            .modifier(GrammarScrollEdge())
+            .grammarTranslations(translator, texts: IrregularVerbs.shared.verbs.map { "to " + $0.base }, model: model)
             .navigationTitle("Grammar")
             .searchable(text: $query, prompt: Text("Search rules and verbs"))
             .navigationDestination(for: GrammarRoute.self) { route in
@@ -90,16 +91,20 @@ struct GrammarView: View {
     @ViewBuilder
     private func results(_ rules: GrammarRules) -> some View {
         let found = GrammarSearch.search(query, in: rules.rules)
+        let verbs = IrregularVerbSearch.search(query, in: IrregularVerbs.shared)
         Section {
-            if found.isEmpty {
-                Text("No rules match. Try a shorter word, like in, on or at.")
+            // Nothing in either: one message that names both kinds of example.
+            if found.isEmpty && verbs.isEmpty {
+                Text("Nothing matches. Try a shorter word, like in, on or at, or a verb, like go or ir.")
                     .foregroundStyle(Brand.secondaryText)
+            } else if found.isEmpty {
+                Text("No rules match. Try a shorter word, like in, on or at.").foregroundStyle(Brand.secondaryText)
             }
             ForEach(found, id: \.id) { GrammarRuleRow(rule: $0) }
         } header: {
             SectionHeader("Rules").accessibilityAddTraits(.isHeader)
         }
-        IrregularVerbResults(verbs: IrregularVerbSearch.search(query, in: IrregularVerbs.shared))
+        if !verbs.isEmpty { IrregularVerbResults(verbs: verbs, translator: translator) }
     }
 }
 
@@ -115,7 +120,6 @@ struct GrammarCategoryView: View {
         List {
             ForEach(rules, id: \.id) { GrammarRuleRow(rule: $0) }
         }
-        .modifier(GrammarScrollEdge())
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -152,12 +156,13 @@ struct GrammarRuleRow: View {
         }
     }
 
+    /// "In Review" says so in words; Practiced is a check at the row's end (its word is what a screen reader says as the
+    /// row's value, and the rule page explains it).
     @ViewBuilder
     private func stateLabel(_ state: RuleState) -> some View {
         switch state {
         case .practised:
-            Label { Text("Practiced") } icon: { Image(systemName: "checkmark.circle.fill") }
-                .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
         case .inReview:
             Label { Text("In Review") } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
                 .font(.subheadline).foregroundStyle(Brand.secondaryText)

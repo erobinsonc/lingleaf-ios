@@ -43,15 +43,16 @@ final class GrammarVerbsUITests: XCTestCase {
         add(shot)
     }
 
-    func testListenOnARowSaysTheFormsAndDoesNotNavigate() {
+    func testARowHasNoListenAndTheVerbPageHas() {
         openVerbs()
-        let listen = reveal(app.buttons["Listen, take"].firstMatch)
-        XCTAssertTrue(listen.exists)
+        XCTAssertFalse(app.buttons["Listen, take"].exists, "Listen is on the verb's page, not on every row")
+        verbRow("take, took, taken").tap()
+        let listen = app.buttons["Listen, took"]
+        XCTAssertTrue(listen.waitForExistence(timeout: 5))
         XCTAssertGreaterThanOrEqual(listen.frame.width, 44)
         XCTAssertGreaterThanOrEqual(listen.frame.height, 44)
         listen.tap()
-        XCTAssertTrue(app.navigationBars["Irregular verbs"].exists, "still on the list")
-        XCTAssertFalse(app.navigationBars["take"].exists)
+        XCTAssertTrue(app.navigationBars["take"].exists, "still on the page")
     }
 
     func testAVerbPageShowsItsLevelAndItsForms() {
@@ -86,8 +87,9 @@ final class GrammarVerbsUITests: XCTestCase {
         XCTAssertTrue(verbRow("take, took, taken").exists)
         app.buttons["Clear text"].tap()
         search.typeText("zzz")
-        XCTAssertTrue(app.staticTexts["Try the verb or its meaning, like go or ir."].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["No rules match. Try a shorter word, like in, on or at."].exists)
+        let nothing = "Nothing matches. Try a shorter word, like in, on or at, or a verb, like go or ir."
+        XCTAssertTrue(app.staticTexts[nothing].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["No rules match. Try a shorter word, like in, on or at."].exists, "one message, not two")
     }
 }
 

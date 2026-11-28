@@ -21,6 +21,9 @@ struct GrammarRuleView: View {
     @State private var excluded: Set<String> = []
     @State private var round: GrammarRound?
     @State private var translator = GrammarTranslations()
+    @AccessibilityFocusState private var titleFocused: Bool
+
+    private static let pretestEndID = "grammar-pretest-end"
 
     private enum Stage { case pretest, answered, rule }
 
@@ -48,7 +51,8 @@ struct GrammarRuleView: View {
                         count: GrammarPractice.roundSize(answeredToday: answeredToday)
                     )
                 },
-                onAnswered: { id in if id == GrammarPretest.item(of: rule)?.id { excluded.insert(id) } }
+                // Every item answered on this opening stays out of the later rounds: no round repeats what was just answered.
+                onAnswered: { id in excluded.insert(id) }
             )
         }
         .grammarTranslations(translator, texts: rule.examples.map(\.en), model: model)
@@ -78,13 +82,23 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .modifier(GrammarScrollEdge())
     }
 
     // MARK: The pretest
 
     /// A question first, with the rule hidden (S22): "Skip" ends it, an answer ends it and "See the rule" shows the rule.
     private var pretestBody: some View {
+        ScrollViewReader { proxy in
+            pretestScroll(proxy)
+        }
+        .toolbar {
+            if currentStage == .pretest && typeSize.isAccessibilitySize {
+                ToolbarItem(placement: .topBarTrailing) { skipButton }
+            }
+        }
+    }
+
+    private func pretestScroll(_ proxy: ScrollViewProxy) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Try a question first").font(.title2.bold()).accessibilityAddTraits(.isHeader)
@@ -93,28 +107,28 @@ struct GrammarRuleView: View {
                 if currentStage == .pretest && !typeSize.isAccessibilitySize { skipButton }
                 if let item = GrammarPretest.item(of: rule) {
                     GrammarItemView(
-                        item: item, language: model.grammarLanguage, allowsNotSure: false,
+                        item: item, language: model.grammarLanguage,
                         seenBefore: grammar.progress[rule.id].items[item.id]?.seen ?? 0,
                         onShown: { grammar.shown(rule, item: item) },
                         onAnswered: { right in
                             grammar.answeredPretest(rule, right: right)
                             excluded.insert(item.id)
                             stage = .answered
+                            // The why and "See the rule" come into view once laid out (no animation).
+                            Task { @MainActor in
+                                await Task.yield()
+                                proxy.scrollTo(Self.pretestEndID, anchor: .bottom)
+                            }
                         }
                     )
                 }
                 if isInline { bottomBar }
+                Color.clear.frame(height: 1).id(Self.pretestEndID)
             }
             .padding(.horizontal)
             .padding(.vertical, 12)
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
-        }
-        .modifier(GrammarScrollEdge())
-        .toolbar {
-            if currentStage == .pretest && typeSize.isAccessibilitySize {
-                ToolbarItem(placement: .topBarTrailing) { skipButton }
-            }
         }
     }
 
@@ -123,6 +137,7 @@ struct GrammarRuleView: View {
         Button("Skip") {
             grammar.skippedPretest(rule)
             stage = .rule
+            focusTitle()
         }
         .buttonStyle(.borderless)
         .frame(minWidth: 44, minHeight: 44, alignment: .leading)
@@ -138,21 +153,25 @@ struct GrammarRuleView: View {
 
     // MARK: Content
 
+    /// "English | Español" (the same in both interface languages, each name in its own language), kept in the one setting
+    /// `grammarInSpanish`; a menu at accessibility text sizes, where two segments would not fit.
+    @ViewBuilder
     private func languagePicker(_ language: GrammarLanguage) -> some View {
-        Picker(selection: Binding(
+        let picker = Picker(selection: Binding(
             get: { language },
             set: { chosen in model.library.updateSettings { $0.grammarInSpanish = chosen.stored } }
         )) {
-            // The same in both interface languages, each name in its own language.
             LangText("English", language: "en").tag(GrammarLanguage.en)
             LangText("Español", language: "es").tag(GrammarLanguage.es)
         } label: {
             Text("Rule language")
         }
-        .pickerStyle(.segmented)
-        .controlSize(.large)
-        // The control's own name for a screen reader (the label of a segmented picker is not drawn).
-        .accessibilityLabel(Text("Rule language"))
+        if typeSize.isAccessibilitySize {
+            picker.pickerStyle(.menu).accessibilityLabel(Text("Rule language"))
+        } else {
+            // The label of a segmented picker is not drawn: its name for a screen reader is set here.
+            picker.pickerStyle(.segmented).controlSize(.large).accessibilityLabel(Text("Rule language"))
+        }
     }
 
     private func header(_ language: GrammarLanguage) -> some View {
@@ -161,6 +180,7 @@ struct GrammarRuleView: View {
                 .font(.largeTitle.bold())
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused($titleFocused)
             Text(verbatim: GrammarLabels.level(rule.level))
                 .foregroundStyle(Brand.secondaryText)
                 .accessibilityLabel(Text(verbatim: GrammarLabels.levelSpoken(rule.level)))
@@ -201,12 +221,7 @@ struct GrammarRuleView: View {
                         }
                     }
                     Spacer(minLength: 0)
-                    Button {
-                        model.speaker.speak(example.en, rate: model.state.settings.speechRate)
-                    } label: {
-                        Image(systemName: "speaker.wave.2").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
-                    }
-                    .accessibilityLabel(Text("Listen"))
+                    ListenButton(text: example.en, name: example.en)
                 }
             }
         }
@@ -267,7 +282,10 @@ struct GrammarRuleView: View {
         if currentStage == .pretest {
             EmptyView()
         } else if currentStage == .answered {
-            Button("See the rule") { stage = .rule }
+            Button("See the rule") {
+                stage = .rule
+                focusTitle()
+            }
                 .accessibilityIdentifier("grammar-see-rule")
                 .buttonStyle(.borderedProminent)
                 .controlSize(.large)
@@ -303,4 +321,9 @@ struct GrammarRuleView: View {
     }
 
     private func startPractice() { round = GrammarRound() }
+
+    /// The rule appears: a screen reader starts at its title.
+    private func focusTitle() {
+        DispatchQueue.main.async { titleFocused = true }
+    }
 }

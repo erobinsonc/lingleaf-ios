@@ -106,7 +106,10 @@ final class GrammarUITests: XCTestCase {
         XCTAssertFalse(header("Sentence building").exists, "the categories give way to the results")
         app.buttons["Clear text"].tap()
         search.typeText("zzz")
-        XCTAssertTrue(app.staticTexts["No rules match. Try a shorter word, like in, on or at."].waitForExistence(timeout: 5))
+        XCTAssertTrue(
+            app.staticTexts["Nothing matches. Try a shorter word, like in, on or at, or a verb, like go or ir."]
+                .waitForExistence(timeout: 5), "one message that names both kinds of example"
+        )
         XCTAssertTrue(header("Rules").exists)
     }
 
@@ -124,8 +127,9 @@ final class GrammarUITests: XCTestCase {
         XCTAssertFalse(app.staticTexts[inReview].exists, "only for a rule In Review")
         XCTAssertTrue(app.staticTexts["The prince lost his shoe."].exists, "the example in English")
         XCTAssertTrue(app.staticTexts["El príncipe perdió su zapato."].exists, "its bundled translation (translation language Spanish)")
-        let listen = app.buttons.matching(identifier: "Listen")
-        XCTAssertGreaterThanOrEqual(listen.count, 3, "each example has Listen")
+        let listen = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen, The prince lost his shoe."))
+        XCTAssertEqual(listen.count, 1, "Listen says which sentence it reads")
+        XCTAssertGreaterThanOrEqual(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen, ")).count, 3)
         XCTAssertGreaterThanOrEqual(listen.firstMatch.frame.width, 44)
         XCTAssertGreaterThanOrEqual(listen.firstMatch.frame.height, 44)
         let shot = XCTAttachment(screenshot: app.screenshot())
