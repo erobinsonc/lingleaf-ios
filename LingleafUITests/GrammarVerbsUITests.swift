@@ -55,6 +55,16 @@ final class GrammarVerbsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["take"].exists, "still on the page")
     }
 
+    /// 0.5.0 holds back the sentences, Save word and Review (SPEC, Grammar tab): nothing of them shows or stands in their place.
+    func testTheVerbPageShowsNothingThatIsHeldBackForNow() {
+        openVerbs()
+        verbRow("lie, lay, lain").tap()
+        XCTAssertTrue(app.navigationBars["lie"].waitForExistence(timeout: 5))
+        for held in ["In sentences", "Save word", "Add to Review", "In your books"] {
+            XCTAssertFalse(app.staticTexts[held].exists || app.buttons[held].exists, "\(held) comes in 0.5.1")
+        }
+    }
+
     func testAVerbPageShowsItsLevelAndItsForms() {
         openVerbs()
         verbRow("take, took, taken").tap()

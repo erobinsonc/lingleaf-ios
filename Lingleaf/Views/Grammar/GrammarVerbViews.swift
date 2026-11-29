@@ -105,7 +105,7 @@ struct IrregularVerbResults: View {
 }
 
 /// A verb page (S24): its level and its forms, each with Listen; a verb with a regular twin (lie, hang) shows the twin's
-/// forms under its own heading. The sentences and Save word come with the sentences data.
+/// forms under its own heading. The sentences and Save word are held back for 0.5.1 (`GrammarRelease`).
 struct VerbPageView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
@@ -131,10 +131,10 @@ struct VerbPageView: View {
                 formRow("Past participle", forms: verb.participle, slot: .participle, hint: IrregularVerbLine.participleHint(verb))
                 formRow("-ing form", forms: [verb.ing], slot: .ing)
                 formRow("He, she, it", forms: [verb.s], slot: .s)
-                sentences(senseIndex: 0)
+                if GrammarRelease.showsVerbSentences { sentences(senseIndex: 0) }
                 if let twin = verb.homonym {
                     homonym(twin)
-                    sentences(senseIndex: 1)
+                    if GrammarRelease.showsVerbSentences { sentences(senseIndex: 1) }
                 }
             }
             .padding(.horizontal)

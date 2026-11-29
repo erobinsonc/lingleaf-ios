@@ -126,3 +126,10 @@ struct GrammarBottomClearance: ViewModifier {
 extension View {
     func grammarBottomClearance() -> some View { modifier(GrammarBottomClearance()) }
 }
+
+/// What release 0.5.0 holds back for 0.5.1 (SPEC, Grammar tab): the code stays, the screens do not show it, and nothing stands
+/// in its place. Review for rules, the word card's link to a verb page and "In your books" are not built in this change.
+enum GrammarRelease {
+    /// The verb page's "In sentences" and its Save word (S24).
+    static let showsVerbSentences = false
+}
