@@ -16,8 +16,8 @@ extension LingleafUITests {
             _ = app.navigationBars[tab].waitForExistence(timeout: 10)
             try audit(tab)
         }
-        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
         app.tabBars.buttons["Grammar"].tap()
+        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
         button(startingWith: "His, her, its").tap()
         XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
         try audit("Grammar pretest")
@@ -147,7 +147,7 @@ extension LingleafUITests {
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                if let shownBefore, screenBody() == shownBefore {
+                if let shownBefore, screenStayed(shownBefore, on: screen, attempt: attempt) {
                     measured = true
                     break
                 }
@@ -225,24 +225,42 @@ extension LingleafUITests {
     }
 
     /// The pixels of the screen without its status bar (the clock changes by itself), or nil.
-    private func screenBody() -> Data? {
+    private func screenBody() -> ScreenBody? {
         guard let image = app.screenshot().image.cgImage else { return nil }
-        let top = image.height / 12
-        let area = CGRect(x: 0, y: top, width: image.width, height: image.height - top)
-        guard let body = image.cropping(to: area), let pixels = body.dataProvider?.data else { return nil }
-        return pixels as Data
+        return ScreenBody(image: image)
+    }
+
+    /// Whether the screen is still the one the audit started on: every pixel of its body equal. Any difference is
+    /// reported (how much, and the box that holds it, in the log) and attached as a diff (changed pixels in red) kept
+    /// with the results, so the cause of an attempt that did not count can be read, never guessed.
+    private func screenStayed(_ before: ScreenBody, on screen: String, attempt: Int) -> Bool {
+        guard let after = screenBody() else { return false }
+        let result = before.compare(with: after)
+        guard result.equalShare < 1 else { return true }
+        let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
+            ?? "sizes differ"
+        print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, differing pixels in \(box)")
+        if let diff = before.diff(against: after) {
+            let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
+            let attachment = XCTAttachment(image: diff)
+            // Not named like the tour's shots: it stays in the result bundle and is not published.
+            attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        return false
     }
 
     /// Waits until the screen stops changing: three screenshots in a row, 0.3 s apart, without its status
-    /// bar (the clock changes by itself), are the same. False when it never does within `timeout`.
+    /// bar (the clock changes by itself), are exactly equal. False when it never does within `timeout`.
     @discardableResult
     private func waitUntilSettled(timeout: TimeInterval = 30) -> Bool {
-        var previous: Data?
+        var previous: ScreenBody?
         var same = 0
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             let current = screenBody()
-            if let current, current == previous { same += 1 } else { same = 0 }
+            if let current, let previous, current.isSameScreen(as: previous) { same += 1 } else { same = 0 }
             if same >= 2 { return true }
             previous = current
             RunLoop.current.run(until: Date().addingTimeInterval(0.3))

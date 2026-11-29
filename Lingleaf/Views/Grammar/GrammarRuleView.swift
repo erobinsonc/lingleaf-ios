@@ -82,6 +82,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .grammarBottomClearance()
     }
 
     // MARK: The pretest
@@ -130,6 +131,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .grammarBottomClearance()
     }
 
     /// "Skip" is the visible word; a screen reader says "Skip to the rule" (it contains the visible text).

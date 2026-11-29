@@ -111,3 +111,18 @@ struct PinnedBar<Bar: View>: ViewModifier {
         }
     }
 }
+
+/// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under
+/// the bottom bars' scroll-edge effect (blur): measured on the CI simulator, the effect dims text up to about 25 pt above the
+/// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
+struct GrammarBottomClearance: ViewModifier {
+    @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
+
+    func body(content: Content) -> some View {
+        content.contentMargins(.bottom, clearance, for: .scrollContent)
+    }
+}
+
+extension View {
+    func grammarBottomClearance() -> some View { modifier(GrammarBottomClearance()) }
+}

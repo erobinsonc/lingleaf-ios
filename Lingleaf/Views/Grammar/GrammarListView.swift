@@ -19,6 +19,7 @@ struct GrammarView: View {
                     results(rules)
                 }
             }
+            .grammarBottomClearance()
             .grammarTranslations(translator, texts: IrregularVerbs.shared.verbs.map { "to " + $0.base }, model: model)
             .navigationTitle("Grammar")
             .searchable(text: $query, prompt: Text("Search rules and verbs"))
@@ -120,6 +121,7 @@ struct GrammarCategoryView: View {
         List {
             ForEach(rules, id: \.id) { GrammarRuleRow(rule: $0) }
         }
+        .grammarBottomClearance()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }
