@@ -1,14 +1,11 @@
 import UIKit
 
 /// The body of a screenshot (everything below the status bar, whose clock changes by itself), to tell whether the
-/// screen stayed the same while it was audited. A pixel-for-pixel comparison also failed on a screen that had not
-/// changed in any way the audit could notice (a loaded runner: "Library kept changing while it was audited"), so
-/// two bodies are the same screen when at least `sameShare` of their pixels are equal. A change that matters (a
-/// text size, a row appearing, a sheet) moves far more than 0.1% of the pixels; anything between 99.9% and 100%
-/// is attached as a diff to the result, so the tolerance is always visible.
+/// screen stayed the same while it was audited. The comparison is exact: run 46212844888 measured a tolerance of 99.9%
+/// and showed it unsafe (a screen 99.995% equal still carried six bogus Dynamic Type findings, so a difference of a few
+/// pixels is how a late-following screen looks). What this adds is the evidence: how much of the screen differs and
+/// where, in the log, and a diff picture (changed pixels in red) kept with the result.
 struct ScreenBody {
-    /// The least share of equal pixels for two bodies to be the same screen.
-    static let sameShare = 0.999
 
     let width: Int
     let height: Int
@@ -27,22 +24,31 @@ struct ScreenBody {
         self.init(rgba: pixels, width: body.width, height: body.height)
     }
 
-    /// The share of pixels (0...1) equal in both; 0 when the sizes differ.
-    func equalShare(with other: ScreenBody) -> Double {
-        guard width == other.width, height == other.height, !rgba.isEmpty else { return 0 }
-        if rgba == other.rgba { return 1 }
+    /// The share of pixels (0...1) equal in both, and the box (in pixels of the body) that holds every pixel that
+    /// differs; share 0 and no box when the sizes differ.
+    func compare(with other: ScreenBody) -> (equalShare: Double, differing: CGRect?) {
+        guard width == other.width, height == other.height, !rgba.isEmpty else { return (0, nil) }
+        if rgba == other.rgba { return (1, nil) }
         var different = 0
-        var index = 0
-        while index < rgba.count {
-            if rgba[index] != other.rgba[index] || rgba[index + 1] != other.rgba[index + 1]
-                || rgba[index + 2] != other.rgba[index + 2] { different += 1 }
-            index += 4
+        var minX = width, minY = height, maxX = -1, maxY = -1
+        for y in 0..<height {
+            for x in 0..<width {
+                let index = (y * width + x) * 4
+                guard rgba[index] != other.rgba[index] || rgba[index + 1] != other.rgba[index + 1]
+                    || rgba[index + 2] != other.rgba[index + 2] else { continue }
+                different += 1
+                minX = min(minX, x)
+                maxX = max(maxX, x)
+                minY = min(minY, y)
+                maxY = max(maxY, y)
+            }
         }
-        return 1 - Double(different) / Double(rgba.count / 4)
+        let box = maxX >= 0 ? CGRect(x: minX, y: minY, width: maxX - minX + 1, height: maxY - minY + 1) : nil
+        return (1 - Double(different) / Double(width * height), box)
     }
 
-    /// The same screen: at least `sameShare` of the pixels are equal.
-    func isSameScreen(as other: ScreenBody) -> Bool { equalShare(with: other) >= Self.sameShare }
+    /// The same screen: every pixel equal.
+    func isSameScreen(as other: ScreenBody) -> Bool { rgba == other.rgba && width == other.width && height == other.height }
 
     /// The other body drawn faded, with every pixel that differs from this one in red: where the screen changed.
     func diff(against other: ScreenBody) -> UIImage? {

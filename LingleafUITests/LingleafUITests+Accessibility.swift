@@ -230,25 +230,29 @@ extension LingleafUITests {
         return ScreenBody(image: image)
     }
 
-    /// Whether the screen is still the one the audit started on (`ScreenBody.sameShare` of the pixels equal). Any
-    /// difference at all is attached as a diff (changed pixels in red), kept with the results: the tolerance is never
-    /// silent, and a screen that changed for real shows what moved.
+    /// Whether the screen is still the one the audit started on: every pixel of its body equal. Any difference is
+    /// reported (how much, and the box that holds it, in the log) and attached as a diff (changed pixels in red) kept
+    /// with the results, so the cause of an attempt that did not count can be read, never guessed.
     private func screenStayed(_ before: ScreenBody, on screen: String, attempt: Int) -> Bool {
         guard let after = screenBody() else { return false }
-        let share = before.equalShare(with: after)
-        if share < 1, let diff = before.diff(against: after) {
+        let result = before.compare(with: after)
+        guard result.equalShare < 1 else { return true }
+        let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
+            ?? "sizes differ"
+        print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, differing pixels in \(box)")
+        if let diff = before.diff(against: after) {
             let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
             let attachment = XCTAttachment(image: diff)
             // Not named like the tour's shots: it stays in the result bundle and is not published.
-            attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)-equal-\(String(format: "%.4f", share))"
+            attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
             attachment.lifetime = .keepAlways
             add(attachment)
         }
-        return share >= ScreenBody.sameShare
+        return false
     }
 
     /// Waits until the screen stops changing: three screenshots in a row, 0.3 s apart, without its status
-    /// bar (the clock changes by itself), are the same screen. False when it never does within `timeout`.
+    /// bar (the clock changes by itself), are exactly equal. False when it never does within `timeout`.
     @discardableResult
     private func waitUntilSettled(timeout: TimeInterval = 30) -> Bool {
         var previous: ScreenBody?

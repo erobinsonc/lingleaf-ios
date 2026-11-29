@@ -89,7 +89,7 @@ final class GrammarEdgeProbeTests: XCTestCase {
     private func median(_ values: [Double]) -> Double { values.sorted()[values.count / 2] }
 
     /// The lines of text in the `reach` points above the bar, in the columns `x`, nearest first. A line is a run of rows
-    /// (at least 4 px tall: a hairline is not text) whose darkest pixel differs from the row's median by the audit's ink ratio.
+    /// (at least 3 pt tall: a hairline is not text) whose darkest pixel differs from the row's median by the audit's ink ratio.
     private func lines(_ shot: Shot, reach: CGFloat, x: ClosedRange<CGFloat>) -> [Line] {
         let pixels = shot.pixels
         let scale = pixels.scale
@@ -113,7 +113,7 @@ final class GrammarEdgeProbeTests: XCTestCase {
             if !inkRow, let first = start {
                 start = nil
                 defer { medians = []; darkest = 1 }
-                guard y - first >= 4 else { continue }
+                guard y - first >= Int(3 * scale) else { continue }
                 let frameTop = shot.barTop - CGFloat(bottom - first) / scale - 2
                 let frame = CGRect(x: x.lowerBound, y: frameTop, width: x.upperBound - x.lowerBound,
                                    height: CGFloat(y - first) / scale + 4)
@@ -140,38 +140,39 @@ final class GrammarEdgeProbeTests: XCTestCase {
 
     // MARK: One screen
 
-    /// Rests a line of text at about each target distance from the bar (the nearest line is moved there; the strip
-    /// above the bar is read each time it rests), and reports every line found within 36 pt of the bar.
+    /// Rests a line of text at about each target distance from the bar (a line above the target is brought down to it; a
+    /// finger movement is never exact, so every screenshot taken on the way counts too) and reports every different
+    /// line found within 36 pt of the bar, nearest first, over all the screenshots.
     private func sweep(_ title: String, columns: ClosedRange<CGFloat>) -> (report: [String], last: UIImage?) {
         var report = ["\(title)"]
         var last: UIImage?
+        var seen: [String: Line] = [:]
+        func note(_ shot: Shot) {
+            for line in lines(shot, reach: 36, x: columns) { seen[String(format: "%.1f %.2f", line.distance, line.darkest)] = line }
+        }
         if let shot = capture() {
             for distance in [2, 10, 20, 28] as [CGFloat] { report.append(background(shot, at: distance, middle: columns)) }
-            report.append(contentsOf: stop("rest", shot, columns))
+            note(shot)
             last = shot.image
         }
-        for target in [28, 20, 10, 2] as [CGFloat] {
-            var result: [String] = []
-            for _ in 0..<6 {
+        for target in [36, 28, 20, 10, 2] as [CGFloat] {
+            for _ in 0..<7 {
                 guard let shot = capture() else { break }
                 last = shot.image
-                let near = lines(shot, reach: 200, x: columns)
-                    .min { abs($0.distance - target) < abs($1.distance - target) }
-                guard let near else { drag(by: -80); continue }
-                result = stop("target \(Int(target)) pt", shot, columns)
-                if abs(near.distance - target) <= 2.5 { break }
+                note(shot)
+                let found = lines(shot, reach: 200, x: columns)
+                let above = found.filter { $0.distance >= target - 1 }.min { $0.distance < $1.distance }
+                guard let near = above ?? found.min(by: { $0.distance > $1.distance }) else { drag(by: -80); continue }
                 let delta = near.distance - target
+                if abs(delta) <= 2.5 { break }
                 // A drag shorter than the scroll view's slop does not move it: go further away first, then come back.
                 if abs(delta) < 24 { drag(by: -60); drag(by: 60 + delta) } else { drag(by: delta) }
             }
-            report.append(contentsOf: result)
         }
+        report.append("lines within 36 pt of the bar (d: pt to the bar; h: pt tall; bg, dk: luminance of its background and darkest")
+        report.append("pixel; ink: dk against bg; au: the audit's reading; unfaded grey text is dk 0.07, ink 8.4, black dk 0.00):")
+        report.append(contentsOf: seen.values.sorted { $0.distance < $1.distance }.map { "  " + $0.text })
         return (report, last)
-    }
-
-    private func stop(_ name: String, _ shot: Shot, _ columns: ClosedRange<CGFloat>) -> [String] {
-        let near = lines(shot, reach: 36, x: columns)
-        return ["[\(name)]"] + (near.isEmpty ? ["  no text within 36 pt"] : near.map { "  " + $0.text })
     }
 
     // MARK: A variant

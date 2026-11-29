@@ -9,20 +9,21 @@ final class ScreenBodyTests: XCTestCase {
     }
 
     func testIdenticalScreensAreTheSame() {
-        XCTAssertEqual(body().equalShare(with: body()), 1)
+        XCTAssertEqual(body().compare(with: body()).equalShare, 1)
+        XCTAssertNil(body().compare(with: body()).differing)
         XCTAssertTrue(body().isSameScreen(as: body()))
     }
 
-    func testAFewPixelsAreTheSameScreenAndAMovedRowIsNot() {
-        // 10 of 10,000 pixels (0.1%): the tolerance's edge, still the same screen. 11 are not.
-        XCTAssertTrue(body().isSameScreen(as: body(changing: 10)))
-        XCTAssertFalse(body().isSameScreen(as: body(changing: 11)))
-        // A line of text moving or a row appearing changes far more than that.
-        XCTAssertFalse(body().isSameScreen(as: body(changing: 400)))
+    func testAFewPixelsAreNotTheSameScreenAndTheirBoxIsReported() {
+        // The comparison is exact: a handful of pixels is a difference (a screen that follows late looks like this).
+        let result = body().compare(with: body(changing: 10))
+        XCTAssertFalse(body().isSameScreen(as: body(changing: 10)))
+        XCTAssertEqual(result.equalShare, 1 - 10.0 / 10_000, accuracy: 1e-9)
+        XCTAssertEqual(result.differing, CGRect(x: 0, y: 0, width: 10, height: 1))
     }
 
     func testDifferentSizesAreNeverTheSameScreen() {
-        XCTAssertEqual(body().equalShare(with: body(width: 90)), 0)
+        XCTAssertEqual(body().compare(with: body(width: 90)).equalShare, 0)
         XCTAssertFalse(body().isSameScreen(as: body(height: 90)))
         XCTAssertNil(body().diff(against: body(width: 90)))
     }
