@@ -82,6 +82,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .grammarEdgeProbe()
     }
 
     // MARK: The pretest
@@ -215,9 +216,9 @@ struct GrammarRuleView: View {
                         LangText(example.en, language: "en")
                         // Bundled for Spanish; any other language is translated on the device once it is installed.
                         if model.targetLanguage == "es" {
-                            LangText(example.es, language: "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
+                            LangText(example.es, language: "es").font(.subheadline).grammarSecondaryText()
                         } else if let translated = translator.translations[example.en], let code = model.targetLanguage {
-                            LangText(translated, language: code).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                            LangText(translated, language: code).font(.subheadline).grammarSecondaryText()
                         }
                     }
                     Spacer(minLength: 0)

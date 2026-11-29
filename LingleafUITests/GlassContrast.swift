@@ -65,12 +65,12 @@ enum Glass {
 /// The pixels of one screenshot, to measure what is really on screen.
 struct Pixels {
     private let rgba: [UInt8]
-    private let width: Int
-    private let height: Int
-    private let scale: CGFloat
+    let width: Int
+    let height: Int
+    let scale: CGFloat
     /// Where the screenshot's top left corner lies in the coordinates of element frames. CI runs on iPhone only,
     /// where the window is the screen; the origin keeps a windowed iPad right as well.
-    private let origin: CGPoint
+    let origin: CGPoint
     /// A pixel is text ("ink") when it differs from the local background by at least this contrast ratio.
     /// (The blur's gradient measures about 1.07 against its median; faint text, from 1.12, counts and fails.)
     private static let inkRatio = 1.12
@@ -109,7 +109,13 @@ struct Pixels {
         let window = app.windows.firstMatch.frame
         guard window.width > 0, window.height > 0, let image = app.screenshot().image.cgImage else { return nil }
         let scale = CGFloat(image.width) / window.width
-        guard abs(CGFloat(image.height) / window.height - scale) <= scale * 0.01 else { return nil }
+        guard abs(CGFloat(image.height) / window.height - scale) <= scale * 0.01,
+              let buffer = Self.rgba(of: image) else { return nil }
+        self.init(rgba: buffer, width: image.width, height: image.height, scale: scale, origin: window.origin)
+    }
+
+    /// The image's pixels as 8-bit RGBA, row by row; nil when it cannot be drawn.
+    static func rgba(of image: CGImage) -> [UInt8]? {
         var buffer = [UInt8](repeating: 0, count: image.width * image.height * 4)
         let drawn = buffer.withUnsafeMutableBytes { raw -> Bool in
             guard let context = CGContext(
@@ -119,8 +125,7 @@ struct Pixels {
             context.draw(image, in: CGRect(x: 0, y: 0, width: image.width, height: image.height))
             return true
         }
-        guard drawn else { return nil }
-        self.init(rgba: buffer, width: image.width, height: image.height, scale: scale, origin: window.origin)
+        return drawn ? buffer : nil
     }
 
     /// The lowest contrast ratio of the text inside `frame` (points) against its local background: the background
@@ -236,11 +241,11 @@ struct Pixels {
         return outside
     }
 
-    private static func ratio(_ first: Double, _ second: Double) -> Double {
+    static func ratio(_ first: Double, _ second: Double) -> Double {
         (max(first, second) + 0.05) / (min(first, second) + 0.05)
     }
 
-    private func luminance(_ x: Int, _ y: Int) -> Double {
+    func luminance(_ x: Int, _ y: Int) -> Double {
         func channel(_ byte: UInt8) -> Double {
             let value = Double(byte) / 255
             return value <= 0.03928 ? value / 12.92 : pow((value + 0.055) / 1.055, 2.4)
