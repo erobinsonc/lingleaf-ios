@@ -33,7 +33,7 @@ struct GrammarRuleView: View {
 
     /// The primary button is pinned to the bottom edge, except at accessibility text sizes and in landscape
     /// (compact height), where it would take too much of the screen and follows the content instead.
-    private var isInline: Bool { typeSize.isAccessibilitySize || verticalSizeClass == .compact }
+    private var isInline: Bool { (typeSize.isAccessibilitySize && !GrammarSuspects.barStaysPinned) || verticalSizeClass == .compact }
 
     var body: some View {
         Group {
@@ -82,7 +82,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .grammarEdgeProbe()
+        .grammarBottomClearance()
     }
 
     // MARK: The pretest
@@ -131,6 +131,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
+        .grammarBottomClearance()
     }
 
     /// "Skip" is the visible word; a screen reader says "Skip to the rule" (it contains the visible text).
@@ -167,7 +168,7 @@ struct GrammarRuleView: View {
         } label: {
             Text("Rule language")
         }
-        if typeSize.isAccessibilitySize {
+        if typeSize.isAccessibilitySize && !GrammarSuspects.segmentedAlways {
             picker.pickerStyle(.menu).accessibilityLabel(Text("Rule language"))
         } else {
             // The label of a segmented picker is not drawn: its name for a screen reader is set here.
@@ -216,9 +217,9 @@ struct GrammarRuleView: View {
                         LangText(example.en, language: "en")
                         // Bundled for Spanish; any other language is translated on the device once it is installed.
                         if model.targetLanguage == "es" {
-                            LangText(example.es, language: "es").font(.subheadline).grammarSecondaryText()
+                            LangText(example.es, language: "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                         } else if let translated = translator.translations[example.en], let code = model.targetLanguage {
-                            LangText(translated, language: code).font(.subheadline).grammarSecondaryText()
+                            LangText(translated, language: code).font(.subheadline).foregroundStyle(Brand.secondaryText)
                         }
                     }
                     Spacer(minLength: 0)

@@ -16,14 +16,20 @@ extension LingleafUITests {
             _ = app.navigationBars[tab].waitForExistence(timeout: 10)
             try audit(tab)
         }
-        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
+        // The Grammar list scrolled to its end: the last rows rest next to the bottom bar, where the scroll edge acts.
         app.tabBars.buttons["Grammar"].tap()
+        scrollToTheEnd()
+        try audit("Grammar (scrolled to the end)")
+        for _ in 0..<12 { app.swipeDown() }
+        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
         button(startingWith: "His, her, its").tap()
         XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
         try audit("Grammar pretest")
         app.buttons["grammar-skip-pretest"].tap()
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
         try audit("Grammar rule")
+        scrollToTheEnd()
+        try audit("Grammar rule (scrolled to the end)")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Library"].tap()
         button(startingWith: "The Red Boat").tap()
@@ -222,6 +228,12 @@ extension LingleafUITests {
         XCTAssertGreaterThanOrEqual(large.value, normal.value * 2, "the row's value ('Español') scales with Dynamic Type")
         XCTAssertTrue(normal.fits, "the value fits the window at the normal size")
         XCTAssertTrue(large.fits, "the value fits the window at the largest size, not cut off")
+    }
+
+    /// Scrolls the screen as far as it goes, then lets it come to rest.
+    private func scrollToTheEnd() {
+        for _ in 0..<12 { app.swipeUp() }
+        waitUntilSettled()
     }
 
     /// The pixels of the screen without its status bar (the clock changes by itself), or nil.

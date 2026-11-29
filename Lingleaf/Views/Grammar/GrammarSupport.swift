@@ -25,7 +25,14 @@ struct LangText: View {
         self.language = language
     }
 
-    var body: some View { Text(Self.attributed(text, language: language)) }
+    @ViewBuilder
+    var body: some View {
+        if GrammarSuspects.plainLang {
+            Text(verbatim: text).environment(\.locale, Locale(identifier: language))
+        } else {
+            Text(Self.attributed(text, language: language))
+        }
+    }
 
     /// `text` with its language marked, for a `Text` or an accessibility label.
     static func attributed(_ text: String, language: String) -> AttributedString {
@@ -110,4 +117,33 @@ struct PinnedBar<Bar: View>: ViewModifier {
             }
         }
     }
+}
+
+/// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under
+/// the bottom bars' scroll-edge effect (blur): measured on the CI simulator, the effect dims text up to about 25 pt above the
+/// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
+struct GrammarBottomClearance: ViewModifier {
+    @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
+
+    func body(content: Content) -> some View {
+        content.contentMargins(.bottom, clearance, for: .scrollContent)
+    }
+}
+
+extension View {
+    func grammarBottomClearance() -> some View { modifier(GrammarBottomClearance()) }
+}
+
+/// Temporary, debug launch arguments only: put one change of the validators' commit back, to find which one breaks the
+/// audit's Dynamic Type check on the rule page. Release builds: all false.
+enum GrammarSuspects {
+    #if DEBUG
+    static let plainLang = UITestMode.arguments.contains("-ui-testing-suspect-plain-lang")
+    static let segmentedAlways = UITestMode.arguments.contains("-ui-testing-suspect-segmented")
+    static let barStaysPinned = UITestMode.arguments.contains("-ui-testing-suspect-pinned")
+    #else
+    static let plainLang = false
+    static let segmentedAlways = false
+    static let barStaysPinned = false
+    #endif
 }

@@ -4,13 +4,16 @@ import XCTest
 /// accepting one there takes. Kept apart from the audit so the measurement has its own tests
 /// (`GlassContrastTests`, on synthetic bitmaps).
 enum Glass {
-    /// How far above the tab bar's frame the glass backdrop and the scroll-edge blur reach, in points.
-    /// Measured only in portrait, light appearance and the default text size (the audit runs light only; a dark
-    /// calibration would have to be measured the same way), on the Library screen (CI simulator, iOS 26,
-    /// run 43677625249): a row's background starts to change 23 pt above the bar (white 1.00 at 765 pt, 0.98 at
-    /// 771, 0.96 at 777, 0.92 at 789; the bar starts at 791). Settings agrees: its luminance profile changes
-    /// from 773 pt (18 pt above the bar), inside the strip.
-    static let reach: CGFloat = 24
+    /// How far above the bottom bars' frame the glass backdrop and the scroll-edge blur reach, in points.
+    /// Measured in portrait, light appearance and the default text size (the audit runs light only; a dark calibration
+    /// would have to be measured the same way), on the CI simulator, iOS 26:
+    /// - Library (run 43677625249): a row's background starts to change 23 pt above the bar (white 1.00 at 765 pt, 0.98 at
+    ///   771, 0.96 at 777, 0.92 at 789; the bar starts at 791). Settings agrees: its luminance profile changes from 18 pt.
+    /// - Grammar (run 46218529062, text measured against its own background, nominal grey text 8.45:1): the list's grey text
+    ///   reads 4.3-5.0 within 1 pt of the bar, 7.75 at 26.7 pt and 8.05 at 30.7 pt (still 5% dim, still far above 4.5); the
+    ///   rule page's reads 2.5 at 16.7 pt and its nominal 8.45 at 24.7 pt. The reach is therefore 32 pt: the whole of what
+    ///   dims text, with text between 24 and 32 pt still judged by its own pixels (4.5:1), never set aside.
+    static let reach: CGFloat = 32
     /// WCAG AA for normal text. Applied to all text here, which is stricter than the 3:1 of large text.
     static let minimumContrast = 4.5
     /// A finding is accepted only for one line of text (a label), never for a container or a row.

@@ -19,7 +19,7 @@ struct GrammarView: View {
                     results(rules)
                 }
             }
-            .grammarEdgeProbe()
+            .grammarBottomClearance()
             .grammarTranslations(translator, texts: IrregularVerbs.shared.verbs.map { "to " + $0.base }, model: model)
             .navigationTitle("Grammar")
             .searchable(text: $query, prompt: Text("Search rules and verbs"))
@@ -121,6 +121,7 @@ struct GrammarCategoryView: View {
         List {
             ForEach(rules, id: \.id) { GrammarRuleRow(rule: $0) }
         }
+        .grammarBottomClearance()
         .navigationTitle(title)
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -144,7 +145,7 @@ struct GrammarRuleRow: View {
             layout {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: title).font(.headline)
-                    Text(verbatim: GrammarLabels.level(rule.level)).font(.subheadline).grammarSecondaryText()
+                    Text(verbatim: GrammarLabels.level(rule.level)).font(.subheadline).foregroundStyle(Brand.secondaryText)
                 }
                 if state != .new {
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
