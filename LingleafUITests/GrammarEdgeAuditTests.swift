@@ -1,6 +1,6 @@
 import XCTest
 
-/// Diagnostic (temporary): Apple's own audit (contrast and Dynamic Type) on the Grammar list and the rule page at rest, with the
+/// Diagnostic (temporary, PR 93): Apple's own audit (contrast and Dynamic Type) on the Grammar list and the rule page at rest, with the
 /// soft scroll edge (as shipped) and with the bottom edge effect hidden, each audited 3 times in a row. Prints
 /// `EDGEAUDIT <variant> <screen> run <n>: contrast [labels] dynamicType <count>` and asserts nothing: does Apple flag the lines
 /// only with the soft edge, and do the Dynamic Type findings come and go?
