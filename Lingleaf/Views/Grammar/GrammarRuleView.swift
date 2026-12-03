@@ -33,7 +33,7 @@ struct GrammarRuleView: View {
 
     /// The primary button is pinned to the bottom edge, except at accessibility text sizes and in landscape
     /// (compact height), where it would take too much of the screen and follows the content instead.
-    private var isInline: Bool { (typeSize.isAccessibilitySize && !GrammarSuspects.barStaysPinned) || verticalSizeClass == .compact }
+    private var isInline: Bool { typeSize.isAccessibilitySize || verticalSizeClass == .compact }
 
     var body: some View {
         Group {
@@ -168,7 +168,7 @@ struct GrammarRuleView: View {
         } label: {
             Text("Rule language")
         }
-        if typeSize.isAccessibilitySize && !GrammarSuspects.segmentedAlways {
+        if typeSize.isAccessibilitySize {
             picker.pickerStyle(.menu).accessibilityLabel(Text("Rule language"))
         } else {
             // The label of a segmented picker is not drawn: its name for a screen reader is set here.

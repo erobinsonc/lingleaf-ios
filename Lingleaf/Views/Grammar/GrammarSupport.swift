@@ -25,14 +25,7 @@ struct LangText: View {
         self.language = language
     }
 
-    @ViewBuilder
-    var body: some View {
-        if GrammarSuspects.plainLang {
-            Text(verbatim: text).environment(\.locale, Locale(identifier: language))
-        } else {
-            Text(Self.attributed(text, language: language))
-        }
-    }
+    var body: some View { Text(Self.attributed(text, language: language)) }
 
     /// `text` with its language marked, for a `Text` or an accessibility label.
     static func attributed(_ text: String, language: String) -> AttributedString {
@@ -134,16 +127,9 @@ extension View {
     func grammarBottomClearance() -> some View { modifier(GrammarBottomClearance()) }
 }
 
-/// Temporary, debug launch arguments only: put one change of the validators' commit back, to find which one breaks the
-/// audit's Dynamic Type check on the rule page. Release builds: all false.
-enum GrammarSuspects {
-    #if DEBUG
-    static let plainLang = UITestMode.arguments.contains("-ui-testing-suspect-plain-lang")
-    static let segmentedAlways = UITestMode.arguments.contains("-ui-testing-suspect-segmented")
-    static let barStaysPinned = UITestMode.arguments.contains("-ui-testing-suspect-pinned")
-    #else
-    static let plainLang = false
-    static let segmentedAlways = false
-    static let barStaysPinned = false
-    #endif
+/// What release 0.5.0 holds back for 0.5.1 (SPEC, Grammar tab): the code stays, the screens do not show it, and nothing stands
+/// in its place. Review for rules, the word card's link to a verb page and "In your books" are not built in this change.
+enum GrammarRelease {
+    /// The verb page's "In sentences" and its Save word (S24).
+    static let showsVerbSentences = false
 }

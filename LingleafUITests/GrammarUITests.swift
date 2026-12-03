@@ -125,6 +125,9 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Practiced: right answers on 2 different days."].exists)
         let inReview = "In Review: this rule's questions will come back when you review."
         XCTAssertFalse(app.staticTexts[inReview].exists, "only for a rule In Review")
+        for held in ["Add to Review", "Remove from Review", "In your books"] {
+            XCTAssertFalse(app.buttons[held].exists || app.staticTexts[held].exists, "\(held) comes in 0.5.1: nothing stands in its place")
+        }
         XCTAssertTrue(app.staticTexts["The prince lost his shoe."].exists, "the example in English")
         XCTAssertTrue(app.staticTexts["El príncipe perdió su zapato."].exists, "its bundled translation (translation language Spanish)")
         let listen = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen, The prince lost his shoe."))
