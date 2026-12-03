@@ -145,7 +145,7 @@ struct GrammarRuleRow: View {
             layout {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: title).font(.headline)
-                    Text(verbatim: GrammarLabels.level(rule.level)).font(.subheadline).foregroundStyle(.primary)
+                    Text(verbatim: GrammarLabels.level(rule.level)).font(.subheadline).foregroundStyle(Brand.secondaryText)
                 }
                 if state != .new {
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
