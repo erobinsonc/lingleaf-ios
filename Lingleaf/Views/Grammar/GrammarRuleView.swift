@@ -217,9 +217,9 @@ struct GrammarRuleView: View {
                         LangText(example.en, language: "en")
                         // Bundled for Spanish; any other language is translated on the device once it is installed.
                         if model.targetLanguage == "es" {
-                            LangText(example.es, language: "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
+                            LangText(example.es, language: "es").font(.subheadline).foregroundStyle(.primary)
                         } else if let translated = translator.translations[example.en], let code = model.targetLanguage {
-                            LangText(translated, language: code).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                            LangText(translated, language: code).font(.subheadline).foregroundStyle(.primary)
                         }
                     }
                     Spacer(minLength: 0)
@@ -237,7 +237,7 @@ struct GrammarRuleView: View {
             }
             if let gloss = rule.contrast.gloss {
                 LangText(gloss.text(for: language.rawValue), language: language.rawValue)
-                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    .font(.subheadline).foregroundStyle(.primary)
             }
         }
     }
@@ -246,7 +246,7 @@ struct GrammarRuleView: View {
     private func note(_ language: GrammarLanguage) -> some View {
         if let note = rule.note {
             LangText(note.text(for: language.rawValue), language: language.rawValue)
-                .font(.subheadline).foregroundStyle(Brand.secondaryText)
+                .font(.subheadline).foregroundStyle(.primary)
         }
     }
 
@@ -259,7 +259,7 @@ struct GrammarRuleView: View {
             }
         }
         .font(.footnote)
-        .foregroundStyle(Brand.secondaryText)
+        .foregroundStyle(.primary)
     }
 
     private func heading(_ title: LocalizedStringKey) -> some View {
