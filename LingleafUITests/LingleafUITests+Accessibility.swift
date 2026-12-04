@@ -144,6 +144,12 @@ extension LingleafUITests {
                             "[\(screen)] \(issue.compactDescription) — unresolved element — \(issue.detailedDescription)")
                         return true
                     }
+                    if issue.auditType == .contrast, let flagged = issue.element {
+                        let inside = flagged.frame.intersection(strip)
+                        let ratio = pixels?.textContrast(in: flagged.frame, strict: false).map { String(format: "%.2f", $0) } ?? "nil"
+                        print("AUDITCONTRAST [\(screen)] '\(flagged.label)' frame \(flagged.frame) strip \(strip) bars \(bars)"
+                            + " overlap \(inside.isNull ? 0 : inside.height) pixels \(ratio) (not strict)")
+                    }
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
