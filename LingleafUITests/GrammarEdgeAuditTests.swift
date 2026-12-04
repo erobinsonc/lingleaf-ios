@@ -14,6 +14,34 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnBarHidden() throws { try audit("btn-barhidden", ["-ui-testing-btn-barhidden"]) }
     func testBtnInline() throws { try audit("btn-inline", ["-ui-testing-btn-inline"]) }
 
+    /// Cross-process rate of the element detection finding: a fresh launch each time, one audit of the rule page.
+    func testRateOverlay() throws { try rate("overlay", ["-ui-testing-btn-overlay"]) }
+    func testRateInset() throws { try rate("inset", []) }
+    func testRatePinned() throws { try rate("pinned", ["-ui-testing-btn-pinned"]) }
+
+    private func rate(_ variant: String, _ arguments: [String]) throws {
+        continueAfterFailure = false
+        for launch in 1...8 {
+            let app = XCUIApplication()
+            app.launchArguments = ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"] + arguments
+                + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+            app.launch()
+            app.tabBars.buttons["Grammar"].tap()
+            XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 10))
+            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "His, her, its")).firstMatch
+            for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+            row.tap()
+            let skip = app.buttons["grammar-skip-pretest"]
+            if skip.waitForExistence(timeout: 3) { skip.tap() }
+            XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
+            Thread.sleep(forTimeInterval: 2)
+            var found = 0
+            try app.performAccessibilityAudit(for: .elementDetection) { _ in found += 1; return true }
+            print("EDGERATE \(variant) launch \(launch): \(found)")
+            app.terminate()
+        }
+    }
+
     private func audit(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false
         let app = XCUIApplication()
