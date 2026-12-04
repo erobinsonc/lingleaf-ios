@@ -122,7 +122,11 @@ struct FloatingAction<Bar: View>: ViewModifier {
     @ViewBuilder let bar: () -> Bar
 
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
+        if GrammarButtonProbe.variant == "pinned", #available(iOS 26, *) {
+            content.safeAreaBar(edge: .bottom) { if isPinned { bar() } }
+        } else if GrammarButtonProbe.variant == "nobutton" {
+            content
+        } else if #available(iOS 26, *) {
             content.safeAreaInset(edge: .bottom) {
                 if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
             }

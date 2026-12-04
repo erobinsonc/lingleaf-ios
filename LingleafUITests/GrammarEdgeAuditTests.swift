@@ -9,6 +9,8 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnBase() throws { try audit("btn-base", []) }
     func testBtnNoShadow() throws { try audit("btn-noshadow", ["-ui-testing-btn-noshadow"]) }
     func testBtnBar() throws { try audit("btn-bar", ["-ui-testing-btn-bar"]) }
+    func testBtnPinned() throws { try audit("btn-pinned", ["-ui-testing-btn-pinned"]) }
+    func testBtnNone() throws { try audit("btn-nobutton", ["-ui-testing-btn-nobutton"]) }
 
     private func audit(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false
@@ -41,6 +43,9 @@ final class GrammarEdgeAuditTests: XCTestCase {
                 }
                 return true
             }
+            var inaccessible = 0
+            try app.performAccessibilityAudit(for: .potentiallyInaccessibleText) { _ in inaccessible += 1; return true }
+            print("EDGEINACCESSIBLE \(variant) \(screen) run \(number): \(inaccessible)")
             print("EDGEAUDIT \(variant) \(screen) run \(number): contrast \(contrast) dynamicType \(dynamicType)")
             if screen == "rule", let pixels = Pixels(app: app) {
                 var ratios: [String] = []
