@@ -44,7 +44,7 @@ final class GrammarEdgeAuditTests: XCTestCase {
                 return true
             }
             var inaccessible = 0
-            try app.performAccessibilityAudit(for: .potentiallyInaccessibleText) { _ in inaccessible += 1; return true }
+            try app.performAccessibilityAudit(for: .elementDetection) { _ in inaccessible += 1; return true }
             print("EDGEINACCESSIBLE \(variant) \(screen) run \(number): \(inaccessible)")
             print("EDGEAUDIT \(variant) \(screen) run \(number): contrast \(contrast) dynamicType \(dynamicType)")
             if screen == "rule", let pixels = Pixels(app: app) {
