@@ -290,9 +290,9 @@ struct GrammarRuleView: View {
                 focusTitle()
             }
                 .accessibilityIdentifier("grammar-see-rule")
-                .buttonStyle(.borderedProminent)
+                .modifier(GrammarPrimaryStyle())
                 .controlSize(.large)
-                .frame(maxWidth: .infinity)
+                .frame(maxWidth: GrammarFloat.floatWidth(isInline))
                 .padding(isInline ? 0 : 12)
         } else if size == 0 {
             VStack(spacing: 10) {
@@ -316,9 +316,9 @@ struct GrammarRuleView: View {
                 }
             }
             .accessibilityIdentifier("grammar-primary")
-            .buttonStyle(.borderedProminent)
+            .modifier(GrammarPrimaryStyle())
             .controlSize(.large)
-            .frame(maxWidth: .infinity)
+            .frame(maxWidth: GrammarFloat.floatWidth(isInline))
             .padding(isInline ? 0 : 12)
         }
     }

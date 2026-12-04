@@ -25,3 +25,29 @@ struct GrammarEdgeProbe: ViewModifier {
     }
 }
 #endif
+
+/// The primary button's style: the system's prominent one; under the diagnostic's float variant, Liquid Glass.
+struct GrammarPrimaryStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        #if DEBUG
+        if GrammarFloat.isFloat, #available(iOS 26, *) {
+            content.buttonStyle(.glassProminent)
+        } else {
+            content.buttonStyle(.borderedProminent)
+        }
+        #else
+        content.buttonStyle(.borderedProminent)
+        #endif
+    }
+}
+
+enum GrammarFloat {
+    #if DEBUG
+    static let isFloat = UITestMode.arguments.contains("-ui-testing-edge-float")
+    #else
+    static let isFloat = false
+    #endif
+
+    /// A floating button hugs its label; the pinned bar is full width.
+    static func floatWidth(_ isInline: Bool) -> CGFloat? { isFloat && !isInline ? nil : .infinity }
+}

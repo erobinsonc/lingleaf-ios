@@ -100,7 +100,12 @@ struct PinnedBar<Bar: View>: ViewModifier {
     @ViewBuilder let bar: () -> Bar
 
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
+        if GrammarFloat.isFloat {
+            // Diagnostic (PR 93, DEBUG only): a floating button in a plain inset, no safeAreaBar and no scroll edge of its own.
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar() }
+            }
+        } else if #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) {
                 if isPinned { bar() }
             }
