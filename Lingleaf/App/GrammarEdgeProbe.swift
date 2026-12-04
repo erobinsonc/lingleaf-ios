@@ -63,7 +63,9 @@ enum GrammarFloat {
 enum GrammarButtonProbe {
     static let variant: String = {
         #if DEBUG
-        for name in ["noshadow", "bar", "pinned", "nobutton", "hard", "clip", "overlay", "notabbar", "barhidden", "inline"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
+        for name in [
+            "noshadow", "bar", "pinned", "nobutton", "hard", "clip", "overlay", "notabbar", "barhidden", "inline"
+        ] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
         #endif
         return "base"
     }()
