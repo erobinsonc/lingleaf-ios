@@ -143,7 +143,6 @@ struct GrammarActionStyle: ViewModifier {
     func body(content: Content) -> some View {
         if floats {
             content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
-                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
         } else {
             content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
         }
@@ -159,7 +158,7 @@ struct GrammarFinishedCard: ViewModifier {
         if floats {
             content.padding(16)
                 .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
-                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+                .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color(uiColor: .separator)))
         } else {
             content
         }
