@@ -112,6 +112,55 @@ struct PinnedBar<Bar: View>: ViewModifier {
     }
 }
 
+/// The rule page's pinned action. On iOS 26 it floats: a Liquid Glass button in a plain bottom inset, so the only scroll-edge
+/// effect near the text is the tab bar's own (a full-width `safeAreaBar` put a second, blurred strip over the last lines of
+/// text: measured, 2.46:1 against 8.45:1 for a line 14 pt above it, and Apple's audit flagged it; PR 93). Before iOS 26 it is
+/// the bar material as always. When not pinned (accessibility text sizes, landscape) the inset is empty: the caller places the
+/// action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
+struct FloatingAction<Bar: View>: ViewModifier {
+    let isPinned: Bool
+    @ViewBuilder let bar: () -> Bar
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
+            }
+        } else {
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar().background(.bar) }
+            }
+        }
+    }
+}
+
+/// How the rule page's action looks: Liquid Glass, hugging its label, while it floats (iOS 26, pinned); the prominent system
+/// button, full width, otherwise (before iOS 26 and inline).
+struct GrammarActionStyle: ViewModifier {
+    let floats: Bool
+
+    func body(content: Content) -> some View {
+        if floats, #available(iOS 26, *) {
+            content.buttonStyle(.glassProminent).controlSize(.large)
+        } else {
+            content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+        }
+    }
+}
+
+/// The finished-today note and its button, which float on a glass card (iOS 26, pinned): text needs a surface under it.
+struct GrammarFinishedCard: ViewModifier {
+    let floats: Bool
+
+    func body(content: Content) -> some View {
+        if floats, #available(iOS 26, *) {
+            content.padding(16).glassEffect(.regular, in: .rect(cornerRadius: 24))
+        } else {
+            content
+        }
+    }
+}
+
 /// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under
 /// the bottom bars' scroll-edge effect (blur): measured on the CI simulator, the effect dims text up to about 25 pt above the
 /// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.

@@ -35,13 +35,19 @@ struct GrammarRuleView: View {
     /// (compact height), where it would take too much of the screen and follows the content instead.
     private var isInline: Bool { typeSize.isAccessibilitySize || verticalSizeClass == .compact }
 
+    /// The pinned action floats as Liquid Glass on iOS 26 (see `FloatingAction`); inline and before iOS 26 it does not.
+    private var floats: Bool {
+        if #available(iOS 26, *) { return !isInline }
+        return false
+    }
+
     var body: some View {
         Group {
             if currentStage == .rule { ruleBody } else { pretestBody }
         }
         .navigationTitle(categoryTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .modifier(PinnedBar(isPinned: !isInline) { bottomBar })
+        .modifier(FloatingAction(isPinned: !isInline) { bottomBar })
         .navigationDestination(item: $round) { _ in
             GrammarSessionView(
                 rule: rule, language: model.grammarLanguage,
@@ -289,10 +295,8 @@ struct GrammarRuleView: View {
                 focusTitle()
             }
                 .accessibilityIdentifier("grammar-see-rule")
-                .buttonStyle(.borderedProminent)
-                .controlSize(.large)
-                .frame(maxWidth: .infinity)
-                .padding(isInline ? 0 : 12)
+                .modifier(GrammarActionStyle(floats: floats))
+            .padding(isInline || floats ? 0 : 12)
         } else if size == 0 {
             VStack(spacing: 10) {
                 Text("You've finished today's practice for this rule. Try another rule, or come back tomorrow.")
@@ -304,7 +308,8 @@ struct GrammarRuleView: View {
                     .controlSize(.large)
                     .frame(maxWidth: .infinity)
             }
-            .padding(isInline ? 0 : 12)
+            .modifier(GrammarFinishedCard(floats: floats))
+            .padding(isInline ? 0 : (floats ? 0 : 12))
         } else if !GrammarPractice.draw(
             rule: rule, progress: grammar.progress[rule.id], spanishEligible: model.spanishEligible, excluding: [], count: size
         ).isEmpty {
@@ -315,10 +320,8 @@ struct GrammarRuleView: View {
                 }
             }
             .accessibilityIdentifier("grammar-primary")
-            .buttonStyle(.borderedProminent)
-            .controlSize(.large)
-            .frame(maxWidth: .infinity)
-            .padding(isInline ? 0 : 12)
+            .modifier(GrammarActionStyle(floats: floats))
+            .padding(isInline || floats ? 0 : 12)
         }
     }
 
