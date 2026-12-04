@@ -122,9 +122,10 @@ struct PinnedBar<Bar: View>: ViewModifier {
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
-    /// The button (about 50 pt), its 8 pt of air under it, and the room above it that `grammarBottomClearance` adds: this is
-    /// only the button's own height and gap, grown with the text size.
-    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 60
+    /// The room under the last line: the button (about 50 pt) and its 8 pt of air under it, plus the 32 pt that
+    /// `grammarBottomClearance` keeps clear of a bar. A margin set here replaces that one (measured: with 60 the last line
+    /// rested 25 pt above the button; the test asks for 32), so it carries both. Grows with the text size.
+    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 90
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
