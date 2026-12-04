@@ -21,6 +21,11 @@ struct GrammarEdgeProbe: ViewModifier {
             content.scrollEdgeEffectHidden(true, for: .bottom)
         } else if GrammarButtonProbe.variant == "hard", #available(iOS 26, *) {
             content.scrollEdgeEffectStyle(.hard, for: .bottom)
+        } else if GrammarButtonProbe.variant == "clip" {
+            // Diagnostic: nothing of the scrolling text is drawn outside the safe area (no text under the tab bar).
+            GeometryReader { geometry in
+                content.frame(width: geometry.size.width, height: geometry.size.height).clipped()
+            }
         } else {
             content
         }
@@ -58,7 +63,7 @@ enum GrammarFloat {
 enum GrammarButtonProbe {
     static let variant: String = {
         #if DEBUG
-        for name in ["noshadow", "bar", "pinned", "nobutton", "hard"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
+        for name in ["noshadow", "bar", "pinned", "nobutton", "hard", "clip", "overlay", "notabbar", "barhidden", "inline"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
         #endif
         return "base"
     }()

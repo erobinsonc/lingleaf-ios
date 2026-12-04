@@ -124,6 +124,15 @@ struct FloatingAction<Bar: View>: ViewModifier {
     func body(content: Content) -> some View {
         if GrammarButtonProbe.variant == "pinned", #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) { if isPinned { bar() } }
+        } else if GrammarButtonProbe.variant == "barhidden", #available(iOS 26, *) {
+            content.safeAreaBar(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
+                .scrollEdgeEffectHidden(true, for: .bottom)
+        } else if GrammarButtonProbe.variant == "overlay" {
+            content.contentMargins(.bottom, 80, for: .scrollContent)
+                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
+        } else if GrammarButtonProbe.variant == "notabbar" {
+            content.safeAreaInset(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
+                .toolbar(.hidden, for: .tabBar)
         } else if GrammarButtonProbe.variant == "nobutton" {
             content
         } else if #available(iOS 26, *) {
@@ -154,7 +163,6 @@ struct GrammarActionStyle: ViewModifier {
                     .padding(6).background(.bar, in: Capsule())
             default:
                 content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
-                    .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
             }
         } else {
             content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)

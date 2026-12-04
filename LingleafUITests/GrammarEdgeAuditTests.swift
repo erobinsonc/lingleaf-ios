@@ -7,10 +7,12 @@ import XCTest
 final class GrammarEdgeAuditTests: XCTestCase {
     /// Variant C-float: no safeAreaBar; the primary button floats (Liquid Glass) in a plain inset.
     func testBtnBase() throws { try audit("btn-base", []) }
-    func testBtnNoShadow() throws { try audit("btn-noshadow", ["-ui-testing-btn-noshadow"]) }
-    func testBtnBar() throws { try audit("btn-bar", ["-ui-testing-btn-bar"]) }
     func testBtnPinned() throws { try audit("btn-pinned", ["-ui-testing-btn-pinned"]) }
-    func testBtnHard() throws { try audit("btn-hard", ["-ui-testing-btn-hard"]) }
+    func testBtnClip() throws { try audit("btn-clip", ["-ui-testing-btn-clip"]) }
+    func testBtnOverlay() throws { try audit("btn-overlay", ["-ui-testing-btn-overlay"]) }
+    func testBtnNoTabBar() throws { try audit("btn-notabbar", ["-ui-testing-btn-notabbar"]) }
+    func testBtnBarHidden() throws { try audit("btn-barhidden", ["-ui-testing-btn-barhidden"]) }
+    func testBtnInline() throws { try audit("btn-inline", ["-ui-testing-btn-inline"]) }
 
     private func audit(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false
