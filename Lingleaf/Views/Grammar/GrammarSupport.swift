@@ -112,20 +112,27 @@ struct PinnedBar<Bar: View>: ViewModifier {
     }
 }
 
-/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button in a plain bottom inset, so the only scroll-edge
-/// effect near the text is the tab bar's own (a full-width `safeAreaBar` put a second, blurred strip over the last lines of
-/// text: measured, 2.46:1 against 8.45:1 for a line 14 pt above it, and Apple's audit flagged it; PR 93). Before iOS 26 it is
-/// the bar material as always. When not pinned (accessibility text sizes, landscape) the inset is empty: the caller places the
-/// action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
+/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
+/// (`overlay`), with the scroll content's bottom margin raised by the button's height so that the last line rests clear of it.
+/// There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line above, flagged
+/// by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn outside the
+/// accessibility tree on this page; with the overlay it does not: measured in PR 93, 3 runs of each). Before iOS 26 it is the
+/// bar material as always. When not pinned (accessibility text sizes, landscape) nothing is drawn here: the caller places
+/// the action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
+    /// The button (about 50 pt), its 8 pt of air under it, and the room above it that `grammarBottomClearance` adds: this is
+    /// only the button's own height and gap, grown with the text size.
+    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 60
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
-            content.safeAreaInset(edge: .bottom) {
-                if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
-            }
+            content
+                .contentMargins(.bottom, isPinned ? reserved : 0, for: .scrollContent)
+                .overlay(alignment: .bottom) {
+                    if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
+                }
         } else {
             content.safeAreaInset(edge: .bottom) {
                 if isPinned { bar().background(.bar) }
