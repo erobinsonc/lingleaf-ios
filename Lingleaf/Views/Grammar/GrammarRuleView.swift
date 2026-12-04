@@ -35,7 +35,7 @@ struct GrammarRuleView: View {
     /// (compact height), where it would take too much of the screen and follows the content instead.
     private var isInline: Bool { typeSize.isAccessibilitySize || verticalSizeClass == .compact }
 
-    /// The pinned action floats as Liquid Glass on iOS 26 (see `FloatingAction`); inline and before iOS 26 it does not.
+    /// The pinned action floats as a capsule button on iOS 26 (see `FloatingAction`); inline and before iOS 26 it does not.
     private var floats: Bool {
         if #available(iOS 26, *) { return !isInline }
         return false

@@ -112,7 +112,7 @@ struct PinnedBar<Bar: View>: ViewModifier {
     }
 }
 
-/// The rule page's pinned action. On iOS 26 it floats: a Liquid Glass button in a plain bottom inset, so the only scroll-edge
+/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button in a plain bottom inset, so the only scroll-edge
 /// effect near the text is the tab bar's own (a full-width `safeAreaBar` put a second, blurred strip over the last lines of
 /// text: measured, 2.46:1 against 8.45:1 for a line 14 pt above it, and Apple's audit flagged it; PR 93). Before iOS 26 it is
 /// the bar material as always. When not pinned (accessibility text sizes, landscape) the inset is empty: the caller places the
@@ -134,27 +134,32 @@ struct FloatingAction<Bar: View>: ViewModifier {
     }
 }
 
-/// How the rule page's action looks: Liquid Glass, hugging its label, while it floats (iOS 26, pinned); the prominent system
-/// button, full width, otherwise (before iOS 26 and inline).
+/// How the rule page's action looks: the prominent system button with the brand tint (an opaque fill: the label's contrast does not
+/// depend on what scrolls behind it, which Apple's audit cannot vouch for on glass), a capsule hugging its label while it floats
+/// (iOS 26, pinned); full width otherwise (before iOS 26 and inline).
 struct GrammarActionStyle: ViewModifier {
     let floats: Bool
 
     func body(content: Content) -> some View {
-        if floats, #available(iOS 26, *) {
-            content.buttonStyle(.glassProminent).controlSize(.large)
+        if floats {
+            content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
         } else {
             content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
         }
     }
 }
 
-/// The finished-today note and its button, which float on a glass card (iOS 26, pinned): text needs a surface under it.
+/// The finished-today note and its button, which float on an opaque card (iOS 26, pinned): text needs a surface under it
+/// that does not change with what scrolls behind.
 struct GrammarFinishedCard: ViewModifier {
     let floats: Bool
 
     func body(content: Content) -> some View {
-        if floats, #available(iOS 26, *) {
-            content.padding(16).glassEffect(.regular, in: .rect(cornerRadius: 24))
+        if floats {
+            content.padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
         } else {
             content
         }
