@@ -89,6 +89,7 @@ struct GrammarRuleView: View {
             .frame(maxWidth: .infinity)
         }
         .grammarBottomClearance()
+        .grammarEdgeProbe()
     }
 
     // MARK: The pretest

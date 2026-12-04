@@ -19,6 +19,8 @@ struct GrammarEdgeProbe: ViewModifier {
     func body(content: Content) -> some View {
         if Self.hidden, #available(iOS 26, *) {
             content.scrollEdgeEffectHidden(true, for: .bottom)
+        } else if GrammarButtonProbe.variant == "hard", #available(iOS 26, *) {
+            content.scrollEdgeEffectStyle(.hard, for: .bottom)
         } else {
             content
         }
@@ -56,7 +58,7 @@ enum GrammarFloat {
 enum GrammarButtonProbe {
     static let variant: String = {
         #if DEBUG
-        for name in ["noshadow", "bar", "pinned", "nobutton"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
+        for name in ["noshadow", "bar", "pinned", "nobutton", "hard"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
         #endif
         return "base"
     }()

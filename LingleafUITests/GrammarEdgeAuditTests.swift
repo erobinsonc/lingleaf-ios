@@ -10,7 +10,7 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnNoShadow() throws { try audit("btn-noshadow", ["-ui-testing-btn-noshadow"]) }
     func testBtnBar() throws { try audit("btn-bar", ["-ui-testing-btn-bar"]) }
     func testBtnPinned() throws { try audit("btn-pinned", ["-ui-testing-btn-pinned"]) }
-    func testBtnNone() throws { try audit("btn-nobutton", ["-ui-testing-btn-nobutton"]) }
+    func testBtnHard() throws { try audit("btn-hard", ["-ui-testing-btn-hard"]) }
 
     private func audit(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false
