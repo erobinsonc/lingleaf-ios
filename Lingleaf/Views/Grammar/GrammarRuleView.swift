@@ -33,7 +33,9 @@ struct GrammarRuleView: View {
 
     /// The primary button is pinned to the bottom edge, except at accessibility text sizes and in landscape
     /// (compact height), where it would take too much of the screen and follows the content instead.
-    private var isInline: Bool { typeSize.isAccessibilitySize || verticalSizeClass == .compact || GrammarButtonProbe.variant == "inline" }
+    private var isInline: Bool {
+        typeSize.isAccessibilitySize || verticalSizeClass == .compact || GrammarButtonProbe.variant == "inline"
+    }
 
     /// The pinned action floats as a capsule button on iOS 26 (see `FloatingAction`); inline and before iOS 26 it does not.
     private var floats: Bool {
