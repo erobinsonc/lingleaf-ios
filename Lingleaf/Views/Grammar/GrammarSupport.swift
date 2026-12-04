@@ -127,6 +127,10 @@ struct FloatingAction<Bar: View>: ViewModifier {
         } else if GrammarButtonProbe.variant == "barhidden", #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
                 .scrollEdgeEffectHidden(true, for: .bottom)
+        } else if GrammarButtonProbe.variant == "ov90" || GrammarButtonProbe.variant == "ov80" {
+            content
+                .environment(\.grammarFloatingReserve, isPinned ? (GrammarButtonProbe.variant == "ov90" ? 58 : 48) : 0)
+                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
         } else if GrammarButtonProbe.variant == "overlay" {
             content.contentMargins(.bottom, 80, for: .scrollContent)
                 .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
@@ -186,14 +190,26 @@ struct GrammarFinishedCard: ViewModifier {
     }
 }
 
+private struct GrammarFloatingReserveKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+    var grammarFloatingReserve: CGFloat {
+        get { self[GrammarFloatingReserveKey.self] }
+        set { self[GrammarFloatingReserveKey.self] = newValue }
+    }
+}
+
 /// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under
 /// the bottom bars' scroll-edge effect (blur): measured on the CI simulator, the effect dims text up to about 25 pt above the
 /// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
 struct GrammarBottomClearance: ViewModifier {
     @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
+    @Environment(\.grammarFloatingReserve) private var floatingReserve
 
     func body(content: Content) -> some View {
-        content.contentMargins(.bottom, clearance, for: .scrollContent)
+        content.contentMargins(.bottom, clearance + floatingReserve, for: .scrollContent)
     }
 }
 

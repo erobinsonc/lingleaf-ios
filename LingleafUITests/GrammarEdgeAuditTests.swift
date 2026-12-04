@@ -15,9 +15,8 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnInline() throws { try audit("btn-inline", ["-ui-testing-btn-inline"]) }
 
     /// Cross-process rate of the element detection finding: a fresh launch each time, one audit of the rule page.
-    func testRateOverlay() throws { try rate("overlay", ["-ui-testing-btn-overlay"]) }
-    func testRateInset() throws { try rate("inset", []) }
-    func testRatePinned() throws { try rate("pinned", ["-ui-testing-btn-pinned"]) }
+    func testRateOv90() throws { try rate("ov90", ["-ui-testing-btn-ov90"]) }
+    func testRateOv80() throws { try rate("ov80", ["-ui-testing-btn-ov80"]) }
 
     private func rate(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false
@@ -38,8 +37,34 @@ final class GrammarEdgeAuditTests: XCTestCase {
             var found = 0
             try app.performAccessibilityAudit(for: .elementDetection) { _ in found += 1; return true }
             print("EDGERATE \(variant) launch \(launch): \(found)")
+            if launch == 1 {
+                for _ in 0..<12 { app.swipeUp() }
+                Thread.sleep(forTimeInterval: 1)
+                print("EDGECLEAR \(variant): \(restDistance(app).map { String(format: "%.1f", $0) } ?? "nil")")
+            }
             app.terminate()
         }
+    }
+
+    /// Same measure as GrammarBottomClearanceTests: points from the lowest ink above the bars to the top of the bars.
+    private func restDistance(_ app: XCUIApplication) -> CGFloat? {
+        let tabBar = app.tabBars.firstMatch
+        let pinned = app.otherElements["grammar-bottom-bar"]
+        var barTop = tabBar.exists ? tabBar.frame.minY : .infinity
+        if pinned.exists { barTop = min(barTop, pinned.frame.minY) }
+        guard barTop.isFinite, let pixels = Pixels(app: app) else { return nil }
+        let scale = pixels.scale
+        let bottom = min(pixels.height, Int(((barTop - pixels.origin.y) * scale).rounded(.down)))
+        let x0 = max(0, Int(((16 - pixels.origin.x) * scale).rounded()))
+        let x1 = min(pixels.width, Int(((app.windows.firstMatch.frame.width * 0.8 - pixels.origin.x) * scale).rounded()))
+        guard x1 > x0 else { return nil }
+        var y = bottom - 1
+        while y > bottom - Int(80 * scale) {
+            let row = (x0..<x1).map { pixels.luminance($0, y) }
+            if Pixels.ratio(row.min() ?? 1, row.sorted()[row.count / 2]) >= 1.12 { return CGFloat(bottom - 1 - y) / scale }
+            y -= 1
+        }
+        return 80
     }
 
     private func audit(_ variant: String, _ arguments: [String]) throws {
