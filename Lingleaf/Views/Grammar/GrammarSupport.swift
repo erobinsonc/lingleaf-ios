@@ -122,15 +122,15 @@ struct PinnedBar<Bar: View>: ViewModifier {
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
-    /// The room under the last line: the button (about 50 pt) and its 8 pt of air under it, plus the 32 pt that
-    /// `grammarBottomClearance` keeps clear of a bar. A margin set here replaces that one (measured: with 60 the last line
-    /// rested 25 pt above the button; the test asks for 32), so it carries both. Grows with the text size.
-    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 90
+    /// The button (about 50 pt) and its 8 pt of air under it, grown with the text size. `grammarBottomClearance` adds it to
+    /// its own 32 pt: a content margin set out here would lose to the one set on the scroll view itself (measured: the last
+    /// line rested 25 pt above the button whatever the margin out here).
+    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 58
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
-                .contentMargins(.bottom, isPinned ? reserved : 0, for: .scrollContent)
+                .environment(\.grammarFloatingReserve, isPinned ? reserved : 0)
                 .overlay(alignment: .bottom) {
                     if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
                 }
@@ -139,6 +139,18 @@ struct FloatingAction<Bar: View>: ViewModifier {
                 if isPinned { bar().background(.bar) }
             }
         }
+    }
+}
+
+private struct GrammarFloatingReserveKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+    /// Room that a floating action laid over the bottom of the screen takes from the scroll content.
+    var grammarFloatingReserve: CGFloat {
+        get { self[GrammarFloatingReserveKey.self] }
+        set { self[GrammarFloatingReserveKey.self] = newValue }
     }
 }
 
@@ -178,9 +190,10 @@ struct GrammarFinishedCard: ViewModifier {
 /// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
 struct GrammarBottomClearance: ViewModifier {
     @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
+    @Environment(\.grammarFloatingReserve) private var floatingReserve
 
     func body(content: Content) -> some View {
-        content.contentMargins(.bottom, clearance, for: .scrollContent)
+        content.contentMargins(.bottom, clearance + floatingReserve, for: .scrollContent)
     }
 }
 
