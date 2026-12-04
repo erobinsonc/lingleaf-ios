@@ -51,3 +51,13 @@ enum GrammarFloat {
     /// A floating button hugs its label; the pinned bar is full width.
     static func floatWidth(_ isInline: Bool) -> CGFloat? { isFloat && !isInline ? nil : .infinity }
 }
+
+/// Diagnostic (PR 93): which look the floating action takes (`-ui-testing-btn-<variant>`).
+enum GrammarButtonProbe {
+    static let variant: String = {
+        #if DEBUG
+        for name in ["noshadow", "bar"] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
+        #endif
+        return "base"
+    }()
+}

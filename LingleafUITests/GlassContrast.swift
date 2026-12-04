@@ -18,8 +18,12 @@ enum Glass {
     static let minimumContrast = 4.5
     /// A finding is accepted only for one line of text (a label), never for a container or a row.
     static let maxLeafHeight: CGFloat = 60
-    /// At least this share of the element's height must lie inside the strip.
-    static let minimumShareInStrip: CGFloat = 0.5
+    /// At least this much of the label's height (points) must lie inside the strip (or all of it, for a shorter one): the
+    /// audit's reading of a label is contaminated by the blur wherever a part of it touches the strip, so it is judged by its
+    /// own pixels as soon as it does. Measured on the Grammar rule page (run 46228832024): 'La reina abrió su ventana.'
+    /// rests with about 40-55% of its height in the 32 pt strip and reads 8.45:1 on its pixels, yet the audit reports it; a
+    /// share of 50% put it on one side or the other by a point. The pixel rule (4.5:1) is unchanged.
+    static let minimumOverlapInStrip: CGFloat = 4
 
     /// The strip above the tab bar that the bar's blur reaches.
     static func zone(above tabBar: CGRect) -> CGRect {
@@ -36,15 +40,15 @@ enum Glass {
     static func partAboveStrip(_ frame: CGRect, strip: CGRect) -> CGRect? {
         guard !strip.isNull else { return nil }
         let height = min(frame.maxY, strip.minY) - frame.minY
-        return height >= 4 ? CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: height) : nil
+        return height >= minimumOverlapInStrip ? CGRect(x: frame.minX, y: frame.minY, width: frame.width, height: height) : nil
     }
 
-    /// True for a label lying mostly in the strip AND whose text, measured on the screenshot against its own local
+    /// True for a label reaching into the strip AND whose text, measured on the screenshot against its own local
     /// background, reaches WCAG AA. Anything else (no pixels, no ink, a container, low contrast) is false.
     static func isLegible(_ type: XCUIElement.ElementType, _ frame: CGRect, strip: CGRect, pixels: Pixels?) -> Bool {
         guard !strip.isNull, isTextLeaf(type, frame), let pixels else { return false }
         let inside = frame.intersection(strip)
-        guard !inside.isNull, inside.height >= frame.height * minimumShareInStrip,
+        guard !inside.isNull, inside.height >= min(minimumOverlapInStrip, frame.height),
               let ratio = pixels.textContrast(in: frame) else { return false }
         return ratio >= minimumContrast
     }

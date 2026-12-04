@@ -100,12 +100,7 @@ struct PinnedBar<Bar: View>: ViewModifier {
     @ViewBuilder let bar: () -> Bar
 
     func body(content: Content) -> some View {
-        if GrammarFloat.isFloat {
-            // Diagnostic (PR 93, DEBUG only): a floating button in a plain inset, no safeAreaBar and no scroll edge of its own.
-            content.safeAreaInset(edge: .bottom) {
-                if isPinned { bar() }
-            }
-        } else if #available(iOS 26, *) {
+        if #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) {
                 if isPinned { bar() }
             }
@@ -113,6 +108,68 @@ struct PinnedBar<Bar: View>: ViewModifier {
             content.safeAreaInset(edge: .bottom) {
                 if isPinned { bar().background(.bar) }
             }
+        }
+    }
+}
+
+/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button in a plain bottom inset, so the only scroll-edge
+/// effect near the text is the tab bar's own (a full-width `safeAreaBar` put a second, blurred strip over the last lines of
+/// text: measured, 2.46:1 against 8.45:1 for a line 14 pt above it, and Apple's audit flagged it; PR 93). Before iOS 26 it is
+/// the bar material as always. When not pinned (accessibility text sizes, landscape) the inset is empty: the caller places the
+/// action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
+struct FloatingAction<Bar: View>: ViewModifier {
+    let isPinned: Bool
+    @ViewBuilder let bar: () -> Bar
+
+    func body(content: Content) -> some View {
+        if #available(iOS 26, *) {
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
+            }
+        } else {
+            content.safeAreaInset(edge: .bottom) {
+                if isPinned { bar().background(.bar) }
+            }
+        }
+    }
+}
+
+/// How the rule page's action looks: the prominent system button with the brand tint (an opaque fill: the label's contrast does not
+/// depend on what scrolls behind it, which Apple's audit cannot vouch for on glass), a capsule hugging its label while it floats
+/// (iOS 26, pinned); full width otherwise (before iOS 26 and inline).
+struct GrammarActionStyle: ViewModifier {
+    let floats: Bool
+
+    func body(content: Content) -> some View {
+        if floats {
+            switch GrammarButtonProbe.variant {
+            case "noshadow":
+                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+            case "bar":
+                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+                    .padding(6).background(.bar, in: Capsule())
+            default:
+                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+                    .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+            }
+        } else {
+            content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+        }
+    }
+}
+
+/// The finished-today note and its button, which float on an opaque card (iOS 26, pinned): text needs a surface under it
+/// that does not change with what scrolls behind.
+struct GrammarFinishedCard: ViewModifier {
+    let floats: Bool
+
+    func body(content: Content) -> some View {
+        if floats {
+            content.padding(16)
+                .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
+                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+        } else {
+            content
         }
     }
 }

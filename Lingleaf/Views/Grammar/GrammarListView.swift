@@ -20,7 +20,6 @@ struct GrammarView: View {
                 }
             }
             .grammarBottomClearance()
-            .grammarEdgeProbe()
             .grammarTranslations(translator, texts: IrregularVerbs.shared.verbs.map { "to " + $0.base }, model: model)
             .navigationTitle("Grammar")
             .searchable(text: $query, prompt: Text("Search rules and verbs"))
