@@ -15,11 +15,10 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnInline() throws { try audit("btn-inline", ["-ui-testing-btn-inline"]) }
 
     /// Cross-process rate of the element detection finding: a fresh launch each time, one audit of the rule page.
-    func testRatePad48() throws { try rate("pad48", ["-ui-testing-btn-pad48"]) }
-    func testRatePad56() throws { try rate("pad56", ["-ui-testing-btn-pad56"]) }
-    func testRatePad64() throws { try rate("pad64", ["-ui-testing-btn-pad64"]) }
+    func testRateButton() throws { try rate("button", [], "His, her, its") }
+    func testRateFinishedCard() throws { try rate("finished-card", ["-ui-testing-grammar-limit"], "In, on, at") }
 
-    private func rate(_ variant: String, _ arguments: [String]) throws {
+    private func rate(_ variant: String, _ arguments: [String], _ ruleLabel: String) throws {
         continueAfterFailure = false
         for launch in 1...8 {
             let app = XCUIApplication()
@@ -28,12 +27,12 @@ final class GrammarEdgeAuditTests: XCTestCase {
             app.launch()
             app.tabBars.buttons["Grammar"].tap()
             XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 10))
-            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "His, her, its")).firstMatch
+            let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", ruleLabel)).firstMatch
             for _ in 0..<8 where !row.isHittable { app.swipeUp() }
             row.tap()
             let skip = app.buttons["grammar-skip-pretest"]
             if skip.waitForExistence(timeout: 3) { skip.tap() }
-            XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
+            XCTAssertTrue(app.otherElements["grammar-bottom-bar"].waitForExistence(timeout: 10))
             Thread.sleep(forTimeInterval: 2)
             var found = 0
             try app.performAccessibilityAudit(for: .elementDetection) { _ in found += 1; return true }

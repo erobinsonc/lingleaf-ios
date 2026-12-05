@@ -112,47 +112,65 @@ struct PinnedBar<Bar: View>: ViewModifier {
     }
 }
 
-/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button in a plain bottom inset, so the only scroll-edge
-/// effect near the text is the tab bar's own (a full-width `safeAreaBar` put a second, blurred strip over the last lines of
-/// text: measured, 2.46:1 against 8.45:1 for a line 14 pt above it, and Apple's audit flagged it; PR 93). Before iOS 26 it is
-/// the bar material as always. When not pinned (accessibility text sizes, landscape) the inset is empty: the caller places the
-/// action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
+/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
+/// (`overlay`). There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line
+/// above, flagged by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn
+/// outside the accessibility tree on this page in 8 of 8 launches). The last line must still rest clear of the button, and the
+/// room for that goes in the scrolling column's own bottom padding (`GrammarFloatingPadding`), not in a content margin:
+/// measured in PR 93, a total margin of 64 pt or more under the scroll view made element detection report that text in 8 of
+/// 8 launches, while the scroll margin at its 32 pt and the room as padding gave 0 of 8 at 48, 56 and 64 pt (last line 34
+/// to 50 pt above the button). Before iOS 26 it is the bar material as always. When not pinned (accessibility text sizes,
+/// landscape) nothing is drawn here: the caller places the action inline. The modifier is the same either way, so the scroll
+/// view keeps its identity when the text size changes.
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
+    /// The height of what floats (a button, or the finished-today card: about 130 to 150 pt), measured, so that the column's
+    /// padding is always the room that the floating thing really takes.
+    @State private var floatingHeight: CGFloat = 0
 
     func body(content: Content) -> some View {
-        if GrammarButtonProbe.variant == "pinned", #available(iOS 26, *) {
-            content.safeAreaBar(edge: .bottom) { if isPinned { bar() } }
-        } else if GrammarButtonProbe.variant == "barhidden", #available(iOS 26, *) {
-            content.safeAreaBar(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
-                .scrollEdgeEffectHidden(true, for: .bottom)
-        } else if let padding = GrammarButtonProbe.paddingTotal {
+        if #available(iOS 26, *) {
             content
-                .environment(\.grammarFloatingPadding, isPinned ? padding : 0)
-                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
-        } else if let total = GrammarButtonProbe.overlayTotal {
-            content
-                .environment(\.grammarFloatingReserve, isPinned ? total - 32 : 0)
-                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
-        } else if GrammarButtonProbe.variant == "overlay" {
-            content.contentMargins(.bottom, 80, for: .scrollContent)
-                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
-        } else if GrammarButtonProbe.variant == "notabbar" {
-            content.safeAreaInset(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
-                .toolbar(.hidden, for: .tabBar)
-        } else if GrammarButtonProbe.variant == "nobutton" {
-            content
-        } else if #available(iOS 26, *) {
-            content.safeAreaInset(edge: .bottom) {
-                if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
-            }
+                .environment(\.grammarFloatingPadding, isPinned ? floatingHeight : 0)
+                .overlay(alignment: .bottom) {
+                    if isPinned {
+                        bar().padding(.horizontal).padding(.bottom, 8)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { floatingHeight = $0 }
+                    }
+                }
         } else {
             content.safeAreaInset(edge: .bottom) {
                 if isPinned { bar().background(.bar) }
             }
         }
     }
+}
+
+private struct GrammarFloatingPaddingKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+    /// Room that a floating action laid over the bottom of the screen takes from the scrolling column.
+    var grammarFloatingPadding: CGFloat {
+        get { self[GrammarFloatingPaddingKey.self] }
+        set { self[GrammarFloatingPaddingKey.self] = newValue }
+    }
+}
+
+/// The scrolling column's bottom padding that keeps its last line clear of a floating action (none when there is none).
+struct GrammarFloatingPadding: ViewModifier {
+    @Environment(\.grammarFloatingPadding) private var padding
+
+    func body(content: Content) -> some View { content.padding(.bottom, padding) }
+}
+
+/// The same room as a view, for a column whose end is marked by an anchor placed after it.
+struct GrammarFloatingSpacer: View {
+    @Environment(\.grammarFloatingPadding) private var padding
+
+    var body: some View { Color.clear.frame(height: padding) }
 }
 
 /// How the rule page's action looks: the prominent system button with the brand tint (an opaque fill: the label's contrast does not
@@ -163,15 +181,7 @@ struct GrammarActionStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         if floats {
-            switch GrammarButtonProbe.variant {
-            case "noshadow":
-                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
-            case "bar":
-                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
-                    .padding(6).background(.bar, in: Capsule())
-            default:
-                content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
-            }
+            content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
         } else {
             content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
         }
@@ -187,39 +197,11 @@ struct GrammarFinishedCard: ViewModifier {
         if floats {
             content.padding(16)
                 .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
-                .shadow(color: .black.opacity(0.15), radius: 8, y: 2)
+                .overlay(RoundedRectangle(cornerRadius: 24).stroke(Color(uiColor: .separator)))
         } else {
             content
         }
     }
-}
-
-private struct GrammarFloatingReserveKey: EnvironmentKey {
-    static let defaultValue: CGFloat = 0
-}
-
-extension EnvironmentValues {
-    var grammarFloatingReserve: CGFloat {
-        get { self[GrammarFloatingReserveKey.self] }
-        set { self[GrammarFloatingReserveKey.self] = newValue }
-    }
-}
-
-private struct GrammarFloatingPaddingKey: EnvironmentKey {
-    static let defaultValue: CGFloat = 0
-}
-
-extension EnvironmentValues {
-    var grammarFloatingPadding: CGFloat {
-        get { self[GrammarFloatingPaddingKey.self] }
-        set { self[GrammarFloatingPaddingKey.self] = newValue }
-    }
-}
-
-/// The scrolling column's own bottom padding for a floating action (diagnostic).
-struct GrammarFloatingPadding: ViewModifier {
-    @Environment(\.grammarFloatingPadding) private var padding
-    func body(content: Content) -> some View { content.padding(.bottom, padding) }
 }
 
 /// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under
@@ -227,10 +209,9 @@ struct GrammarFloatingPadding: ViewModifier {
 /// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
 struct GrammarBottomClearance: ViewModifier {
     @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
-    @Environment(\.grammarFloatingReserve) private var floatingReserve
 
     func body(content: Content) -> some View {
-        content.contentMargins(.bottom, clearance + floatingReserve, for: .scrollContent)
+        content.contentMargins(.bottom, clearance, for: .scrollContent)
     }
 }
 
