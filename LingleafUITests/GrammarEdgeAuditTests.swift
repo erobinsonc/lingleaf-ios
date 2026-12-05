@@ -15,8 +15,10 @@ final class GrammarEdgeAuditTests: XCTestCase {
     func testBtnInline() throws { try audit("btn-inline", ["-ui-testing-btn-inline"]) }
 
     /// Cross-process rate of the element detection finding: a fresh launch each time, one audit of the rule page.
-    func testRateOv90() throws { try rate("ov90", ["-ui-testing-btn-ov90"]) }
-    func testRateOv80() throws { try rate("ov80", ["-ui-testing-btn-ov80"]) }
+    func testRateOv40() throws { try rate("ov40", ["-ui-testing-btn-ov40"]) }
+    func testRateOv48() throws { try rate("ov48", ["-ui-testing-btn-ov48"]) }
+    func testRateOv56() throws { try rate("ov56", ["-ui-testing-btn-ov56"]) }
+    func testRateOv64() throws { try rate("ov64", ["-ui-testing-btn-ov64"]) }
 
     private func rate(_ variant: String, _ arguments: [String]) throws {
         continueAfterFailure = false

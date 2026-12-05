@@ -61,10 +61,20 @@ enum GrammarFloat {
 
 /// Diagnostic (PR 93): which look the floating action takes (`-ui-testing-btn-<variant>`).
 enum GrammarButtonProbe {
+    /// `-ui-testing-btn-ov<N>`: the overlay with a total bottom margin of N points (32 of clearance plus N - 32 of reserve).
+    static let overlayTotal: CGFloat? = {
+        #if DEBUG
+        for argument in UITestMode.arguments where argument.hasPrefix("-ui-testing-btn-ov") {
+            if let number = Double(argument.dropFirst("-ui-testing-btn-ov".count)) { return CGFloat(number) }
+        }
+        #endif
+        return nil
+    }()
+
     static let variant: String = {
         #if DEBUG
         for name in [
-            "noshadow", "bar", "pinned", "nobutton", "hard", "clip", "overlay", "ov90", "ov80", "notabbar", "barhidden", "inline"
+            "noshadow", "bar", "pinned", "nobutton", "hard", "clip", "overlay", "notabbar", "barhidden", "inline"
         ] where UITestMode.arguments.contains("-ui-testing-btn-" + name) { return name }
         #endif
         return "base"

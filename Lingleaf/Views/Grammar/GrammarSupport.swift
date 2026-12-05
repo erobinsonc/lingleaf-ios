@@ -127,9 +127,9 @@ struct FloatingAction<Bar: View>: ViewModifier {
         } else if GrammarButtonProbe.variant == "barhidden", #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
                 .scrollEdgeEffectHidden(true, for: .bottom)
-        } else if GrammarButtonProbe.variant == "ov90" || GrammarButtonProbe.variant == "ov80" {
+        } else if let total = GrammarButtonProbe.overlayTotal {
             content
-                .environment(\.grammarFloatingReserve, isPinned ? (GrammarButtonProbe.variant == "ov90" ? 58 : 48) : 0)
+                .environment(\.grammarFloatingReserve, isPinned ? total - 32 : 0)
                 .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
         } else if GrammarButtonProbe.variant == "overlay" {
             content.contentMargins(.bottom, 80, for: .scrollContent)
