@@ -98,10 +98,11 @@ struct GrammarItemView: View {
         }
     }
 
-    /// Why an option that was not the answer is not (shown under it, once the learner asks or after a wrong answer).
+    /// Why an option that was not the answer is not (shown under it once the learner asks, after a right answer). After a
+    /// wrong answer the one box explains the option that was chosen; the others are not explained (the error is said once).
     private func note(_ index: Int) -> String? {
         let isOther = index != chosen && index != item.answer
-        return isOther && (!isRight || showsOthers) ? feedback(index) : nil
+        return isOther && isRight && showsOthers ? feedback(index) : nil
     }
 
     /// After an answer the options are plain rows, not disabled controls: a check marks the right one, a cross the chosen
@@ -175,7 +176,6 @@ struct GrammarItemView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(spoken))
-            .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier("grammar-feedback")
             .accessibilityFocused($verdictFocused)
             if isRight {

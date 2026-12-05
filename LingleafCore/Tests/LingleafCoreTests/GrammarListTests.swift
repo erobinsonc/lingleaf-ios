@@ -93,6 +93,21 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarProgress.recentCount, 3)
     }
 
+    func testRecentLeavesOutTheRulesOfTheFirstScreen() {
+        let ordered = GrammarListLayout.sections(in: grammar).flatMap(\.rules)
+        let late = ordered.suffix(from: GrammarRecent.initiallyVisible).prefix(3).map(\.id)
+        var progress = GrammarProgress()
+        for (index, id) in (late + [ordered[0].id]).enumerated() { progress.opened(id, at: moment.addingTimeInterval(Double(index))) }
+        XCTAssertEqual(GrammarRecent.rules(progress: progress, in: grammar).count, 3)
+        XCTAssertTrue(GrammarRecent.rules(progress: progress, in: grammar).contains { $0.id == ordered[0].id })
+        let shown = GrammarRecent.shown(progress: progress, in: grammar).map(\.id)
+        XCTAssertFalse(shown.contains(ordered[0].id), "a rule of the first screen is not repeated under Recent")
+        XCTAssertEqual(shown.count, 2)
+        var firstOnly = GrammarProgress()
+        for (index, rule) in ordered.prefix(3).enumerated() { firstOnly.opened(rule.id, at: moment.addingTimeInterval(Double(index))) }
+        XCTAssertEqual(GrammarRecent.shown(progress: firstOnly, in: grammar), [], "nothing left: Recent is not drawn")
+    }
+
     // MARK: Language of the rule text
 
     func testTheLanguageVectorsOfTheSpec() {

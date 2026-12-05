@@ -62,7 +62,7 @@ final class GrammarUITests: XCTestCase {
         XCTAssertEqual(new.value as? String, "New", "a New rule draws no state, VoiceOver says New")
         XCTAssertEqual(row("Irregular past").value as? String, "Practiced")
         XCTAssertEqual(row("Irregular past").label, "Irregular past, A2, Elementary")
-        XCTAssertEqual(row("The -s in the present").value as? String, "In Review")
+        XCTAssertEqual(row("The -s in the present").value as? String, "Practiced", "In Review waits for 0.5.1: shown as Practiced")
         XCTAssertTrue(reveal(header("Verbs and tenses")), "the second category has its header")
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "en-light-grammar-list"
@@ -162,11 +162,11 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.segmentedControls.firstMatch.buttons["Español"].isSelected)
     }
 
-    func testARuleInReviewExplainsWhatThatMeans() {
+    func testARuleThatTheDataSaysIsInReviewShowsNoInReviewLineBefore051() {
         launch("-ui-testing-grammar-states")
         openRule("The -s in the present")
-        XCTAssertTrue(app.staticTexts["In Review: this rule's questions will come back when you review."].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Practiced: right answers on 2 different days."].exists)
+        XCTAssertTrue(app.staticTexts["Practiced: right answers on 2 different days."].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["In Review: this rule's questions will come back when you review."].exists)
     }
 
     func testTheButtonSaysPracticeOnceAnItemAfterTheFirstWasShown() {

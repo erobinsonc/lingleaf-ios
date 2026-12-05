@@ -48,4 +48,16 @@ public enum GrammarRecent {
         let ordered = opened.sorted { $0.opened != $1.opened ? $0.opened > $1.opened : $0.position < $1.position }
         return ordered.prefix(max(limit, 0)).map(\.rule)
     }
+
+    /// How many rules of layout A the first screen of the list shows below "Recent".
+    public static let initiallyVisible = 4
+
+    /// What the list shows under "Recent": the rules of `rules(progress:in:)` that are not already among the first rules
+    /// of the list (a rule is never twice in the first scroll). Layout B lists categories, not rules, so it drops none.
+    public static func shown(progress: GrammarProgress, in grammar: GrammarRules) -> [GrammarRule] {
+        let recent = rules(progress: progress, in: grammar)
+        guard GrammarListLayout.layout(ruleCount: grammar.rules.count) == .a else { return recent }
+        let first = Set(GrammarListLayout.sections(in: grammar).flatMap(\.rules).prefix(initiallyVisible).map(\.id))
+        return recent.filter { !first.contains($0.id) }
+    }
 }

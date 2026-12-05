@@ -514,6 +514,28 @@
         }
       }
     },
+    "Review the rule and try again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasa la regla e inténtalo de nuevo."
+          }
+        }
+      },
+      "comment": "Practice result when not every answer was right: one line that says what to do next."
+    },
+    "No questions are left for this rule right now. Go back to the rule, or try another one.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ya no quedan preguntas de esta regla por ahora. Vuelve a la regla o prueba otra."
+          }
+        }
+      },
+      "comment": "Practice session opened with nothing left to ask."
+    },
     "Back to Words": {
       "localizations": {
         "es": {

@@ -7,10 +7,10 @@ import XCTest
 final class GrammarBottomClearanceTests: XCTestCase {
     private var app: XCUIApplication!
 
-    private func launch() {
+    private func launch(_ extra: String...) {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent",
+        app.launchArguments = ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"] + extra + [
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.tabBars.buttons["Grammar"].tap()
@@ -64,5 +64,42 @@ final class GrammarBottomClearanceTests: XCTestCase {
         let distance = try XCTUnwrap(restDistance(columns: 16...(app.windows.firstMatch.frame.width * 0.8)))
         print("CLEARANCE rule \(distance)")
         XCTAssertGreaterThanOrEqual(distance, 32, "the last line of the rule page rests clear of the bars' scroll-edge effect")
+    }
+
+    private func openRule(startingWith title: String) {
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+        _ = row.waitForExistence(timeout: 5)
+        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        row.tap()
+        let skip = app.buttons["grammar-skip-pretest"]
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
+    }
+
+    /// The finished-today card (about 130 to 150 pt) floats over the bottom of the rule page: the column's padding is its measured
+    /// height, so the last progress line still rests clear of it.
+    func testTheRulePageEndsClearOfTheFinishedTodayCard() throws {
+        launch("-ui-testing-grammar-limit")
+        openRule(startingWith: "In, on, at: time")
+        XCTAssertTrue(app.buttons["See other rules"].waitForExistence(timeout: 10), "the finished-today card")
+        scrollToEnd()
+        let distance = try XCTUnwrap(restDistance(columns: 16...(app.windows.firstMatch.frame.width * 0.8)))
+        print("CLEARANCE finished \(distance)")
+        XCTAssertGreaterThanOrEqual(distance, 32, "the last line rests clear of the finished-today card")
+    }
+
+    /// The practice session keeps its pinned bar (`PinnedBar`): after an answer, scrolled to the end, the why rests clear of it.
+    func testThePracticeSessionEndsClearOfItsBar() throws {
+        launch()
+        openRule(startingWith: "His, her, its")
+        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
+        app.buttons["Try it"].tap()
+        let option = app.buttons["grammar-option-0"]
+        XCTAssertTrue(option.waitForExistence(timeout: 10))
+        option.tap()
+        XCTAssertTrue(app.buttons["grammar-next"].waitForExistence(timeout: 5))
+        scrollToEnd()
+        let distance = try XCTUnwrap(restDistance(columns: 16...(app.windows.firstMatch.frame.width * 0.8)))
+        print("CLEARANCE session \(distance)")
+        XCTAssertGreaterThanOrEqual(distance, 32, "the last line of a practice item rests clear of the session's bar")
     }
 }

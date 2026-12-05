@@ -25,6 +25,8 @@ struct GrammarSessionView: View {
     @State private var isFinished = false
     @State private var wasNew = false
     @State private var started = false
+    @State private var hasAnotherRound = false
+    @State private var hasNothingToAsk = false
     @State private var notSureRequest = 0
     @AccessibilityFocusState private var resultFocused: Bool
     @AccessibilityFocusState private var questionFocused: Bool
@@ -39,7 +41,9 @@ struct GrammarSessionView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    if isFinished {
+                    if hasNothingToAsk {
+                        nothingToAsk
+                    } else if isFinished {
                         result
                     } else if items.indices.contains(index) {
                         question(items[index], proxy: proxy)
@@ -52,6 +56,7 @@ struct GrammarSessionView: View {
                 .frame(maxWidth: 640, alignment: .leading)
                 .frame(maxWidth: .infinity)
             }
+            .grammarBottomClearance()
         }
         .navigationTitle(rule.title.text(for: language.rawValue))
         .navigationBarTitleDisplayMode(.inline)
@@ -68,15 +73,14 @@ struct GrammarSessionView: View {
 
     private func startRound() {
         items = drawRound()
-        // A round with nothing to ask (every item answered on this page) is not shown: back to the rule.
-        if items.isEmpty {
-            dismiss()
-            return
-        }
+        // The rule page offers a round only when there is something to ask; if not, a line says so instead of a silent exit.
+        hasNothingToAsk = items.isEmpty
+        if items.isEmpty { return }
         index = 0
         rights = 0
         isAnswered = false
         isFinished = false
+        hasAnotherRound = false
         wasNew = grammar.progress.state(of: rule.id) == .new
         focusQuestion()
     }
@@ -118,10 +122,14 @@ struct GrammarSessionView: View {
 
     private var becamePracticed: Bool { wasNew && grammar.progress.state(of: rule.id) == .practised }
 
-    /// "You got 2 of 3 right", the last-round line and the Practiced line are one heading for a screen reader.
+    /// "You got 2 of 3 right", its guiding line, the last-round line and the Practiced line are one heading for a screen
+    /// reader, on one card.
     private var result: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("You got \(rights) of \(items.count) right").font(.title2.bold())
+            if rights < items.count {
+                Text("Review the rule and try again.").font(.body)
+            }
             if answeredToday >= GrammarPractice.dailyMax {
                 Text("That was the last round for today.").font(.subheadline).foregroundStyle(Brand.secondaryText)
             }
@@ -130,14 +138,24 @@ struct GrammarSessionView: View {
                     .foregroundStyle(Color("GrammarRight"))
             }
         }
+        .padding()
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 12))
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isHeader)
         .accessibilityFocused($resultFocused)
     }
 
-    private var hasAnotherRound: Bool {
+    private var nothingToAsk: some View {
+        Text("No questions are left for this rule right now. Go back to the rule, or try another one.")
+            .foregroundStyle(Brand.secondaryText)
+            .accessibilityFocused($questionFocused)
+    }
+
+    /// Whether another round can be drawn; worked out once when the round ends, not on every draw of the screen.
+    private func updateHasAnotherRound() {
         let size = GrammarPractice.roundSize(answeredToday: answeredToday)
-        return size > 0 && !drawRound().isEmpty
+        hasAnotherRound = size > 0 && !drawRound().isEmpty
     }
 
     // MARK: The buttons
@@ -145,34 +163,28 @@ struct GrammarSessionView: View {
     @ViewBuilder
     private var bottomBar: some View {
         Group {
-            if isFinished {
+            if hasNothingToAsk {
+                Button("Back to the rule") { dismiss() }.modifier(GrammarSessionButton(isProminent: true))
+            } else if isFinished {
                 VStack(spacing: 10) {
+                    Button("Back to the rule") { dismiss() }.modifier(GrammarSessionButton(isProminent: true))
                     if hasAnotherRound {
-                        Button("Practice") { startRound() }
-                            .buttonStyle(.bordered)
-                            .controlSize(.large)
-                            .frame(maxWidth: .infinity)
+                        Button("Practice") { startRound() }.modifier(GrammarSessionButton(isProminent: false))
                     }
-                    Button("Back to the rule") { dismiss() }
-                        .buttonStyle(.borderedProminent)
-                        .controlSize(.large)
-                        .frame(maxWidth: .infinity)
                 }
             } else if isAnswered {
                 // Two literals, not one conditional: a conditional would be a plain String and skip the catalog.
                 if index + 1 < items.count {
-                    Button("Next") { advance() }.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+                    Button("Next") { advance() }.modifier(GrammarSessionButton(isProminent: true))
                         .accessibilityIdentifier("grammar-next")
                 } else {
-                    Button("Finish") { advance() }.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+                    Button("Finish") { advance() }.modifier(GrammarSessionButton(isProminent: true))
                         .accessibilityIdentifier("grammar-next")
                 }
             } else if !items.isEmpty {
                 // Beside where Next will be, so the learner's thumb stays put; the item itself has no such button.
                 Button("Not sure") { notSureRequest += 1 }
-                    .buttonStyle(.bordered)
-                    .controlSize(.large)
-                    .frame(maxWidth: .infinity)
+                    .modifier(GrammarSessionButton(isProminent: false))
                     .accessibilityIdentifier("grammar-not-sure")
             }
         }
@@ -188,6 +200,7 @@ struct GrammarSessionView: View {
             focusQuestion()
         } else {
             isFinished = true
+            updateHasAnotherRound()
             DispatchQueue.main.async { resultFocused = true }
         }
     }

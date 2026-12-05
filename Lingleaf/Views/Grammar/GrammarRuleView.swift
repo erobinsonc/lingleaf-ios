@@ -94,13 +94,13 @@ struct GrammarRuleView: View {
 
     // MARK: The pretest
 
-    /// A question first, with the rule hidden (S22): "Skip" ends it, an answer ends it and "See the rule" shows the rule.
+    /// A question first, with the rule hidden (S22): "Skip" (always in the navigation bar, at every text size) ends it, an answer ends it and "See the rule" shows the rule.
     private var pretestBody: some View {
         ScrollViewReader { proxy in
             pretestScroll(proxy)
         }
         .toolbar {
-            if currentStage == .pretest && typeSize.isAccessibilitySize {
+            if currentStage == .pretest {
                 ToolbarItem(placement: .topBarTrailing) { skipButton }
             }
         }
@@ -111,8 +111,6 @@ struct GrammarRuleView: View {
             VStack(alignment: .leading, spacing: 16) {
                 Text("Try a question first").font(.title2.bold()).accessibilityAddTraits(.isHeader)
                 Text("Guess, then read the rule. A wrong guess is fine.").font(.subheadline).foregroundStyle(Brand.secondaryText)
-                // At accessibility sizes Skip moves to the navigation bar, so the question stays in view.
-                if currentStage == .pretest && !typeSize.isAccessibilitySize { skipButton }
                 if let item = GrammarPretest.item(of: rule) {
                     GrammarItemView(
                         item: item, language: model.grammarLanguage,
@@ -262,7 +260,7 @@ struct GrammarRuleView: View {
     private var progressLines: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Practiced: right answers on 2 different days.")
-            if grammar.progress.state(of: rule.id) == .inReview {
+            if GrammarRelease.showsReviewState && grammar.progress.state(of: rule.id) == .inReview {
                 Text("In Review: this rule's questions will come back when you review.")
             }
         }
@@ -313,7 +311,7 @@ struct GrammarRuleView: View {
             .modifier(GrammarFinishedCard(floats: floats))
             .padding(isInline ? 0 : (floats ? 0 : 12))
         } else if !GrammarPractice.draw(
-            rule: rule, progress: grammar.progress[rule.id], spanishEligible: model.spanishEligible, excluding: [], count: size
+            rule: rule, progress: grammar.progress[rule.id], spanishEligible: model.spanishEligible, excluding: excluded, count: size
         ).isEmpty {
             Group {
                 switch GrammarPractice.label(for: rule, progress: grammar.progress[rule.id]) {

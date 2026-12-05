@@ -52,7 +52,7 @@ struct GrammarView: View {
             }
             .accessibilityIdentifier("grammar-irregular-verbs")
         }
-        let recent = GrammarRecent.rules(progress: grammar.progress, in: rules)
+        let recent = GrammarRecent.shown(progress: grammar.progress, in: rules)
         if !recent.isEmpty {
             Section {
                 ForEach(recent, id: \.id) { GrammarRuleRow(rule: $0) }
@@ -137,7 +137,7 @@ struct GrammarRuleRow: View {
 
     var body: some View {
         let title = rule.title.text(for: model.chromeLanguage)
-        let state = grammar.progress.state(of: rule.id)
+        let state = GrammarRelease.visible(grammar.progress.state(of: rule.id))
         let layout = typeSize.isAccessibilitySize
             ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4))
             : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
@@ -158,13 +158,13 @@ struct GrammarRuleRow: View {
         }
     }
 
-    /// "In Review" says so in words; Practiced is a check at the row's end (its word is what a screen reader says as the
-    /// row's value, and the rule page explains it).
+    /// The state says so in words at the row's end (a check beside "Practiced": never the symbol alone).
     @ViewBuilder
     private func stateLabel(_ state: RuleState) -> some View {
         switch state {
         case .practised:
-            Image(systemName: "checkmark.circle.fill").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
+            Label { Text("Practiced") } icon: { Image(systemName: "checkmark.circle.fill") }
+                .font(.subheadline).foregroundStyle(Brand.secondaryText)
         case .inReview:
             Label { Text("In Review") } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
                 .font(.subheadline).foregroundStyle(Brand.secondaryText)

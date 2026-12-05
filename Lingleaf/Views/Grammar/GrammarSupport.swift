@@ -112,7 +112,8 @@ struct PinnedBar<Bar: View>: ViewModifier {
     }
 }
 
-/// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
+/// The rule page's pinned action (the practice session keeps `PinnedBar`: its content is a column of one question at a time that
+/// the learner scrolls to the end after every answer, and `GrammarBottomClearanceTests` measures its last line at rest). On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
 /// (`overlay`). There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line
 /// above, flagged by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn
 /// outside the accessibility tree on this page in 8 of 8 launches). The last line must still rest clear of the button, and the
@@ -125,15 +126,19 @@ struct PinnedBar<Bar: View>: ViewModifier {
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
-    /// 56 pt, as measured (last line 42 pt above the button, with the scroll margin's 32 pt): grows with the text size.
-    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 56
+    /// The height of what floats (a button, or the finished-today card: about 130 to 150 pt), measured, so that the column's
+    /// padding is always the room that the floating thing really takes.
+    @State private var floatingHeight: CGFloat = 0
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
-                .environment(\.grammarFloatingPadding, isPinned ? reserved : 0)
+                .environment(\.grammarFloatingPadding, isPinned ? floatingHeight : 0)
                 .overlay(alignment: .bottom) {
-                    if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
+                    if isPinned {
+                        bar().padding(.horizontal).padding(.bottom, 8)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { floatingHeight = $0 }
+                    }
                 }
         } else {
             content.safeAreaInset(edge: .bottom) {
@@ -220,4 +225,26 @@ extension View {
 enum GrammarRelease {
     /// The verb page's "In sentences" and its Save word (S24).
     static let showsVerbSentences = false
+    /// "In Review" (a rule's state, its row label and its line on the rule page): Review for rules and "Add to Review" are
+    /// 0.5.1, so until then a rule that the data says is In Review is shown as Practiced (SPEC S20, S22).
+    static let showsReviewState = false
+
+    /// The state a screen shows for a rule.
+    static func visible(_ state: RuleState) -> RuleState {
+        state == .inReview && !showsReviewState ? .practised : state
+    }
+}
+
+/// A button of the practice session: a capsule (iOS 26) filling the width, prominent for the one action that moves on.
+struct GrammarSessionButton: ViewModifier {
+    let isProminent: Bool
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        let sized = content.controlSize(.large).frame(maxWidth: .infinity)
+        let styled = Group {
+            if isProminent { sized.buttonStyle(.borderedProminent) } else { sized.buttonStyle(.bordered) }
+        }
+        if #available(iOS 26, *) { styled.buttonBorderShape(.capsule) } else { styled }
+    }
 }
