@@ -113,24 +113,25 @@ struct PinnedBar<Bar: View>: ViewModifier {
 }
 
 /// The rule page's pinned action. On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
-/// (`overlay`), with the scroll content's bottom margin raised by the button's height so that the last line rests clear of it.
-/// There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line above, flagged
-/// by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn outside the
-/// accessibility tree on this page; with the overlay it does not: measured in PR 93, 3 runs of each). Before iOS 26 it is the
-/// bar material as always. When not pinned (accessibility text sizes, landscape) nothing is drawn here: the caller places
-/// the action inline. The modifier is the same either way, so the scroll view keeps its identity when the text size changes.
+/// (`overlay`). There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line
+/// above, flagged by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn
+/// outside the accessibility tree on this page in 8 of 8 launches). The last line must still rest clear of the button, and the
+/// room for that goes in the scrolling column's own bottom padding (`GrammarFloatingPadding`), not in a content margin:
+/// measured in PR 93, a total margin of 64 pt or more under the scroll view made element detection report that text in 8 of
+/// 8 launches, while the scroll margin at its 32 pt and the room as padding gave 0 of 8 at 48, 56 and 64 pt (last line 34
+/// to 50 pt above the button). Before iOS 26 it is the bar material as always. When not pinned (accessibility text sizes,
+/// landscape) nothing is drawn here: the caller places the action inline. The modifier is the same either way, so the scroll
+/// view keeps its identity when the text size changes.
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
-    /// The button (about 50 pt) and its 8 pt of air under it, grown with the text size. `grammarBottomClearance` adds it to
-    /// its own 32 pt: a content margin set out here would lose to the one set on the scroll view itself (measured: the last
-    /// line rested 25 pt above the button whatever the margin out here).
-    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 58
+    /// 56 pt, as measured (last line 42 pt above the button, with the scroll margin's 32 pt): grows with the text size.
+    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 56
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
-                .environment(\.grammarFloatingReserve, isPinned ? reserved : 0)
+                .environment(\.grammarFloatingPadding, isPinned ? reserved : 0)
                 .overlay(alignment: .bottom) {
                     if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
                 }
@@ -142,16 +143,30 @@ struct FloatingAction<Bar: View>: ViewModifier {
     }
 }
 
-private struct GrammarFloatingReserveKey: EnvironmentKey {
+private struct GrammarFloatingPaddingKey: EnvironmentKey {
     static let defaultValue: CGFloat = 0
 }
 
 extension EnvironmentValues {
-    /// Room that a floating action laid over the bottom of the screen takes from the scroll content.
-    var grammarFloatingReserve: CGFloat {
-        get { self[GrammarFloatingReserveKey.self] }
-        set { self[GrammarFloatingReserveKey.self] = newValue }
+    /// Room that a floating action laid over the bottom of the screen takes from the scrolling column.
+    var grammarFloatingPadding: CGFloat {
+        get { self[GrammarFloatingPaddingKey.self] }
+        set { self[GrammarFloatingPaddingKey.self] = newValue }
     }
+}
+
+/// The scrolling column's bottom padding that keeps its last line clear of a floating action (none when there is none).
+struct GrammarFloatingPadding: ViewModifier {
+    @Environment(\.grammarFloatingPadding) private var padding
+
+    func body(content: Content) -> some View { content.padding(.bottom, padding) }
+}
+
+/// The same room as a view, for a column whose end is marked by an anchor placed after it.
+struct GrammarFloatingSpacer: View {
+    @Environment(\.grammarFloatingPadding) private var padding
+
+    var body: some View { Color.clear.frame(height: padding) }
 }
 
 /// How the rule page's action looks: the prominent system button with the brand tint (an opaque fill: the label's contrast does not
@@ -190,10 +205,9 @@ struct GrammarFinishedCard: ViewModifier {
 /// bar and is faintly visible to 31 pt (`GrammarBottomClearanceTests`). It grows with the text size.
 struct GrammarBottomClearance: ViewModifier {
     @ScaledMetric(relativeTo: .body) private var clearance: CGFloat = 32
-    @Environment(\.grammarFloatingReserve) private var floatingReserve
 
     func body(content: Content) -> some View {
-        content.contentMargins(.bottom, clearance + floatingReserve, for: .scrollContent)
+        content.contentMargins(.bottom, clearance, for: .scrollContent)
     }
 }
 

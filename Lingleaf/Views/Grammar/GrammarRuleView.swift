@@ -85,6 +85,7 @@ struct GrammarRuleView: View {
             }
             .padding(.horizontal)
             .padding(.vertical, 12)
+            .modifier(GrammarFloatingPadding())
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
@@ -130,6 +131,7 @@ struct GrammarRuleView: View {
                     )
                 }
                 if isInline { bottomBar }
+                GrammarFloatingSpacer()
                 Color.clear.frame(height: 1).id(Self.pretestEndID)
             }
             .padding(.horizontal)
