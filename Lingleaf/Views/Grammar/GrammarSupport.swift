@@ -125,15 +125,19 @@ struct PinnedBar<Bar: View>: ViewModifier {
 struct FloatingAction<Bar: View>: ViewModifier {
     let isPinned: Bool
     @ViewBuilder let bar: () -> Bar
-    /// 56 pt, as measured (last line 42 pt above the button, with the scroll margin's 32 pt): grows with the text size.
-    @ScaledMetric(relativeTo: .body) private var reserved: CGFloat = 56
+    /// The height of what floats (a button, or the finished-today card: about 130 to 150 pt), measured, so that the column's
+    /// padding is always the room that the floating thing really takes.
+    @State private var floatingHeight: CGFloat = 0
 
     func body(content: Content) -> some View {
         if #available(iOS 26, *) {
             content
-                .environment(\.grammarFloatingPadding, isPinned ? reserved : 0)
+                .environment(\.grammarFloatingPadding, isPinned ? floatingHeight : 0)
                 .overlay(alignment: .bottom) {
-                    if isPinned { bar().padding(.horizontal).padding(.bottom, 8) }
+                    if isPinned {
+                        bar().padding(.horizontal).padding(.bottom, 8)
+                            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { floatingHeight = $0 }
+                    }
                 }
         } else {
             content.safeAreaInset(edge: .bottom) {
