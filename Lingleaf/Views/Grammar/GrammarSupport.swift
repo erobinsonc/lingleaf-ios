@@ -113,8 +113,8 @@ struct PinnedBar<Bar: View>: ViewModifier {
 }
 
 /// The rule page's pinned action (the practice session keeps `PinnedBar`: its content is a column of one question at a time that
-///
-/// the learner scrolls to the end after every answer, and `GrammarBottomClearanceTests` measures its last line at rest). On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
+/// the learner scrolls to the end after every answer, and `GrammarBottomClearanceTests` measures its last line at rest).
+/// On iOS 26 it floats: an opaque capsule button laid over the bottom of the screen
 /// (`overlay`). There is no `safeAreaBar` (its blurred strip dimmed the last lines of text: 2.46:1 against 8.45:1 one line
 /// above, flagged by Apple's contrast audit) and no `safeAreaInset` (with it Apple's element detection reports text drawn
 /// outside the accessibility tree on this page in 8 of 8 launches). The last line must still rest clear of the button, and the
