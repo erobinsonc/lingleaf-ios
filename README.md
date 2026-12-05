@@ -39,7 +39,7 @@ Apple Translation doesn't run in the Simulator; try translations on a real devic
 - `LingleafCore/` — Swift package, Foundation only: text tools, base forms, spaced repetition,
   streak, Gutenberg catalog, dictionary client, library storage. Irregular verbs come from one
   bundled table, `Resources/irregular-verbs.json` (identical in lingleaf-android), read strictly; Grammar rules come from
-  `Resources/grammar-rules.json` and the irregular-verb sentences from `Resources/irregular-verb-sentences.json` (identical too, read strictly, no download). Same rules and tests as
+  `Resources/grammar-rules.json` and the irregular-verb sentences (shown from 0.5.1) from `Resources/irregular-verb-sentences.json` (identical too, read strictly, no download). Same rules and tests as
   `core/` in lingleaf-android. ≥90% line coverage is enforced.
 - `Lingleaf/` — SwiftUI app. Each paragraph is one `Text` whose words are links; tapping one opens the word card.
 - `LingleafUITests/` — UI flows and Apple's accessibility audit, run against the app in an
@@ -70,8 +70,10 @@ device (and in your iCloud/device backup, if you use one). Lingleaf is for ages 
 always over HTTPS.
 
 Translation runs on the device with Apple Translation; iOS downloads each language
-from Apple the first time (it asks you first). Words and sentences are translated on
-the device; only the English word you tap is sent to the dictionary to fetch its
+from Apple the first time (it asks you first). Words and sentences, and the examples
+and verb meanings of the Grammar tab (for a translation language other than Spanish; the rule
+examples use the Translation framework, never a server),
+are translated on the device; only the English word you tap is sent to the dictionary to fetch its
 definition. The app ships a privacy manifest declaring no tracking and no data
 collection. Full policy: [PRIVACY.md](PRIVACY.md), also linked in the app (Settings → About).
 
