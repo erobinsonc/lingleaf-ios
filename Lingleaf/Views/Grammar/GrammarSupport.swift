@@ -127,6 +127,10 @@ struct FloatingAction<Bar: View>: ViewModifier {
         } else if GrammarButtonProbe.variant == "barhidden", #available(iOS 26, *) {
             content.safeAreaBar(edge: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
                 .scrollEdgeEffectHidden(true, for: .bottom)
+        } else if let padding = GrammarButtonProbe.paddingTotal {
+            content
+                .environment(\.grammarFloatingPadding, isPinned ? padding : 0)
+                .overlay(alignment: .bottom) { if isPinned { bar().padding(.horizontal).padding(.bottom, 8) } }
         } else if let total = GrammarButtonProbe.overlayTotal {
             content
                 .environment(\.grammarFloatingReserve, isPinned ? total - 32 : 0)
@@ -199,6 +203,23 @@ extension EnvironmentValues {
         get { self[GrammarFloatingReserveKey.self] }
         set { self[GrammarFloatingReserveKey.self] = newValue }
     }
+}
+
+private struct GrammarFloatingPaddingKey: EnvironmentKey {
+    static let defaultValue: CGFloat = 0
+}
+
+extension EnvironmentValues {
+    var grammarFloatingPadding: CGFloat {
+        get { self[GrammarFloatingPaddingKey.self] }
+        set { self[GrammarFloatingPaddingKey.self] = newValue }
+    }
+}
+
+/// The scrolling column's own bottom padding for a floating action (diagnostic).
+struct GrammarFloatingPadding: ViewModifier {
+    @Environment(\.grammarFloatingPadding) private var padding
+    func body(content: Content) -> some View { content.padding(.bottom, padding) }
 }
 
 /// Room under the last line of a scrolling Grammar screen, so that text at rest after scrolling to the end is not under

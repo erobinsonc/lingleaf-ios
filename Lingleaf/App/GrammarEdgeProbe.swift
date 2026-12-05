@@ -61,6 +61,16 @@ enum GrammarFloat {
 
 /// Diagnostic (PR 93): which look the floating action takes (`-ui-testing-btn-<variant>`).
 enum GrammarButtonProbe {
+    /// `-ui-testing-btn-pad<N>`: the overlay with the scroll's margin at 32 and N points of padding under the column.
+    static let paddingTotal: CGFloat? = {
+        #if DEBUG
+        for argument in UITestMode.arguments where argument.hasPrefix("-ui-testing-btn-pad") {
+            if let number = Double(argument.dropFirst("-ui-testing-btn-pad".count)) { return CGFloat(number) }
+        }
+        #endif
+        return nil
+    }()
+
     /// `-ui-testing-btn-ov<N>`: the overlay with a total bottom margin of N points (32 of clearance plus N - 32 of reserve).
     static let overlayTotal: CGFloat? = {
         #if DEBUG

@@ -87,6 +87,7 @@ struct GrammarRuleView: View {
             }
             .padding(.horizontal)
             .padding(.vertical, 12)
+            .modifier(GrammarFloatingPadding())
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
