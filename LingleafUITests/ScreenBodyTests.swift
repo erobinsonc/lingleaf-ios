@@ -91,4 +91,12 @@ final class ScreenBodyTests: XCTestCase {
     func testCapturesWithoutAPictureNeverSettle() {
         XCTAssertNil(ScreenStability.settled(maxCaptures: 5, capture: { nil }, pause: {}))
     }
+
+    func testAnAfterInTheMiddleOfALateDynamicTypeFollowStillFails() {
+        // The screen before the audit (text at row 1000), the one captured the moment the audit ends (the text still at the
+        // audit's size: other pixels), and the one a moment later (back as before). Only the immediate capture is compared.
+        let before = marked(at: sharpZone), duringFollow = marked(at: sharpZone + 300, count: 40), caughtUp = marked(at: sharpZone)
+        XCTAssertFalse(ScreenStability.stayed(before, duringFollow), "measured mid-transition: not a result")
+        XCTAssertTrue(ScreenStability.stayed(before, caughtUp), "waiting would have hidden it, which is why the after is never waited for")
+    }
 }

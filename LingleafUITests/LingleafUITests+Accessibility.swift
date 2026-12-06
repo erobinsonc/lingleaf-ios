@@ -226,15 +226,17 @@ extension LingleafUITests {
             maxCaptures: 100, capture: { screenBody() }, pause: { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) })
     }
 
-    /// Whether the screen is still the one the audit started on, once it has settled again after the audit: every pixel of
-    /// its body equal. Any difference is reported (how much, and the box that holds it) and attached as a diff (changed
+    /// Whether the screen is still the one the audit started on, captured the moment the audit ends (never after waiting: a
+    /// screen that follows the audit's text-size change late would have caught up by then and the audit's findings, made
+    /// mid-transition, would count): every pixel of its body equal. Any difference is reported (how much, and the box that holds it) and attached as a diff (changed
     /// pixels in red), so the cause of an attempt that did not count is read, never guessed.
     private func screenStayed(_ before: ScreenBody, on screen: String, attempt: Int) -> Bool {
-        guard let after = settledScreen() else {
-            print("AUDITDIFF [\(screen)] attempt \(attempt): never settled after the audit")
+        let after = screenBody()
+        guard !ScreenStability.stayed(before, after) else { return true }
+        guard let after else {
+            print("AUDITDIFF [\(screen)] attempt \(attempt): no picture of the screen after the audit")
             return false
         }
-        guard !ScreenStability.stayed(before, after) else { return true }
         let result = before.compare(with: after)
         let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
             ?? "sizes differ"

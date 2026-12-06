@@ -94,7 +94,7 @@ struct ScreenBody {
 /// When a screen counts as still (SPEC-free test logic, kept apart so synthetic bitmaps can test it). Both rules are exact:
 /// no tolerance and no region left out, the glass tab bar and its blur included (run 47607908140 and others: the audit
 /// itself leaves the glass in another, stable state, so the audit runs once unmeasured first and is then compared with
-/// the settled screen before it).
+/// the settled screen before it). The "after" is never waited for: a late follower would catch up and be accepted.
 enum ScreenStability {
     /// The first of two consecutive captures that are exactly equal, waiting between captures with `pause`; nil when that
     /// never happens within `maxCaptures` (or a capture is nil each time): the screen never settled.
