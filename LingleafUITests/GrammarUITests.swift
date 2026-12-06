@@ -204,7 +204,7 @@ final class GrammarUITests: XCTestCase {
         let practiced = app.buttons.matching(NSPredicate(format: "value == %@", "Practicada")).firstMatch
         XCTAssertTrue(reveal(practiced), "the state word in Spanish")
         XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "Nueva")).firstMatch))
-        XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "En el Repaso")).firstMatch))
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "value == %@", "En el Repaso")).firstMatch.exists, "In Review waits for 0.5.1")
         practiced.tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
