@@ -29,7 +29,7 @@ extension LingleafUITests {
         let types: [(String, XCUIAccessibilityAuditType)] = [
             ("dynamicType", .dynamicType), ("hitRegion", .hitRegion), ("elementDetection", .elementDetection),
             ("contrast", .contrast), ("textClipped", .textClipped), ("trait", .trait),
-            ("sufficientElementDescription", .sufficientElementDescription), ("action", .action), ("parentChild", .parentChild)
+            ("sufficientElementDescription", .sufficientElementDescription)
         ]
         for tab in ["Library", "Words"] {
             app.tabBars.buttons[tab].tap()
@@ -44,7 +44,7 @@ extension LingleafUITests {
                 for (name, type) in types {
                     guard let before = probeSettled() else { print("GLASSPROBE \(tab) \(name): never settled before"); continue }
                     let treeBefore = app.debugDescription
-                    _ = try? app.performAccessibilityAudit(for: type) { _ in true }
+                    _ = try? app.performAccessibilityAudit(for: type, { _ in true })
                     let immediate = probeBody()
                     let treeAfter = app.debugDescription
                     let later = probeSettled()
@@ -58,7 +58,7 @@ extension LingleafUITests {
                     }
                     if round == 1, treeBefore != treeAfter {
                         let old = Set(treeBefore.split(separator: "\n")), new = Set(treeAfter.split(separator: "\n"))
-                        let lines = new.subtracting(old).prefix(6) + old.subtracting(new).prefix(6)
+                        let lines = Array(Array(new.subtracting(old)).prefix(6)) + Array(Array(old.subtracting(new)).prefix(6))
                         print("GLASSPROBE \(tab) \(name): AX tree differs, \(new.subtracting(old).count) lines new, \(old.subtracting(new).count) gone")
                         lines.forEach { print("GLASSPROBE     \($0.prefix(160))") }
                     }
