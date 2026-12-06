@@ -25,11 +25,23 @@ extension LingleafUITests {
         // The card as learners first see it: half height, on iOS 26 a glass sheet over the book.
         try audit("Word card (half height)")
         // Then at full height, where text clipping is checked too.
-        // A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll and bounces back.
+        // A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll and bounces back. A drag that the
+        // ScrollView took anyway leaves the card at half height (run 47603908809 and 77f8b0c3: phonetic at 488.64 both
+        // times), so the drag is repeated, from the top edge of the card on the later tries, until the card really is at full
+        // height: waited for as a condition (polled), never as a fixed time. A card that never gets there still fails below.
         let phonetic = app.staticTexts["/test/"]
-        phonetic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-            .press(forDuration: 0.2, thenDragTo: app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02)))
-        Thread.sleep(forTimeInterval: 1)
+        let top = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
+        for attempt in 1...3 where !(phonetic.exists && phonetic.frame.minY < 300) {
+            let start = attempt == 1
+                ? phonetic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+                : app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: max(0.1, (phonetic.frame.minY - 60) / app.windows.firstMatch.frame.height)))
+            start.press(forDuration: 0.2, thenDragTo: top)
+            let deadline = Date().addingTimeInterval(5)
+            while Date() < deadline && !(phonetic.exists && phonetic.frame.minY < 300) {
+                RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+            }
+            print("WORDCARD drag attempt \(attempt): phonetic at \(phonetic.frame.minY)")
+        }
         XCTAssertLessThan(phonetic.frame.minY, 300, "The word card should be at full height before the audit")
         // Evidence for the audit result: the full-height card exactly as audited (exported with the tour).
         let fullHeight = XCTAttachment(screenshot: app.screenshot())
