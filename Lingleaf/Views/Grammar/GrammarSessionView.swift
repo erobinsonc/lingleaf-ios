@@ -26,6 +26,8 @@ struct GrammarSessionView: View {
     @State private var wasNew = false
     @State private var started = false
     @State private var hasAnotherRound = false
+    /// The next round, drawn once when a round ends: "Practice" asks exactly these items (a new draw would see the counts moved).
+    @State private var nextRound: [PracticeItem] = []
     @State private var hasNothingToAsk = false
     @State private var notSureRequest = 0
     @AccessibilityFocusState private var resultFocused: Bool
@@ -71,8 +73,8 @@ struct GrammarSessionView: View {
 
     // MARK: A round
 
-    private func startRound() {
-        items = drawRound()
+    private func startRound(using drawn: [PracticeItem]? = nil) {
+        items = drawn ?? drawRound()
         // The rule page offers a round only when there is something to ask; if not, a line says so instead of a silent exit.
         hasNothingToAsk = items.isEmpty
         if items.isEmpty { return }
@@ -127,8 +129,8 @@ struct GrammarSessionView: View {
     private var result: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text("You got \(rights) of \(items.count) right").font(.title2.bold())
-            if rights < items.count {
-                Text("Review the rule and try again.").font(.body)
+            if rights < items.count && answeredToday < GrammarPractice.dailyMax {
+                Text("Read the rule again and try once more.").font(.body)
             }
             if answeredToday >= GrammarPractice.dailyMax {
                 Text("That was the last round for today.").font(.subheadline).foregroundStyle(Brand.secondaryText)
@@ -155,7 +157,8 @@ struct GrammarSessionView: View {
     /// Whether another round can be drawn; worked out once when the round ends, not on every draw of the screen.
     private func updateHasAnotherRound() {
         let size = GrammarPractice.roundSize(answeredToday: answeredToday)
-        hasAnotherRound = size > 0 && !drawRound().isEmpty
+        nextRound = size > 0 ? drawRound() : []
+        hasAnotherRound = !nextRound.isEmpty
     }
 
     // MARK: The buttons
@@ -169,7 +172,7 @@ struct GrammarSessionView: View {
                 VStack(spacing: 10) {
                     Button("Back to the rule") { dismiss() }.modifier(GrammarSessionButton(isProminent: true))
                     if hasAnotherRound {
-                        Button("Practice") { startRound() }.modifier(GrammarSessionButton(isProminent: false))
+                        Button("Practice") { startRound(using: nextRound) }.modifier(GrammarSessionButton(isProminent: false))
                     }
                 }
             } else if isAnswered {

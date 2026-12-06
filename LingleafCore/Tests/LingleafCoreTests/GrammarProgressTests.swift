@@ -290,4 +290,11 @@ final class GrammarProgressTests: XCTestCase {
         XCTAssertTrue(grammar.isAvailable)
         XCTAssertEqual(progress.encoded(for: grammar), progress.encoded())
     }
+
+    func testARuleInReviewIsShownAsPracticedUntilReviewIsReleased() {
+        XCTAssertEqual(RuleState.inReview.shown(reviewReleased: false), .practised)
+        XCTAssertEqual(RuleState.inReview.shown(reviewReleased: true), .inReview)
+        XCTAssertEqual(RuleState.new.shown(reviewReleased: false), .new)
+        XCTAssertEqual(RuleState.practised.shown(reviewReleased: false), .practised)
+    }
 }

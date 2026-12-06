@@ -223,6 +223,9 @@ extension View {
 
 /// What release 0.5.0 holds back for 0.5.1 (SPEC, Grammar tab): the code stays, the screens do not show it, and nothing stands
 /// in its place. Review for rules, the word card's link to a verb page and "In your books" are not built in this change.
+///
+/// SECURITY NOTE: `showsReviewState` and `showsVerbSentences` are switched on together in 0.5.1, with a new security review
+/// (what Review stores and what the verb sentences read); neither is to be turned on alone or without that review.
 enum GrammarRelease {
     /// The verb page's "In sentences" and its Save word (S24).
     static let showsVerbSentences = false
@@ -232,7 +235,7 @@ enum GrammarRelease {
 
     /// The state a screen shows for a rule.
     static func visible(_ state: RuleState) -> RuleState {
-        state == .inReview && !showsReviewState ? .practised : state
+        state.shown(reviewReleased: showsReviewState)
     }
 }
 

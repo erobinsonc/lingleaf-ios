@@ -7,17 +7,19 @@ import XCTest
 final class GrammarBottomClearanceTests: XCTestCase {
     private var app: XCUIApplication!
 
-    private func launch(_ extra: String...) {
+    private func launch(_ extra: String..., size: String? = nil) {
         continueAfterFailure = false
         app = XCUIApplication()
-        app.launchArguments = ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"] + extra + [
+        let text = size.map { ["-UIPreferredContentSizeCategoryName", $0] } ?? []
+        app.launchArguments = ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"] + text + extra + [
                                "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         app.tabBars.buttons["Grammar"].tap()
         XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 10))
     }
 
-    /// Distance in points from the bottom of the lowest ink above the bars to the top of the bars; nil without a picture.
+    /// Distance in points from the bottom of the lowest ink above the bars to the top of the bars (within 80 pt); nil without a
+    /// picture or when there is no ink in that window.
     private func restDistance(columns: ClosedRange<CGFloat>) -> CGFloat? {
         let tabBar = app.tabBars.firstMatch
         let pinned = app.otherElements["grammar-bottom-bar"]
@@ -35,7 +37,8 @@ final class GrammarBottomClearanceTests: XCTestCase {
             if Pixels.ratio(row.min() ?? 1, row.sorted()[row.count / 2]) >= 1.12 { return CGFloat(bottom - 1 - y) / scale }
             y -= 1
         }
-        return 80
+        // No ink in the whole window: nothing was measured (the content may not reach the bar), which is not a pass.
+        return nil
     }
 
     private func scrollToEnd() {
@@ -78,7 +81,16 @@ final class GrammarBottomClearanceTests: XCTestCase {
     /// The finished-today card (about 130 to 150 pt) floats over the bottom of the rule page: the column's padding is its measured
     /// height, so the last progress line still rests clear of it.
     func testTheRulePageEndsClearOfTheFinishedTodayCard() throws {
-        launch("-ui-testing-grammar-limit")
+        try finishedCard(size: nil)
+    }
+
+    /// The same at the largest of the regular sizes, where the card is taller and wraps.
+    func testTheRulePageEndsClearOfTheFinishedTodayCardAtTheLargestRegularSize() throws {
+        try finishedCard(size: "UICTContentSizeCategoryXXXL")
+    }
+
+    private func finishedCard(size: String?) throws {
+        launch("-ui-testing-grammar-limit", size: size)
         openRule(startingWith: "In, on, at: time")
         XCTAssertTrue(app.buttons["See other rules"].waitForExistence(timeout: 10), "the finished-today card")
         scrollToEnd()
@@ -89,7 +101,8 @@ final class GrammarBottomClearanceTests: XCTestCase {
 
     /// The practice session keeps its pinned bar (`PinnedBar`): after an answer, scrolled to the end, the why rests clear of it.
     func testThePracticeSessionEndsClearOfItsBar() throws {
-        launch()
+        // At the largest regular size the item is taller than the screen, so there is ink to measure above the bar.
+        launch(size: "UICTContentSizeCategoryXXXL")
         openRule(startingWith: "His, her, its")
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
         app.buttons["Try it"].tap()

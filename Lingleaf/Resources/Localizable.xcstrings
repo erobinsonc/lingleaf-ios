@@ -514,12 +514,12 @@
         }
       }
     },
-    "Review the rule and try again.": {
+    "Read the rule again and try once more.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Repasa la regla e inténtalo de nuevo."
+            "value": "Lee la regla otra vez e inténtalo de nuevo."
           }
         }
       },
@@ -1408,7 +1408,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay reglas que coincidan. Prueba con una palabra más corta, como in, on o at."
+            "value": "Ninguna regla coincide. Prueba con una palabra más corta, como in, on o at."
           }
         }
       }
@@ -2284,7 +2284,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Esta regla ahora está Practicada"
+            "value": "Esta regla ya está Practicada"
           }
         }
       }
@@ -3106,7 +3106,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no."
+            "value": "No es esa."
           }
         }
       }

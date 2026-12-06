@@ -43,6 +43,11 @@ public struct ItemPair: Equatable, Sendable {
 /// The three states a rule shows in the list (S20): no percentage, no streak.
 public enum RuleState: Equatable, Sendable {
     case new, practised, inReview
+
+    /// The state a screen shows: while Review is not released (0.5.0) a rule In Review is shown as Practiced.
+    public func shown(reviewReleased: Bool) -> RuleState {
+        self == .inReview && !reviewReleased ? .practised : self
+    }
 }
 
 /// Where an answer was given: the pretest never counts toward "Practiced" (S20, S22).

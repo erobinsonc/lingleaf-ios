@@ -195,7 +195,7 @@ final class ScreenTour: XCTestCase {
         app.terminate()
     }
 
-    /// The Grammar tab (SPEC S20, S21): the list with a rule Practiced and one In Review and "Recent", a rule page, and
+    /// The Grammar tab (SPEC S20, S21): the list with two rules Practiced (one is In Review in the data) and "Recent", a rule page, and
     /// a rule at the daily limit.
     private func grammarTour(_ labels: Labels) {
         launch(labels, ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"])
