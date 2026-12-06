@@ -111,7 +111,16 @@ final class GrammarBottomClearanceTests: XCTestCase {
         option.tap()
         XCTAssertTrue(app.buttons["grammar-next"].waitForExistence(timeout: 5))
         scrollToEnd()
-        let distance = try XCTUnwrap(restDistance(columns: 16...(app.windows.firstMatch.frame.width * 0.8)))
+        // Measured on the frames, not on ink: the last thing of the item (the why, or the button under it after a right
+        // answer) against the top of the session's bar.
+        let why = app.descendants(matching: .any)["grammar-feedback"]
+        XCTAssertTrue(why.exists, "the why is on the screen")
+        var lastBottom = why.frame.maxY
+        let others = app.buttons["Why not the others?"]
+        if others.exists { lastBottom = max(lastBottom, others.frame.maxY) }
+        let bar = app.otherElements["grammar-bottom-bar"]
+        XCTAssertTrue(bar.exists)
+        let distance = bar.frame.minY - lastBottom
         print("CLEARANCE session \(distance)")
         XCTAssertGreaterThanOrEqual(distance, 32, "the last line of a practice item rests clear of the session's bar")
     }
