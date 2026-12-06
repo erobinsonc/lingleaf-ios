@@ -30,19 +30,22 @@ extension LingleafUITests {
         // times), so the drag is repeated, from the top edge of the card on the later tries, until the card really is at full
         // height: waited for as a condition (polled), never as a fixed time. A card that never gets there still fails below.
         let phonetic = app.staticTexts["/test/"]
+        // The one place of the full-height limit (points from the top of the screen) and of the grip offset above the text.
+        let fullHeightLimit: CGFloat = 300, gripOffset: CGFloat = 60
+        func isAtFullHeight() -> Bool { phonetic.exists && phonetic.frame.minY < fullHeightLimit }
         let top = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
-        for attempt in 1...3 where !(phonetic.exists && phonetic.frame.minY < 300) {
+        for attempt in 1...3 where !isAtFullHeight() {
             let start = attempt == 1
                 ? phonetic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-                : app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: max(0.1, (phonetic.frame.minY - 60) / app.windows.firstMatch.frame.height)))
+                : app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: max(0.1, (phonetic.frame.minY - gripOffset) / app.windows.firstMatch.frame.height)))
             start.press(forDuration: 0.2, thenDragTo: top)
             let deadline = Date().addingTimeInterval(5)
-            while Date() < deadline && !(phonetic.exists && phonetic.frame.minY < 300) {
+            while Date() < deadline && !isAtFullHeight() {
                 RunLoop.current.run(until: Date().addingTimeInterval(0.25))
             }
-            print("WORDCARD drag attempt \(attempt): phonetic at \(phonetic.frame.minY)")
+            print("WORDCARD drag attempt \(attempt): phonetic at \(phonetic.exists ? phonetic.frame.minY : -1)")
         }
-        XCTAssertLessThan(phonetic.frame.minY, 300, "The word card should be at full height before the audit")
+        XCTAssertTrue(isAtFullHeight(), "The word card should be at full height before the audit")
         // Evidence for the audit result: the full-height card exactly as audited (exported with the tour).
         let fullHeight = XCTAttachment(screenshot: app.screenshot())
         fullHeight.name = "en-light-81-word-card-full-height"
