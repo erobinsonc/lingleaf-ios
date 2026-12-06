@@ -10,12 +10,21 @@ extension LingleafUITests {
     func testAccessibilityAudit() throws {
         var issues: [String] = []
         func audit(_ screen: String) throws { issues += try auditScreen(screen) }
-        for tab in ["Library", "Discover", "Words", "Settings"] {
+        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
             app.tabBars.buttons[tab].tap()
             // The tab's own screen is there (its title), then still.
             _ = app.navigationBars[tab].waitForExistence(timeout: 10)
             try audit(tab)
         }
+        app.tabBars.buttons["Grammar"].tap()
+        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
+        button(startingWith: "His, her, its").tap()
+        XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
+        try audit("Grammar pretest")
+        app.buttons["grammar-skip-pretest"].tap()
+        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
+        try audit("Grammar rule")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Library"].tap()
         button(startingWith: "The Red Boat").tap()
         XCTAssertTrue(app.links["beach"].firstMatch.waitForExistence(timeout: 10))
@@ -74,6 +83,15 @@ extension LingleafUITests {
         }
         // The reader hides the tab bar; then nothing can sit under it.
         let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : .null
+        // The Grammar rule page pins its button to the bottom edge: content scrolls under that bar as under the tab bar
+        // and is judged the same way (its blur strip, the pixel rule). What the bar itself holds (its button, the limit
+        // text) is found by label and still checked like the tab bar's own buttons.
+        let pinned = app.otherElements["grammar-bottom-bar"]
+        let pinnedFrame = pinned.exists ? pinned.frame : .null
+        let pinnedOwn = Set(pinned.exists ? pinned.descendants(matching: .any).allElementsBoundByIndex.map(\.label) : [])
+            .subtracting([""])
+        // Both bars together (the pinned one sits directly above the tab bar).
+        let bars = tabBar.union(pinnedFrame)
         let before = issues.count
         // A row half under the glass tab bar is measured against the bar's blur too, but
         // XCTest can't always resolve the element of a finding (in the same unchanged state it
@@ -81,8 +99,8 @@ extension LingleafUITests {
         // it is. Such unresolved contrast findings are accepted only up to the number of elements
         // under the bar right now; any more still fail, with a screenshot. That allowance is not
         // raised by anything in the blur strip: resolved findings there are judged by the pixel rule.
-        let underBar = Self.elementsUnder(tabBar, in: app)
-        let strip = Glass.zone(above: tabBar)
+        let underBar = Self.elementsUnder(bars, in: app)
+        let strip = Glass.zone(above: bars)
         var unresolved: [String] = []
         var lastPixels: Pixels?
         // The audit itself can time out (the first one after a cold simulator boot): that is
@@ -98,17 +116,18 @@ extension LingleafUITests {
             // No picture of the screen (nil) is no proof that it stayed the same: the attempt does not count.
             let shownBefore = screenBody()
             // A fresh screenshot for each audit: the pixels measured are the ones this audit saw.
-            let pixels = tabBar.isNull ? nil : Pixels(app: app)
+            let pixels = bars.isNull ? nil : Pixels(app: app)
             lastPixels = pixels
             do {
                 try app.performAccessibilityAudit { issue in
                     // Rows scrolled under the translucent tab bar are measured against
                     // the bar's blur; scrolled into view they read normally. The tab
                     // bar's own buttons are not exempt: their contrast is still checked.
-                    if issue.auditType == .contrast, let flagged = issue.element, !Self.isTabBarButton(flagged, in: tabBar) {
+                    if issue.auditType == .contrast, let flagged = issue.element, !Self.isTabBarButton(flagged, in: tabBar),
+                       !pinnedOwn.contains(flagged.label) {
                         // Under the bar only what the blur covers is exempt; the part of the element above the
                         // strip is measured like any text (a grey line there is reported, wherever the row ends).
-                        if flagged.frame.intersects(tabBar) {
+                        if flagged.frame.intersects(bars) {
                             if Glass.isExemptUnderBar(flagged.frame, strip: strip, pixels: pixels) { return true }
                         } else if Glass.isLegible(flagged.elementType, flagged.frame, strip: strip, pixels: pixels) {
                             // The blur above the bar: accepted only for a label whose own pixels measure at WCAG AA
@@ -125,10 +144,16 @@ extension LingleafUITests {
                             "[\(screen)] \(issue.compactDescription) — unresolved element — \(issue.detailedDescription)")
                         return true
                     }
+                    if issue.auditType == .contrast, let flagged = issue.element {
+                        let inside = flagged.frame.intersection(strip)
+                        let ratio = pixels?.textContrast(in: flagged.frame, strict: false).map { String(format: "%.2f", $0) } ?? "nil"
+                        print("AUDITCONTRAST [\(screen)] '\(flagged.label)' frame \(flagged.frame) strip \(strip) bars \(bars)"
+                            + " overlap \(inside.isNull ? 0 : inside.height) pixels \(ratio) (not strict)")
+                    }
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                if let shownBefore, screenBody() == shownBefore {
+                if let shownBefore, screenStayed(shownBefore, on: screen, attempt: attempt) {
                     measured = true
                     break
                 }
@@ -206,24 +231,43 @@ extension LingleafUITests {
     }
 
     /// The pixels of the screen without its status bar (the clock changes by itself), or nil.
-    private func screenBody() -> Data? {
+    private func screenBody() -> ScreenBody? {
         guard let image = app.screenshot().image.cgImage else { return nil }
-        let top = image.height / 12
-        let area = CGRect(x: 0, y: top, width: image.width, height: image.height - top)
-        guard let body = image.cropping(to: area), let pixels = body.dataProvider?.data else { return nil }
-        return pixels as Data
+        return ScreenBody(image: image)
+    }
+
+    /// Whether the screen is still the one the audit started on: every pixel of its body equal. Any difference is
+    /// reported (how much, and the box that holds it, in the log) and attached as a diff (changed pixels in red) kept
+    /// with the results, so the cause of an attempt that did not count can be read, never guessed.
+    private func screenStayed(_ before: ScreenBody, on screen: String, attempt: Int) -> Bool {
+        guard let after = screenBody() else { return false }
+        let result = before.compare(with: after)
+        guard result.equalShare < 1 else { return true }
+        let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
+            ?? "sizes differ"
+        print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, differing pixels in \(box)")
+        diagnose(before: before, after: after, box: result.differing, screen: screen)
+        if let diff = before.diff(against: after) {
+            let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
+            let attachment = XCTAttachment(image: diff)
+            // Not named like the tour's shots: it stays in the result bundle and is not published.
+            attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+        return false
     }
 
     /// Waits until the screen stops changing: three screenshots in a row, 0.3 s apart, without its status
-    /// bar (the clock changes by itself), are the same. False when it never does within `timeout`.
+    /// bar (the clock changes by itself), are exactly equal. False when it never does within `timeout`.
     @discardableResult
     private func waitUntilSettled(timeout: TimeInterval = 30) -> Bool {
-        var previous: Data?
+        var previous: ScreenBody?
         var same = 0
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             let current = screenBody()
-            if let current, current == previous { same += 1 } else { same = 0 }
+            if let current, let previous, current.isSameScreen(as: previous) { same += 1 } else { same = 0 }
             if same >= 2 { return true }
             previous = current
             RunLoop.current.run(until: Date().addingTimeInterval(0.3))
@@ -312,5 +356,29 @@ extension LingleafUITests {
 
     private static func isTabBarButton(_ element: XCUIElement, in tabBar: CGRect) -> Bool {
         element.elementType == .button && tabBar.contains(element.frame)
+    }
+
+    /// TEMPORARY (diag): what is in the box that changed, how the picture there looks before and after, and whether it
+    /// keeps changing or settles (captures every 0.3 s against the "before" and against the previous capture).
+    private func diagnose(before: ScreenBody, after: ScreenBody, box: CGRect?, screen: String) {
+        guard let box else { return }
+        let scale = UIScreen.main.scale
+        let topPx = CGFloat(after.height) / 11
+        let pt = CGRect(x: box.minX / scale, y: (box.minY + topPx) / scale, width: box.width / scale, height: box.height / scale)
+        print("AUDITDIAG [\(screen)] box in points \(pt) tabBar \(app.tabBars.firstMatch.frame)")
+        for element in app.descendants(matching: .any).allElementsBoundByIndex.prefix(400) where element.frame.intersects(pt) && element.frame.width > 1 {
+            print("AUDITDIAG   in box: \(element.elementType.rawValue) '\(element.label)' id '\(element.identifier)' \(element.frame)")
+        }
+        print("AUDITDIAG before:"); before.ascii(box).forEach { print("AUDITDIAG   \($0)") }
+        print("AUDITDIAG after:"); after.ascii(box).forEach { print("AUDITDIAG   \($0)") }
+        var previous = after
+        for step in 1...8 {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            guard let now = screenBody() else { continue }
+            let vsBefore = before.compare(with: now), vsPrevious = previous.compare(with: now)
+            let boxText = vsPrevious.differing.map { "\(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY))" } ?? "-"
+            print("AUDITDIAG step \(step): vs before \(String(format: "%.5f", vsBefore.equalShare)), vs previous \(String(format: "%.5f", vsPrevious.equalShare)) box \(boxText)")
+            previous = now
+        }
     }
 }
