@@ -75,4 +75,24 @@ struct ScreenBody {
                 decode: nil, shouldInterpolate: false, intent: .defaultIntent) else { return nil }
         return UIImage(cgImage: image)
     }
+
+    /// A coarse picture of `box` (mean luminance as a digit 0-9, `cols` x `rows` cells) to read in a log. TEMPORARY (diag).
+    func ascii(_ box: CGRect, cols: Int = 40, rows: Int = 10) -> [String] {
+        let x0 = Int(box.minX), y0 = Int(box.minY), w = max(1, Int(box.width)), h = max(1, Int(box.height))
+        return (0..<rows).map { row in
+            String((0..<cols).map { col in
+                var sum = 0, count = 0
+                let xs = x0 + col * w / cols, xe = max(xs + 1, x0 + (col + 1) * w / cols)
+                let ys = y0 + row * h / rows, ye = max(ys + 1, y0 + (row + 1) * h / rows)
+                for y in ys..<min(ye, height) {
+                    for x in xs..<min(xe, width) {
+                        let i = (y * width + x) * 4
+                        sum += (Int(rgba[i]) + Int(rgba[i + 1]) + Int(rgba[i + 2])) / 3
+                        count += 1
+                    }
+                }
+                return Character(String(min(9, count == 0 ? 0 : sum / count / 26)))
+            })
+        }
+    }
 }

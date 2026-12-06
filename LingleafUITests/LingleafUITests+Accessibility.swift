@@ -246,6 +246,7 @@ extension LingleafUITests {
         let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
             ?? "sizes differ"
         print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, differing pixels in \(box)")
+        diagnose(before: before, after: after, box: result.differing, screen: screen)
         if let diff = before.diff(against: after) {
             let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
             let attachment = XCTAttachment(image: diff)
@@ -355,5 +356,29 @@ extension LingleafUITests {
 
     private static func isTabBarButton(_ element: XCUIElement, in tabBar: CGRect) -> Bool {
         element.elementType == .button && tabBar.contains(element.frame)
+    }
+
+    /// TEMPORARY (diag): what is in the box that changed, how the picture there looks before and after, and whether it
+    /// keeps changing or settles (captures every 0.3 s against the "before" and against the previous capture).
+    private func diagnose(before: ScreenBody, after: ScreenBody, box: CGRect?, screen: String) {
+        guard let box else { return }
+        let scale = UIScreen.main.scale
+        let topPx = CGFloat(after.height) / 11
+        let pt = CGRect(x: box.minX / scale, y: (box.minY + topPx) / scale, width: box.width / scale, height: box.height / scale)
+        print("AUDITDIAG [\(screen)] box in points \(pt) tabBar \(app.tabBars.firstMatch.frame)")
+        for element in app.descendants(matching: .any).allElementsBoundByIndex.prefix(400) where element.frame.intersects(pt) && element.frame.width > 1 {
+            print("AUDITDIAG   in box: \(element.elementType.rawValue) '\(element.label)' id '\(element.identifier)' \(element.frame)")
+        }
+        print("AUDITDIAG before:"); before.ascii(box).forEach { print("AUDITDIAG   \($0)") }
+        print("AUDITDIAG after:"); after.ascii(box).forEach { print("AUDITDIAG   \($0)") }
+        var previous = after
+        for step in 1...8 {
+            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
+            guard let now = screenBody() else { continue }
+            let vsBefore = before.compare(with: now), vsPrevious = previous.compare(with: now)
+            let boxText = vsPrevious.differing.map { "\(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY))" } ?? "-"
+            print("AUDITDIAG step \(step): vs before \(String(format: "%.5f", vsBefore.equalShare)), vs previous \(String(format: "%.5f", vsPrevious.equalShare)) box \(boxText)")
+            previous = now
+        }
     }
 }
