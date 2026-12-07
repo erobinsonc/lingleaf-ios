@@ -72,6 +72,11 @@ extension LingleafUITests {
             // Auditing a screen that is still changing proves nothing: say so instead of going on.
             XCTFail("\(screen) never stopped changing within 30 s, so it was not audited")
         }
+        // One audit that does not count, then the screen is waited for again: the audit itself leaves the glass tab bar and
+        // the blur above it in another, stable state (measured in PR 99: every screen with a tab bar differed after its
+        // first audit, 3% of the pixels, all in the bar's zone, then stayed equal for 8 captures). What is compared below is
+        // the settled screen before an audit with the settled screen after it, exactly, glass included.
+        _ = try? app.performAccessibilityAudit { _ in true }
         // The reader hides the tab bar; then nothing can sit under it.
         let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : .null
         let before = issues.count
@@ -88,15 +93,19 @@ extension LingleafUITests {
         // The audit itself can time out (the first one after a cold simulator boot): that is
         // no result, so it runs again; the findings of an audit that completes always count.
         var measured = false
+        var lastOutcome = ScreenStability.Outcome.bodyChanged
         for attempt in 1...3 {
             issues.removeSubrange(before...)
             unresolved = []
             // The screen as it is when the audit starts: if it differs when the audit ends, the audit measured a
             // screen that was changing (a loaded runner follows the audit's own text-size change late: run
             // 45055153258 flagged every label of the Words screen at once). That is no result, like a timeout.
-            if attempt > 1 { waitUntilSettled() }
             // No picture of the screen (nil) is no proof that it stayed the same: the attempt does not count.
-            let shownBefore = screenBody()
+            guard let shownBefore = settledScreen() else {
+                attachEvidence("audit-\(screen)-never-settled")
+                XCTFail("\(screen) never stopped changing within 30 s, so it was not audited")
+                return issues
+            }
             // A fresh screenshot for each audit: the pixels measured are the ones this audit saw.
             let pixels = tabBar.isNull ? nil : Pixels(app: app)
             lastPixels = pixels
@@ -128,7 +137,8 @@ extension LingleafUITests {
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                if let shownBefore, screenBody() == shownBefore {
+                lastOutcome = screenStayed(shownBefore, glassTop: strip.isNull ? nil : strip.minY, on: screen, attempt: attempt)
+                if lastOutcome == .stayed {
                     measured = true
                     break
                 }
@@ -142,7 +152,11 @@ extension LingleafUITests {
         // column, the most generous reading, so only text that is weak even then is reported) and any below 4.5.
         if !measured {
             attachEvidence("audit-\(screen)-screen-changed")
-            XCTFail("\(screen) kept changing while it was audited (3 attempts), so it was not audited")
+            if lastOutcome == .glassNeverReturned {
+                XCTFail("\(screen): glass never returned to its pre-audit state (3 attempts), so it was not audited")
+            } else {
+                XCTFail("\(screen) kept changing while it was audited (3 attempts), so it was not audited")
+            }
         }
         if !unresolved.isEmpty {
             issues += Self.weakLabels(above: strip, pixels: lastPixels, in: app, screen: screen)
@@ -206,30 +220,51 @@ extension LingleafUITests {
     }
 
     /// The pixels of the screen without its status bar (the clock changes by itself), or nil.
-    private func screenBody() -> Data? {
+    private func screenBody() -> ScreenBody? {
         guard let image = app.screenshot().image.cgImage else { return nil }
-        let top = image.height / 12
-        let area = CGRect(x: 0, y: top, width: image.width, height: image.height - top)
-        guard let body = image.cropping(to: area), let pixels = body.dataProvider?.data else { return nil }
-        return pixels as Data
+        return ScreenBody(image: image)
     }
 
-    /// Waits until the screen stops changing: three screenshots in a row, 0.3 s apart, without its status
-    /// bar (the clock changes by itself), are the same. False when it never does within `timeout`.
-    @discardableResult
-    private func waitUntilSettled(timeout: TimeInterval = 30) -> Bool {
-        var previous: Data?
-        var same = 0
-        let deadline = Date().addingTimeInterval(timeout)
-        while Date() < deadline {
-            let current = screenBody()
-            if let current, current == previous { same += 1 } else { same = 0 }
-            if same >= 2 { return true }
-            previous = current
-            RunLoop.current.run(until: Date().addingTimeInterval(0.3))
-        }
-        return false
+    /// The screen once it has stopped changing: two complete captures in a row, 0.3 s apart, exactly equal (the wait is a
+    /// condition, bounded at 30 s, never a fixed time). Nil when it never does.
+    private func settledScreen() -> ScreenBody? {
+        ScreenStability.settled(
+            maxCaptures: 100, capture: { screenBody() }, pause: { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) })
     }
+
+    /// Whether the screen is still the one the audit started on: the body (above the glass zone) exactly equal the moment
+    /// the audit ends, and the glass zone (tab bar and the blur above it, `Glass.zone`) exactly equal again within about 3 s
+    /// (up to 10 captures, 0.3 s apart: a condition, not a fixed wait). Any difference is reported (how much, and the box
+    /// that holds it) and attached as a diff (changed pixels in red), so the cause is read, never guessed.
+    private func screenStayed(_ before: ScreenBody, glassTop: CGFloat?, on screen: String, attempt: Int) -> ScreenStability.Outcome {
+        let after = screenBody()
+        let height = app.windows.firstMatch.frame.height
+        let row = glassTop.map { before.row(ofScreenY: $0, windowHeight: height) } ?? before.height
+        let outcome = ScreenStability.outcome(
+            before: before, after: after, glassRow: row, maxCaptures: 10, capture: { screenBody() },
+            pause: { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) })
+        guard outcome != .stayed else { return outcome }
+        let last = screenBody() ?? after
+        print("AUDITDIFF [\(screen)] attempt \(attempt): \(outcome)")
+        if let after = last {
+            let result = before.compare(with: after)
+            let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
+                ?? "sizes differ"
+            print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, in \(box), glass from row \(row)")
+            if let diff = before.diff(against: after) {
+                let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
+                let attachment = XCTAttachment(image: diff)
+                attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+        }
+        return outcome
+    }
+
+    /// Waits until the screen stops changing, for the first look at it (see `settledScreen`).
+    @discardableResult
+    private func waitUntilSettled() -> Bool { settledScreen() != nil }
 
     /// Audit findings checked by hand and found not to be real problems. Each
     /// one names the screen and the reason; anything else still fails the test.
