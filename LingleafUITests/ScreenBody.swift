@@ -10,18 +10,23 @@ struct ScreenBody {
     let width: Int
     let height: Int
     let rgba: [UInt8]
+    /// Where the body starts in the whole screenshot (the status bar above it, in pixels) and the whole screenshot's height.
+    let topOffset: Int
+    let fullHeight: Int
 
-    init(rgba: [UInt8], width: Int, height: Int) {
+    init(rgba: [UInt8], width: Int, height: Int, topOffset: Int = 0, fullHeight: Int? = nil) {
         self.rgba = rgba
         self.width = width
         self.height = height
+        self.topOffset = topOffset
+        self.fullHeight = fullHeight ?? (height + topOffset)
     }
 
     init?(image: CGImage) {
         let top = image.height / 12
         let area = CGRect(x: 0, y: top, width: image.width, height: image.height - top)
         guard let body = image.cropping(to: area), let pixels = Self.rgba(of: body) else { return nil }
-        self.init(rgba: pixels, width: body.width, height: body.height)
+        self.init(rgba: pixels, width: body.width, height: body.height, topOffset: top, fullHeight: image.height)
     }
 
     /// The image's pixels as 8-bit RGBA, row by row; nil when it cannot be drawn.
@@ -36,6 +41,21 @@ struct ScreenBody {
             return true
         }
         return drawn ? buffer : nil
+    }
+
+    /// The body row (0...height) where a screen y in points lies, for a window `windowHeight` points high: the first row of
+    /// the glass zone is `row(ofScreenY: Glass.zone(above: bars).minY, ...)`, one source of truth for the rectangle.
+    func row(ofScreenY y: CGFloat, windowHeight: CGFloat) -> Int {
+        guard windowHeight > 0 else { return height }
+        let pixel = Int((y * CGFloat(fullHeight) / windowHeight).rounded(.down)) - topOffset
+        return min(max(pixel, 0), height)
+    }
+
+    /// Whether the rows `range` are exactly equal in both (every pixel, no tolerance); false when the sizes differ.
+    func rowsEqual(_ other: ScreenBody, in range: Range<Int>) -> Bool {
+        guard width == other.width, height == other.height, range.lowerBound >= 0, range.upperBound <= height else { return false }
+        let start = range.lowerBound * width * 4, end = range.upperBound * width * 4
+        return rgba[start..<end].elementsEqual(other.rgba[start..<end])
     }
 
     /// The share of pixels (0...1) equal in both, and the box (in pixels of the body) that holds every pixel that
@@ -91,11 +111,20 @@ struct ScreenBody {
     }
 }
 
-/// When a screen counts as still (SPEC-free test logic, kept apart so synthetic bitmaps can test it). Both rules are exact:
-/// no tolerance and no region left out, the glass tab bar and its blur included (run 47607908140 and others: the audit
-/// itself leaves the glass in another, stable state, so the audit runs once unmeasured first and is then compared with
-/// the settled screen before it). The "after" is never waited for: a late follower would catch up and be accepted.
+/// When a screen counts as still, kept apart so synthetic bitmaps can test it. Two parts, both exact (no tolerance):
+/// - the body, everything above the glass zone (the tab bar and the blur above it, `Glass.zone`), is compared the moment
+///   the audit ends: a screen that follows the audit's text-size change late would have caught up if it were waited for,
+///   and the audit's findings, made mid-transition, would count;
+/// - the glass zone is allowed a short, bounded wait to return to exactly what it was before the audit: measured in
+///   PR 99, only the dynamicType and textClipped audits disturb it, and it re-renders back (11 of 12). It must return.
 enum ScreenStability {
+    /// What a comparison of the screen after an audit says.
+    enum Outcome: Equatable {
+        case stayed
+        case bodyChanged
+        case glassNeverReturned
+    }
+
     /// The first of two consecutive captures that are exactly equal, waiting between captures with `pause`; nil when that
     /// never happens within `maxCaptures` (or a capture is nil each time): the screen never settled.
     static func settled(maxCaptures: Int, capture: () -> ScreenBody?, pause: () -> Void) -> ScreenBody? {
@@ -109,9 +138,22 @@ enum ScreenStability {
         return nil
     }
 
-    /// Whether the screen after an audit is exactly the one before it; no picture of either is no proof.
-    static func stayed(_ before: ScreenBody?, _ after: ScreenBody?) -> Bool {
-        guard let before, let after else { return false }
-        return before.isSameScreen(as: after)
+    /// The body above `glassRow` of the screen after the audit against the one before, then the glass rows (from `glassRow`
+    /// down): `after` is the capture taken the moment the audit ended; the glass may take up to `maxCaptures` more
+    /// (`capture`, with `pause` between) to equal what it was. No picture of either screen is no proof.
+    static func outcome(
+        before: ScreenBody?, after: ScreenBody?, glassRow: Int, maxCaptures: Int, capture: () -> ScreenBody?, pause: () -> Void
+    ) -> Outcome {
+        guard let before, let after, glassRow >= 0, glassRow <= before.height,
+              before.rowsEqual(after, in: 0..<glassRow) else { return .bodyChanged }
+        var current: ScreenBody? = after
+        var captures = 0
+        while let now = current, !before.rowsEqual(now, in: glassRow..<before.height) {
+            guard captures < maxCaptures else { return .glassNeverReturned }
+            captures += 1
+            pause()
+            current = capture()
+        }
+        return current == nil ? .glassNeverReturned : .stayed
     }
 }

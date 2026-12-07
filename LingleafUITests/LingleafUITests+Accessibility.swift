@@ -93,6 +93,7 @@ extension LingleafUITests {
         // The audit itself can time out (the first one after a cold simulator boot): that is
         // no result, so it runs again; the findings of an audit that completes always count.
         var measured = false
+        var lastOutcome = ScreenStability.Outcome.bodyChanged
         for attempt in 1...3 {
             issues.removeSubrange(before...)
             unresolved = []
@@ -136,7 +137,8 @@ extension LingleafUITests {
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                if screenStayed(shownBefore, on: screen, attempt: attempt) {
+                lastOutcome = screenStayed(shownBefore, glassTop: strip.isNull ? nil : strip.minY, on: screen, attempt: attempt)
+                if lastOutcome == .stayed {
                     measured = true
                     break
                 }
@@ -150,7 +152,11 @@ extension LingleafUITests {
         // column, the most generous reading, so only text that is weak even then is reported) and any below 4.5.
         if !measured {
             attachEvidence("audit-\(screen)-screen-changed")
-            XCTFail("\(screen) kept changing while it was audited (3 attempts), so it was not audited")
+            if lastOutcome == .glassNeverReturned {
+                XCTFail("\(screen): glass never returned to its pre-audit state (3 attempts), so it was not audited")
+            } else {
+                XCTFail("\(screen) kept changing while it was audited (3 attempts), so it was not audited")
+            }
         }
         if !unresolved.isEmpty {
             issues += Self.weakLabels(above: strip, pixels: lastPixels, in: app, screen: screen)
@@ -226,29 +232,34 @@ extension LingleafUITests {
             maxCaptures: 100, capture: { screenBody() }, pause: { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) })
     }
 
-    /// Whether the screen is still the one the audit started on, captured the moment the audit ends (never after waiting: a
-    /// screen that follows the audit's text-size change late would have caught up by then and the audit's findings, made
-    /// mid-transition, would count): every pixel of its body equal. Any difference is reported (how much, and the box that holds it) and attached as a diff (changed
-    /// pixels in red), so the cause of an attempt that did not count is read, never guessed.
-    private func screenStayed(_ before: ScreenBody, on screen: String, attempt: Int) -> Bool {
+    /// Whether the screen is still the one the audit started on: the body (above the glass zone) exactly equal the moment
+    /// the audit ends, and the glass zone (tab bar and the blur above it, `Glass.zone`) exactly equal again within about 3 s
+    /// (up to 10 captures, 0.3 s apart: a condition, not a fixed wait). Any difference is reported (how much, and the box
+    /// that holds it) and attached as a diff (changed pixels in red), so the cause is read, never guessed.
+    private func screenStayed(_ before: ScreenBody, glassTop: CGFloat?, on screen: String, attempt: Int) -> ScreenStability.Outcome {
         let after = screenBody()
-        guard !ScreenStability.stayed(before, after) else { return true }
-        guard let after else {
-            print("AUDITDIFF [\(screen)] attempt \(attempt): no picture of the screen after the audit")
-            return false
+        let height = app.windows.firstMatch.frame.height
+        let row = glassTop.map { before.row(ofScreenY: $0, windowHeight: height) } ?? before.height
+        let outcome = ScreenStability.outcome(
+            before: before, after: after, glassRow: row, maxCaptures: 10, capture: { screenBody() },
+            pause: { RunLoop.current.run(until: Date().addingTimeInterval(0.3)) })
+        guard outcome != .stayed else { return outcome }
+        let last = screenBody() ?? after
+        print("AUDITDIFF [\(screen)] attempt \(attempt): \(outcome)")
+        if let after = last {
+            let result = before.compare(with: after)
+            let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
+                ?? "sizes differ"
+            print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, in \(box), glass from row \(row)")
+            if let diff = before.diff(against: after) {
+                let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
+                let attachment = XCTAttachment(image: diff)
+                attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
         }
-        let result = before.compare(with: after)
-        let box = result.differing.map { "x \(Int($0.minX))-\(Int($0.maxX)) y \(Int($0.minY))-\(Int($0.maxY)) (px of the body)" }
-            ?? "sizes differ"
-        print("AUDITDIFF [\(screen)] attempt \(attempt): \(String(format: "%.5f", result.equalShare)) equal, differing pixels in \(box)")
-        if let diff = before.diff(against: after) {
-            let slug = screen.lowercased().split { !$0.isLetter }.joined(separator: "-")
-            let attachment = XCTAttachment(image: diff)
-            attachment.name = "evidence-audit-\(slug)-diff-attempt-\(attempt)"
-            attachment.lifetime = .keepAlways
-            add(attachment)
-        }
-        return false
+        return outcome
     }
 
     /// Waits until the screen stops changing, for the first look at it (see `settledScreen`).
