@@ -48,7 +48,7 @@ final class ScreenBodyTests: XCTestCase {
         var queue = later
         return ScreenStability.outcome(
             before: before, after: after, glassRow: glassRow, maxCaptures: 10,
-            capture: { queue.isEmpty ? self.screen([(90, 5)]) : queue.removeFirst() }, pause: {})
+            capture: { queue.isEmpty ? self.screen([(99, 50)]) : queue.removeFirst() }, pause: {})
     }
 
     func testIdenticalScreensStayed() {
