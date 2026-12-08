@@ -372,7 +372,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Un estado (cómo es o está algo)"
+            "value": "Cómo está algo"
           }
         }
       }
@@ -783,7 +783,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Algo que le ocurre a alguien"
+            "value": "Lo que le hacen a algo"
           }
         }
       }
@@ -1620,7 +1620,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Dominio"
+            "value": "Experto"
           }
         }
       }
@@ -2228,16 +2228,6 @@
         }
       }
     },
-    "The language wasn't downloaded. Try again later.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No se pudo descargar el idioma. Revisa tu conexión e inténtalo de nuevo."
-          }
-        }
-      }
-    },
     "The sentence's translation tells you which one:": {
       "comment": "Word card, above the two readings of a word whose sentence doesn't tell which one it is.",
       "localizations": {
@@ -2416,16 +2406,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pruébalo"
-          }
-        }
-      }
-    },
-    "Try the verb or its meaning, like go or ir.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prueba el verbo o su significado, como go o ir."
           }
         }
       }
@@ -3076,7 +3056,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No hay coincidencias. Prueba con una palabra más corta, como in, on o at, o con un verbo, como go o ir."
+            "value": "Nada coincide. Prueba con una palabra más corta, como in, on o at, o con un verbo, como go o ir."
           }
         }
       }
@@ -3107,6 +3087,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "No es esa."
+          }
+        }
+      }
+    },
+    "Couldn't download the language. Check your connection and tap Download.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pudo descargar el idioma. Revisa tu conexión y toca Descargar."
+          }
+        }
+      }
+    },
+    "No verbs match. Try the verb or its meaning, like go or ir.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ningún verbo coincide. Prueba con el verbo o su significado, como go o ir."
           }
         }
       }

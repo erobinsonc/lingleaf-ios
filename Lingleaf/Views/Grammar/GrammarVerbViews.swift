@@ -95,7 +95,7 @@ struct IrregularVerbResults: View {
     var body: some View {
         Section {
             if verbs.isEmpty {
-                Text("Try the verb or its meaning, like go or ir.").foregroundStyle(Brand.secondaryText)
+                Text("No verbs match. Try the verb or its meaning, like go or ir.").foregroundStyle(Brand.secondaryText)
             }
             ForEach(verbs, id: \.base) { IrregularVerbRow(verb: $0, translated: translator?.translations["to " + $0.base]) }
         } header: {

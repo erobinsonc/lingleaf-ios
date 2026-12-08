@@ -87,7 +87,7 @@ struct GrammarDownloadLine: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text("To see translations, download your language once.").font(.footnote).foregroundStyle(Brand.secondaryText)
                 if translator.downloadFailed {
-                    Text("The language wasn't downloaded. Try again later.").font(.footnote).foregroundStyle(Brand.secondaryText)
+                    Text("Couldn't download the language. Check your connection and tap Download.").font(.footnote).foregroundStyle(Brand.secondaryText)
                 }
                 Button("Download") { translator.download() }
                     .buttonStyle(.borderless)
@@ -110,7 +110,7 @@ extension View {
             }
             .onChange(of: translator.downloadFailed) { _, failed in
                 if failed {
-                    AccessibilityNotification.Announcement(String(localized: "The language wasn't downloaded. Try again later.")).post()
+                    AccessibilityNotification.Announcement(String(localized: "Couldn't download the language. Check your connection and tap Download.")).post()
                 }
             }
     }
