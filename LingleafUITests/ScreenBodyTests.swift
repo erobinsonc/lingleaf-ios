@@ -109,6 +109,23 @@ final class ScreenBodyTests: XCTestCase {
         XCTAssertEqual(result(marked(row - 1)), .bodyChanged, "one row above it is body")
     }
 
+    func testTheGlassZoneIsTheTabBarsOnlyNotThePinnedBarAboveIt() {
+        // The Grammar pinned bar (an opaque capsule sized by Dynamic Type) sits above the tab bar: its rows are body,
+        // compared exactly at once, so a late follow of the capsule is a body change, not glass that may come back.
+        let tabBar = CGRect(x: 0, y: 791, width: 402, height: 83)
+        let pinned = CGRect(x: 0, y: 711, width: 402, height: 80)
+        let before = ScreenBody(rgba: [UInt8](repeating: 255, count: 4 * 2404), width: 1, height: 2404, topOffset: 218, fullHeight: 2622)
+        let glassRow = before.row(ofScreenY: Glass.zone(above: tabBar).minY, windowHeight: 874)
+        let capsuleRow = before.row(ofScreenY: pinned.midY, windowHeight: 874)
+        XCTAssertLessThan(capsuleRow, glassRow, "the capsule lies above the glass zone")
+        var pixels = [UInt8](repeating: 255, count: 4 * 2404)
+        pixels[capsuleRow * 4] = 0
+        let changed = ScreenBody(rgba: pixels, width: 1, height: 2404, topOffset: 218, fullHeight: 2622)
+        XCTAssertEqual(
+            ScreenStability.outcome(before: before, after: changed, glassRow: glassRow, maxCaptures: 2, capture: { before }, pause: {}),
+            .bodyChanged, "a change in the capsule fails at once, even if it is back a moment later")
+    }
+
     func testAnAfterInTheMiddleOfALateDynamicTypeFollowStillFails() {
         // The text's pixels (body) differ the moment the audit ends and are back a moment later: waiting would hide it.
         let before = screen([(10, 3)]), duringFollow = screen([(10, 3), (30, 8), (30, 9)])

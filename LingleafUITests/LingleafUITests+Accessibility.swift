@@ -177,7 +177,11 @@ extension LingleafUITests {
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                lastOutcome = screenStayed(shownBefore, glassTop: strip.isNull ? nil : strip.minY, on: screen, attempt: attempt)
+                // Only the tab bar's glass gets the bounded wait (its re-render after an audit was measured in PR 99). The
+                // Grammar pinned bar is an opaque capsule sized by Dynamic Type: a late follow there is a real failure, so it
+                // is compared exactly with the body, at once.
+                let glassTop = tabBar.isNull ? nil : Glass.zone(above: tabBar).minY
+                lastOutcome = screenStayed(shownBefore, glassTop: glassTop, on: screen, attempt: attempt)
                 if lastOutcome == .stayed {
                     measured = true
                     break
@@ -273,9 +277,10 @@ extension LingleafUITests {
     }
 
     /// Whether the screen is still the one the audit started on: the body (above the glass zone) exactly equal the moment
-    /// the audit ends, and the glass zone (tab bar and the blur above it, `Glass.zone`) exactly equal again within about 3 s
-    /// (up to 10 captures, 0.3 s apart: a condition, not a fixed wait). Any difference is reported (how much, and the box
-    /// that holds it) and attached as a diff (changed pixels in red), so the cause is read, never guessed.
+    /// the audit ends, and the glass zone (the tab bar and the blur above it, `Glass.zone(above: tabBar)`; never the
+    /// Grammar pinned bar) exactly equal again within about 3 s (up to 10 captures, 0.3 s apart: a condition, not a fixed
+    /// wait). Any difference is reported (how much, and the box that holds it) and attached as a diff (changed pixels in
+    /// red), so the cause is read, never guessed.
     private func screenStayed(_ before: ScreenBody, glassTop: CGFloat?, on screen: String, attempt: Int) -> ScreenStability.Outcome {
         let after = screenBody()
         let height = app.windows.firstMatch.frame.height
