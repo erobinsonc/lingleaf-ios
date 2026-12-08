@@ -33,4 +33,85 @@ final class ScreenBodyTests: XCTestCase {
         XCTAssertEqual(Int(diff.size.width), 100)
         XCTAssertEqual(Int(diff.size.height), 100)
     }
+
+    // MARK: When a screen counts as still (`ScreenStability.outcome`)
+
+    /// 100 wide, 100 rows (the body); `marks` are (row, x) pixels painted dark.
+    private func screen(_ marks: [(row: Int, x: Int)] = []) -> ScreenBody {
+        var rgba = [UInt8](repeating: 255, count: 100 * 100 * 4)
+        for mark in marks { rgba[(mark.row * 100 + mark.x) * 4] = 0 }
+        return ScreenBody(rgba: rgba, width: 100, height: 100)
+    }
+
+    private let glassRow = 80
+    private func outcome(_ before: ScreenBody?, _ after: ScreenBody?, later: [ScreenBody?] = []) -> ScreenStability.Outcome {
+        var queue = later
+        return ScreenStability.outcome(
+            before: before, after: after, glassRow: glassRow, maxCaptures: 10,
+            capture: { queue.isEmpty ? self.screen([(99, 50)]) : queue.removeFirst() }, pause: {})
+    }
+
+    func testIdenticalScreensStayed() {
+        XCTAssertEqual(outcome(screen([(10, 3)]), screen([(10, 3)])), .stayed)
+    }
+
+    func testAChangeInTheBodyOutsideTheGlassStripFailsAtOnce() {
+        // Even when it would be back a moment later: the body is compared the moment the audit ends.
+        XCTAssertEqual(outcome(screen([(10, 3)]), screen([(10, 4)]), later: [screen([(10, 3)])]), .bodyChanged)
+        XCTAssertEqual(outcome(screen(), screen([(glassRow - 1, 0)])), .bodyChanged, "the last row above the glass is body")
+    }
+
+    func testAChangeInTheGlassStripThatNeverReturnsFails() {
+        XCTAssertEqual(outcome(screen(), screen([(glassRow, 0)])), .glassNeverReturned, "the first glass row, still changed after 10 captures")
+        XCTAssertEqual(outcome(screen(), screen([(95, 50)]), later: Array(repeating: screen([(95, 50)]), count: 20)), .glassNeverReturned)
+    }
+
+    func testATransientChangeInTheGlassStripThatReturnsPasses() {
+        let moved = screen([(90, 5)])
+        XCTAssertEqual(outcome(screen(), moved, later: [moved, moved, screen()]), .stayed)
+    }
+
+    func testTheGlassMustReturnToExactlyWhatItWasNotJustToSomethingStable() {
+        let other = screen([(91, 5)])
+        XCTAssertEqual(outcome(screen([(90, 5)]), other, later: [other, other, other]), .glassNeverReturned)
+    }
+
+    func testNoPictureIsNoProof() {
+        XCTAssertEqual(outcome(nil, screen()), .bodyChanged)
+        XCTAssertEqual(outcome(screen(), nil), .bodyChanged)
+        XCTAssertEqual(outcome(screen(), screen(), later: []), .stayed)
+        XCTAssertEqual(outcome(screen(), screen([(90, 1)]), later: [nil, nil, nil, nil, nil, nil, nil, nil, nil, nil]), .glassNeverReturned)
+    }
+
+    func testADifferentSizeIsABodyChange() {
+        XCTAssertEqual(outcome(screen(), body(width: 90)), .bodyChanged)
+    }
+
+    func testTheGlassRectangleIsGlassZoneAndTheRowsFollowIt() {
+        // The rectangle is `Glass.zone` (its top is the bar's top minus `Glass.reach`), converted to body rows exactly.
+        let tabBar = CGRect(x: 0, y: 791, width: 402, height: 83)
+        let zone = Glass.zone(above: tabBar)
+        XCTAssertEqual(zone.minY, tabBar.minY - Glass.reach)
+        // A 874 pt window screenshotted at 3x with a status bar of one twelfth: the body starts 218 px down.
+        let body = ScreenBody(rgba: [UInt8](repeating: 0, count: 4 * 2404), width: 1, height: 2404, topOffset: 218, fullHeight: 2622)
+        let row = body.row(ofScreenY: zone.minY, windowHeight: 874)
+        XCTAssertEqual(row, Int(zone.minY * 3) - 218)
+        let before = ScreenBody(rgba: [UInt8](repeating: 255, count: 4 * 2404), width: 1, height: 2404, topOffset: 218, fullHeight: 2622)
+        func marked(_ y: Int) -> ScreenBody {
+            var pixels = [UInt8](repeating: 255, count: 4 * 2404)
+            pixels[y * 4] = 0
+            return ScreenBody(rgba: pixels, width: 1, height: 2404, topOffset: 218, fullHeight: 2622)
+        }
+        func result(_ changed: ScreenBody) -> ScreenStability.Outcome {
+            ScreenStability.outcome(before: before, after: changed, glassRow: row, maxCaptures: 2, capture: { changed }, pause: {})
+        }
+        XCTAssertEqual(result(marked(row)), .glassNeverReturned, "the row of minY is glass")
+        XCTAssertEqual(result(marked(row - 1)), .bodyChanged, "one row above it is body")
+    }
+
+    func testAnAfterInTheMiddleOfALateDynamicTypeFollowStillFails() {
+        // The text's pixels (body) differ the moment the audit ends and are back a moment later: waiting would hide it.
+        let before = screen([(10, 3)]), duringFollow = screen([(10, 3), (30, 8), (30, 9)])
+        XCTAssertEqual(outcome(before, duringFollow, later: [before, before]), .bodyChanged)
+    }
 }
