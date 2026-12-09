@@ -153,6 +153,19 @@ final class VerbSentencesFileTests: XCTestCase {
         XCTAssertEqual(GrammarRelease.showsVerbSentences, GrammarRelease.showsReviewState, "switched on together (SECURITY NOTE)")
     }
 
+    /// The tests build in Debug and the app ships in Release: the switches must be plain literals, the same in both, or a
+    /// switch that is off in the tests could be on in the app. No conditional compilation and no computed value.
+    func testTheSwitchesAreTheSameInDebugAndRelease() throws {
+        let source = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("Sources/LingleafCore/GrammarRelease.swift")
+        let text = try String(contentsOf: source, encoding: .utf8)
+        XCTAssertFalse(text.contains("#if"), "no conditional compilation in GrammarRelease.swift")
+        for name in ["showsVerbSentences", "showsReviewState"] {
+            let pattern = "\\n    public static let \(name) = (true|false)\\n"
+            XCTAssertNotNil(text.range(of: pattern, options: .regularExpression), "\(name) is a plain true or false")
+        }
+    }
+
     /// While Review is held back, a rule that the data says is In Review is shown as Practiced (SPEC S20, S22).
     func testHeldBackReviewShowsInReviewAsPracticed() {
         XCTAssertEqual(GrammarRelease.visible(.inReview), GrammarRelease.showsReviewState ? .inReview : .practised)
