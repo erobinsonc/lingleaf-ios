@@ -16,7 +16,14 @@ struct LingleafApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            Group {
+                #if DEBUG
+                // UI tests only: a screen of known texts that proves the Dynamic Type checks catch a text that can't scale.
+                if ProcessInfo.processInfo.arguments.contains("-ui-testing-type-fixture") { DynamicTypeFixture() } else { ContentView() }
+                #else
+                ContentView()
+                #endif
+            }
                 #if DEBUG
                 .overlay(alignment: .topLeading) { LastSpokenProbe() }
                 #endif
