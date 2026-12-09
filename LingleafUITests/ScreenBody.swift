@@ -44,7 +44,7 @@ struct ScreenBody {
     }
 
     /// The body row (0...height) where a screen y in points lies, for a window `windowHeight` points high: the first row of
-    /// the glass zone is `row(ofScreenY: Glass.zone(above: bars).minY, ...)`, one source of truth for the rectangle.
+    /// the glass zone is `row(ofScreenY: Glass.zone(above: tabBar).minY, ...)` (the tab bar only), one source of truth for the rectangle.
     func row(ofScreenY y: CGFloat, windowHeight: CGFloat) -> Int {
         guard windowHeight > 0 else { return height }
         let pixel = Int((y * CGFloat(fullHeight) / windowHeight).rounded(.down)) - topOffset

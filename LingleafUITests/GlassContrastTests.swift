@@ -117,14 +117,19 @@ final class GlassContrastTests: XCTestCase {
         XCTAssertFalse(Glass.isLegible(.staticText, frame, strip: .null, pixels: bitmap([(text, black)])))
     }
 
-    func testOnlyOneLabelMostlyInsideTheStripIsAccepted() {
+    func testOnlyOneLabelReachingIntoTheStripIsAccepted() {
         let pixels = bitmap([(text, black)])
         let strip = rect(0, 30, 300, 40)
         XCTAssertTrue(Glass.isLegible(.staticText, frame, strip: strip, pixels: pixels))
         XCTAssertFalse(Glass.isLegible(.button, frame, strip: strip, pixels: pixels), "a button's fill is not its label")
         XCTAssertFalse(Glass.isLegible(.other, frame, strip: strip, pixels: pixels), "a container is not text")
         XCTAssertFalse(Glass.isLegible(.staticText, rect(0, 0, 300, 80), strip: strip, pixels: pixels), "too tall")
-        XCTAssertFalse(Glass.isLegible(.staticText, frame, strip: rect(0, 50, 300, 40), pixels: pixels), "a quarter in the strip")
+        // frame is y 35...55: its overlap with the strip is the strip's top edge to 55.
+        XCTAssertTrue(Glass.isLegible(.staticText, frame, strip: rect(0, 48, 300, 40), pixels: pixels), "7 pt in the strip")
+        XCTAssertTrue(Glass.isLegible(.staticText, frame, strip: rect(0, 51, 300, 40), pixels: pixels), "exactly 4 pt in the strip")
+        XCTAssertFalse(Glass.isLegible(.staticText, frame, strip: rect(0, 52, 300, 40), pixels: pixels), "3 pt in the strip: too little")
+        XCTAssertFalse(Glass.isLegible(.staticText, frame, strip: rect(0, 60, 300, 40), pixels: pixels), "not in the strip")
+        XCTAssertFalse(Glass.isLegible(.staticText, frame, strip: rect(0, 48, 300, 40), pixels: bitmap([(text, grey999)])), "weak text, 7 pt in")
     }
 
     func testUnderTheBarOnlyWhatTheBlurCoversIsExempt() {
@@ -235,5 +240,11 @@ final class GlassContrastTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(strong, Glass.minimumContrast)
         let weak = try XCTUnwrap(bitmap([surface, (rect(30, 45, 120, 10), grey999)]).textContrast(in: part, strict: false))
         XCTAssertLessThan(weak, Glass.minimumContrast, "#999 on #e0e0e0 is about 2.2:1")
+    }
+
+    func testAMixedFrameIsJudgedByItsWeakestLine() {
+        // Strong text above, weak text inside the strip, one frame: the weak line decides; the strong one does not vouch for it.
+        let pixels = bitmap([(rect(60, 20, 100, 10), black), (rect(60, 40, 100, 10), grey999)])
+        XCTAssertFalse(Glass.isLegible(.staticText, rect(50, 15, 120, 40), strip: rect(0, 38, 300, 40), pixels: pixels))
     }
 }

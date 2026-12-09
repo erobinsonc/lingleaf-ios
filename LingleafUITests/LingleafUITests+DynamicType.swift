@@ -72,7 +72,7 @@ extension LingleafUITests {
     private func measureAuditedScreens(largest: Bool) -> [String: TextSizes] {
         launchForType(["-ui-testing", "-ui-testing-due"], largest: largest)
         var screens: [String: TextSizes] = [:]
-        for tab in ["Library", "Discover", "Words", "Settings"] {
+        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
             app.tabBars.buttons[tab].tap()
             _ = app.navigationBars[tab].waitForExistence(timeout: 10)
             screens[tab] = measureTexts()

@@ -10,12 +10,21 @@ extension LingleafUITests {
     func testAccessibilityAudit() throws {
         var issues: [String] = []
         func audit(_ screen: String) throws { issues += try auditScreen(screen) }
-        for tab in ["Library", "Discover", "Words", "Settings"] {
+        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
             app.tabBars.buttons[tab].tap()
             // The tab's own screen is there (its title), then still.
             _ = app.navigationBars[tab].waitForExistence(timeout: 10)
             try audit(tab)
         }
+        app.tabBars.buttons["Grammar"].tap()
+        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
+        button(startingWith: "His, her, its").tap()
+        XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
+        try audit("Grammar pretest")
+        app.buttons["grammar-skip-pretest"].tap()
+        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
+        try audit("Grammar rule")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Library"].tap()
         button(startingWith: "The Red Boat").tap()
         XCTAssertTrue(app.links["beach"].firstMatch.waitForExistence(timeout: 10))
@@ -94,6 +103,15 @@ extension LingleafUITests {
         _ = try? app.performAccessibilityAudit { _ in true }
         // The reader hides the tab bar; then nothing can sit under it.
         let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : .null
+        // The Grammar rule page pins its button to the bottom edge: content scrolls under that bar as under the tab bar
+        // and is judged the same way (its blur strip, the pixel rule). What the bar itself holds (its button, the limit
+        // text) is found by label and still checked like the tab bar's own buttons.
+        let pinned = app.otherElements["grammar-bottom-bar"]
+        let pinnedFrame = pinned.exists ? pinned.frame : .null
+        let pinnedOwn = Set(pinned.exists ? pinned.descendants(matching: .any).allElementsBoundByIndex.map(\.label) : [])
+            .subtracting([""])
+        // Both bars together (the pinned one sits directly above the tab bar).
+        let bars = tabBar.union(pinnedFrame)
         let before = issues.count
         // A row half under the glass tab bar is measured against the bar's blur too, but
         // XCTest can't always resolve the element of a finding (in the same unchanged state it
@@ -101,8 +119,8 @@ extension LingleafUITests {
         // it is. Such unresolved contrast findings are accepted only up to the number of elements
         // under the bar right now; any more still fail, with a screenshot. That allowance is not
         // raised by anything in the blur strip: resolved findings there are judged by the pixel rule.
-        let underBar = Self.elementsUnder(tabBar, in: app)
-        let strip = Glass.zone(above: tabBar)
+        let underBar = Self.elementsUnder(bars, in: app)
+        let strip = Glass.zone(above: bars)
         var unresolved: [String] = []
         // Dynamic Type findings wait for a second audit (`confirmedDynamicType`): the element's key and the line to report.
         var typeCandidates: [(key: String, line: String)] = []
@@ -125,17 +143,18 @@ extension LingleafUITests {
                 return issues
             }
             // A fresh screenshot for each audit: the pixels measured are the ones this audit saw.
-            let pixels = tabBar.isNull ? nil : Pixels(app: app)
+            let pixels = bars.isNull ? nil : Pixels(app: app)
             lastPixels = pixels
             do {
                 try app.performAccessibilityAudit { issue in
                     // Rows scrolled under the translucent tab bar are measured against
                     // the bar's blur; scrolled into view they read normally. The tab
                     // bar's own buttons are not exempt: their contrast is still checked.
-                    if issue.auditType == .contrast, let flagged = issue.element, !Self.isTabBarButton(flagged, in: tabBar) {
+                    if issue.auditType == .contrast, let flagged = issue.element, !Self.isTabBarButton(flagged, in: tabBar),
+                       !pinnedOwn.contains(flagged.label) {
                         // Under the bar only what the blur covers is exempt; the part of the element above the
                         // strip is measured like any text (a grey line there is reported, wherever the row ends).
-                        if flagged.frame.intersects(tabBar) {
+                        if flagged.frame.intersects(bars) {
                             if Glass.isExemptUnderBar(flagged.frame, strip: strip, pixels: pixels) { return true }
                         } else if Glass.isLegible(flagged.elementType, flagged.frame, strip: strip, pixels: pixels) {
                             // The blur above the bar: accepted only for a label whose own pixels measure at WCAG AA
@@ -152,6 +171,12 @@ extension LingleafUITests {
                             "[\(screen)] \(issue.compactDescription) — unresolved element — \(issue.detailedDescription)")
                         return true
                     }
+                    if issue.auditType == .contrast, let flagged = issue.element {
+                        let inside = flagged.frame.intersection(strip)
+                        let ratio = pixels?.textContrast(in: flagged.frame, strict: false).map { String(format: "%.2f", $0) } ?? "nil"
+                        print("AUDITCONTRAST [\(screen)] '\(flagged.label)' frame \(flagged.frame) strip \(strip) bars \(bars)"
+                            + " overlap \(inside.isNull ? 0 : inside.height) pixels \(ratio) (not strict)")
+                    }
                     if issue.auditType == .dynamicType, let flagged = issue.element {
                         typeCandidates.append((Self.typeKey(flagged.elementType, flagged.label), Self.describe(issue, on: screen)))
                         return true
@@ -159,7 +184,11 @@ extension LingleafUITests {
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
-                lastOutcome = screenStayed(shownBefore, glassTop: strip.isNull ? nil : strip.minY, on: screen, attempt: attempt)
+                // Only the tab bar's glass gets the bounded wait (its re-render after an audit was measured in PR 99). The
+                // Grammar pinned bar is an opaque capsule sized by Dynamic Type: a late follow there is a real failure, so it
+                // is compared exactly with the body, at once.
+                let glassTop = tabBar.isNull ? nil : Glass.zone(above: tabBar).minY
+                lastOutcome = screenStayed(shownBefore, glassTop: glassTop, on: screen, attempt: attempt)
                 if lastOutcome == .stayed {
                     measured = true
                     break
@@ -258,9 +287,10 @@ extension LingleafUITests {
     }
 
     /// Whether the screen is still the one the audit started on: the body (above the glass zone) exactly equal the moment
-    /// the audit ends, and the glass zone (tab bar and the blur above it, `Glass.zone`) exactly equal again within about 3 s
-    /// (up to 10 captures, 0.3 s apart: a condition, not a fixed wait). Any difference is reported (how much, and the box
-    /// that holds it) and attached as a diff (changed pixels in red), so the cause is read, never guessed.
+    /// the audit ends, and the glass zone (the tab bar and the blur above it, `Glass.zone(above: tabBar)`; never the
+    /// Grammar pinned bar) exactly equal again within about 3 s (up to 10 captures, 0.3 s apart: a condition, not a fixed
+    /// wait). Any difference is reported (how much, and the box that holds it) and attached as a diff (changed pixels in
+    /// red), so the cause is read, never guessed.
     private func screenStayed(_ before: ScreenBody, glassTop: CGFloat?, on screen: String, attempt: Int) -> ScreenStability.Outcome {
         let after = screenBody()
         let height = app.windows.firstMatch.frame.height
