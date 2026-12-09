@@ -16,6 +16,11 @@ struct DynamicTypeFixture: View {
                 Text(verbatim: "Capped size probe").font(.body).dynamicTypeSize(.large)
                 // Body text capped at the first accessibility size: it grows about 1.6×, far less than body text does.
                 Text(verbatim: "AX1-capped probe").font(.body).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                // A paragraph of several lines (its frame is no one line of a style) capped at the second accessibility
+                // size: it grows about 1.9×, far less than body text does.
+                Text(verbatim: "Capped paragraph probe: a few sentences of body text, long enough to wrap onto three lines "
+                    + "at the default size, so that its frame tells no style and its first line of ink is measured instead.")
+                    .font(.body).dynamicTypeSize(...DynamicTypeSize.accessibility2)
                 // Buttons with a minimum height, like the Grammar options: the frame barely grows, the text must.
                 Button {} label: {
                     Text(verbatim: "Scales button probe").font(.body).frame(maxWidth: .infinity, minHeight: 56)

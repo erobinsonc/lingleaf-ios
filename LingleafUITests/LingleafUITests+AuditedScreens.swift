@@ -199,9 +199,11 @@ extension LingleafUITests {
         guard let root = try? app.snapshot() else { return [] }
         let window = app.windows.firstMatch.frame
         let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : CGRect.null
-        // Pixels under the bars are not the element's own. (The strip above the tab bar only dims what scrolls under it:
-        // the height of a line of ink does not change.)
+        // Pixels under the bars are not the element's own. In the strip above the tab bar scrolling content is blurred and
+        // dimmed, which changes a line of ink by a fraction of a point: what is read there is kept apart and used only for
+        // an element never read clear of it (the answers pinned above the tab bar in Review, which do not scroll).
         let covered = app.navigationBars.allElementsBoundByIndex.map(\.frame) + [tabBar]
+        let strip = Glass.zone(above: tabBar)
         let pinned = app.otherElements["grammar-bottom-bar"]
         let pinnedFrame = pinned.exists ? pinned.frame : CGRect.null
         var pixels: Pixels?
@@ -215,8 +217,9 @@ extension LingleafUITests {
                 let key = Self.typeKey(type, label)
                 positions.insert("\(key)@\(Int(frame.minX)),\(Int(frame.minY))")
                 if found[key] == nil {
-                    found[key] = TypeMeasure(type: type, label: label, height: frame.height,
-                                             holdsTexts: type == .button && Self.holdsTexts(node))
+                    let texts = type == .button ? Self.texts(in: node) : []
+                    found[key] = TypeMeasure(type: type, label: label, height: frame.height, holdsTexts: !texts.isEmpty)
+                    found[key]?.texts = texts
                 } else if found[key]?.heights.contains(frame.height) == false {
                     found[key]?.heights.append(frame.height)
                 }
@@ -225,9 +228,13 @@ extension LingleafUITests {
                     && (inPinned || pinnedFrame.isNull || !pinnedFrame.intersects(frame))
                 let padded = type == .staticText
                     && TypeGrowth.required(textHeight: frame.height).basis == TypeGrowth.unknownBasis
-                if type == .button || padded, (found[key]?.inks.count ?? 0) < Self.inkSamples, clear {
+                let inStrip = !strip.isNull && strip.intersects(frame)
+                let taken = inStrip ? found[key]?.stripInks.count : found[key]?.inks.count
+                if type == .button || padded, (taken ?? 0) < Self.inkSamples, clear {
                     if pixels == nil { pixels = Pixels(app: app) }
-                    if let ink = pixels?.firstLineInkHeight(in: frame) { found[key]?.inks.append(ink) }
+                    if let ink = pixels?.firstLineInkHeight(in: frame, shaped: type == .button) {
+                        if inStrip { found[key]?.stripInks.append(ink) } else { found[key]?.inks.append(ink) }
+                    }
                 }
             }
             for child in node.children { visit(child) }
@@ -237,8 +244,12 @@ extension LingleafUITests {
         return positions
     }
 
-    /// Whether a button holds labelled texts of its own (a list row combining its title and details).
-    private static func holdsTexts(_ node: XCUIElementSnapshot) -> Bool {
-        node.children.contains { ($0.elementType == .staticText && !$0.label.isEmpty) || holdsTexts($0) }
+    /// The keys of the labelled texts a button holds of its own (a list row combining its title and details), measured
+    /// one by one; decorative ones left out.
+    private static func texts(in node: XCUIElementSnapshot) -> [String] {
+        node.children.flatMap { child -> [String] in
+            let own = child.elementType == .staticText && !child.label.isEmpty && !notText.contains(child.identifier)
+            return (own ? [typeKey(.staticText, child.label)] : []) + texts(in: child)
+        }
     }
 }

@@ -163,7 +163,7 @@ struct BookCover: View {
             .frame(width: 44, height: 62)
             // Identified so the UI tests' Dynamic Type measurement can tell this decorative initial from text to read.
             .overlay(Text(String(title.prefix(1))).font(.title2.bold()).foregroundStyle(.white)
-                .accessibilityIdentifier("book-cover-initial"))
+                .accessibilityHidden(true).accessibilityIdentifier("book-cover-initial"))
             .accessibilityHidden(true)
     }
 }

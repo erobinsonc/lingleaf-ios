@@ -36,6 +36,8 @@ extension LingleafUITests {
         XCTAssertTrue(flagged("AX1-capped probe"), "body text capped at the first accessibility size is caught: \(problems)")
         XCTAssertFalse(flagged("Scales button probe"), "a button whose text scales passes, minimum height or not: \(problems)")
         XCTAssertTrue(flagged("Fixed button probe"), "a button with a fixed text size is caught: \(problems)")
+        XCTAssertTrue(problems.contains { $0.contains("'Capped paragraph probe") },
+                      "a paragraph capped at the second accessibility size is caught by its first line: \(problems)")
         XCTAssertTrue(flagged("AX1-capped button probe"), "a body button capped at the first accessibility size is caught: \(problems)")
         for shape in ["Capsule", "Glass"] {
             XCTAssertFalse(flagged("\(shape) probe"), "a capsule whose text scales passes on its text, corners aside: \(problems)")
@@ -131,6 +133,18 @@ extension LingleafUITests {
         let settled = Self.settle(findings, normal: normal, large: large, styles: Self.knownStyles)
         XCTAssertEqual(settled.counted, findings.map(\.line))
         XCTAssertTrue(settled.refuted.isEmpty)
+        // A row that grew, holding a text that did not (or was not measured), still counts.
+        var row = Self.buttonMeasure("Row", 80)
+        row.holdsTexts = true
+        row.texts = [Self.typeKey(.staticText, "Too little"), Self.typeKey(.staticText, "Never measured")]
+        let rowFinding = (key: Self.typeKey(.button, "Row"), line: "[Screen] row")
+        for texts in [[row.texts[0]], [row.texts[1]]] {
+            row.texts = texts
+            let rows = Self.settle([rowFinding], normal: normal.merging([rowFinding.key: row]) { $1 },
+                                   large: large.merging([rowFinding.key: Self.buttonMeasure("Row", 200)]) { $1 },
+                                   styles: Self.knownStyles)
+            XCTAssertEqual(rows.counted, [rowFinding.line], "\(texts)")
+        }
     }
 
     /// A finding the measurement refutes is logged with the measured heights, and not counted.
@@ -166,10 +180,16 @@ extension LingleafUITests {
     static func settle(_ findings: [(key: String, line: String)], normal: TypeSizes, large: TypeSizes,
                        styles: [TypeGrowth.Style] = TypeGrowth.system) -> (counted: [String], refuted: [String]) {
         var counted: [String] = [], refuted: [String] = []
+        func grew(_ key: String) -> TypeMeasure? {
+            guard let small = normal[key], let big = large[key] else { return nil }
+            let result = small.growth(to: big, styles: styles)
+            return result.growth >= result.required ? small : nil
+        }
         for finding in findings {
             if let small = normal[finding.key], let big = large[finding.key] {
                 let result = small.growth(to: big, styles: styles)
-                if result.growth >= result.required {
+                // A row is refuted only with every text it holds, each by its own style.
+                if result.growth >= result.required, small.texts.allSatisfy({ grew($0) != nil }) {
                     refuted.append("AUDITDT refuted by measurement: \(finding.line) \(result.evidence)")
                     continue
                 }

@@ -106,9 +106,18 @@ struct TypeMeasure: Equatable {
     let label: String
     var heights: [CGFloat]
     var inks: [CGFloat] = []
+    /// First lines of ink read in the strip above the tab bar, where scrolling content is blurred and dimmed: used only
+    /// when none was read clear of it.
+    var stripInks: [CGFloat] = []
     /// A button that holds texts of its own (a list row): those texts are measured one by one, so its own ink (a cover,
     /// two lines run together) tells no style.
     var holdsTexts = false
+    /// The keys of the texts it holds: an audit finding on the button is refuted only when each of them grew as its own
+    /// style requires (`LingleafUITests.settle`).
+    var texts: [String] = []
+
+    /// The first lines of ink to judge by: those read clear of the strip, or else those read in it.
+    var readInks: [CGFloat] { inks.isEmpty ? stripInks : inks }
 
     init(type: XCUIElement.ElementType, label: String, height: CGFloat, ink: CGFloat? = nil, holdsTexts: Bool = false) {
         self.type = type
@@ -131,7 +140,7 @@ struct TypeMeasure: Equatable {
         let frame = small > 0 ? big / small : 0
         if type != .button {
             let need = TypeGrowth.required(textHeight: small, styles: styles)
-            if need.basis != TypeGrowth.unknownBasis || inks.isEmpty || large.inks.isEmpty {
+            if need.basis != TypeGrowth.unknownBasis || readInks.isEmpty || large.readInks.isEmpty {
                 let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", small, big, frame, need.growth, need.basis)
                 return (frame, need.growth, evidence)
             }
@@ -140,7 +149,7 @@ struct TypeMeasure: Equatable {
         var evidence = String(format: "frame %.1f→%.1f pt (%.2f×, needs %.2f×)", small, big, frame, floor)
         // Each way is judged against its own requirement; the result is reported against the frame's (the floor).
         var shortfall = floor > 0 ? frame / floor : 0
-        if let smallInk = inks.max(), let bigInk = large.inks.min(), smallInk > 0 {
+        if let smallInk = readInks.max(), let bigInk = large.readInks.min(), smallInk > 0 {
             let need = holdsTexts ? (growth: floor, basis: TypeGrowth.unknownBasis)
                 : TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
             let grown = bigInk / smallInk
@@ -179,11 +188,15 @@ extension Pixels {
     /// its shorter side, the largest a corner can be) plus `outlineAllowance`: at the largest sizes a capsule's corners
     /// reach into the measured area, and their edge (the page beside the fill, or an outline) would be read as a line.
     /// Text sits inside its shape, so leaving the corners out never removes a whole line of it.
-    func firstLineInkHeight(in frame: CGRect) -> CGFloat? {
-        let x0 = max(0, Int(((frame.minX + Self.lineSideInset - origin.x) * scale).rounded(.up)))
-        let x1 = min(width, Int(((frame.maxX - Self.lineSideInset - origin.x) * scale).rounded(.down)))
-        let y0 = max(0, Int(((frame.minY + Self.lineEdgeInset - origin.y) * scale).rounded(.up)))
-        let y1 = min(height, Int(((frame.maxY - Self.lineEdgeInset - origin.y) * scale).rounded(.down)))
+    ///
+    /// `shaped` is for a button (a shape around its text: the insets and the corners are left out); a text's frame is its
+    /// lines themselves, measured whole, to the first row of its glyphs.
+    func firstLineInkHeight(in frame: CGRect, shaped: Bool = true) -> CGFloat? {
+        let side = shaped ? Self.lineSideInset : 0, edge = shaped ? Self.lineEdgeInset : 0
+        let x0 = max(0, Int(((frame.minX + side - origin.x) * scale).rounded(.up)))
+        let x1 = min(width, Int(((frame.maxX - side - origin.x) * scale).rounded(.down)))
+        let y0 = max(0, Int(((frame.minY + edge - origin.y) * scale).rounded(.up)))
+        let y1 = min(height, Int(((frame.maxY - edge - origin.y) * scale).rounded(.down)))
         guard x1 - x0 >= 4, y1 - y0 >= 4 else { return nil }
         var area: [Double] = []
         area.reserveCapacity((x1 - x0) * (y1 - y0))
@@ -194,7 +207,7 @@ extension Pixels {
         // The frame in pixels, and the corner radius of the largest capsule that fits it.
         let fx0 = (frame.minX - origin.x) * scale, fx1 = (frame.maxX - origin.x) * scale
         let fy0 = (frame.minY - origin.y) * scale, fy1 = (frame.maxY - origin.y) * scale
-        let radius = min(fx1 - fx0, fy1 - fy0) / 2, allowance = Self.outlineAllowance * scale
+        let radius = shaped ? min(fx1 - fx0, fy1 - fy0) / 2 : 0, allowance = shaped ? Self.outlineAllowance * scale : 0
         // The columns of row `y` that lie inside the capsule's curve, within the measured area.
         func inside(_ y: Int) -> Range<Int> {
             let edge = min(CGFloat(y) + 0.5 - fy0, fy1 - CGFloat(y) - 0.5)
