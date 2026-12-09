@@ -253,7 +253,7 @@ enum VerbSentencesLint {
         return nil
     }
 
-    // MARK: Completeness (release pull requests only)
+    // MARK: Completeness (required once the app shows the sentences)
 
     /// What a complete file also holds: every verb of the table, for sense 0 a sentence or an `omitted` entry for each
     /// position (only 3 and 10 may be omitted), the five past or participle positions (4, 5, 7, 8, 9) always, and for

@@ -5,7 +5,7 @@ import XCTest
 @testable import LingleafCore
 
 /// The gate of the bundled `irregular-verb-sentences.json` (SPEC.md, Verb sentences data): the bytes are the ones the
-/// SPEC names (SHA-256) and nothing converted them, what is in the file is valid, and, on release pull requests only,
+/// SPEC names (SHA-256) and nothing converted them, what is in the file is valid, and, once the app shows the sentences,
 /// the file is complete. Identical intent in lingleaf-android.
 final class VerbSentencesFileTests: XCTestCase {
     private static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appending(path: "../../..").standardizedFileURL
@@ -135,14 +135,25 @@ final class VerbSentencesFileTests: XCTestCase {
         XCTAssertTrue(try specText().contains("Basic Latin, Latin-1 Supplement, Latin Extended-A, Latin Extended-B (U+0000 to U+024F)"))
     }
 
-    // MARK: Release pull requests
+    // MARK: Completeness
 
-    /// Completeness runs on release pull requests only (CI sets `LINGLEAF_RELEASE_PR=1` when the pull request is
-    /// against main); before that the test above checks only that what is in the file is valid.
-    func testTheFileIsCompleteOnReleasePullRequests() throws {
-        try XCTSkipUnless(ProcessInfo.processInfo.environment["LINGLEAF_RELEASE_PR"] == "1", "release pull requests only")
+    /// Completeness is required as soon as the app shows the sentences (`GrammarRelease.showsVerbSentences`), on every
+    /// run: the pull request that turns them on fails until every verb has its sentences. While they are held back
+    /// (0.5.0) the file may be partial, the test above checks that what is in it is valid, and
+    /// `GrammarVerbsUITests.testTheVerbPageShowsNothingThatIsHeldBackForNow` checks that the verb page shows none of it.
+    func testTheFileIsCompleteWhenTheAppShowsTheSentences() throws {
         let problems = VerbSentencesLint.completenessProblems(in: try VerbSentences.load(data()))
-        XCTAssertEqual(problems, [], "every verb of the table needs its sentences before a release")
+        if GrammarRelease.showsVerbSentences {
+            XCTAssertEqual(problems, [], "the app shows the verb sentences: every verb of the table needs them")
+        } else {
+            XCTAssertFalse(GrammarRelease.showsReviewState, "the sentences and Review are switched on together (SECURITY NOTE)")
+        }
+    }
+
+    /// While Review is held back, a rule that the data says is In Review is shown as Practiced (SPEC S20, S22).
+    func testHeldBackReviewShowsInReviewAsPracticed() {
+        XCTAssertEqual(GrammarRelease.visible(.inReview), GrammarRelease.showsReviewState ? .inReview : .practised)
+        XCTAssertEqual(GrammarRelease.visible(.new), .new)
     }
 }
 
