@@ -82,15 +82,19 @@ extension LingleafUITests {
             Self.text("Body grows", 22), Self.text("Body capped at AX1", 22), Self.text("Title grows", 41),
             Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 44), Self.text("Only here", 22), repeated,
             Self.buttonMeasure("Option", 56, ink: 12), Self.buttonMeasure("Fixed button", 56, ink: 12),
-            Self.buttonMeasure("Button capped at AX1", 56, ink: 12), Self.buttonMeasure("Row", 80))
+            Self.buttonMeasure("Button capped at AX1", 56, ink: 12), Self.buttonMeasure("Row", 80),
+            Self.buttonMeasure("Long button capped at AX1", 56, ink: 12))
         let large = Self.sizes(
             Self.text("Body grows", 66), Self.text("Body capped at AX1", 34), Self.text("Title grows", 72),
             Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 68), repeatedLarge,
             Self.buttonMeasure("Option", 70, ink: 36), Self.buttonMeasure("Fixed button", 56, ink: 12),
-            Self.buttonMeasure("Button capped at AX1", 56, ink: 19.8), Self.buttonMeasure("Row", 200))
+            Self.buttonMeasure("Button capped at AX1", 56, ink: 19.8), Self.buttonMeasure("Row", 200),
+            Self.buttonMeasure("Long button capped at AX1", 130, ink: 19.8))
         let problems = Self.notScaling(normal: normal, large: large, on: "Rule", styles: styles)
         let named = Set(problems.compactMap { $0.split(separator: "'").dropFirst().first.map(String.init) })
-        let expected: Set = ["Body capped at AX1", "Fixed", "Two lines capped at AX1", "Repeated", "Fixed button", "Button capped at AX1"]
+        // A capped button whose frame grew by wrapping is still judged by its text.
+        let expected: Set = ["Body capped at AX1", "Fixed", "Two lines capped at AX1", "Repeated", "Fixed button",
+                             "Button capped at AX1", "Long button capped at AX1"]
         XCTAssertEqual(named, expected, "\(problems)")
         XCTAssertEqual(TypeGrowth.required(inkHeight: 12, of: "Option", styles: styles).basis, "body")
         XCTAssertEqual(TypeGrowth.required(inkHeight: 30, of: "Option", styles: styles).basis, "largeTitle")
@@ -98,7 +102,8 @@ extension LingleafUITests {
         // The large title grows least of all styles, and its own growth passes (the floor sits just below it).
         XCTAssertLessThan(TypeGrowth.floorGrowth(styles), 72 / 41)
         XCTAssertEqual(TypeGrowth.required(textHeight: 22, styles: styles).basis, "body")
-        XCTAssertEqual(TypeGrowth.required(textHeight: 30, styles: styles).basis, "style unknown, floor")
+        XCTAssertEqual(TypeGrowth.required(textHeight: 30, styles: styles).basis, TypeGrowth.unknownBasis)
+        XCTAssertEqual(TypeGrowth.required(inkHeight: 60, of: "Option", styles: styles).basis, TypeGrowth.unknownBasis)
     }
 
     /// The system's own styles in this runner: every one grows, the large title least, so the floor is real.

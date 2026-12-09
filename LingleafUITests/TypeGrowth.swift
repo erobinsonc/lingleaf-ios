@@ -7,8 +7,9 @@ import XCTest
 /// tests on known numbers (`testTheGrowthRule`).
 enum TypeGrowth {
     /// One text style at the default size and at the largest size, in points: the height of one line of it (`normal`,
-    /// `largest`), and its font at the default size, to tell how tall the ink of a given text is in it. Without a font
-    /// (rules on known numbers), the ink of any text in it lies between `inkLow` and `inkHigh`.
+    /// `largest`), and its fonts at both sizes, to tell how tall the ink of a given text is in it. Without fonts (rules on
+    /// known numbers), the ink of any text in it lies between `inkLow` and `inkHigh` at the default size, and grows with
+    /// its line.
     struct Style: Equatable {
         let name: String
         let normal: CGFloat
@@ -16,12 +17,17 @@ enum TypeGrowth {
         var inkLow: CGFloat = 0
         var inkHigh: CGFloat = 0
         var font: UIFont?
+        var largestFont: UIFont?
         var growth: CGFloat { largest / normal }
 
-        /// The height the ink of the first line of `text` can have in this style: at least that of its first word (always on
-        /// the first line), at most that of the whole text (every letter on one line).
-        func inkRange(of text: String) -> ClosedRange<CGFloat> {
-            guard let font else { return inkLow...max(inkLow, inkHigh) }
+        /// The height the ink of the first line of `text` can have in this style, at the default size or the largest: at
+        /// least that of its first word (always on the first line), at most that of the whole text (every letter on one
+        /// line).
+        func inkRange(of text: String, largest atLargest: Bool = false) -> ClosedRange<CGFloat> {
+            guard let font = atLargest ? largestFont : font else {
+                let scale = atLargest ? growth : 1
+                return (inkLow * scale)...(max(inkLow, inkHigh) * scale)
+            }
             func ink(_ part: String) -> CGFloat {
                 NSAttributedString(string: part, attributes: [.font: font])
                     .boundingRect(with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude),
@@ -36,6 +42,8 @@ enum TypeGrowth {
     static let shareOfStyle: CGFloat = 0.8
     /// A default-size height within this share of a style's line height (or of its ink range) is one line of that style.
     static let styleTolerance: CGFloat = 0.12
+    /// The basis of a requirement when no style matches.
+    static let unknownBasis = "style unknown, floor"
     /// Every text must reach this share of the smallest growth of any style (the large title's): the floor, and the whole
     /// requirement for a text whose style can't be told (several lines, a row with a cover).
     static let floorShare: CGFloat = 0.95
@@ -49,7 +57,8 @@ enum TypeGrowth {
                 UIFont.preferredFont(forTextStyle: style, compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
             }
             let normal = font(.large), largest = font(.accessibilityExtraExtraExtraLarge)
-            return Style(name: style.rawValue, normal: normal.lineHeight, largest: largest.lineHeight, font: normal)
+            return Style(name: style.rawValue, normal: normal.lineHeight, largest: largest.lineHeight, font: normal,
+                         largestFont: largest)
         }
     }()
 
@@ -60,7 +69,7 @@ enum TypeGrowth {
     /// matches.
     private static func required(matching: [Style], styles: [Style]) -> (growth: CGFloat, basis: String) {
         let lowest = floorGrowth(styles)
-        guard let weakest = matching.min(by: { $0.growth < $1.growth }) else { return (lowest, "style unknown, floor") }
+        guard let weakest = matching.min(by: { $0.growth < $1.growth }) else { return (lowest, unknownBasis) }
         return (max(shareOfStyle * weakest.growth, lowest), weakest.name)
     }
 
@@ -69,15 +78,20 @@ enum TypeGrowth {
         required(matching: styles.filter { abs(height - $0.normal) <= $0.normal * styleTolerance }, styles: styles)
     }
 
-    /// The growth a button's text needs, from the height of its first line of ink at the default size and its label: every
-    /// style in which that label's ink can be that tall may be the one, and the weakest of them decides. (An icon-only
-    /// button, whose label is not drawn, matches no style or a tall one: the floor or that style's share.)
+    /// The growth a button's first line of ink needs, from its height at the default size and the button's label: every
+    /// style in which that label's ink can be that tall may be the one. In each, the first line at the largest size must
+    /// reach `shareOfStyle` of the ink its first word alone has there (a first line that wrapped holds at least that word,
+    /// and may have lost the descenders of the rest); the most lenient style decides, never below the floor. (An
+    /// icon-only button, whose label is not drawn, matches no style or a tall one.)
     static func required(inkHeight height: CGFloat, of label: String, styles: [Style] = system) -> (growth: CGFloat, basis: String) {
         let matching = styles.filter {
             let range = $0.inkRange(of: label)
             return height >= range.lowerBound * (1 - styleTolerance) && height <= range.upperBound * (1 + styleTolerance)
         }
-        return required(matching: matching, styles: styles)
+        let lowest = floorGrowth(styles)
+        let needs = matching.map { (growth: shareOfStyle * $0.inkRange(of: label, largest: true).lowerBound / height, basis: $0.name) }
+        guard height > 0, let lenient = needs.min(by: { $0.growth < $1.growth }) else { return (lowest, unknownBasis) }
+        return (max(lenient.growth, lowest), lenient.basis)
     }
 }
 
@@ -98,9 +112,10 @@ struct TypeMeasure: Equatable {
         inks = ink.map { [$0] } ?? []
     }
 
-    /// How much `large` grew from `self`, and what it needed. A text by its frame, against its own style. A button by its
-    /// first line of ink against the style that ink fits, or by its frame against the floor, whichever passes (a row whose
-    /// cover keeps its size grows by its texts; an option button with a minimum height grows by its text).
+    /// How much `large` grew from `self`, and what it needed. A text by its frame, against its own style. A button whose
+    /// first line of ink fits a style of its label by that ink alone (its frame can grow by wrapping while its text stays
+    /// capped); a button whose ink fits no style (a row with a cover, an icon) by its ink or its frame against the floor,
+    /// whichever passes (a row whose cover keeps its size grows by its texts).
     func growth(to large: TypeMeasure, styles: [TypeGrowth.Style] = TypeGrowth.system)
         -> (growth: CGFloat, required: CGFloat, evidence: String) {
         let small = heights.max() ?? 0, big = large.heights.min() ?? 0
@@ -117,9 +132,10 @@ struct TypeMeasure: Equatable {
         if let smallInk = inks.max(), let bigInk = large.inks.min(), smallInk > 0 {
             let need = TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
             let grown = bigInk / smallInk
-            shortfall = max(shortfall, grown / need.growth)
             evidence += String(format: ", first line %.1f→%.1f pt (%.2f×, needs %.2f×, %@)", smallInk, bigInk, grown,
                                need.growth, need.basis)
+            if need.basis != TypeGrowth.unknownBasis { return (grown, need.growth, evidence + ": the first line decides") }
+            shortfall = max(shortfall, grown / need.growth)
         }
         return (shortfall * floor, floor, evidence)
     }
