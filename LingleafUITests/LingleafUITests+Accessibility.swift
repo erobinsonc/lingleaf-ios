@@ -104,6 +104,8 @@ extension LingleafUITests {
         let underBar = Self.elementsUnder(tabBar, in: app)
         let strip = Glass.zone(above: tabBar)
         var unresolved: [String] = []
+        // Dynamic Type findings wait for a second audit (`confirmedDynamicType`): the element's key and the line to report.
+        var typeCandidates: [(key: String, line: String)] = []
         var lastPixels: Pixels?
         // The audit itself can time out (the first one after a cold simulator boot): that is
         // no result, so it runs again; the findings of an audit that completes always count.
@@ -112,6 +114,7 @@ extension LingleafUITests {
         for attempt in 1...3 {
             issues.removeSubrange(before...)
             unresolved = []
+            typeCandidates = []
             // The screen as it is when the audit starts: if it differs when the audit ends, the audit measured a
             // screen that was changing (a loaded runner follows the audit's own text-size change late: run
             // 45055153258 flagged every label of the Words screen at once). That is no result, like a timeout.
@@ -149,6 +152,10 @@ extension LingleafUITests {
                             "[\(screen)] \(issue.compactDescription) — unresolved element — \(issue.detailedDescription)")
                         return true
                     }
+                    if issue.auditType == .dynamicType, let flagged = issue.element {
+                        typeCandidates.append((Self.typeKey(flagged.elementType, flagged.label), Self.describe(issue, on: screen)))
+                        return true
+                    }
                     issues.append(Self.describe(issue, on: screen))
                     return true
                 }
@@ -172,6 +179,9 @@ extension LingleafUITests {
             } else {
                 XCTFail("\(screen) kept changing while it was audited (3 attempts), so it was not audited")
             }
+        }
+        if measured, !typeCandidates.isEmpty {
+            issues += confirmedDynamicType(typeCandidates, on: screen)
         }
         if !unresolved.isEmpty {
             issues += Self.weakLabels(above: strip, pixels: lastPixels, in: app, screen: screen)
@@ -279,7 +289,53 @@ extension LingleafUITests {
 
     /// Waits until the screen stops changing, for the first look at it (see `settledScreen`).
     @discardableResult
-    private func waitUntilSettled() -> Bool { settledScreen() != nil }
+    func waitUntilSettled() -> Bool { settledScreen() != nil }
+
+    /// XCTest's Dynamic Type audit changes the text size live, reads every text and restores the size before it returns, so
+    /// the screen is the same before and after even when it followed the change late: on a loaded runner the audit then reads
+    /// texts that have not grown yet (run 48186716547: every label of Words at once, the screen exactly equal before and
+    /// after, so the screenshot guard could not see it; also runs 45055153258 and PR 100). A finding counts when a second,
+    /// Dynamic-Type-only audit of the settled screen repeats it: a text that cannot scale is flagged every time (proved on
+    /// `DynamicTypeFixture` by `testTheConfirmedAuditCatchesAFixedSizeText`). One it does not repeat is logged with
+    /// evidence, and `testAuditedScreensScaleWithDynamicType` measures the same screens at the largest size on every run.
+    private func confirmedDynamicType(_ candidates: [(key: String, line: String)], on screen: String) -> [String] {
+        _ = waitUntilSettled()
+        // No complete second audit is no proof: then every finding counts.
+        guard let repeated = dynamicTypeFlagged() else { return candidates.map(\.line) }
+        var confirmed: [String] = []
+        for candidate in candidates {
+            if repeated.contains(candidate.key) {
+                confirmed.append(candidate.line)
+            } else {
+                print("AUDITDT [\(screen)] not repeated by a second Dynamic Type audit: \(candidate.line)")
+            }
+        }
+        if confirmed.count < candidates.count { attachEvidence("audit-\(screen)-dynamic-type-not-repeated") }
+        return confirmed
+    }
+
+    /// The elements a Dynamic-Type-only audit of the screen now flags, by `typeKey`. Nil when the audit did not complete or
+    /// flagged something it could not tie to an element: then nothing may be dropped.
+    func dynamicTypeFlagged() -> Set<String>? {
+        var keys = Set<String>()
+        var untied = false
+        do {
+            try app.performAccessibilityAudit(for: .dynamicType) { issue in
+                if let element = issue.element {
+                    keys.insert(Self.typeKey(element.elementType, element.label))
+                } else {
+                    untied = true
+                }
+                return true
+            }
+        } catch {
+            return nil
+        }
+        return untied ? nil : keys
+    }
+
+    /// The same element in two audits: its type and its label.
+    static func typeKey(_ type: XCUIElement.ElementType, _ label: String) -> String { "\(type.rawValue)|\(label)" }
 
     /// Audit findings checked by hand and found not to be real problems. Each
     /// one names the screen and the reason; anything else still fails the test.
