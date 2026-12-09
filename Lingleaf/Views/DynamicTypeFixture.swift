@@ -68,7 +68,7 @@ private struct CapsuleProbe: View {
 
     private var prominentCapsule: some View {
         Button {} label: { Text(verbatim: label).font(.body) }
-            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+            .brandProminent().buttonBorderShape(.capsule).controlSize(.large)
     }
 }
 #endif

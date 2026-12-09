@@ -16,6 +16,11 @@ extension LingleafUITests {
     static let systemChrome: Set<XCUIElement.ElementType> = [
         .tabBar, .navigationBar, .toolbar, .statusBar, .keyboard, .stepper, .segmentedControl, .searchField,
     ]
+    /// Elements learners see but that are not text to read: the initial on a book's generated cover (part of a fixed-size
+    /// cover image, hidden from VoiceOver, `BookCover`), and the sheet's grabber (UIKit's own, like the bars). Never
+    /// measured; the audit still checks them, and a finding on one is never refuted, so it counts.
+    static let notText: Set<String> = ["book-cover-initial"]
+    static let systemLabels: Set<String> = ["Sheet Grabber"]
     /// The most drags a scrolling screen gets to reach its end (each moves about a third of the screen): Library's rows at
     /// the largest size take about one drag each. A screen that does not reach its end fails: the rest was not measured.
     static let maxDrags = 60
@@ -110,6 +115,8 @@ extension LingleafUITests {
         var sizes = TypeSizes()
         _ = waitUntilSettled()
         var seen = collectMeasures(into: &sizes)
+        // Rows that scroll sideways (Discover's level filters) are measured to their end first, at the top of the screen.
+        if scrolls { measureSideways(into: &sizes) }
         var drags = 0
         while scrolls, drags < Self.maxDrags {
             drag(from: 0.6, to: 0.3)
@@ -130,6 +137,52 @@ extension LingleafUITests {
         return sizes
     }
 
+    /// The most drags a row that scrolls sideways gets to reach its end.
+    static let maxSideDrags = 20
+
+    /// Measures the rows that run off the right edge of the window (buttons cut off or beyond it, on screen vertically):
+    /// each is dragged sideways until it stops moving, then dragged back.
+    private func measureSideways(into sizes: inout TypeSizes) {
+        guard let root = try? app.snapshot() else { return }
+        let window = app.windows.firstMatch.frame
+        var rows = Set<Int>()
+        func visit(_ node: XCUIElementSnapshot) {
+            if Self.systemChrome.contains(node.elementType) { return }
+            let frame = node.frame
+            if node.elementType == .button, !node.label.isEmpty, frame.maxX > window.maxX + 1,
+               frame.midY > window.minY, frame.midY < window.maxY {
+                rows.insert(Int(frame.midY))
+            }
+            for child in node.children { visit(child) }
+        }
+        visit(root)
+        for row in rows.sorted() {
+            let dy = (CGFloat(row) - window.minY) / window.height
+            var seen = collectMeasures(into: &sizes)
+            var drags = 0
+            while drags < Self.maxSideDrags {
+                drag(atHeight: dy, from: 0.85, to: 0.25)
+                drags += 1
+                _ = waitUntilSettled()
+                let now = collectMeasures(into: &sizes)
+                if now == seen { break }
+                seen = now
+            }
+            if drags == Self.maxSideDrags {
+                XCTFail("the end of the row at \(row) pt was not reached after \(drags) drags, so not all of it was measured")
+            }
+            for _ in 0..<(drags + 2) { drag(atHeight: dy, from: 0.25, to: 0.85) }
+            _ = waitUntilSettled()
+        }
+    }
+
+    /// A slow horizontal drag at a height given as a share of the window, between two shares of its width.
+    private func drag(atHeight dy: CGFloat, from start: CGFloat, to end: CGFloat) {
+        let window = app.windows.firstMatch
+        window.coordinate(withNormalizedOffset: CGVector(dx: start, dy: dy))
+            .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: end, dy: dy)))
+    }
+
     /// A slow vertical drag between two heights given as shares of the window, near the left edge (6% of the width): left of
     /// the sliders and steppers of Settings, whose value a drag starting on them would change. A drag that starts on a
     /// list row or an option button scrolls; it does not tap it.
@@ -139,15 +192,16 @@ extension LingleafUITests {
             .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: end)))
     }
 
-    /// Adds what the screen shows now to `sizes`: each element's frame height, and for a button lying fully on screen
-    /// (clear of the bars) its first line of ink, from a screenshot, a few times per key. Returns where each element is,
-    /// to tell whether a drag moved anything.
+    /// Adds what the screen shows now to `sizes`: each element's frame height, and, for a button or a text whose frame is
+    /// not one line of a style (a minimum height) lying fully on screen and clear of the bars, its first line of ink,
+    /// from a screenshot, a few times per key. Returns where each element is, to tell whether a drag moved anything.
     private func collectMeasures(into sizes: inout TypeSizes) -> Set<String> {
         guard let root = try? app.snapshot() else { return [] }
         let window = app.windows.firstMatch.frame
         let tabBar = app.tabBars.firstMatch.exists ? app.tabBars.firstMatch.frame : CGRect.null
-        // Pixels under the bars or the blur above the tab bar are not the button's own.
-        let covered = app.navigationBars.allElementsBoundByIndex.map(\.frame) + [tabBar, Glass.zone(above: tabBar)]
+        // Pixels under the bars are not the element's own. (The strip above the tab bar only dims what scrolls under it:
+        // the height of a line of ink does not change.)
+        let covered = app.navigationBars.allElementsBoundByIndex.map(\.frame) + [tabBar]
         let pinned = app.otherElements["grammar-bottom-bar"]
         let pinnedFrame = pinned.exists ? pinned.frame : CGRect.null
         var pixels: Pixels?
@@ -156,19 +210,22 @@ extension LingleafUITests {
         func visit(_ node: XCUIElementSnapshot) {
             if Self.systemChrome.contains(node.elementType) { return }
             let type = node.elementType, label = node.label, frame = node.frame
-            if Self.measuredTypes.contains(type), !label.isEmpty, frame.height > 0,
-               ![Self.lastSpokenID, Self.spokenLogID].contains(node.identifier) {
+            if Self.measuredTypes.contains(type), !label.isEmpty, frame.height > 0, !Self.systemLabels.contains(label),
+               ![Self.lastSpokenID, Self.spokenLogID].contains(node.identifier), !Self.notText.contains(node.identifier) {
                 let key = Self.typeKey(type, label)
                 positions.insert("\(key)@\(Int(frame.minX)),\(Int(frame.minY))")
                 if found[key] == nil {
-                    found[key] = TypeMeasure(type: type, label: label, height: frame.height)
+                    found[key] = TypeMeasure(type: type, label: label, height: frame.height,
+                                             holdsTexts: type == .button && Self.holdsTexts(node))
                 } else if found[key]?.heights.contains(frame.height) == false {
                     found[key]?.heights.append(frame.height)
                 }
                 let inPinned = !pinnedFrame.isNull && pinnedFrame.contains(frame)
                 let clear = window.contains(frame) && !covered.contains { !$0.isNull && $0.intersects(frame) }
                     && (inPinned || pinnedFrame.isNull || !pinnedFrame.intersects(frame))
-                if type == .button, (found[key]?.inks.count ?? 0) < Self.inkSamples, clear {
+                let padded = type == .staticText
+                    && TypeGrowth.required(textHeight: frame.height).basis == TypeGrowth.unknownBasis
+                if type == .button || padded, (found[key]?.inks.count ?? 0) < Self.inkSamples, clear {
                     if pixels == nil { pixels = Pixels(app: app) }
                     if let ink = pixels?.firstLineInkHeight(in: frame) { found[key]?.inks.append(ink) }
                 }
@@ -178,5 +235,10 @@ extension LingleafUITests {
         visit(root)
         sizes = found
         return positions
+    }
+
+    /// Whether a button holds labelled texts of its own (a list row combining its title and details).
+    private static func holdsTexts(_ node: XCUIElementSnapshot) -> Bool {
+        node.children.contains { ($0.elementType == .staticText && !$0.label.isEmpty) || holdsTexts($0) }
     }
 }

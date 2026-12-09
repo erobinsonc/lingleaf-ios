@@ -106,33 +106,43 @@ struct TypeMeasure: Equatable {
     let label: String
     var heights: [CGFloat]
     var inks: [CGFloat] = []
+    /// A button that holds texts of its own (a list row): those texts are measured one by one, so its own ink (a cover,
+    /// two lines run together) tells no style.
+    var holdsTexts = false
 
-    init(type: XCUIElement.ElementType, label: String, height: CGFloat, ink: CGFloat? = nil) {
+    init(type: XCUIElement.ElementType, label: String, height: CGFloat, ink: CGFloat? = nil, holdsTexts: Bool = false) {
         self.type = type
         self.label = label
         heights = [height]
         inks = ink.map { [$0] } ?? []
+        self.holdsTexts = holdsTexts
     }
 
-    /// How much `large` grew from `self`, and what it needed. A text by its frame, against its own style. A button whose
-    /// first line of ink fits a style of its label by that ink alone (its frame can grow by wrapping while its text stays
-    /// capped); a button whose ink fits no style (a row with a cover, an icon) by its ink or its frame against the floor,
-    /// whichever passes (a row whose cover keeps its size grows by its texts).
+    /// How much `large` grew from `self`, and what it needed, in this order:
+    /// 1. A text whose frame is one line of a style: by its frame, against that style.
+    /// 2. A text whose frame is padded (a minimum height) and a button with no texts of its own: by its first line of ink,
+    ///    when that ink fits a style of its label, against that style alone (its frame can grow by wrapping, or stay at
+    ///    its minimum height, while its text does something else).
+    /// 3. Anything else (a row holding texts, an icon, ink that fits no style): by its frame or its ink against the floor,
+    ///    whichever passes; a row's own texts are judged by 1 and 2.
     func growth(to large: TypeMeasure, styles: [TypeGrowth.Style] = TypeGrowth.system)
         -> (growth: CGFloat, required: CGFloat, evidence: String) {
         let small = heights.max() ?? 0, big = large.heights.min() ?? 0
         let frame = small > 0 ? big / small : 0
-        guard type == .button else {
+        if type != .button {
             let need = TypeGrowth.required(textHeight: small, styles: styles)
-            let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", small, big, frame, need.growth, need.basis)
-            return (frame, need.growth, evidence)
+            if need.basis != TypeGrowth.unknownBasis || inks.isEmpty || large.inks.isEmpty {
+                let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", small, big, frame, need.growth, need.basis)
+                return (frame, need.growth, evidence)
+            }
         }
         let floor = TypeGrowth.floorGrowth(styles)
         var evidence = String(format: "frame %.1f→%.1f pt (%.2f×, needs %.2f×)", small, big, frame, floor)
         // Each way is judged against its own requirement; the result is reported against the frame's (the floor).
         var shortfall = floor > 0 ? frame / floor : 0
         if let smallInk = inks.max(), let bigInk = large.inks.min(), smallInk > 0 {
-            let need = TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
+            let need = holdsTexts ? (growth: floor, basis: TypeGrowth.unknownBasis)
+                : TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
             let grown = bigInk / smallInk
             evidence += String(format: ", first line %.1f→%.1f pt (%.2f×, needs %.2f×, %@)", smallInk, bigInk, grown,
                                need.growth, need.basis)

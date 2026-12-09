@@ -161,7 +161,9 @@ struct BookCover: View {
         RoundedRectangle(cornerRadius: 6)
             .fill(Self.palette[seed % Self.palette.count])
             .frame(width: 44, height: 62)
-            .overlay(Text(String(title.prefix(1))).font(.title2.bold()).foregroundStyle(.white))
+            // Identified so the UI tests' Dynamic Type measurement can tell this decorative initial from text to read.
+            .overlay(Text(String(title.prefix(1))).font(.title2.bold()).foregroundStyle(.white)
+                .accessibilityIdentifier("book-cover-initial"))
             .accessibilityHidden(true)
     }
 }
