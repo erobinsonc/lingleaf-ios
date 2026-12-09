@@ -1,8 +1,8 @@
 import XCTest
 @testable import LingleafCore
 
-/// The completeness rules of `irregular-verb-sentences.json` (SPEC.md, Verb sentences data): run on release pull requests
-/// against the real file; here against small files built in the tests.
+/// The completeness rules of `irregular-verb-sentences.json` (SPEC.md, Verb sentences data): required of the real file
+/// on every run once `GrammarRelease.showsVerbSentences` is on; here against small files built in the tests.
 final class VerbSentencesCompletenessTests: VerbSentencesLintCase {
     // MARK: Completeness
 

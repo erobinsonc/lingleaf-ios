@@ -145,9 +145,12 @@ final class VerbSentencesFileTests: XCTestCase {
         let problems = VerbSentencesLint.completenessProblems(in: try VerbSentences.load(data()))
         if GrammarRelease.showsVerbSentences {
             XCTAssertEqual(problems, [], "the app shows the verb sentences: every verb of the table needs them")
-        } else {
-            XCTAssertFalse(GrammarRelease.showsReviewState, "the sentences and Review are switched on together (SECURITY NOTE)")
         }
+    }
+
+    /// The SECURITY NOTE of `GrammarRelease`: the sentences and Review are switched on together, neither alone.
+    func testTheSentencesAndReviewAreSwitchedOnTogether() {
+        XCTAssertEqual(GrammarRelease.showsVerbSentences, GrammarRelease.showsReviewState, "switched on together (SECURITY NOTE)")
     }
 
     /// While Review is held back, a rule that the data says is In Review is shown as Practiced (SPEC S20, S22).

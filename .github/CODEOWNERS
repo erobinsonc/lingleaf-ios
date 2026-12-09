@@ -1,2 +1,5 @@
 # Changes to the CI, workflows and Dependabot config need the owner's review.
 /.github/ @erobinsonc
+# The switches that hold back the 0.5.1 Grammar features: turning them on needs the owner's review (and a new security
+# review, GrammarRelease's SECURITY NOTE).
+/LingleafCore/Sources/LingleafCore/GrammarRelease.swift @erobinsonc
