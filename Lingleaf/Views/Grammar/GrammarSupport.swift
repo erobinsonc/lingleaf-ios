@@ -183,9 +183,9 @@ struct GrammarActionStyle: ViewModifier {
 
     func body(content: Content) -> some View {
         if floats {
-            content.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+            content.brandProminent().buttonBorderShape(.capsule).controlSize(.large)
         } else {
-            content.buttonStyle(.borderedProminent).controlSize(.large).frame(maxWidth: .infinity)
+            content.brandProminent().controlSize(.large).frame(maxWidth: .infinity)
         }
     }
 }
@@ -247,7 +247,7 @@ struct GrammarSessionButton: ViewModifier {
     func body(content: Content) -> some View {
         let sized = content.controlSize(.large).frame(maxWidth: .infinity)
         let styled = Group {
-            if isProminent { sized.buttonStyle(.borderedProminent) } else { sized.buttonStyle(.bordered) }
+            if isProminent { sized.brandProminent() } else { sized.buttonStyle(.bordered) }
         }
         if #available(iOS 26, *) { styled.buttonBorderShape(.capsule) } else { styled }
     }
