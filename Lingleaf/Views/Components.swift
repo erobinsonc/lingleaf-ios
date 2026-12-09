@@ -299,3 +299,15 @@ struct FlowLayout: Layout {
         return rows
     }
 }
+
+/// The one prominent button of the app: the system's bordered prominent style filled with the brand ink and labelled in
+/// OnAccent, the pair BrandContrastTests checks. Every prominent button goes through here (the test fails otherwise).
+struct BrandProminent: ViewModifier {
+    func body(content: Content) -> some View {
+        content.buttonStyle(.borderedProminent).tint(Brand.ink).foregroundStyle(Brand.onInk)
+    }
+}
+
+extension View {
+    func brandProminent() -> some View { modifier(BrandProminent()) }
+}
