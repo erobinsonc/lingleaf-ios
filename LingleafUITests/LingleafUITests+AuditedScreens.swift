@@ -119,7 +119,7 @@ extension LingleafUITests {
         if scrolls { measureSideways(into: &sizes) }
         var drags = 0
         while scrolls, drags < Self.maxDrags {
-            drag(from: 0.6, to: 0.3)
+            drag(from: 0.6, to: 0.3, held: true)
             drags += 1
             _ = waitUntilSettled()
             let now = collectMeasures(into: &sizes)
@@ -190,11 +190,19 @@ extension LingleafUITests {
 
     /// A slow vertical drag between two heights given as shares of the window, near the left edge (6% of the width): left of
     /// the sliders and steppers of Settings, whose value a drag starting on them would change. A drag that starts on a
-    /// list row or an option button scrolls; it does not tap it.
-    private func drag(from start: CGFloat, to end: CGFloat) {
+    /// list row or an option button scrolls; it does not tap it. `held` (the measuring steps down) stops the content where
+    /// the finger stops, with no glide, so it moves by 30% of the window: less than the visible height less the tallest
+    /// element, so each element is wholly on screen at some step, where its first line is read. The drags back to the top
+    /// glide.
+    private func drag(from start: CGFloat, to end: CGFloat, held: Bool = false) {
         let window = app.windows.firstMatch
-        window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: start))
-            .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: end)))
+        let from = window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: start))
+        let to = window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: end))
+        if held {
+            from.press(forDuration: 0.1, thenDragTo: to, withVelocity: .slow, thenHoldForDuration: 0.3)
+        } else {
+            from.press(forDuration: 0.1, thenDragTo: to)
+        }
     }
 
     /// Adds what the screen shows now to `sizes`: each element's frame height, and, for a button or a text whose frame is
