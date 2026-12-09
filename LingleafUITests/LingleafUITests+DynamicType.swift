@@ -145,6 +145,14 @@ extension LingleafUITests {
                                    styles: Self.knownStyles)
             XCTAssertEqual(rows.counted, [rowFinding.line], "\(texts)")
         }
+        // A row that grew, with every text it holds grown as its style requires, is refuted.
+        var grownRow = Self.buttonMeasure("Row", 80)
+        grownRow.holdsTexts = true
+        grownRow.texts = [Self.typeKey(.staticText, "Grows")]
+        let grown = Self.settle([rowFinding], normal: Self.sizes(grownRow, Self.text("Grows", 22)),
+                                large: Self.sizes(Self.buttonMeasure("Row", 200), Self.text("Grows", 66)), styles: Self.knownStyles)
+        XCTAssertTrue(grown.counted.isEmpty, "\(grown)")
+        XCTAssertEqual(grown.refuted.count, 1)
     }
 
     /// A finding the measurement refutes is logged with the measured heights, and not counted.

@@ -189,8 +189,9 @@ extension Pixels {
     /// reach into the measured area, and their edge (the page beside the fill, or an outline) would be read as a line.
     /// Text sits inside its shape, so leaving the corners out never removes a whole line of it.
     ///
-    /// `shaped` is for a button (a shape around its text: the insets and the corners are left out); a text's frame is its
-    /// lines themselves, measured whole, to the first row of its glyphs.
+    /// `shaped` is for a button (its text sits inside padding: the fixed insets are left out). A text is measured to the
+    /// edges of its frame, so the first row of its glyphs counts; the corners are left out for both, since a text padded
+    /// to a minimum height can carry a capsule (the word card's language menu).
     func firstLineInkHeight(in frame: CGRect, shaped: Bool = true) -> CGFloat? {
         let side = shaped ? Self.lineSideInset : 0, edge = shaped ? Self.lineEdgeInset : 0
         let x0 = max(0, Int(((frame.minX + side - origin.x) * scale).rounded(.up)))
@@ -207,7 +208,7 @@ extension Pixels {
         // The frame in pixels, and the corner radius of the largest capsule that fits it.
         let fx0 = (frame.minX - origin.x) * scale, fx1 = (frame.maxX - origin.x) * scale
         let fy0 = (frame.minY - origin.y) * scale, fy1 = (frame.maxY - origin.y) * scale
-        let radius = shaped ? min(fx1 - fx0, fy1 - fy0) / 2 : 0, allowance = shaped ? Self.outlineAllowance * scale : 0
+        let radius = min(fx1 - fx0, fy1 - fy0) / 2, allowance = Self.outlineAllowance * scale
         // The columns of row `y` that lie inside the capsule's curve, within the measured area.
         func inside(_ y: Int) -> Range<Int> {
             let edge = min(CGFloat(y) + 0.5 - fy0, fy1 - CGFloat(y) - 0.5)
