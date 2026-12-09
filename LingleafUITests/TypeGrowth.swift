@@ -82,7 +82,9 @@ enum TypeGrowth {
     /// style in which that label's ink can be that tall may be the one. In each, the first line at the largest size must
     /// reach `shareOfStyle` of the ink its first word alone has there (a first line that wrapped holds at least that word,
     /// and may have lost the descenders of the rest); the most lenient style decides, never below the floor. (An
-    /// icon-only button, whose label is not drawn, matches no style or a tall one.)
+    /// icon-only button, whose label is not drawn, matches no style or a tall one.) Known gap: a label whose first word
+    /// has no tall letter ("a", "on") gets a lower requirement, never below the floor; the app's labels start with a
+    /// capital or a tall letter.
     static func required(inkHeight height: CGFloat, of label: String, styles: [Style] = system) -> (growth: CGFloat, basis: String) {
         let matching = styles.filter {
             let range = $0.inkRange(of: label)
@@ -156,12 +158,17 @@ extension Pixels {
     /// A run of ink narrower than this share of the widest run is a mark above a line (the dot of an i, an accent), not
     /// the line itself.
     static let markShare = 0.3
+    /// Width (points) of a shape's outline and its anti-aliasing, kept clear of inside the curve of its corners.
+    static let outlineAllowance: CGFloat = 2
 
     /// Height in points of the first line of ink inside `frame`, from the top: its first run of rows with ink at least
     /// `minimumLine` tall and at least `markShare` as wide as the widest run (so the dot of an i above the line is not
     /// taken for it). Ink is measured against the frame's own fill (the median of the measured area, which text never
     /// covers half of), with the same ink threshold as the contrast checks. Nil when there is no such run or the frame
-    /// can't be measured.
+    /// can't be measured. Each row leaves out the curve of the frame's corners as if the button were a capsule (radius half
+    /// its shorter side, the largest a corner can be) plus `outlineAllowance`: at the largest sizes a capsule's corners
+    /// reach into the measured area, and their edge (the page beside the fill, or an outline) would be read as a line.
+    /// Text sits inside its shape, so leaving the corners out never removes a whole line of it.
     func firstLineInkHeight(in frame: CGRect) -> CGFloat? {
         let x0 = max(0, Int(((frame.minX + Self.lineSideInset - origin.x) * scale).rounded(.up)))
         let x1 = min(width, Int(((frame.maxX - Self.lineSideInset - origin.x) * scale).rounded(.down)))
@@ -174,11 +181,24 @@ extension Pixels {
         let fill = area.sorted()[area.count / 2]
         let wide = Double(x1 - x0) * Self.surfaceShare
         let shortest = Int((Self.minimumLine * scale).rounded(.up))
+        // The frame in pixels, and the corner radius of the largest capsule that fits it.
+        let fx0 = (frame.minX - origin.x) * scale, fx1 = (frame.maxX - origin.x) * scale
+        let fy0 = (frame.minY - origin.y) * scale, fy1 = (frame.maxY - origin.y) * scale
+        let radius = min(fx1 - fx0, fy1 - fy0) / 2, allowance = Self.outlineAllowance * scale
+        // The columns of row `y` that lie inside the capsule's curve, within the measured area.
+        func inside(_ y: Int) -> Range<Int> {
+            let edge = min(CGFloat(y) + 0.5 - fy0, fy1 - CGFloat(y) - 0.5)
+            let rise = radius - edge
+            let curve = edge < radius ? radius - (radius * radius - rise * rise).squareRoot() : 0
+            let left = max(x0, Int((fx0 + curve + allowance).rounded(.up)))
+            let right = min(x1, Int((fx1 - curve - allowance).rounded(.down)))
+            return left < right ? left..<right : x0..<x0
+        }
         // Runs of rows with ink: their height and the width their ink spans.
         var runs: [(rows: Int, span: Int)] = []
         var rows = 0, left = Int.max, right = Int.min
         for y in y0...y1 {
-            let columns = y == y1 ? [] : (x0..<x1).filter { Self.ratio(luminance($0, y), fill) >= Self.inkRatio }
+            let columns = y == y1 ? [] : inside(y).filter { Self.ratio(luminance($0, y), fill) >= Self.inkRatio }
             if let first = columns.first, let last = columns.last, Double(columns.count) < wide {
                 rows += 1
                 left = min(left, first)

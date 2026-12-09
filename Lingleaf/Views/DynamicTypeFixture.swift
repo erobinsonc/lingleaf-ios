@@ -30,6 +30,12 @@ struct DynamicTypeFixture: View {
                 }
                 .buttonStyle(.bordered)
                 .dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                // Capsules, whose corners reach into the text's rows at the largest sizes: one label that scales and one
+                // capped at the first accessibility size, in each shape the app uses.
+                CapsuleProbe(label: "Capsule probe", glass: false)
+                CapsuleProbe(label: "Capped capsule probe", glass: false).dynamicTypeSize(...DynamicTypeSize.accessibility1)
+                CapsuleProbe(label: "Glass probe", glass: true)
+                CapsuleProbe(label: "Capped glass probe", glass: true).dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 // Below the fold at every text size: measured only by scrolling to it.
                 Color.clear.frame(height: 1200).accessibilityHidden(true)
                 Text(verbatim: "Far probe").font(.body)
@@ -37,6 +43,32 @@ struct DynamicTypeFixture: View {
             .padding()
         }
         .background(Color(.systemBackground))
+    }
+}
+
+/// A one-line button in a capsule: the prominent capsule of the Grammar "Try it", or the glass of the word card (iOS 26;
+/// the prominent capsule before).
+private struct CapsuleProbe: View {
+    let label: String
+    let glass: Bool
+
+    var body: some View {
+        if glass {
+            if #available(iOS 26, *) {
+                button.buttonStyle(.glassProminent)
+            } else {
+                prominentCapsule
+            }
+        } else {
+            prominentCapsule
+        }
+    }
+
+    private var button: some View { Button {} label: { Text(verbatim: label).font(.body) } }
+
+    private var prominentCapsule: some View {
+        Button {} label: { Text(verbatim: label).font(.body) }
+            .buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
     }
 }
 #endif

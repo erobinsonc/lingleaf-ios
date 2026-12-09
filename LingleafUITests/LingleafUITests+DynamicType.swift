@@ -37,6 +37,10 @@ extension LingleafUITests {
         XCTAssertFalse(flagged("Scales button probe"), "a button whose text scales passes, minimum height or not: \(problems)")
         XCTAssertTrue(flagged("Fixed button probe"), "a button with a fixed text size is caught: \(problems)")
         XCTAssertTrue(flagged("AX1-capped button probe"), "a body button capped at the first accessibility size is caught: \(problems)")
+        for shape in ["Capsule", "Glass"] {
+            XCTAssertFalse(flagged("\(shape) probe"), "a capsule whose text scales passes on its text, corners aside: \(problems)")
+            XCTAssertTrue(flagged("Capped \(shape.lowercased()) probe"), "a capped text in a capsule is caught: \(problems)")
+        }
         let far = Self.typeKey(.staticText, "Far probe")
         XCTAssertNotNil(normal[far], "a text below the fold is measured (by scrolling) at the default size")
         XCTAssertNotNil(large[far], "and at the largest size")
