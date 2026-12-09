@@ -6,20 +6,38 @@ import XCTest
 /// fonts, read in the test runner, never from numbers typed here. Kept apart from the UI tests so the rule has its own
 /// tests on known numbers (`testTheGrowthRule`).
 enum TypeGrowth {
-    /// One text style: the height of one line of it at the default size and at the largest size, in points.
+    /// One text style at the default size and at the largest size, in points: the height of one line of it (`normal`,
+    /// `largest`), and its font at the default size, to tell how tall the ink of a given text is in it. Without a font
+    /// (rules on known numbers), the ink of any text in it lies between `inkLow` and `inkHigh`.
     struct Style: Equatable {
         let name: String
         let normal: CGFloat
         let largest: CGFloat
+        var inkLow: CGFloat = 0
+        var inkHigh: CGFloat = 0
+        var font: UIFont?
         var growth: CGFloat { largest / normal }
+
+        /// The height the ink of the first line of `text` can have in this style: at least that of its first word (always on
+        /// the first line), at most that of the whole text (every letter on one line).
+        func inkRange(of text: String) -> ClosedRange<CGFloat> {
+            guard let font else { return inkLow...max(inkLow, inkHigh) }
+            func ink(_ part: String) -> CGFloat {
+                NSAttributedString(string: part, attributes: [.font: font])
+                    .boundingRect(with: CGSize(width: CGFloat.greatestFiniteMagnitude, height: .greatestFiniteMagnitude),
+                                  options: [.usesDeviceMetrics], context: nil).height
+            }
+            let first = ink(text.split(separator: " ").first.map(String.init) ?? text), whole = ink(text)
+            return min(first, whole)...max(first, whole)
+        }
     }
 
     /// Share of its own style's growth a text must reach (rounding of frames to the pixel, bold weights).
     static let shareOfStyle: CGFloat = 0.8
-    /// A default-size height within this share of a style's line height is one line of that style.
+    /// A default-size height within this share of a style's line height (or of its ink range) is one line of that style.
     static let styleTolerance: CGFloat = 0.12
     /// Every text must reach this share of the smallest growth of any style (the large title's): the floor, and the whole
-    /// requirement for a text whose style can't be told (several lines, a button).
+    /// requirement for a text whose style can't be told (several lines, a row with a cover).
     static let floorShare: CGFloat = 0.95
 
     /// The system's text styles, measured in this process with UIKit's own fonts at both sizes.
@@ -27,58 +45,87 @@ enum TypeGrowth {
         let styles: [UIFont.TextStyle] = [.largeTitle, .title1, .title2, .title3, .headline, .body, .callout, .subheadline,
                                           .footnote, .caption1, .caption2]
         return styles.map { style in
-            func line(_ size: UIContentSizeCategory) -> CGFloat {
+            func font(_ size: UIContentSizeCategory) -> UIFont {
                 UIFont.preferredFont(forTextStyle: style, compatibleWith: UITraitCollection(preferredContentSizeCategory: size))
-                    .lineHeight
             }
-            return Style(name: style.rawValue, normal: line(.large), largest: line(.accessibilityExtraExtraExtraLarge))
+            let normal = font(.large), largest = font(.accessibilityExtraExtraExtraLarge)
+            return Style(name: style.rawValue, normal: normal.lineHeight, largest: largest.lineHeight, font: normal)
         }
     }()
 
     /// The growth every text must reach, whatever its style.
     static func floorGrowth(_ styles: [Style]) -> CGFloat { floorShare * (styles.map(\.growth).min() ?? 1) }
 
-    /// The growth a text needs, and why: one line of a known style needs its style's share (never below the floor);
-    /// anything else the floor. When the height fits several styles, the one that grows least decides.
-    static func required(textHeight height: CGFloat, styles: [Style] = system) -> (growth: CGFloat, basis: String) {
-        let matching = styles.filter { abs(height - $0.normal) <= $0.normal * styleTolerance }
+    /// The requirement for the styles that match: the weakest one's share, never below the floor; the floor alone when none
+    /// matches.
+    private static func required(matching: [Style], styles: [Style]) -> (growth: CGFloat, basis: String) {
         let lowest = floorGrowth(styles)
         guard let weakest = matching.min(by: { $0.growth < $1.growth }) else { return (lowest, "style unknown, floor") }
         return (max(shareOfStyle * weakest.growth, lowest), weakest.name)
     }
-}
 
-/// One element measured on a screen: its type and label, its frame height and, for a button, the height of the first
-/// line of ink inside it (a button's frame can keep a minimum height while its text grows).
-struct TypeMeasure: Equatable {
-    let type: XCUIElement.ElementType
-    let label: String
-    let height: CGFloat
-    var ink: CGFloat?
+    /// The growth a text needs, from the height of its frame at the default size (one line of a style, or else the floor).
+    static func required(textHeight height: CGFloat, styles: [Style] = system) -> (growth: CGFloat, basis: String) {
+        required(matching: styles.filter { abs(height - $0.normal) <= $0.normal * styleTolerance }, styles: styles)
+    }
 
-    /// How much `large` grew from `self`, and what it needed. A text by its frame; a button by its first line of ink or by
-    /// its frame, whichever grew more (a row whose cover keeps its size grows by its texts; an option button with a minimum
-    /// height grows by its text).
-    func growth(to large: TypeMeasure, styles: [TypeGrowth.Style] = TypeGrowth.system)
-        -> (growth: CGFloat, required: CGFloat, evidence: String) {
-        let frame = large.height / height
-        guard type == .button else {
-            let need = TypeGrowth.required(textHeight: height, styles: styles)
-            let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", height, large.height, frame, need.growth, need.basis)
-            return (frame, need.growth, evidence)
+    /// The growth a button's text needs, from the height of its first line of ink at the default size and its label: every
+    /// style in which that label's ink can be that tall may be the one, and the weakest of them decides. (An icon-only
+    /// button, whose label is not drawn, matches no style or a tall one: the floor or that style's share.)
+    static func required(inkHeight height: CGFloat, of label: String, styles: [Style] = system) -> (growth: CGFloat, basis: String) {
+        let matching = styles.filter {
+            let range = $0.inkRange(of: label)
+            return height >= range.lowerBound * (1 - styleTolerance) && height <= range.upperBound * (1 + styleTolerance)
         }
-        let need = TypeGrowth.floorGrowth(styles)
-        var grown = frame
-        var evidence = String(format: "frame %.1f→%.1f pt (%.2f×)", height, large.height, frame)
-        if let small = ink, let big = large.ink, small > 0 {
-            grown = max(grown, big / small)
-            evidence += String(format: ", first line %.1f→%.1f pt (%.2f×)", small, big, big / small)
-        }
-        return (grown, need, evidence + String(format: ", needs %.2f×", need))
+        return required(matching: matching, styles: styles)
     }
 }
 
-/// The elements of one screen, by `LingleafUITests.typeKey` (type and label): the first one met with that key.
+/// One element measured on a screen, by type and label: the frame height of every element met with that key and, for a
+/// button, the height of the first line of ink inside it (a button's frame can keep a minimum height while its text
+/// grows). Several elements with one key (a word repeated in the reader) are judged at their worst: the tallest at the
+/// default size against the shortest at the largest size, so a fixed copy can't hide behind one that grows.
+struct TypeMeasure: Equatable {
+    let type: XCUIElement.ElementType
+    let label: String
+    var heights: [CGFloat]
+    var inks: [CGFloat] = []
+
+    init(type: XCUIElement.ElementType, label: String, height: CGFloat, ink: CGFloat? = nil) {
+        self.type = type
+        self.label = label
+        heights = [height]
+        inks = ink.map { [$0] } ?? []
+    }
+
+    /// How much `large` grew from `self`, and what it needed. A text by its frame, against its own style. A button by its
+    /// first line of ink against the style that ink fits, or by its frame against the floor, whichever passes (a row whose
+    /// cover keeps its size grows by its texts; an option button with a minimum height grows by its text).
+    func growth(to large: TypeMeasure, styles: [TypeGrowth.Style] = TypeGrowth.system)
+        -> (growth: CGFloat, required: CGFloat, evidence: String) {
+        let small = heights.max() ?? 0, big = large.heights.min() ?? 0
+        let frame = small > 0 ? big / small : 0
+        guard type == .button else {
+            let need = TypeGrowth.required(textHeight: small, styles: styles)
+            let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", small, big, frame, need.growth, need.basis)
+            return (frame, need.growth, evidence)
+        }
+        let floor = TypeGrowth.floorGrowth(styles)
+        var evidence = String(format: "frame %.1f→%.1f pt (%.2f×, needs %.2f×)", small, big, frame, floor)
+        // Each way is judged against its own requirement; the result is reported against the frame's (the floor).
+        var shortfall = floor > 0 ? frame / floor : 0
+        if let smallInk = inks.max(), let bigInk = large.inks.min(), smallInk > 0 {
+            let need = TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
+            let grown = bigInk / smallInk
+            shortfall = max(shortfall, grown / need.growth)
+            evidence += String(format: ", first line %.1f→%.1f pt (%.2f×, needs %.2f×, %@)", smallInk, bigInk, grown,
+                               need.growth, need.basis)
+        }
+        return (shortfall * floor, floor, evidence)
+    }
+}
+
+/// The elements of one screen, by `LingleafUITests.typeKey` (type and label).
 typealias TypeSizes = [String: TypeMeasure]
 
 extension Pixels {
@@ -86,15 +133,19 @@ extension Pixels {
     /// stroke and the curve of a rounded corner lie there, never the text of a button.
     static let lineSideInset: CGFloat = 12
     static let lineEdgeInset: CGFloat = 6
-    /// A run of ink rows shorter than this (points) is a stroke or a dot, not a line of text.
+    /// A run of ink rows shorter than this (points) is a stroke, not a line of text.
     static let minimumLine: CGFloat = 4
     /// A row with ink across this share of the measured width is the edge of a surface, not text.
     static let surfaceShare = 0.9
+    /// A run of ink narrower than this share of the widest run is a mark above a line (the dot of an i, an accent), not
+    /// the line itself.
+    static let markShare = 0.3
 
     /// Height in points of the first line of ink inside `frame`, from the top: its first run of rows with ink at least
-    /// `minimumLine` tall. Ink is measured against the frame's own fill (the median of the measured area, which text
-    /// never covers half of), with the same ink threshold as the contrast checks. Nil when there is no such run or the
-    /// frame can't be measured.
+    /// `minimumLine` tall and at least `markShare` as wide as the widest run (so the dot of an i above the line is not
+    /// taken for it). Ink is measured against the frame's own fill (the median of the measured area, which text never
+    /// covers half of), with the same ink threshold as the contrast checks. Nil when there is no such run or the frame
+    /// can't be measured.
     func firstLineInkHeight(in frame: CGRect) -> CGFloat? {
         let x0 = max(0, Int(((frame.minX + Self.lineSideInset - origin.x) * scale).rounded(.up)))
         let x1 = min(width, Int(((frame.maxX - Self.lineSideInset - origin.x) * scale).rounded(.down)))
@@ -107,16 +158,24 @@ extension Pixels {
         let fill = area.sorted()[area.count / 2]
         let wide = Double(x1 - x0) * Self.surfaceShare
         let shortest = Int((Self.minimumLine * scale).rounded(.up))
-        var run = 0
+        // Runs of rows with ink: their height and the width their ink spans.
+        var runs: [(rows: Int, span: Int)] = []
+        var rows = 0, left = Int.max, right = Int.min
         for y in y0...y1 {
-            let inkColumns = y == y1 ? 0 : (x0..<x1).filter { Self.ratio(luminance($0, y), fill) >= Self.inkRatio }.count
-            if inkColumns > 0, Double(inkColumns) < wide {
-                run += 1
+            let columns = y == y1 ? [] : (x0..<x1).filter { Self.ratio(luminance($0, y), fill) >= Self.inkRatio }
+            if let first = columns.first, let last = columns.last, Double(columns.count) < wide {
+                rows += 1
+                left = min(left, first)
+                right = max(right, last)
             } else {
-                if run >= shortest { return CGFloat(run) / scale }
-                run = 0
+                if rows > 0 { runs.append((rows, right - left + 1)) }
+                rows = 0
+                left = Int.max
+                right = Int.min
             }
         }
-        return nil
+        let widest = runs.map(\.span).max() ?? 0
+        let line = runs.first { $0.rows >= shortest && Double($0.span) >= Double(widest) * Self.markShare }
+        return line.map { CGFloat($0.rows) / scale }
     }
 }

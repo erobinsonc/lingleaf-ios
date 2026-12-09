@@ -25,6 +25,11 @@ struct DynamicTypeFixture: View {
                     Text(verbatim: "Fixed button probe").font(.system(size: 17)).frame(maxWidth: .infinity, minHeight: 56)
                 }
                 .buttonStyle(.bordered)
+                Button {} label: {
+                    Text(verbatim: "AX1-capped button probe").font(.body).frame(maxWidth: .infinity, minHeight: 56)
+                }
+                .buttonStyle(.bordered)
+                .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                 // Below the fold at every text size: measured only by scrolling to it.
                 Color.clear.frame(height: 1200).accessibilityHidden(true)
                 Text(verbatim: "Far probe").font(.body)

@@ -36,6 +36,7 @@ extension LingleafUITests {
         XCTAssertTrue(flagged("AX1-capped probe"), "body text capped at the first accessibility size is caught: \(problems)")
         XCTAssertFalse(flagged("Scales button probe"), "a button whose text scales passes, minimum height or not: \(problems)")
         XCTAssertTrue(flagged("Fixed button probe"), "a button with a fixed text size is caught: \(problems)")
+        XCTAssertTrue(flagged("AX1-capped button probe"), "a body button capped at the first accessibility size is caught: \(problems)")
         let far = Self.typeKey(.staticText, "Far probe")
         XCTAssertNotNil(normal[far], "a text below the fold is measured (by scrolling) at the default size")
         XCTAssertNotNil(large[far], "and at the largest size")
@@ -53,8 +54,8 @@ extension LingleafUITests {
 
     /// Known styles for the rules below: a line of body text and of the large title, at the default and largest sizes.
     private static let knownStyles = [
-        TypeGrowth.Style(name: "largeTitle", normal: 41, largest: 72),
-        TypeGrowth.Style(name: "body", normal: 22, largest: 66),
+        TypeGrowth.Style(name: "largeTitle", normal: 41, largest: 72, inkLow: 17, inkHigh: 42),
+        TypeGrowth.Style(name: "body", normal: 22, largest: 66, inkLow: 9, inkHigh: 21),
     ]
 
     private static func text(_ label: String, _ height: CGFloat) -> TypeMeasure {
@@ -69,21 +70,30 @@ extension LingleafUITests {
         Dictionary(uniqueKeysWithValues: measures.map { (typeKey($0.type, $0.label), $0) })
     }
 
-    /// The rule itself, on known numbers: each element must grow as its own style does, a button by its first line or its
-    /// frame, and a screen with nothing measured at both sizes is never a pass.
+    /// The rule itself, on known numbers: each element must grow as its own style does (a button's style told by its
+    /// first line of ink), a button by its first line or by its frame, a repeated element at its worst, and a screen with
+    /// nothing measured at both sizes is never a pass.
     func testTheGrowthRule() {
         let styles = Self.knownStyles
+        var repeated = Self.text("Repeated", 22), repeatedLarge = Self.text("Repeated", 66)
+        repeated.heights.append(22)
+        repeatedLarge.heights.append(22)
         let normal = Self.sizes(
             Self.text("Body grows", 22), Self.text("Body capped at AX1", 22), Self.text("Title grows", 41),
-            Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 44), Self.text("Only here", 22),
-            Self.buttonMeasure("Option", 56, ink: 12), Self.buttonMeasure("Fixed button", 56, ink: 12), Self.buttonMeasure("Row", 80))
+            Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 44), Self.text("Only here", 22), repeated,
+            Self.buttonMeasure("Option", 56, ink: 12), Self.buttonMeasure("Fixed button", 56, ink: 12),
+            Self.buttonMeasure("Button capped at AX1", 56, ink: 12), Self.buttonMeasure("Row", 80))
         let large = Self.sizes(
             Self.text("Body grows", 66), Self.text("Body capped at AX1", 34), Self.text("Title grows", 72),
-            Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 68),
-            Self.buttonMeasure("Option", 70, ink: 36), Self.buttonMeasure("Fixed button", 56, ink: 12), Self.buttonMeasure("Row", 200))
+            Self.text("Fixed", 22), Self.text("Two lines capped at AX1", 68), repeatedLarge,
+            Self.buttonMeasure("Option", 70, ink: 36), Self.buttonMeasure("Fixed button", 56, ink: 12),
+            Self.buttonMeasure("Button capped at AX1", 56, ink: 19.8), Self.buttonMeasure("Row", 200))
         let problems = Self.notScaling(normal: normal, large: large, on: "Rule", styles: styles)
         let named = Set(problems.compactMap { $0.split(separator: "'").dropFirst().first.map(String.init) })
-        XCTAssertEqual(named, ["Body capped at AX1", "Fixed", "Two lines capped at AX1", "Fixed button"], "\(problems)")
+        let expected: Set = ["Body capped at AX1", "Fixed", "Two lines capped at AX1", "Repeated", "Fixed button", "Button capped at AX1"]
+        XCTAssertEqual(named, expected, "\(problems)")
+        XCTAssertEqual(TypeGrowth.required(inkHeight: 12, of: "Option", styles: styles).basis, "body")
+        XCTAssertEqual(TypeGrowth.required(inkHeight: 30, of: "Option", styles: styles).basis, "largeTitle")
         XCTAssertFalse(Self.notScaling(normal: [:], large: [:], on: "Empty", styles: styles).isEmpty, "nothing measured fails")
         // The large title grows least of all styles, and its own growth passes (the floor sits just below it).
         XCTAssertLessThan(TypeGrowth.floorGrowth(styles), 72 / 41)
@@ -130,6 +140,10 @@ extension LingleafUITests {
                            styles: [TypeGrowth.Style] = TypeGrowth.system) -> [String] {
         let common = Set(normal.keys).intersection(large.keys)
         guard !common.isEmpty else { return ["[\(screen)] nothing was measured at both sizes"] }
+        // Shown at one size only (a layout of the largest sizes, or a part not reached): not judged here, but named, and an
+        // audit finding on it is never refuted (`settle`).
+        let alone = Set(normal.keys).symmetricDifference(large.keys).sorted()
+        if !alone.isEmpty { print("TYPEMEASURE [\(screen)] measured at one size only: \(alone.joined(separator: ", "))") }
         return common.sorted().compactMap { key in
             guard let small = normal[key], let big = large[key] else { return nil }
             let result = small.growth(to: big, styles: styles)

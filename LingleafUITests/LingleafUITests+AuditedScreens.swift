@@ -16,11 +16,16 @@ extension LingleafUITests {
     static let systemChrome: Set<XCUIElement.ElementType> = [
         .tabBar, .navigationBar, .toolbar, .statusBar, .keyboard, .stepper, .segmentedControl, .searchField,
     ]
-    /// The most drags a scrolling screen gets to reach its end (each moves about a third of the screen).
-    static let maxDrags = 24
+    /// The most drags a scrolling screen gets to reach its end (each moves about a third of the screen): Library's rows at
+    /// the largest size take about one drag each. A screen that does not reach its end fails: the rest was not measured.
+    static let maxDrags = 60
+    /// How many times a button's first line of ink is measured (on different elements with its label, or as it scrolls).
+    static let inkSamples = 4
 
     /// Opens every audited screen in turn and calls `visit` on each, with whether the screen scrolls (a list whose rows
-    /// exist only while on screen, or a page longer than the screen at the largest size). `launch` starts the app afresh
+    /// exist only while on screen, or a page longer than the screen at the largest size). The word card (a sheet: a drag
+    /// changes its height or closes it), the reader (a whole book) and Review are not scrolled: what lies beyond their
+    /// first screen is not measured, so an audit finding there is never refuted and counts. `launch` starts the app afresh
     /// with the given arguments; the walk launches it twice (a word due for review needs its own launch argument).
     func walkAuditedScreens(launch: ([String]) -> Void, visit: (_ screen: String, _ scrolls: Bool) throws -> Void) rethrows {
         launch(["-ui-testing"])
@@ -115,24 +120,28 @@ extension LingleafUITests {
             if now == seen { break }
             seen = now
         }
-        if scrolls, drags == Self.maxDrags { print("TYPEMEASURE end not reached after \(drags) drags") }
-        // Back to the top, for the next step of the walk (a few drags more than went down: a drag can move less).
-        for _ in 0..<(drags > 0 ? drags + 3 : 0) { drag(from: 0.3, to: 0.6) }
+        if scrolls, drags == Self.maxDrags {
+            attachEvidence("type-measure-end-not-reached")
+            XCTFail("the end of the screen was not reached after \(drags) drags, so not all of it was measured")
+        }
+        // Back to the top, for the next step of the walk: drags twice as long, a few more than half as many as went down.
+        for _ in 0..<(drags > 0 ? drags / 2 + 3 : 0) { drag(from: 0.2, to: 0.85) }
         if drags > 0 { _ = waitUntilSettled() }
         return sizes
     }
 
-    /// A slow vertical drag between two heights given as shares of the window, in the left margin (6% of the width,
-    /// left of every control: a drag that started on a slider or a stepper would change a setting).
+    /// A slow vertical drag between two heights given as shares of the window, near the left edge (6% of the width): left of
+    /// the sliders and steppers of Settings, whose value a drag starting on them would change. A drag that starts on a
+    /// list row or an option button scrolls; it does not tap it.
     private func drag(from start: CGFloat, to end: CGFloat) {
         let window = app.windows.firstMatch
         window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: start))
             .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: end)))
     }
 
-    /// Adds what the screen shows now to `sizes` (the first element met with each key keeps its frame height; a button's
-    /// first line of ink is measured from a screenshot once it lies fully on screen, clear of the bars). Returns where
-    /// each element is, to tell whether a drag moved anything.
+    /// Adds what the screen shows now to `sizes`: each element's frame height, and for a button lying fully on screen
+    /// (clear of the bars) its first line of ink, from a screenshot, a few times per key. Returns where each element is,
+    /// to tell whether a drag moved anything.
     private func collectMeasures(into sizes: inout TypeSizes) -> Set<String> {
         guard let root = try? app.snapshot() else { return [] }
         let window = app.windows.firstMatch.frame
@@ -151,14 +160,17 @@ extension LingleafUITests {
                ![Self.lastSpokenID, Self.spokenLogID].contains(node.identifier) {
                 let key = Self.typeKey(type, label)
                 positions.insert("\(key)@\(Int(frame.minX)),\(Int(frame.minY))")
-                if found[key] == nil { found[key] = TypeMeasure(type: type, label: label, height: frame.height) }
+                if found[key] == nil {
+                    found[key] = TypeMeasure(type: type, label: label, height: frame.height)
+                } else if found[key]?.heights.contains(frame.height) == false {
+                    found[key]?.heights.append(frame.height)
+                }
                 let inPinned = !pinnedFrame.isNull && pinnedFrame.contains(frame)
                 let clear = window.contains(frame) && !covered.contains { !$0.isNull && $0.intersects(frame) }
                     && (inPinned || pinnedFrame.isNull || !pinnedFrame.intersects(frame))
-                // The ink of the same element the frame height came from (same height), once.
-                if type == .button, found[key]?.ink == nil, found[key]?.height == frame.height, clear {
+                if type == .button, (found[key]?.inks.count ?? 0) < Self.inkSamples, clear {
                     if pixels == nil { pixels = Pixels(app: app) }
-                    found[key]?.ink = pixels?.firstLineInkHeight(in: frame)
+                    if let ink = pixels?.firstLineInkHeight(in: frame) { found[key]?.inks.append(ink) }
                 }
             }
             for child in node.children { visit(child) }
