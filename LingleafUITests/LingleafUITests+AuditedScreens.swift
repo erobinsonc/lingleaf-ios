@@ -161,7 +161,7 @@ extension LingleafUITests {
             var seen = collectMeasures(into: &sizes)
             var drags = 0
             while drags < Self.maxSideDrags {
-                drag(atHeight: dy, from: 0.85, to: 0.25)
+                drag(atHeight: dy, from: 0.75, to: 0.35)
                 drags += 1
                 _ = waitUntilSettled()
                 let now = collectMeasures(into: &sizes)
@@ -171,16 +171,21 @@ extension LingleafUITests {
             if drags == Self.maxSideDrags {
                 XCTFail("the end of the row at \(row) pt was not reached after \(drags) drags, so not all of it was measured")
             }
-            for _ in 0..<(drags + 2) { drag(atHeight: dy, from: 0.25, to: 0.85) }
+            for _ in 0..<(drags + 2) { drag(atHeight: dy, from: 0.35, to: 0.75) }
             _ = waitUntilSettled()
         }
     }
 
-    /// A slow horizontal drag at a height given as a share of the window, between two shares of its width.
+    /// A slow horizontal drag at a height given as a share of the window, between two shares of its width, held at its end
+    /// so the row does not glide on: it moves by the drag's length exactly. A step of 40% of the width (157 pt on an
+    /// iPhone 16) is shorter than the window less the widest chip, so each chip is wholly on screen at some step, where
+    /// its first line is read; a flick's glide could carry a chip from beyond one edge to beyond the other (Level B1 at the
+    /// largest size).
     private func drag(atHeight dy: CGFloat, from start: CGFloat, to end: CGFloat) {
         let window = app.windows.firstMatch
         window.coordinate(withNormalizedOffset: CGVector(dx: start, dy: dy))
-            .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: end, dy: dy)))
+            .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: end, dy: dy)),
+                   withVelocity: .slow, thenHoldForDuration: 0.3)
     }
 
     /// A slow vertical drag between two heights given as shares of the window, near the left edge (6% of the width): left of
