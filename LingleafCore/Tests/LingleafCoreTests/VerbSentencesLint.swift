@@ -1,11 +1,11 @@
 import Foundation
 @testable import LingleafCore
 
-/// The content rules of `irregular-verb-sentences.json` (SPEC.md, Verb sentences data) beyond the reader's: the
-/// bold form, the label-fit cues, same-form time cues, `perfectq` against `perfect`, `spoken`, length by level, the
-/// `context` sentence, the S3 no-contradiction check, the cue rule of lie and hang and, for release pull requests,
-/// completeness. Test code: it lives in the test target and is never shipped in the app. Each problem is one line that
-/// starts with a stable code ("bold-twice: take didnt"); an empty list
+/// The content rules of `irregular-verb-sentences.json` (SPEC.md, Verb sentences data) beyond the reader's: the bold
+/// form, the label-fit cues, same-form time cues, `perfectq` against `perfect`, `spoken`, length by level, the
+/// `context` sentence, the S3 no-contradiction check, the cue rule of lie and hang and, once the app shows the
+/// sentences, completeness. Test code: it lives in the test target and is never shipped in the app. Each problem is one
+/// line that starts with a stable code ("bold-twice: take didnt"); an empty list
 /// means the file passes. The content rules that need a reader (originality, Spanish, natural wording, the
 /// `wordfreq` band) are reviewed, not tested here.
 enum VerbSentencesLint {
@@ -253,7 +253,7 @@ enum VerbSentencesLint {
         return nil
     }
 
-    // MARK: Completeness (release pull requests only)
+    // MARK: Completeness (required once the app shows the sentences)
 
     /// What a complete file also holds: every verb of the table, for sense 0 a sentence or an `omitted` entry for each
     /// position (only 3 and 10 may be omitted), the five past or participle positions (4, 5, 7, 8, 9) always, and for
