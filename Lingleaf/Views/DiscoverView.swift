@@ -294,6 +294,7 @@ struct DiscoverView: View {
         Button("Read") { path.append(bookID) }
             .buttonStyle(.borderedProminent)
             .tint(Brand.ink)
+            .foregroundStyle(Brand.onInk)
             .accessibilityLabel(Text("Read \(title)"))
     }
 

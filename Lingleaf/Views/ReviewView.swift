@@ -72,6 +72,7 @@ struct ReviewView: View {
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
+            .foregroundStyle(Brand.onInk)
         }
         .font(.headline)
     }
@@ -99,7 +100,7 @@ struct ReviewView: View {
             }
         } actions: {
             // Back to the list the session started from (not "Done", which the toolbar also says).
-            Button("Back to Words") { dismiss() }.buttonStyle(.borderedProminent)
+            Button("Back to Words") { dismiss() }.buttonStyle(.borderedProminent).foregroundStyle(Brand.onInk)
             if dueNow > 0 {
                 Button("Keep going") { startSession() }.buttonStyle(.bordered)
             }

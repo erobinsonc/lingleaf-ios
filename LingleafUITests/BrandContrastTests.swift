@@ -37,4 +37,31 @@ final class BrandContrastTests: XCTestCase {
             XCTAssertGreaterThanOrEqual(ratio(foreground, background), Glass.minimumContrast, "Brand.secondaryText on \(name)")
         }
     }
+
+    /// The light and dark sRGB colors of a color set in the asset catalog (the dark one under the "dark" luminosity).
+    private func colorSet(_ name: String) throws -> (light: Double, dark: Double) {
+        let file = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appendingPathComponent("Lingleaf/Resources/Assets.xcassets/\(name).colorset/Contents.json")
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: file)) as? [String: Any])
+        let colors = try XCTUnwrap(json["colors"] as? [[String: Any]], "\(name) has no colors")
+        var light: Double?, dark: Double?
+        for entry in colors {
+            let appearances = entry["appearances"] as? [[String: String]] ?? []
+            guard appearances.allSatisfy({ $0["appearance"] == "luminosity" }) else { continue }
+            let color = try XCTUnwrap(entry["color"] as? [String: Any])
+            let parts = try XCTUnwrap(color["components"] as? [String: String])
+            let value = { (key: String) throws -> Double in try XCTUnwrap(Double(parts[key] ?? ""), "\(name) \(key)") }
+            let lum = try luminance(value("red"), value("green"), value("blue"))
+            if appearances.contains(where: { $0["value"] == "dark" }) { dark = lum } else if appearances.isEmpty { light = lum }
+        }
+        return (try XCTUnwrap(light, "\(name) light"), try XCTUnwrap(dark, "\(name) dark"))
+    }
+
+    /// Prominent buttons fill with the brand ink (AccentColor) and write in OnAccent: AA (≥4.5:1) in light and dark mode.
+    /// System white on the dark-mode mint #8FD3BF is only 1.7:1, which is why OnAccent exists.
+    func testTextOnTheBrandFillReachesAAInLightAndDarkMode() throws {
+        let fill = try colorSet("AccentColor"), text = try colorSet("OnAccent")
+        XCTAssertGreaterThanOrEqual(ratio(text.light, fill.light), 4.5, "OnAccent on AccentColor, light mode")
+        XCTAssertGreaterThanOrEqual(ratio(text.dark, fill.dark), 4.5, "OnAccent on AccentColor, dark mode")
+    }
 }

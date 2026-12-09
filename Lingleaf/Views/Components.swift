@@ -5,6 +5,9 @@ import LingleafCore
 enum Brand {
     /// Adapts to dark mode (see AccentColor in the asset catalog).
     static let ink = Color.accentColor
+    /// Text on an `ink` fill (prominent buttons): white on the dark green, dark green #0B2B23 on the dark-mode mint,
+    /// where white would be 1.7:1 (see OnAccent in the asset catalog and BrandContrastTests).
+    static let onInk = Color("OnAccent")
     static let marker = Color(red: 0.96, green: 0.81, blue: 0.29)
     /// Underline of words being learned. The yellow marker is too light on a white page
     /// (≈1.5:1), so light mode uses dark amber #8A6A00; dark mode keeps the marker #F5CF4A.
