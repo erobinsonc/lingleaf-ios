@@ -57,8 +57,12 @@ struct WordsView: View {
                 if words.isEmpty {
                     Group {
                         if showLearned {
-                            ContentUnavailableView("No known words yet", systemImage: "checkmark.circle",
-                                                   description: Text("Tap “I know it” on a word to see it here."))
+                            ContentUnavailableView {
+                                Label("No known words yet", systemImage: "checkmark.circle")
+                            } description: {
+                                // The system's grey description measured 3.3:1 here; the brand's secondary text is 7:1.
+                                Text("Tap “I know it” on a word to see it here.").foregroundStyle(Brand.secondaryText)
+                            }
                         } else {
                             ContentUnavailableView {
                                 // With every word known, Learning is empty but the learner has words.
@@ -68,7 +72,7 @@ struct WordsView: View {
                                     Label("No words to learn", systemImage: "text.book.closed")
                                 }
                             } description: {
-                                Text("While reading, tap a word and choose “Save word”.")
+                                Text("While reading, tap a word and choose “Save word”.").foregroundStyle(Brand.secondaryText)
                             } actions: {
                                 Button("Open a story") { model.selectedTab = .library }
                                     .accessibilityIdentifier("words-open-a-story")
