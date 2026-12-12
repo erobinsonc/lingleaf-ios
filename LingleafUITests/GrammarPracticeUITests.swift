@@ -116,6 +116,8 @@ final class GrammarPracticeUITests: XCTestCase {
         add.tap()
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "the same place now offers the way back")
         XCTAssertFalse(app.buttons["Add to Review"].exists)
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5), "Undo brings the offer back")
     }
 
     func testNotSureIsOfferedInPracticeAndCountsAsWrong() {
