@@ -26,6 +26,12 @@ extension GrammarModel {
                 if let inReview = rule("present-s") { progress.addToReview(inReview, today: today) }
             }
         }
+        if arguments.contains("-ui-testing-grammar-review-due") {
+            // his-her-its is In Review and its items are due today: the Review rules card and row show (S25).
+            update { progress, today in
+                if let due = rule("his-her-its") { progress.addToReview(due, today: today - 1) }
+            }
+        }
         if arguments.contains("-ui-testing-grammar-seen") {
             // An item after the first has been shown: the button says "Practice" (S22).
             update { progress, _ in

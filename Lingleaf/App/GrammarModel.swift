@@ -53,7 +53,40 @@ final class GrammarModel {
         progress = store.progress
     }
 
-    /// Any other change (seeds for UI tests, Add to Review in a later slice), saved the same way; it gets today's day number.
+    // MARK: Review (S25)
+
+    /// "Add to Review": the rule's items are due tomorrow. Returns the entry as it was, for Undo.
+    @discardableResult
+    func addToReview(_ rule: GrammarRule) -> RuleProgress {
+        let before = progress[rule.id]
+        update { progress, today in progress.addToReview(rule, today: today) }
+        return before
+    }
+
+    /// "Remove from Review". Returns the entry as it was, for Undo.
+    @discardableResult
+    func removeFromReview(_ rule: GrammarRule) -> RuleProgress {
+        let before = progress[rule.id]
+        update { progress, _ in progress.removeFromReview(rule.id) }
+        return before
+    }
+
+    /// Undo of Add to / Remove from Review: the rule's entry as it was.
+    func restore(_ id: String, to entry: RuleProgress) {
+        update { progress, _ in progress.restore(id, to: entry) }
+    }
+
+    /// A Review answer, counted on the session's day (fixed when the session starts).
+    func answeredReview(_ rule: GrammarRule, item: String, right: Bool, today: Int, spanish: Bool) {
+        update { progress, _ in GrammarReview.answer(&progress, rule: rule, item: item, right: right, today: today, spanish: spanish) }
+    }
+
+    /// The visits of a new session set or clear each rule's last pair.
+    func startedReview(_ cards: [GrammarReviewCard]) {
+        update { progress, _ in GrammarReview.recordVisits(&progress, cards: cards) }
+    }
+
+    /// Any other change (seeds for UI tests), saved the same way; it gets today's day number.
     func update(_ change: (inout GrammarProgress, Int) -> Void) {
         store.update(change)
         progress = store.progress

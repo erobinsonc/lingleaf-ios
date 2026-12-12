@@ -3,6 +3,7 @@ import LingleafCore
 
 struct WordsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(GrammarModel.self) private var grammar
     @State private var showLearned = false
     /// "“beach” deleted" with Undo, after deleting a word.
     @State private var undo: UndoMessage?
@@ -25,6 +26,24 @@ struct WordsView: View {
                         }
                     } else {
                         reviewSummary(due: due)
+                    }
+                    // Rule exercises have their own session (S25): one secondary row, only when one is due.
+                    let rulesDue = GrammarRelease.showsReviewState ? dueRuleExercises(grammar, spanish: model.spanishEligible) : 0
+                    if rulesDue > 0 {
+                        NavigationLink {
+                            GrammarReviewSessionView(origin: .words)
+                        } label: {
+                            Label {
+                                Text("Review rules · \(GrammarReviewLabels.short(rulesDue))")
+                            } icon: {
+                                Image(systemName: "lightbulb").foregroundStyle(Brand.ink)
+                            }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("Review rules"))
+                        .accessibilityValue(GrammarReviewLabels.due(rulesDue))
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityIdentifier("words-review-rules")
                     }
                 }
 

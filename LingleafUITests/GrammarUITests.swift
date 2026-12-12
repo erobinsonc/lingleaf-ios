@@ -62,7 +62,7 @@ final class GrammarUITests: XCTestCase {
         XCTAssertEqual(new.value as? String, "New", "a New rule draws no state, VoiceOver says New")
         XCTAssertEqual(row("Irregular past").value as? String, "Practiced")
         XCTAssertEqual(row("Irregular past").label, "Irregular past, A2, Elementary")
-        XCTAssertEqual(row("The -s in the present").value as? String, "Practiced", "In Review waits for 0.5.1: shown as Practiced")
+        XCTAssertEqual(row("The -s in the present").value as? String, "In Review", "In Review overrides Practiced (S20)")
         XCTAssertTrue(reveal(header("Verbs and tenses")), "the second category has its header")
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "en-light-grammar-list"
@@ -125,9 +125,9 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Practiced: right answers on 2 different days."].exists)
         let inReview = "In Review: this rule's questions will come back when you review."
         XCTAssertFalse(app.staticTexts[inReview].exists, "only for a rule In Review")
-        for held in ["Add to Review", "Remove from Review", "In your books"] {
-            XCTAssertFalse(app.buttons[held].exists || app.staticTexts[held].exists, "\(held) comes in 0.5.1: nothing stands in its place")
-        }
+        XCTAssertTrue(app.buttons["Add to Review"].exists, "a rule not in Review can be added (S25)")
+        XCTAssertFalse(app.buttons["Remove from Review"].exists)
+        XCTAssertFalse(app.staticTexts["In your books"].exists, "In your books comes later: nothing stands in its place")
         XCTAssertTrue(app.staticTexts["The prince lost his shoe."].exists, "the example in English")
         XCTAssertTrue(app.staticTexts["El príncipe perdió su zapato."].exists, "its bundled translation (translation language Spanish)")
         let listen = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Listen, The prince lost his shoe."))
@@ -162,11 +162,70 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.segmentedControls.firstMatch.buttons["Español"].isSelected)
     }
 
-    func testARuleThatTheDataSaysIsInReviewShowsNoInReviewLineBefore051() {
+    func testARuleInReviewSaysSoAndCanBeRemovedWithUndo() {
         launch("-ui-testing-grammar-states")
         openRule("The -s in the present")
-        XCTAssertTrue(app.staticTexts["Practiced: right answers on 2 different days."].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.staticTexts["In Review: this rule's questions will come back when you review."].exists)
+        XCTAssertTrue(app.staticTexts["In Review: this rule's questions will come back when you review."].waitForExistence(timeout: 5))
+        let remove = app.buttons["Remove from Review"]
+        XCTAssertTrue(reveal(remove))
+        remove.tap()
+        XCTAssertTrue(app.staticTexts["“The -s in the present” removed from Review"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "Undo puts the rule back in Review")
+    }
+
+    // MARK: Review (S25)
+
+    func testAddingARuleToReviewSaysWhenItStartsAndUndoTakesItOut() {
+        launch()
+        openRule("His, her, its")
+        let add = app.buttons["Add to Review"]
+        XCTAssertTrue(reveal(add))
+        add.tap()
+        XCTAssertTrue(app.staticTexts["“His, her, its” added to Review. Starts tomorrow."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5))
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
+    }
+
+    func testNoReviewCardWhenNothingIsDue() {
+        launch("-ui-testing-grammar-states")
+        XCTAssertTrue(header("Sentence building").exists)
+        XCTAssertFalse(app.descendants(matching: .any)["grammar-review-card"].exists, "added today: due tomorrow, no card")
+    }
+
+    func testAReviewSessionAsksTheDueExercisesAndRepeatsAMiss() {
+        launch("-ui-testing-grammar-review-due")
+        let card = app.descendants(matching: .any)["grammar-review-card"]
+        XCTAssertTrue(card.waitForExistence(timeout: 5), "a rule exercise is due: the card shows")
+        XCTAssertEqual(card.label, "Review rules")
+        XCTAssertTrue((card.value as? String)?.hasSuffix("exercises due") == true)
+        card.tap()
+        XCTAssertTrue(app.staticTexts["Exercise 1 of 2"].waitForExistence(timeout: 5), "2 items of the one rule")
+        let result = app.descendants(matching: .any)["grammar-review-result"]
+        for _ in 0..<6 where !result.exists {
+            let notSure = app.buttons["grammar-not-sure"]
+            if notSure.waitForExistence(timeout: 5) { notSure.tap() }
+            let next = app.buttons["grammar-next"]
+            if next.waitForExistence(timeout: 5) { next.tap() }
+        }
+        XCTAssertTrue(result.waitForExistence(timeout: 5), "the end screen")
+        XCTAssertTrue(result.label.hasPrefix("Done for now."), "missed items are due again now")
+        XCTAssertTrue(app.buttons["Back to Grammar"].exists, "back names where the session started")
+        XCTAssertTrue(app.buttons["Keep going"].exists)
+        app.buttons["Back to Grammar"].tap()
+        XCTAssertTrue(card.waitForExistence(timeout: 5))
+    }
+
+    func testTheWordsTabHasARowForDueRuleExercises() {
+        launch("-ui-testing-grammar-review-due")
+        app.tabBars.buttons["Words"].tap()
+        let row = app.descendants(matching: .any)["words-review-rules"]
+        XCTAssertTrue(row.waitForExistence(timeout: 5), "one secondary row under the words card")
+        XCTAssertEqual(row.label, "Review rules")
+        row.tap()
+        XCTAssertTrue(app.buttons["grammar-not-sure"].waitForExistence(timeout: 5), "the same session")
     }
 
     func testTheButtonSaysPracticeOnceAnItemAfterTheFirstWasShown() {
@@ -204,7 +263,7 @@ final class GrammarUITests: XCTestCase {
         let practiced = app.buttons.matching(NSPredicate(format: "value == %@", "Practicada")).firstMatch
         XCTAssertTrue(reveal(practiced), "the state word in Spanish")
         XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "Nueva")).firstMatch))
-        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "value == %@", "En el Repaso")).firstMatch.exists, "In Review waits for 0.5.1")
+        XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "En el Repaso")).firstMatch), "In Review in Spanish")
         practiced.tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }

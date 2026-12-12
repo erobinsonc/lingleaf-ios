@@ -30,6 +30,9 @@ struct GrammarSessionView: View {
     @State private var nextRound: [PracticeItem] = []
     @State private var hasNothingToAsk = false
     @State private var notSureRequest = 0
+    /// Rounds completed in this session: "Add to Review" is offered once, after the first (S22, S25).
+    @State private var roundsCompleted = 0
+    @State private var undo: UndoMessage?
     @AccessibilityFocusState private var resultFocused: Bool
     @AccessibilityFocusState private var questionFocused: Bool
 
@@ -64,6 +67,7 @@ struct GrammarSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(tabBarIsHidden ? .hidden : .automatic, for: .tabBar)
         .modifier(PinnedBar(isPinned: !isInline) { bottomBar })
+        .undoMessage($undo)
         .onAppear {
             guard !started else { return }
             started = true
@@ -135,6 +139,9 @@ struct GrammarSessionView: View {
             if answeredToday >= GrammarPractice.dailyMax {
                 Text("That was the last round for today.").font(.subheadline).foregroundStyle(Brand.secondaryText)
             }
+            if GrammarRelease.showsReviewState && roundsCompleted == 1 && !grammar.progress[rule.id].inReview {
+                ReviewToggleButton(rule: rule, undo: $undo)
+            }
             if becamePracticed {
                 Label("This rule is now Practiced", systemImage: "checkmark.circle.fill")
                     .foregroundStyle(Color("GrammarRight"))
@@ -203,6 +210,7 @@ struct GrammarSessionView: View {
             focusQuestion()
         } else {
             isFinished = true
+            roundsCompleted += 1
             updateHasAnotherRound()
             DispatchQueue.main.async { resultFocused = true }
         }

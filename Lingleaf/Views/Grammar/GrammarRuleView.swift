@@ -21,6 +21,8 @@ struct GrammarRuleView: View {
     @State private var excluded: Set<String> = []
     @State private var round: GrammarRound?
     @State private var translator = GrammarTranslations()
+    /// "Added to Review" / "removed from Review" with Undo (S25).
+    @State private var undo: UndoMessage?
     @AccessibilityFocusState private var titleFocused: Bool
 
     private static let pretestEndID = "grammar-pretest-end"
@@ -62,6 +64,7 @@ struct GrammarRuleView: View {
             )
         }
         .grammarTranslations(translator, texts: rule.examples.map(\.en), model: model)
+        .undoMessage($undo)
         .onAppear {
             guard !opened else { return }
             opened = true
@@ -81,6 +84,7 @@ struct GrammarRuleView: View {
                 contrast(language)
                 note(language)
                 progressLines
+                if GrammarRelease.showsReviewState { ReviewToggleButton(rule: rule, undo: $undo) }
                 if isInline { bottomBar }
             }
             .padding(.horizontal)

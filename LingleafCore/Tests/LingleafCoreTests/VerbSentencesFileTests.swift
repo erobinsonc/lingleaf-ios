@@ -148,9 +148,9 @@ final class VerbSentencesFileTests: XCTestCase {
         }
     }
 
-    /// The SECURITY NOTE of `GrammarRelease`: the sentences and Review are switched on together, neither alone.
-    func testTheSentencesAndReviewAreSwitchedOnTogether() {
-        XCTAssertEqual(GrammarRelease.showsVerbSentences, GrammarRelease.showsReviewState, "switched on together (SECURITY NOTE)")
+    /// The SECURITY NOTE of `GrammarRelease`: the sentences are never shown before Review.
+    func testTheSentencesAreNeverShownBeforeReview() {
+        XCTAssertTrue(!GrammarRelease.showsVerbSentences || GrammarRelease.showsReviewState, "sentences need Review (SECURITY NOTE)")
     }
 
     /// The tests build in Debug and the app ships in Release: the switches must be plain literals, the same in both, or a
