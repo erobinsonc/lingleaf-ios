@@ -1383,12 +1383,12 @@
         }
       }
     },
-    "No known words yet.": {
+    "No known words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no tienes palabras conocidas."
+            "value": "Aún no tienes palabras conocidas"
           }
         }
       }
@@ -1433,12 +1433,12 @@
         }
       }
     },
-    "No words yet. While reading, tap a word and choose Save word.": {
+    "No words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay palabras. Mientras lees, toca una palabra y elige Guardar palabra."
+            "value": "Aún no hay palabras"
           }
         }
       }
@@ -2500,6 +2500,16 @@
         }
       }
     },
+    "While reading, tap a word and choose Save word.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras lees, toca una palabra y elige Guardar palabra."
+          }
+        }
+      }
+    },
     "Why not the others?": {
       "localizations": {
         "es": {
@@ -2536,6 +2546,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Palabras restauradas como antes"
+          }
+        }
+      }
+    },
+    "Words you mark I know it show here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aquí aparecen las palabras que marques con Ya la sé."
           }
         }
       }

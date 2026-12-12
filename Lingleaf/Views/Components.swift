@@ -162,7 +162,7 @@ struct BookCover: View {
             .fill(Self.palette[seed % Self.palette.count])
             .frame(width: 44, height: 62)
             // Identified so the UI tests' Dynamic Type measurement can tell this decorative initial from text to read.
-            .overlay(Text(String(title.prefix(1))).font(.title2.bold()).foregroundStyle(.white)
+            .overlay(Text(CoverInitial.of(title)).font(.title2.bold()).foregroundStyle(.white)
                 .accessibilityHidden(true).accessibilityIdentifier("book-cover-initial"))
             .accessibilityHidden(true)
     }
@@ -178,7 +178,8 @@ struct LevelBadge: View {
             .padding(.vertical, 2)
             .background(Brand.ink.opacity(0.15), in: Capsule())
             .foregroundStyle(Brand.ink)
-            .accessibilityLabel(Text("Level \(level)"))
+            // The name too, so the code is never heard alone ("Level A1, Beginner").
+            .accessibilityLabel(Text("Level \(GrammarLabels.levelSpoken(level))"))
     }
 }
 
@@ -227,9 +228,14 @@ struct DailyGoalCard: View {
                     .trim(from: 0, to: fraction)
                     .stroke(Brand.ink, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                // Hidden from VoiceOver: "N of M min today" below already says it.
-                Text("\(minutes)").font(.title2.bold().monospacedDigit())
-                    .accessibilityHidden(true)
+                // Hidden from VoiceOver: the headline and "N of M min today" below already say it.
+                if fraction >= 1 {
+                    Image(systemName: "checkmark").font(.title2.bold()).foregroundStyle(Brand.ink)
+                        .accessibilityHidden(true)
+                } else {
+                    Text("\(minutes)").font(.title2.bold().monospacedDigit())
+                        .accessibilityHidden(true)
+                }
             }
             .frame(width: ringSize, height: ringSize)
             VStack(alignment: .leading, spacing: 4) {

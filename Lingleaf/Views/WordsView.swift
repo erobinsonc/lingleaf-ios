@@ -23,6 +23,10 @@ struct WordsView: View {
                         } label: {
                             reviewSummary(due: due)
                         }
+                        // The one thing to do on this tab when words are due: the primary action's fill.
+                        .listRowBackground(Brand.ink)
+                        .foregroundStyle(Brand.onInk)
+                        .tint(Brand.onInk)
                     } else {
                         reviewSummary(due: due)
                     }
@@ -49,16 +53,13 @@ struct WordsView: View {
                 .listRowBackground(Color.clear)
 
                 if words.isEmpty {
-                    Group {
-                        if showLearned {
-                            Text("No known words yet.")
-                        } else {
-                            Text("No words yet. While reading, tap a word and choose Save word.")
-                        }
+                    if showLearned {
+                        ContentUnavailableView("No known words yet", systemImage: "checkmark.circle",
+                                               description: Text("Words you mark I know it show here."))
+                    } else {
+                        ContentUnavailableView("No words yet", systemImage: "text.book.closed",
+                                               description: Text("While reading, tap a word and choose Save word."))
                     }
-                    .foregroundStyle(Brand.secondaryText)
-                    .frame(maxWidth: .infinity)
-                    .multilineTextAlignment(.center)
                 }
                 ForEach(words) { word in
                     WordRow(word: word, isFixed: fixedIDs.contains(word.id)) { delete(word) }
@@ -84,9 +85,9 @@ struct WordsView: View {
 
     private func reviewSummary(due: Int) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: "rectangle.stack").foregroundStyle(Brand.ink).accessibilityHidden(true)
+            Image(systemName: "rectangle.stack").foregroundStyle(due > 0 ? Brand.onInk : Brand.ink).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Review now").font(.body)
+                Text("Review now").font(due > 0 ? .body.weight(.semibold) : .body)
                 Group {
                     if due > 0 {
                         Text("\(due) words to review")
@@ -97,7 +98,8 @@ struct WordsView: View {
                     }
                 }
                 .font(.subheadline)
-                .foregroundStyle(Brand.secondaryText)
+                // On the ink fill the line keeps the tested on-ink colour (BrandContrastTests).
+                .foregroundStyle(due > 0 ? Brand.onInk : Brand.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
             }
         }

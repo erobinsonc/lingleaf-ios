@@ -207,7 +207,7 @@ struct DiscoverView: View {
             level = value
         } label: {
             Group {
-                if let value { Text(verbatim: value) } else { Text("All") }
+                if let value { Text(verbatim: GrammarLabels.level(value)) } else { Text("All") }
             }
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 16)
@@ -219,7 +219,7 @@ struct DiscoverView: View {
         }
         // Plain style so a tap in the row triggers only this chip.
         .buttonStyle(.plain)
-        .accessibilityLabel(value.map { Text("Level \($0)") } ?? Text("All levels"))
+        .accessibilityLabel(value.map { Text("Level \(GrammarLabels.levelSpoken($0))") } ?? Text("All levels"))
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("level-filter-\(value ?? "all")")
     }

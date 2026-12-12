@@ -458,7 +458,8 @@ final class LingleafUITests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Words"].tap()
-        XCTAssertTrue(app.staticTexts["No words yet. While reading, tap a word and choose Save word."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No words yet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["While reading, tap a word and choose Save word."].exists, "the empty state says how to save one")
     }
 
     /// Deleting a word in Words (swipe action) offers Undo, which puts the word back.
