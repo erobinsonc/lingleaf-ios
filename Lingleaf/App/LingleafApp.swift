@@ -56,6 +56,8 @@ struct LingleafApp: App {
 @MainActor
 final class AppModel {
     private(set) var state: LibraryState
+    /// The tab on screen; a screen can send the learner to another one ("Open a story" in Words).
+    var selectedTab: AppTab = .library
     let library: Library
     let dictionary: DictionaryClient
     let gutenberg: GutenbergClient
@@ -402,3 +404,6 @@ private struct LastSpokenProbe: View {
     }
 }
 #endif
+
+/// The app's tabs, in order.
+enum AppTab: Hashable { case library, discover, words, grammar, settings }

@@ -117,18 +117,24 @@ struct ContentView: View {
         let words = model.state.words
         let due = words.filter { $0.isDue(now) }.count
         let nextDue = words.filter { !$0.learned && $0.nextReview > now }.map(\.nextReview).min()
-        TabView {
+        @Bindable var model = model
+        TabView(selection: $model.selectedTab) {
             LibraryView()
                 .tabItem { Label("Library", systemImage: "books.vertical") }
+                .tag(AppTab.library)
             DiscoverView()
                 .tabItem { Label("Discover", systemImage: "magnifyingglass") }
+                .tag(AppTab.discover)
             WordsView()
                 .tabItem { Label("Words", systemImage: "rectangle.stack") }
                 .badge(due)
+                .tag(AppTab.words)
             GrammarView()
                 .tabItem { Label("Grammar", systemImage: "lightbulb") }
+                .tag(AppTab.grammar)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(AppTab.settings)
         }
         // Inside `.environment(model)` (applied by LingleafApp), which the worker reads.
         .modifier(TranslationWorker())

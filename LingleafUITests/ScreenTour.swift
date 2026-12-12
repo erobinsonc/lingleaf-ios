@@ -137,7 +137,7 @@ final class ScreenTour: XCTestCase {
 
         tab(2)
         snap("06-words")
-        let review = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", labels.reviewNow)).firstMatch
+        let review = app.buttons["words-review"]
         if review.waitForExistence(timeout: 5) {
             tapWhenHittable(review)
             snap("07-review")
@@ -390,7 +390,7 @@ final class ScreenTour: XCTestCase {
     }
 
     private func startReview(_ labels: Labels) {
-        let review = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", labels.reviewNow)).firstMatch
+        let review = app.buttons["words-review"]
         if review.waitForExistence(timeout: 10) { tapWhenHittable(review) }
         _ = app.buttons[labels.showMeaning].waitForExistence(timeout: 5)
     }

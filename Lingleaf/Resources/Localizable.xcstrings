@@ -514,6 +514,26 @@
         }
       }
     },
+    "No words to learn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay palabras por aprender"
+          }
+        }
+      }
+    },
+    "Open a story": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir un cuento"
+          }
+        }
+      }
+    },
     "Read the rule again and try once more.": {
       "localizations": {
         "es": {
@@ -1918,6 +1938,52 @@
         }
       }
     },
+    "Review %lld words": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld word"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld words"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabra"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Review again": {
       "localizations": {
         "es": {
@@ -2184,6 +2250,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seguimos buscando. Project Gutenberg puede tardar."
+          }
+        }
+      }
+    },
+    "Tap “I know it” on a word to see it here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca «Ya la sé» en una palabra para verla aquí."
           }
         }
       }
@@ -2500,12 +2576,12 @@
         }
       }
     },
-    "While reading, tap a word and choose Save word.": {
+    "While reading, tap a word and choose “Save word”.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mientras lees, toca una palabra y elige Guardar palabra."
+            "value": "Mientras lees, toca una palabra y elige «Guardar palabra»."
           }
         }
       }
@@ -2546,16 +2622,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Palabras restauradas como antes"
-          }
-        }
-      }
-    },
-    "Words you mark I know it show here.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aquí aparecen las palabras que marques con Ya la sé."
           }
         }
       }

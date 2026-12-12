@@ -17,4 +17,13 @@ final class CoverInitialTests: XCTestCase {
         XCTAssertEqual(CoverInitial.of("  Emma"), "E")
         XCTAssertEqual(CoverInitial.of(""), "")
     }
+
+    func testMarksAreSkippedAndTheLetterIsUpperCase() {
+        XCTAssertEqual(CoverInitial.of("\"Captains Courageous\""), "C")
+        XCTAssertEqual(CoverInitial.of("The \"Lost\" Road"), "L")
+        XCTAssertEqual(CoverInitial.of("1984"), "1")
+        XCTAssertEqual(CoverInitial.of("émile"), "É")
+        XCTAssertEqual(CoverInitial.of("ßtraße"), "ß", "one character on the cover")
+        XCTAssertEqual(CoverInitial.of("…"), "", "no letter, no initial")
+    }
 }

@@ -18,15 +18,17 @@ struct WordsView: View {
                     // A disabled link would be dimmed below readable contrast, so with
                     // nothing due the row is plain text instead.
                     if due > 0 {
+                        // The one thing to do on this tab when words are due: the app's prominent button, full width.
                         NavigationLink {
                             ReviewView()
                         } label: {
-                            reviewSummary(due: due)
+                            Text("Review \(due) words").frame(maxWidth: .infinity)
                         }
-                        // The one thing to do on this tab when words are due: the primary action's fill.
-                        .listRowBackground(Brand.ink)
-                        .foregroundStyle(Brand.onInk)
-                        .tint(Brand.onInk)
+                        .brandProminent()
+                        .controlSize(.large)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                        .accessibilityIdentifier("words-review")
                     } else {
                         reviewSummary(due: due)
                     }
@@ -53,13 +55,28 @@ struct WordsView: View {
                 .listRowBackground(Color.clear)
 
                 if words.isEmpty {
-                    if showLearned {
-                        ContentUnavailableView("No known words yet", systemImage: "checkmark.circle",
-                                               description: Text("Words you mark I know it show here."))
-                    } else {
-                        ContentUnavailableView("No words yet", systemImage: "text.book.closed",
-                                               description: Text("While reading, tap a word and choose Save word."))
+                    Group {
+                        if showLearned {
+                            ContentUnavailableView("No known words yet", systemImage: "checkmark.circle",
+                                                   description: Text("Tap “I know it” on a word to see it here."))
+                        } else {
+                            ContentUnavailableView {
+                                // With every word known, Learning is empty but the learner has words.
+                                if model.state.words.isEmpty {
+                                    Label("No words yet", systemImage: "text.book.closed")
+                                } else {
+                                    Label("No words to learn", systemImage: "text.book.closed")
+                                }
+                            } description: {
+                                Text("While reading, tap a word and choose “Save word”.")
+                            } actions: {
+                                Button("Open a story") { model.selectedTab = .library }
+                                    .accessibilityIdentifier("words-open-a-story")
+                            }
+                        }
                     }
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
                 ForEach(words) { word in
                     WordRow(word: word, isFixed: fixedIDs.contains(word.id)) { delete(word) }
@@ -85,9 +102,9 @@ struct WordsView: View {
 
     private func reviewSummary(due: Int) -> some View {
         HStack(spacing: 12) {
-            Image(systemName: "rectangle.stack").foregroundStyle(due > 0 ? Brand.onInk : Brand.ink).accessibilityHidden(true)
+            Image(systemName: "rectangle.stack").foregroundStyle(Brand.ink).accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Review now").font(due > 0 ? .body.weight(.semibold) : .body)
+                Text("Review now").font(.body)
                 Group {
                     if due > 0 {
                         Text("\(due) words to review")
@@ -98,8 +115,7 @@ struct WordsView: View {
                     }
                 }
                 .font(.subheadline)
-                // On the ink fill the line keeps the tested on-ink colour (BrandContrastTests).
-                .foregroundStyle(due > 0 ? Brand.onInk : Brand.secondaryText)
+                .foregroundStyle(Brand.secondaryText)
                 .fixedSize(horizontal: false, vertical: true)
             }
         }
