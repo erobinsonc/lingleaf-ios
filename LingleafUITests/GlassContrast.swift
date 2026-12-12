@@ -80,7 +80,7 @@ struct Pixels {
     let origin: CGPoint
     /// A pixel is text ("ink") when it differs from the local background by at least this contrast ratio.
     /// (The blur's gradient measures about 1.07 against its median; faint text, from 1.12, counts and fails.)
-    private static let inkRatio = 1.12
+    static let inkRatio = 1.12
     /// Rows of ink this close to the cut (points) are read generously: a line cut by the strip has about this much
     /// height at most. Known gap: a different, strong line that touches the cut line without a blank row between them
     /// shares the generous reading; lines in the app are separated by blank rows.

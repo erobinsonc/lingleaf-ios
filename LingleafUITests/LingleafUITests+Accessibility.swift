@@ -3,89 +3,58 @@ import XCTest
 /// Apple's automated accessibility audit on every main screen, and what it needs. Kept apart from the
 /// behaviour tests in `LingleafUITests.swift` (a class body may not grow past SwiftLint's limit).
 extension LingleafUITests {
-    /// Apple's automated accessibility audit (contrast, Dynamic Type, labels,
-    /// hit areas…) on every main screen, empty and with a word being learned
-    /// (marked word in the reader, a Words row, Review before and after the
-    /// meaning). Collects every issue before failing, so one CI run shows the whole list.
+    /// Apple's automated accessibility audit (contrast, Dynamic Type, labels, hit areas…) on every audited screen
+    /// (`walkAuditedScreens`), empty and with a word being learned (marked word in the reader, a Words row, Review before
+    /// and after the meaning). Collects every issue before failing, so one CI run shows the whole list.
+    ///
+    /// Dynamic Type findings are checked against a measurement made by this test itself: every screen is measured right
+    /// after its audit, and when the audit reported a Dynamic Type finding the walk runs again at the largest text size.
+    /// A finding counts unless that same element (type and label) was measured at both sizes and grew as its text style
+    /// requires (`settle`); a refuted one is logged with the heights. The live audit can read a screen before it follows
+    /// the size change (runs 48186716547 and 48351737694: texts that grow 2.5-4× reported as not scaling).
     func testAccessibilityAudit() throws {
-        var issues: [String] = []
-        func audit(_ screen: String) throws { issues += try auditScreen(screen) }
-        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
-            app.tabBars.buttons[tab].tap()
-            // The tab's own screen is there (its title), then still.
-            _ = app.navigationBars[tab].waitForExistence(timeout: 10)
-            try audit(tab)
-        }
-        app.tabBars.buttons["Grammar"].tap()
-        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
-        button(startingWith: "His, her, its").tap()
-        XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
-        try audit("Grammar pretest")
-        app.buttons["grammar-skip-pretest"].tap()
-        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
-        try audit("Grammar rule")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.tabBars.buttons["Library"].tap()
-        button(startingWith: "The Red Boat").tap()
-        XCTAssertTrue(app.links["beach"].firstMatch.waitForExistence(timeout: 10))
-        try audit("Reader")
-        app.links["beach"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Save word"].waitForExistence(timeout: 10))
-        // The card as learners first see it: half height, on iOS 26 a glass sheet over the book.
-        try audit("Word card (half height)")
-        // Then at full height, where text clipping is checked too.
-        // A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll and bounces back. A drag that the
-        // ScrollView took anyway leaves the card at half height (run 47603908809 and 77f8b0c3: phonetic at 488.64 both
-        // times), so the drag is repeated, from the top edge of the card on the later tries, until the card really is at full
-        // height: waited for as a condition (polled), never as a fixed time. A card that never gets there still fails below.
-        let phonetic = app.staticTexts["/test/"]
-        // The one place of the full-height limit (points from the top of the screen) and of the grip offset above the text.
-        let fullHeightLimit: CGFloat = 300, gripOffset: CGFloat = 60
-        func isAtFullHeight() -> Bool { phonetic.exists && phonetic.frame.minY < fullHeightLimit }
-        let top = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.02))
-        for attempt in 1...3 where !isAtFullHeight() {
-            let start = attempt == 1
-                ? phonetic.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
-                : app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: max(0.1, (phonetic.frame.minY - gripOffset) / app.windows.firstMatch.frame.height)))
-            start.press(forDuration: 0.2, thenDragTo: top)
-            let deadline = Date().addingTimeInterval(5)
-            while Date() < deadline && !isAtFullHeight() {
-                RunLoop.current.run(until: Date().addingTimeInterval(0.25))
+        var issues: [String] = [], visited: [String] = []
+        var typeFindings: [String: [(key: String, line: String)]] = [:]
+        var normal: [String: TypeSizes] = [:]
+        try walkAuditedScreens(launch: { launchForType($0, largest: false) }, visit: { screen, scrolls in
+            if screen == "Word card" {
+                // Evidence for the audit result: the full-height card exactly as audited (exported with the tour).
+                let fullHeight = XCTAttachment(screenshot: app.screenshot())
+                fullHeight.name = "en-light-81-word-card-full-height"
+                fullHeight.lifetime = .keepAlways
+                add(fullHeight)
             }
-            print("WORDCARD drag attempt \(attempt): phonetic at \(phonetic.exists ? phonetic.frame.minY : -1)")
+            let result = try audit(screen, confirmingType: false)
+            issues += result.issues
+            if !result.dynamicType.isEmpty { typeFindings[screen] = result.dynamicType }
+            normal[screen] = measureScreen(scrolls: scrolls)
+            visited.append(screen)
+        })
+        XCTAssertEqual(visited, Self.auditedScreens, "the audit walks every audited screen")
+        if !typeFindings.isEmpty {
+            let large = measureAuditedScreens(largest: true)
+            for screen in Self.auditedScreens {
+                guard let findings = typeFindings[screen] else { continue }
+                let settled = Self.settle(findings, normal: normal[screen] ?? [:], large: large[screen] ?? [:])
+                settled.refuted.forEach { print($0) }
+                issues += settled.counted
+            }
         }
-        XCTAssertTrue(isAtFullHeight(), "The word card should be at full height before the audit")
-        // Evidence for the audit result: the full-height card exactly as audited (exported with the tour).
-        let fullHeight = XCTAttachment(screenshot: app.screenshot())
-        fullHeight.name = "en-light-81-word-card-full-height"
-        fullHeight.lifetime = .keepAlways
-        add(fullHeight)
-        try audit("Word card")
-
-        // Populated states: save the word, then audit every screen that shows it.
-        app.buttons["Save word"].tap()
-        XCTAssertTrue(app.buttons["Save word"].waitForNonExistence(timeout: 10), "the card closes after Save word")
-        XCTAssertTrue(app.buttons["Undo"].waitForExistence(timeout: 5))
-        try audit("Reader with a learning word and the Undo message")
-        app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.tabBars.buttons["Words"].tap()
-        XCTAssertTrue(element(labelled: "beach").waitForExistence(timeout: 5))
-        try audit("Words with a word")
-        // New words are first due tomorrow: a word due now comes from the test launch argument.
-        relaunch("-ui-testing", "-ui-testing-due")
-        app.tabBars.buttons["Words"].tap()
-        button(startingWith: "Review now").tap()
-        XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
-        try audit("Review")
-        app.buttons["Show meaning"].tap()
-        XCTAssertTrue(app.staticTexts["ES: sea"].waitForExistence(timeout: 5))
-        try audit("Review with the meaning")
         XCTAssertTrue(issues.isEmpty, "Accessibility issues:\n" + issues.joined(separator: "\n"))
     }
 
-    /// Audits the screen now showing and returns every finding (empty when it is clean).
+    /// Audits the screen now showing and returns every finding (empty when it is clean). Dynamic Type findings count when
+    /// a second audit repeats them (`confirmedDynamicType`): for a screen no measurement covers.
     func auditScreen(_ screen: String) throws -> [String] {
+        try audit(screen, confirmingType: true).issues
+    }
+
+    /// Audits the screen now showing. With `confirmingType`, Dynamic Type findings are confirmed by a second audit and
+    /// returned among the issues; without it they are returned apart (`dynamicType`, by element key), for the caller to check
+    /// against its measurement of the screen.
+    func audit(_ screen: String, confirmingType: Bool) throws -> (issues: [String], dynamicType: [(key: String, line: String)]) {
         var issues: [String] = []
+        var pendingType: [(key: String, line: String)] = []
         // The audit measures the pixels of one screenshot against the accessibility tree. A tab
         // switch cross-fades and a sheet slides, and on a loaded CI runner that takes much longer
         // than any fixed wait: audited mid-transition, black text on white failed contrast and
@@ -140,7 +109,7 @@ extension LingleafUITests {
             guard let shownBefore = settledScreen() else {
                 attachEvidence("audit-\(screen)-never-settled")
                 XCTFail("\(screen) never stopped changing within 30 s, so it was not audited")
-                return issues
+                return (issues, [])
             }
             // A fresh screenshot for each audit: the pixels measured are the ones this audit saw.
             let pixels = bars.isNull ? nil : Pixels(app: app)
@@ -210,7 +179,11 @@ extension LingleafUITests {
             }
         }
         if measured, !typeCandidates.isEmpty {
-            issues += confirmedDynamicType(typeCandidates, on: screen)
+            if confirmingType {
+                issues += confirmedDynamicType(typeCandidates, on: screen)
+            } else {
+                pendingType = typeCandidates
+            }
         }
         if !unresolved.isEmpty {
             issues += Self.weakLabels(above: strip, pixels: lastPixels, in: app, screen: screen)
@@ -229,7 +202,7 @@ extension LingleafUITests {
             shot.lifetime = .keepAlways
             add(shot)
         }
-        return issues
+        return (issues, pendingType)
     }
 
     /// One line per finding, the same in every audit of the same unchanged screen.
@@ -392,12 +365,6 @@ extension LingleafUITests {
             // accent 6.2, stepper 18.1), above WCAG AA's 4.5:1. A failure that
             // names an element is still reported.
             return issue.element == nil
-        case ("Settings", .dynamicType) where issue.element?.elementType == .staticText && issue.element?.label == "Español":
-            // The value of the "Translate into" Picker in a Form is the system's own UILabel (SettingsView.swift sets no
-            // font on it), and the audit reports it "partially unsupported" on some audits only, without the app
-            // changing. Only this element is exempt; testSettingsLanguageRowScalesWithDynamicType measures that the
-            // row's label and this value grow at least 2x at the largest text size, so a regression fails every time.
-            return true
         case (_, .hitRegion):
             // Progress bars (reader, review) are read-only indicators, not touch
             // targets, so the minimum hit area does not apply (WCAG 2.5.8 covers targets).
