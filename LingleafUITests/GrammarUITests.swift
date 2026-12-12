@@ -45,6 +45,14 @@ final class GrammarUITests: XCTestCase {
         app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", text)).firstMatch
     }
 
+    /// The Undo message with this text is on screen. When it is not, the screen's tree goes to the log: a failure on a
+    /// runner can then be read without the result bundle.
+    func messageShows(_ text: String) -> Bool {
+        if app.staticTexts[text].waitForExistence(timeout: 5) { return true }
+        print("MESSAGE-MISSING '\(text)'\n\(app.debugDescription)")
+        return false
+    }
+
     func back() { app.navigationBars.buttons.element(boundBy: 0).tap() }
 
     /// The list keeps its scroll position when a page is closed: "Recent" is at the top.
@@ -169,7 +177,7 @@ final class GrammarUITests: XCTestCase {
         let remove = app.buttons["Remove from Review"]
         XCTAssertTrue(reveal(remove))
         remove.tap()
-        XCTAssertTrue(app.staticTexts["“The -s in the present” removed from Review"].waitForExistence(timeout: 5))
+        XCTAssertTrue(messageShows("“The -s in the present” removed from Review"))
         XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "Undo puts the rule back in Review")
@@ -183,7 +191,7 @@ final class GrammarUITests: XCTestCase {
         let add = app.buttons["Add to Review"]
         XCTAssertTrue(reveal(add))
         add.tap()
-        XCTAssertTrue(app.staticTexts["“His, her, its” added to Review. Starts tomorrow."].waitForExistence(timeout: 5))
+        XCTAssertTrue(messageShows("“His, her, its” added to Review. Starts tomorrow."))
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
         XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
