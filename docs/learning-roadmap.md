@@ -131,3 +131,9 @@ vulgar minimal pairs.
 On the device only, no tracking: pretest against first Review answer per rule level; meaning-item against gap
 accuracy for B2+; per shortcut, recall of words saved with a hint against words of the same level without one;
 "Again" rate on false friends. Any claim of effectiveness in the app waits for a consented TestFlight study.
+
+The new data stored on the device (pattern-seen counts, shortcuts seen, the measures above) lives in the app
+sandbox, is written atomically, never logs the learner's content and goes through `ios-security-reviewer` and
+`ethical-hacker` before it is built. The study's data collection, any upload path or new host, and the privacy
+manifest and App Store privacy answers go through `security-reviewer`, `ethical-hacker` and
+`ios-security-reviewer` first; no analytics SDK.
