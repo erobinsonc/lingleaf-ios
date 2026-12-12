@@ -597,7 +597,7 @@ struct WordCardView: View {
     private func finish(_ text: String, before: [VocabWord]) {
         let library = model.library
         let after = library.state.words
-        onAction(UndoMessage(text: text, seconds: 4) {
+        onAction(UndoMessage(text: text, seconds: UndoMessage.saveSeconds) {
             library.undoChange(before: before, after: after)
         })
         dismiss()

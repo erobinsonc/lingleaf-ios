@@ -191,7 +191,8 @@ final class GrammarUITests: XCTestCase {
 
     func testNoReviewCardWhenNothingIsDue() {
         launch("-ui-testing-grammar-states")
-        XCTAssertTrue(header("Sentence building").exists)
+        XCTAssertTrue(app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 5), "the list is on screen")
+        XCTAssertTrue(reveal(header("Sentence building")))
         XCTAssertFalse(app.descendants(matching: .any)["grammar-review-card"].exists, "added today: due tomorrow, no card")
     }
 
@@ -203,8 +204,11 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue((card.value as? String)?.hasSuffix("exercises due") == true)
         card.tap()
         XCTAssertTrue(app.staticTexts["Exercise 1 of 2"].waitForExistence(timeout: 5), "2 items of the one rule")
+        app.buttons["grammar-not-sure"].tap()
+        app.buttons["grammar-next"].tap()
+        XCTAssertTrue(app.staticTexts["Exercise 2 of 3"].waitForExistence(timeout: 5), "a miss is asked once more: M grows by 1")
         let result = app.descendants(matching: .any)["grammar-review-result"]
-        for _ in 0..<6 where !result.exists {
+        for _ in 0..<3 where !result.exists {
             let notSure = app.buttons["grammar-not-sure"]
             if notSure.waitForExistence(timeout: 5) { notSure.tap() }
             let next = app.buttons["grammar-next"]

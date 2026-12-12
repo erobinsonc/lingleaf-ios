@@ -84,7 +84,7 @@ struct GrammarRuleView: View {
                 contrast(language)
                 note(language)
                 progressLines
-                if GrammarRelease.showsReviewState { ReviewToggleButton(rule: rule, undo: $undo) }
+                if GrammarRelease.showsReviewState { ReviewToggleButton(rule: rule, language: language, undo: $undo) }
                 if isInline { bottomBar }
             }
             .padding(.horizontal)

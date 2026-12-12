@@ -49,14 +49,27 @@ public enum GrammarReview {
 
     private static func flagged(_ item: ItemProgress, today: Int) -> Bool { item.tryMiss.map { $0 < today } ?? false }
 
+    /// An item in Review that has not passed its last box always has a due day. One that has none (a damaged file, or a
+    /// clock that went back after saving) is due today, so its rule can never be stuck In Review.
+    private static func effectiveDue(_ item: ItemProgress, today: Int) -> Int? {
+        item.due ?? (item.box < GrammarProgress.maxBox ? today : nil)
+    }
+
+    /// An item that has passed its last box: it was answered right in box 5 (the 30-day interval), which leaves no due day.
+    static func passed(_ item: ItemProgress?) -> Bool {
+        guard let item else { return false }
+        return item.box >= GrammarProgress.maxBox && item.due == nil
+    }
+
     /// The rule's candidates: due (not after today) or flagged by an earlier Try it miss; eligible only.
     private static func candidates(_ rule: GrammarRule, _ progress: RuleProgress, today: Int, spanish: Bool) -> [Candidate] {
         rule.practice.enumerated().compactMap { position, item in
             guard eligible(item, spanish: spanish), let entry = progress.items[item.id] else { return nil }
             let isFlagged = flagged(entry, today: today)
-            let isDue = entry.due.map { $0 <= today } ?? false
+            let due = effectiveDue(entry, today: today)
+            let isDue = due.map { $0 <= today } ?? false
             guard isDue || isFlagged else { return nil }
-            let day = isFlagged ? min(entry.due ?? Int.max, entry.tryMiss ?? Int.max) : (entry.due ?? Int.max)
+            let day = isFlagged ? min(due ?? Int.max, entry.tryMiss ?? Int.max) : (due ?? Int.max)
             return Candidate(id: item.id, position: position, day: day, flagged: isFlagged)
         }
     }
@@ -123,44 +136,39 @@ public enum GrammarReview {
         progress.rules.values.contains(where: \.inReview)
     }
 
-    /// The box and due day after an answer: right and due → the next box, due `Srs.intervals[box]` days on (none past
-    /// the last box); right, flagged but not due → box and due day kept; wrong → the first box, due now.
+    /// The box and due day after an answer, as S7's: right and due → the next box, due `Srs.intervals[box]` days on (box 4
+    /// goes to box 5, due 30 days on); right in box 5, due → passed: box 5 with no due day; right, flagged but not due →
+    /// box and due day kept; wrong → the first box, due now.
     public static func next(box: Int, due: Int?, right: Bool, today: Int) -> (box: Int, due: Int?) {
+        let box = min(max(box, 0), GrammarProgress.maxBox)
         guard right else { return (0, today) }
         guard let due, due <= today else { return (box, due) }
-        let next = min(box + 1, GrammarProgress.maxBox)
-        return (next, next >= GrammarProgress.maxBox ? nil : today + Srs.intervals[min(box, Srs.intervals.count - 1)])
+        guard box < GrammarProgress.maxBox else { return (box, nil) }
+        return (box + 1, today + Srs.intervals[box])
     }
 
     /// Records a Review answer: counts (as `answered` in `.review`), the item's next box and due day (its flag cleared),
-    /// and the rule leaves Review when every eligible item has passed its last box.
+    /// and the rule leaves Review when every eligible item has passed its last box (answered right in box 5).
     public static func answer(
         _ progress: inout GrammarProgress, rule: GrammarRule, item: String, right: Bool, today: Int, spanish: Bool
     ) {
         guard rule.practice.contains(where: { $0.id == item }) else { return }
         let entry = progress[rule.id].items[item] ?? ItemProgress()
-        let result = next(box: entry.box, due: entry.due, right: right, today: today)
+        let result = next(box: entry.box, due: effectiveDue(entry, today: today), right: right, today: today)
         progress.answered(rule, item: item, right: right, day: today, in: .review)
         progress.scheduled(rule.id, item: item, box: result.box, due: result.due)
         let eligibleItems = rule.practice.filter { eligible($0, spanish: spanish) }
-        let allPassed = !eligibleItems.isEmpty && eligibleItems.allSatisfy {
-            (progress[rule.id].items[$0.id]?.box ?? 0) >= GrammarProgress.maxBox
-        }
+        let allPassed = !eligibleItems.isEmpty && eligibleItems.allSatisfy { passed(progress[rule.id].items[$0.id]) }
         if allPassed { progress.leaveReview(rule.id) }
     }
 
-    /// Sets each rule's `lastPair` after a session: its 2 items, or nothing when the visit had fewer.
-    public static func recordVisits(_ progress: inout GrammarProgress, cards: [GrammarReviewCard]) {
-        var byRule: [String: [String]] = [:]
-        var order: [String] = []
-        for card in cards where !card.isRepeat {
-            if byRule[card.ruleID] == nil { order.append(card.ruleID) }
-            byRule[card.ruleID, default: []].append(card.itemID)
-        }
-        for rule in order {
-            let items = byRule[rule] ?? []
-            progress.setLastPair(rule, items.count == 2 ? ItemPair(items[0], items[1]) : nil)
-        }
+    /// Sets a rule's `lastPair` once every item of its visit in this session has been answered (not when the session
+    /// starts: a visit left after its first card was not practised): its 2 items, or nothing when the visit had fewer.
+    /// `answered` holds the keys ("rule/item") of the cards answered so far.
+    public static func recordVisit(_ progress: inout GrammarProgress, rule: String, cards: [GrammarReviewCard], answered: Set<String>) {
+        let items = cards.filter { !$0.isRepeat && $0.ruleID == rule }.map(\.itemID)
+        guard !items.isEmpty, items.allSatisfy({ answered.contains("\(rule)/\($0)") }) else { return }
+        progress.setLastPair(rule, items.count == 2 ? ItemPair(items[0], items[1]) : nil)
     }
 
     /// Where the repeat of a card answered wrong at `index` goes in a session of `count` cards: at least `repeatGap`

@@ -35,10 +35,9 @@ struct ReviewRulesCard: View {
             }
             .accessibilityHidden(true)
             NavigationLink(value: GrammarRoute.reviewRules) {
-                Text("Review now").frame(maxWidth: .infinity)
+                Text("Review now")
             }
-            .brandProminent()
-            .controlSize(.large)
+            .modifier(GrammarSessionButton(isProminent: true))
             .accessibilityLabel(Text("Review rules"))
             .accessibilityValue(GrammarReviewLabels.due(count))
             // Voice Control: the words on the button, and the card's title.
@@ -54,30 +53,32 @@ struct ReviewToggleButton: View {
     @Environment(AppModel.self) private var model
     @Environment(GrammarModel.self) private var grammar
     let rule: GrammarRule
+    /// The language of the rule page: the message names the rule as the page's title shows it (S4: named as shown).
+    let language: GrammarLanguage
     @Binding var undo: UndoMessage?
 
     var body: some View {
-        let title = rule.title.text(for: model.chromeLanguage)
+        let title = rule.title.text(for: language.rawValue)
         Group {
             if grammar.progress[rule.id].inReview {
                 Button("Remove from Review") {
                     let before = grammar.removeFromReview(rule)
-                    undo = UndoMessage(text: String(localized: "“\(title)” removed from Review"), seconds: 5) {
+                    let text = String(localized: "“\(title)” removed from Review")
+                    undo = UndoMessage(text: text, seconds: UndoMessage.saveSeconds) {
                         grammar.restore(rule.id, to: before)
                     }
                 }
             } else {
                 Button("Add to Review") {
                     let before = grammar.addToReview(rule)
-                    undo = UndoMessage(text: String(localized: "“\(title)” added to Review. Starts tomorrow."), seconds: 5) {
+                    let text = String(localized: "“\(title)” added to Review. Starts tomorrow.")
+                    undo = UndoMessage(text: text, seconds: UndoMessage.saveSeconds) {
                         grammar.restore(rule.id, to: before)
                     }
                 }
             }
         }
-        .buttonStyle(.bordered)
-        .controlSize(.large)
-        .frame(maxWidth: .infinity)
+        .modifier(GrammarSessionButton(isProminent: false))
         .accessibilityIdentifier("grammar-review-toggle")
     }
 }
@@ -98,6 +99,8 @@ struct GrammarReviewSessionView: View {
     @State private var cards: [GrammarReviewCard] = []
     @State private var index = 0
     @State private var today = 0
+    /// The cards answered so far ("rule/item"), for the last pair of each rule's visit.
+    @State private var answeredKeys: Set<String> = []
     @State private var isAnswered = false
     @State private var isFinished = false
     @State private var started = false
@@ -148,7 +151,7 @@ struct GrammarReviewSessionView: View {
     private func start() {
         today = grammar.today
         cards = GrammarReview.session(grammar.grammar, progress: grammar.progress, today: today, spanish: spanish)
-        grammar.startedReview(cards)
+        answeredKeys = []
         index = 0
         isAnswered = false
         isFinished = cards.isEmpty
@@ -172,6 +175,10 @@ struct GrammarReviewSessionView: View {
                     onShown: { grammar.shown(rule, item: item) },
                     onAnswered: { right in
                         grammar.answeredReview(rule, item: item.id, right: right, today: today, spanish: spanish)
+                        if !card.isRepeat {
+                            answeredKeys.insert("\(rule.id)/\(item.id)")
+                            grammar.visitedReview(rule.id, cards: cards, answered: answeredKeys)
+                        }
                         if !right && !card.isRepeat {
                             let position = GrammarReview.repeatPosition(after: index, count: cards.count)
                             cards.insert(GrammarReviewCard(ruleID: card.ruleID, itemID: card.itemID, isRepeat: true), at: position)

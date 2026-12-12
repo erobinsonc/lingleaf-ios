@@ -81,9 +81,9 @@ final class GrammarModel {
         update { progress, _ in GrammarReview.answer(&progress, rule: rule, item: item, right: right, today: today, spanish: spanish) }
     }
 
-    /// The visits of a new session set or clear each rule's last pair.
-    func startedReview(_ cards: [GrammarReviewCard]) {
-        update { progress, _ in GrammarReview.recordVisits(&progress, cards: cards) }
+    /// Once every card of a rule's visit is answered, its last pair is set or cleared.
+    func visitedReview(_ ruleID: String, cards: [GrammarReviewCard], answered: Set<String>) {
+        update { progress, _ in GrammarReview.recordVisit(&progress, rule: ruleID, cards: cards, answered: answered) }
     }
 
     /// Any other change (seeds for UI tests), saved the same way; it gets today's day number.

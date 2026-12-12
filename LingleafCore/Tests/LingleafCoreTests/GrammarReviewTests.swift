@@ -101,7 +101,10 @@ final class GrammarReviewTests: XCTestCase {
         check(GrammarReview.next(box: 1, due: 12, right: true, today: 12), 2, 15)
         check(GrammarReview.next(box: 2, due: 15, right: true, today: 15), 3, 22)
         check(GrammarReview.next(box: 3, due: 22, right: true, today: 22), 4, 36)
-        check(GrammarReview.next(box: 4, due: 36, right: true, today: 36), 5, nil, "past the last box")
+        check(GrammarReview.next(box: 4, due: 36, right: true, today: 36), 5, 66, "box 5: the 30-day interval still to pass")
+        check(GrammarReview.next(box: 5, due: 66, right: true, today: 66), 5, nil, "right in box 5: passed")
+        check(GrammarReview.next(box: 9, due: 66, right: true, today: 66), 5, nil, "a box out of range is clamped")
+        check(GrammarReview.next(box: -3, due: 5, right: true, today: 5), 1, 6, "and so is a negative one")
         check(GrammarReview.next(box: 3, due: 22, right: false, today: 22), 0, 22, "wrong: the first box, due now")
         check(GrammarReview.next(box: 2, due: 30, right: true, today: 20), 2, 30, "flagged, not due: kept")
         check(GrammarReview.next(box: 5, due: nil, right: true, today: 20), 5, nil, "flagged at box 5: kept")
@@ -130,10 +133,12 @@ final class GrammarReviewTests: XCTestCase {
         var progress = GrammarProgress()
         progress.addToReview(ages, today: 10)
         let english = ages.practice.filter { $0.textLang != "es" }
-        for item in english { progress.scheduled(ages.id, item: item.id, box: 4, due: 20) }
+        // Box 5, due: the 30-day interval has run. Passing needs a right answer there, not just reaching box 5.
+        for item in english { progress.scheduled(ages.id, item: item.id, box: 5, due: 20) }
         for item in english.dropLast() {
             GrammarReview.answer(&progress, rule: ages, item: item.id, right: true, today: 20, spanish: false)
             XCTAssertTrue(progress[ages.id].inReview)
+            XCTAssertNil(progress[ages.id].items[item.id]?.due, "passed: no due day")
         }
         GrammarReview.answer(&progress, rule: ages, item: english.last!.id, right: true, today: 20, spanish: false)
         XCTAssertFalse(progress[ages.id].inReview, "the Spanish items are not this learner's")
@@ -142,15 +147,39 @@ final class GrammarReviewTests: XCTestCase {
         XCTAssertFalse(progress[ages.id].inReview, "leaving twice changes nothing")
     }
 
-    func testVisitsSetOrClearTheLastPair() {
+    func testAVisitSetsOrClearsTheLastPairOnlyOnceItsItemsAreAnswered() {
         var progress = GrammarProgress()
         let other = rule("his-her-its")
         progress.setLastPair(other.id, ItemPair(other.practice[0].id, other.practice[1].id))
         let cards = [GrammarReviewCard(ruleID: time.id, itemID: "a"), GrammarReviewCard(ruleID: other.id, itemID: other.practice[2].id),
                      GrammarReviewCard(ruleID: time.id, itemID: "b"), GrammarReviewCard(ruleID: time.id, itemID: "a", isRepeat: true)]
-        GrammarReview.recordVisits(&progress, cards: cards)
-        XCTAssertEqual(progress[time.id].lastPair, ItemPair("a", "b"))
-        XCTAssertNil(progress[other.id].lastPair, "one item: cleared")
+        var answered: Set<String> = ["\(time.id)/a"]
+        GrammarReview.recordVisit(&progress, rule: time.id, cards: cards, answered: answered)
+        XCTAssertNil(progress[time.id].lastPair, "only the first card answered: nothing recorded yet")
+        answered.insert("\(time.id)/b")
+        GrammarReview.recordVisit(&progress, rule: time.id, cards: cards, answered: answered)
+        XCTAssertEqual(progress[time.id].lastPair, ItemPair("a", "b"), "a repeat is not one of the visit's items")
+        GrammarReview.recordVisit(&progress, rule: other.id, cards: cards, answered: [])
+        XCTAssertNotNil(progress[other.id].lastPair, "not answered: kept")
+        GrammarReview.recordVisit(&progress, rule: other.id, cards: cards, answered: ["\(other.id)/\(other.practice[2].id)"])
+        XCTAssertNil(progress[other.id].lastPair, "a visit of one item clears it")
+        GrammarReview.recordVisit(&progress, rule: "no-cards", cards: cards, answered: answered)
+        XCTAssertNil(progress["no-cards"].lastPair)
+    }
+
+    func testAnItemInReviewWithNoDueDayIsDueToday() {
+        // A damaged file or a clock that went back: box below 5, no due day. It must not leave the rule stuck.
+        var progress = GrammarProgress()
+        progress.addToReview(time, today: 10)
+        let stuck = time.practice[0].id
+        progress.scheduled(time.id, item: stuck, box: 2, due: nil)
+        XCTAssertTrue(session(progress, today: 5).map(\.itemID).contains(stuck), "due today although the day is before its due day")
+        GrammarReview.answer(&progress, rule: time, item: stuck, right: true, today: 5, spanish: true)
+        XCTAssertEqual(progress[time.id].items[stuck]?.box, 3)
+        XCTAssertEqual(progress[time.id].items[stuck]?.due, 12, "box 2 goes to box 3, 7 days on")
+        let passedItem = time.practice[1].id
+        progress.scheduled(time.id, item: passedItem, box: 5, due: nil)
+        XCTAssertFalse(session(progress, today: 50).map(\.itemID).contains(passedItem), "a passed item is not asked again")
     }
 
     func testARepeatComesAtLeastThreeCardsLater() {
