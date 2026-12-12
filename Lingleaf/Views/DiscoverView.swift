@@ -212,8 +212,8 @@ struct DiscoverView: View {
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 16)
             .frame(minHeight: 44)
-            // System background is white in light mode and black in dark mode, where the ink is light.
-            .foregroundStyle(selected ? Color(uiColor: .systemBackground) : Color.primary)
+            // Text on the ink fill uses the one tested token (BrandContrastTests).
+            .foregroundStyle(selected ? Brand.onInk : Color.primary)
             .background(selected ? Brand.ink : Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
             .contentShape(Capsule())
         }
@@ -292,8 +292,7 @@ struct DiscoverView: View {
     /// List a link turns the whole row into one and drops the pill's style.
     private func readButton(bookID: String, title: String) -> some View {
         Button("Read") { path.append(bookID) }
-            .buttonStyle(.borderedProminent)
-            .tint(Brand.ink)
+            .brandProminent()
             .accessibilityLabel(Text("Read \(title)"))
     }
 
