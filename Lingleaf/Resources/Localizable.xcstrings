@@ -2259,7 +2259,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Toca «Ya la sé» en una palabra para verla aquí."
+            "value": "Toca “Ya la sé” en una palabra para verla aquí."
           }
         }
       }
@@ -2581,7 +2581,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mientras lees, toca una palabra y elige «Guardar palabra»."
+            "value": "Mientras lees, toca una palabra y elige “Guardar palabra”."
           }
         }
       }
