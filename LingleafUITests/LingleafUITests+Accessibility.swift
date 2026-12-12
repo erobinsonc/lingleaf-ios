@@ -222,12 +222,11 @@ extension LingleafUITests {
             let row = app.descendants(matching: .any).matching(identifier: "settings-language-picker").firstMatch
             let value = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Español")).firstMatch
             // Settings is three screens long (five at the largest size) and its rows are created as they scroll
-            // in: scroll by a third of a screen at a time, so that no row can pass between two looks.
+            // in: scroll by under a third of a screen at a time, held so it does not glide, so that no row can pass
+            // between two looks. The drag runs near the left edge: in the middle of the screen it can start on a slider
+            // or a stepper, which takes the touch, and the list never scrolls (the largest size on develop, f2f048ee).
             let window = app.windows.firstMatch
-            for _ in 0..<16 where !(row.exists && value.exists) {
-                window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.7))
-                    .press(forDuration: 0.1, thenDragTo: window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.4)))
-            }
+            for _ in 0..<16 where !(row.exists && value.exists) { drag(from: 0.7, to: 0.4, held: true) }
             XCTAssertTrue(row.waitForExistence(timeout: 10) && value.waitForExistence(timeout: 10),
                           "the language row (settings-language-picker) and its value; on screen: "
                 + app.descendants(matching: .any).allElementsBoundByIndex.map { "\($0.elementType.rawValue):\($0.label)" }
