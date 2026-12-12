@@ -35,6 +35,14 @@ public enum GrammarReview {
         let flagged: Bool
     }
 
+    /// A rule with candidates and its sort key (the oldest candidate day, then its position in the file).
+    private struct KeyedRule {
+        let rule: GrammarRule
+        let key: Int
+        let position: Int
+        let candidates: [Candidate]
+    }
+
     /// Whether an item is for this learner: an item with `textLang: "es"` only when Spanish is the translation or the
     /// interface language.
     static func eligible(_ item: PracticeItem, spanish: Bool) -> Bool { spanish || item.textLang != "es" }
@@ -70,10 +78,10 @@ public enum GrammarReview {
 
     /// The session's cards in order: the first item of each chosen rule, then the second items.
     public static func session(_ grammar: GrammarRules, progress: GrammarProgress, today: Int, spanish: Bool) -> [GrammarReviewCard] {
-        var keyed: [(rule: GrammarRule, key: Int, position: Int, candidates: [Candidate])] = []
+        var keyed: [KeyedRule] = []
         for (position, rule) in grammar.rules.enumerated() where progress[rule.id].inReview {
             let found = candidates(rule, progress[rule.id], today: today, spanish: spanish)
-            if let key = found.map(\.day).min() { keyed.append((rule, key, position, found)) }
+            if let key = found.map(\.day).min() { keyed.append(KeyedRule(rule: rule, key: key, position: position, candidates: found)) }
         }
         keyed.sort { ($0.key, $0.position) < ($1.key, $1.position) }
         var visits: [(rule: String, items: [String])] = []
