@@ -194,7 +194,7 @@ extension LingleafUITests {
     /// the finger stops, with no glide, so it moves by 30% of the window: less than the visible height less the tallest
     /// element, so each element is wholly on screen at some step, where its first line is read. The drags back to the top
     /// glide.
-    private func drag(from start: CGFloat, to end: CGFloat, held: Bool = false) {
+    func drag(from start: CGFloat, to end: CGFloat, held: Bool = false) {
         let window = app.windows.firstMatch
         let from = window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: start))
         let to = window.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: end))
