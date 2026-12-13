@@ -316,6 +316,23 @@ final class GrammarRulesRefusalTests: XCTestCase {
         XCTAssertTrue(read.rule(id: "his-her-its")?.practice[0].fixedOrder == true)
     }
 
+    func testListenIsOnAChooseItemWithOneEnglishWord() throws {
+        let word: (inout [String: Any]) -> Void = { $0["text"] = "walked"; $0["listen"] = true }
+        try loads(try item("question-order", word), "listen on a one-word choose item")
+        let read = try GrammarRules.load(data(item("question-order", word)))
+        XCTAssertTrue(read.rule(id: "question-order")?.practice[0].listen == true)
+        try loads(try item("question-order") { $0["listen"] = false }, "listen false on a sentence")
+        try refused(try item("question-order") { $0["listen"] = true }, "listen on a sentence")
+        try refused(try item("question-order") { $0["text"] = "Walked"; $0["listen"] = true }, "listen on a capitalised word")
+        let long = String(repeating: "a", count: 21)
+        try refused(try item("question-order") { $0["text"] = long; $0["listen"] = true }, "listen on a long word")
+        try refused(try item("question-order") { $0["text"] = "caminó"; $0["textLang"] = "es"; $0["listen"] = true }, "listen on Spanish")
+        try refused(try item("his-her-its") { $0["listen"] = true }, "listen on a gap item")
+        for bad in ["true", 1, NSNull(), [true]] as [Any] {
+            try refused(try item("question-order", { $0["text"] = "walked"; $0["listen"] = bad }), "listen \(bad) of the wrong type")
+        }
+    }
+
     func testTextLangIsEsOnAChooseItemOnly() throws {
         try loads(try item("question-order") { $0["textLang"] = "es" }, "es on a choose item")
         try loads(try item("question-order") { $0["textLang"] = nil }, "absent on a choose item")

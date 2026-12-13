@@ -68,7 +68,13 @@ struct GrammarItemView: View {
             LangText(sentence, language: "en").font(.title3).fontWeight(isAnswered ? .bold : .regular)
         case .choose:
             if let ask = item.ask { LangText(ask.text(for: rule), language: rule).font(.headline) }
-            if let text = item.text { LangText(text, language: item.textLang ?? "en").font(.title3) }
+            if let text = item.text {
+                // A sound item (-ed, -s): the word and Listen, before the learner answers (SPEC S22).
+                HStack(spacing: 4) {
+                    LangText(text, language: item.textLang ?? "en").font(.title3)
+                    if item.listen { ListenButton(text: text, name: text) }
+                }
+            }
         }
     }
 

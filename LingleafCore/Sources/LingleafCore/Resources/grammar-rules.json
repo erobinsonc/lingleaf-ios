@@ -4138,7 +4138,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-2",
@@ -4169,7 +4170,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-3",
@@ -4200,7 +4202,8 @@
        "es": "wanted termina en /ɪd/: después de t la terminación es una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-4",
@@ -4231,7 +4234,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-5",
@@ -4262,7 +4266,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-6",
@@ -4293,7 +4298,8 @@
        "es": "needed termina en /ɪd/: después de d la terminación es una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-7",
@@ -4324,7 +4330,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-8",
@@ -4355,7 +4362,8 @@
        "es": "No es /ɪd/: eso es solo después de t o d."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "ed-sounds-9",
@@ -4386,7 +4394,8 @@
        "es": "decided termina en /ɪd/: después de d la terminación es una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     }
    ]
   },
@@ -4496,7 +4505,8 @@
        "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-2",
@@ -4527,7 +4537,8 @@
        "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-3",
@@ -4558,7 +4569,8 @@
        "es": "buses termina en /ɪz/: después de s la terminación es una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-4",
@@ -4589,7 +4601,8 @@
        "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-5",
@@ -4620,7 +4633,8 @@
        "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-6",
@@ -4651,7 +4665,8 @@
        "es": "watches termina en /ɪz/: después de ch la terminación es una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-7",
@@ -4682,7 +4697,8 @@
        "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     },
     {
      "id": "s-sounds-8",
@@ -4713,7 +4729,8 @@
        "es": "pages termina en /ɪz/: después del sonido j de -ge, una sílaba nueva."
       }
      ],
-     "fixedOrder": true
+     "fixedOrder": true,
+     "listen": true
     }
    ]
   },
