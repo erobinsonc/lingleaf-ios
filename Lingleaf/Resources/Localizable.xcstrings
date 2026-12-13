@@ -666,6 +666,26 @@
         }
       }
     },
+    "No words to learn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay palabras por aprender"
+          }
+        }
+      }
+    },
+    "Open a story": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir un cuento"
+          }
+        }
+      }
+    },
     "Read the rule again and try once more.": {
       "localizations": {
         "es": {
@@ -1535,12 +1555,12 @@
         }
       }
     },
-    "No known words yet.": {
+    "No known words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no tienes palabras conocidas."
+            "value": "Aún no tienes palabras conocidas"
           }
         }
       }
@@ -1585,12 +1605,12 @@
         }
       }
     },
-    "No words yet. While reading, tap a word and choose Save word.": {
+    "No words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay palabras. Mientras lees, toca una palabra y elige Guardar palabra."
+            "value": "Aún no hay palabras"
           }
         }
       }
@@ -2080,6 +2100,52 @@
         }
       }
     },
+    "Review %lld words": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld word"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld words"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabra"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Review again": {
       "localizations": {
         "es": {
@@ -2366,6 +2432,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seguimos buscando. Project Gutenberg puede tardar."
+          }
+        }
+      }
+    },
+    "Tap “I know it” on a word to see it here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca “Ya la sé” en una palabra para verla aquí."
           }
         }
       }
@@ -2678,6 +2754,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "¿Cuál es en esta frase?"
+          }
+        }
+      }
+    },
+    "While reading, tap a word and choose “Save word”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras lees, toca una palabra y elige “Guardar palabra”."
           }
         }
       }
