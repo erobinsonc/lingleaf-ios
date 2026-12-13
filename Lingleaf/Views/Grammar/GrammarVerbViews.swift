@@ -125,9 +125,7 @@ struct VerbPageView: View {
                         LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                     }
                     // The base is also a noun (cost: "costo"): said in Spanish only for a Spanish translation language.
-                    if model.targetLanguage == "es", let noun = verb.nounEs {
-                        Text("Also a noun: \(noun.joined(separator: ", "))").font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    }
+                    if model.targetLanguage == "es", let noun = verb.nounEs { nounNote(noun.joined(separator: ", ")) }
                 }
                 heading("Forms")
                 formRow("Base form", forms: [verb.base], slot: .base)
@@ -154,6 +152,13 @@ struct VerbPageView: View {
     /// The table's Spanish meanings for a Spanish translation language, else the translation of "to take" when it is there.
     private var meanings: String? {
         model.targetLanguage == "es" ? IrregularVerbLine.meanings(verb) : translator.translations["to " + verb.base]
+    }
+
+    /// "Also a noun: costo", with the Spanish meaning marked as Spanish so a screen reader says it in Spanish.
+    private func nounNote(_ nouns: String) -> some View {
+        var line = AttributedString(String(localized: "Also a noun: \(nouns)"))
+        if let range = line.range(of: nouns) { line[range].languageIdentifier = "es" }
+        return Text(line).font(.subheadline).foregroundStyle(Brand.secondaryText)
     }
 
     // MARK: In sentences

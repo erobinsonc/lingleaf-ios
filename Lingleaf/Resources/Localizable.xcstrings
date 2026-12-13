@@ -570,6 +570,7 @@
       }
     },
     "Also a noun: %@": {
+      "comment": "Shown under the verb meanings when the base form is also a noun (cost: costo). Spanish translation language only.",
       "localizations": {
         "es": {
           "stringUnit": {
