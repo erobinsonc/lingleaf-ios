@@ -324,6 +324,11 @@ final class GrammarRulesRefusalTests: XCTestCase {
         try loads(try item("question-order") { $0["listen"] = false }, "listen false on a sentence")
         try refused(try item("question-order") { $0["listen"] = true }, "listen on a sentence")
         try refused(try item("question-order") { $0["text"] = "Walked"; $0["listen"] = true }, "listen on a capitalised word")
+        let twenty = String(repeating: "a", count: 20)
+        try loads(try item("question-order") { $0["text"] = twenty; $0["listen"] = true }, "listen on a 20-letter word")
+        for bad in ["", "walk3", "walk ed", "walk-ed"] {
+            try refused(try item("question-order") { $0["text"] = bad; $0["listen"] = true }, "listen on \(bad.debugDescription)")
+        }
         let long = String(repeating: "a", count: 21)
         try refused(try item("question-order") { $0["text"] = long; $0["listen"] = true }, "listen on a long word")
         try refused(try item("question-order") { $0["text"] = "caminó"; $0["textLang"] = "es"; $0["listen"] = true }, "listen on Spanish")
