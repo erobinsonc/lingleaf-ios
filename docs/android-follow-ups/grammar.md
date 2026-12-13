@@ -84,3 +84,7 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 - `grammar-rules.json`: new optional item field `listen` (boolean). True only on a `choose` item whose `text` is one English word of a–z (1–20 letters); the loader refuses it anywhere else. Set on every item of `ed-sounds` and `s-sounds` (17 items). Same file in both repos; the SHA-256 in SPEC.md is the gate.
 - The item shows a Listen button beside the word, before any answer, that speaks the word with the system voice (no host, same voice and rate as the verb Listen). Screen-reader label "Listen, <word>" / "Escuchar, <word>"; 44 dp target.
 - Listen to a few -ed and -s words on the Android voice by hand: its engine may say /ɪd/ and /z/ differently from the iOS voice.
+
+### Verb page: "Also a noun" note (iOS PR feat/verb-noun-note)
+- `irregular-verbs.json`: new optional verb field `nounEs` (Spanish meanings of the base as a noun; validated like the other Spanish meanings). First entry: cost → ["costo"]. Same file in both repos.
+- Verb page, Spanish translation language only: under the meanings a line "Also a noun: costo" / "También es sustantivo: costo". Other languages show nothing.
