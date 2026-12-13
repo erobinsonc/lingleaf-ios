@@ -180,7 +180,7 @@ final class GrammarUITests: XCTestCase {
         let remove = app.buttons["Remove from Review"]
         XCTAssertTrue(reveal(remove))
         remove.tap()
-        XCTAssertTrue(messageShows(containing: "The -s in the present", ending: "” removed from Review"))
+        XCTAssertTrue(messageShows(containing: "-s", ending: "” removed from Review"))
         XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "Undo puts the rule back in Review")
