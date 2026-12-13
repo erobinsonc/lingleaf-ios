@@ -16,6 +16,17 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "wave 1 and the first shortcuts have 21 rules")
     }
 
+    func testTheShortcutsComeFirstOnlyForASpanishSpeaker() {
+        XCTAssertEqual(GrammarListLayout.sections(in: grammar).map(\.category.id).last, "shortcuts", "file order, last")
+        let first = GrammarListLayout.sections(in: grammar, spanishFirst: true).map(\.category.id)
+        XCTAssertEqual(first, ["shortcuts", "sentence", "verbs", "prepositions"], "first, the others keep their order")
+        let withoutShortcuts = GrammarRules(categories: grammar.categories, rules: grammar.rules.filter { $0.category != "shortcuts" })
+        XCTAssertEqual(
+            GrammarListLayout.sections(in: withoutShortcuts, spanishFirst: true).map(\.category.id),
+            ["sentence", "verbs", "prepositions"], "nothing to move"
+        )
+    }
+
     func testTheSectionsFollowTheFileAndSortEachCategoryByLevel() throws {
         let sections = GrammarListLayout.sections(in: grammar)
         XCTAssertEqual(sections.map(\.category.id), grammar.categories.map(\.id), "categories in file order")

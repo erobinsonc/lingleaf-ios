@@ -14,7 +14,7 @@ final class GrammarRulesTests: XCTestCase {
             grammar.rules(in: "shortcuts").map(\.id),
             ["false-friends", "ed-sounds", "s-sounds", "no-e-before-s", "less-ful", "ly-adverbs"]
         )
-        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 137, "every item of every rule")
+        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 142, "every item of every rule")
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), ["time-prepositions", "place-prepositions"])
         XCTAssertNil(grammar.rule(id: "nope"))
         let time = try XCTUnwrap(grammar.rule(id: "time-prepositions"))
