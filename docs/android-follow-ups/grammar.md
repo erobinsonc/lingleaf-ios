@@ -49,3 +49,26 @@ Port the reader as core code with the same vectors (SPEC.md, "Verb sentences dat
 - **Integer literals everywhere** (Progress and `itemsAnswered` included): an integer is `0` or `-?[1-9][0-9]*`, so `-0` and a leading zero are NOT integers for `schema`, `opened`, `day`, `due`, `tryMiss`, `itemsAnswered` `day` and `n`, as `5.0` and `1e1` are not; a day or `opened` written that way reads as none, a `schema` as another schema. Port a `-0` vector per field (iOS: `GrammarContractTests`, `StrictJSONTests`).
 - **lie and hang cue rule:** a cue of the sense only where the form is the same in both senses (positions 1, 2, 3, 6, 10); everywhere, no cue of the other sense. The particles are read from `irregular-verbs.json` (`homonym.verbBefore` and `homonymBefore`), not copied. A lie place cue counts within 2 words after the verb for a sense-0 sentence, but only the word right after the verb counts against a sense-1 sentence, and only for the shared forms lie, lies and lying (`lied` proves sense 1 by itself), so "He lied to me in school.", "Yesterday he lied here." and "He lied about it there." are valid; S3 in the app is unchanged, and the next-word sense S3 guesses for lying, lies, hanging and hangs never contradicts in the linter; "to the" + a direction after lie, lies or lying is sense 0 ("lied" is only the twin); after `hanged` a particle is no sense-0 cue; "lying about" is a cue of neither sense; a reflexive after hang is refused (no suicide sentences). The closed lists are in SPEC.md.
 - **`itemsAnswered` is SPEC-only for now:** there is no code and no test for it on iOS either; its vectors (including `day -0` and `n -0`) are for whoever implements it, on both platforms.
+
+
+## Rule Review (iOS PR #111, 0.5.1)
+
+SPEC S7, S20, S22 and S25 and "Review selection" changed (the iOS diff is the text to copy). Shared logic (same vectors as
+`GrammarReviewTests` and `GrammarRulesFileTests`), `GrammarReview`:
+
+- `session`: the selection of "Review selection" (at most 10 items, 5 rules, 2 items per rule, 1 new rule; never the same pair;
+  first items of each rule, then second items), with the Spanish filter; a rule's candidates are its items due today or
+  flagged by an earlier Try it miss; an item in Review below box 5 with no due day is due today.
+- `dueCount` (all eligible candidates, not capped), `tomorrowCount` (`due` = today + 1), `hasRulesInReview`.
+- `next(box:due:right:today:)`: right and due → box + 1, due today + `[1, 3, 7, 14, 30][box]`; right and due in box 5 →
+  passed (box 5, no due day); wrong → box 0, due today; flagged and not due → kept; the box is clamped to 0...5.
+- `answer`: counts as `.review`, schedules the item (flag cleared, `reviewed` set); the rule leaves Review when every
+  eligible item has passed (box 5, no due day).
+- `recordVisit`: `lastPair` set or cleared only when the last item of the rule's visit has been answered.
+- `repeatPosition(after:count:)`: `min(index + 1 + 3, count)`; a repeat is not one of the 10.
+
+UI to mirror: "Add to Review" / "Remove from Review" with a message and Undo (4 s, as the word card) on the rule page and,
+once, on the Try it result after the first completed round (outside the result card; it stays and reads "Remove from
+Review" after the tap); the Grammar-tab card ("Review rules", "N exercises due", a prominent "Review now"); the Words-tab
+row "Review rules · N"; the session with "N of M" ("Exercise N of M" for TalkBack), repeats, "Done for now." / "Done for
+today.", "N more due today." with "Keep going", "N exercises tomorrow.", back to Words or Grammar. Counts above 50 say "50+".

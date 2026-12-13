@@ -32,6 +32,12 @@ struct GrammarSessionView: View {
     @State private var nextRound: [PracticeItem] = []
     @State private var hasNothingToAsk = false
     @State private var notSureRequest = 0
+    /// Rounds completed in this session: "Add to Review" is offered once, after the first (S22, S25).
+    @State private var roundsCompleted = 0
+    /// Whether this result offers Add to Review: decided when the first round ends, so that after a tap the same button
+    /// stays and reads "Remove from Review" (S25) instead of disappearing.
+    @State private var offersReview = false
+    @State private var undo: UndoMessage?
     @AccessibilityFocusState private var resultFocused: Bool
     @AccessibilityFocusState private var questionFocused: Bool
 
@@ -49,6 +55,10 @@ struct GrammarSessionView: View {
                         nothingToAsk
                     } else if isFinished {
                         result
+                        // Its own element, outside the result card (which a screen reader reads as one heading).
+                        if GrammarRelease.showsReviewState && offersReview {
+                            ReviewToggleButton(rule: rule, language: language, undo: $undo)
+                        }
                     } else if items.indices.contains(index) {
                         question(items[index], proxy: proxy)
                     }
@@ -66,6 +76,7 @@ struct GrammarSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar(tabBarIsHidden ? .hidden : .automatic, for: .tabBar)
         .modifier(PinnedBar(isPinned: !isInline) { bottomBar })
+        .undoMessage($undo)
         .onAppear {
             guard !started else { return }
             started = true
@@ -223,6 +234,8 @@ struct GrammarSessionView: View {
             focusQuestion()
         } else {
             isFinished = true
+            roundsCompleted += 1
+            offersReview = roundsCompleted == 1 && !grammar.progress[rule.id].inReview
             updateHasAnotherRound()
             DispatchQueue.main.async { resultFocused = true }
         }

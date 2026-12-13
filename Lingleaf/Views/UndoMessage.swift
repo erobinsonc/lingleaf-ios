@@ -12,6 +12,9 @@ struct UndoMessage: Identifiable, Equatable {
     /// Nil for a message that only confirms (no Undo button).
     let undo: (() -> Void)?
 
+    /// How long the Undo of a save or an add stays (SPEC S4; S25 says "as in S4"). Deleting a word is longer (S15).
+    static let saveSeconds: Double = 4
+
     static func == (lhs: UndoMessage, rhs: UndoMessage) -> Bool { lhs.id == rhs.id }
 }
 

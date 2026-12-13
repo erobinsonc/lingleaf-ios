@@ -133,6 +133,98 @@
         }
       }
     },
+    "%lld exercises due": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise due"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises due"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicio para hoy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicios para hoy"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicios para hoy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld exercises tomorrow.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise tomorrow."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises tomorrow."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicio."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicios."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicios."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld minutes a day": {
       "localizations": {
         "es": {
@@ -367,6 +459,36 @@
         }
       }
     },
+    "50+ exercises due": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Más de 50 ejercicios para hoy"
+          }
+        }
+      }
+    },
+    "50+ exercises tomorrow.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana tienes más de 50 ejercicios."
+          }
+        }
+      }
+    },
+    "50+ more due today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan más de 50 para hoy."
+          }
+        }
+      }
+    },
     "A condition (how something is)": {
       "localizations": {
         "es": {
@@ -393,6 +515,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agregar frase anterior"
+          }
+        }
+      }
+    },
+    "Add to Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar al Repaso"
           }
         }
       }
@@ -504,12 +636,32 @@
         }
       }
     },
+    "Back to Grammar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a Gramática"
+          }
+        }
+      }
+    },
     "Back to the rule": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Volver a la regla"
+          }
+        }
+      }
+    },
+    "Exercise %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejercicio %lld de %lld"
           }
         }
       }
@@ -1832,6 +1984,16 @@
         }
       }
     },
+    "Remove from Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar del Repaso"
+          }
+        }
+      }
+    },
     "Remove from Words": {
       "localizations": {
         "es": {
@@ -2010,6 +2172,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progreso del repaso"
+          }
+        }
+      }
+    },
+    "Review rules": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasar reglas"
+          }
+        }
+      }
+    },
+    "Review rules · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasar reglas · %@"
           }
         }
       }
@@ -2876,6 +3058,16 @@
         }
       }
     },
+    "“%@” added to Review. Starts tomorrow.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” agregada al Repaso. Empieza mañana."
+          }
+        }
+      }
+    },
     "“%@” added to your library.": {
       "localizations": {
         "es": {
@@ -2933,6 +3125,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” marcada como conocida"
+          }
+        }
+      }
+    },
+    "“%@” removed from Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” quitada del Repaso"
           }
         }
       }

@@ -8,6 +8,8 @@ enum GrammarRoute: Hashable {
     /// The irregular verbs, and one verb by its base.
     case verbs
     case verb(String)
+    /// The "Review rules" session (S25), started from the Grammar tab.
+    case reviewRules
 }
 
 /// Every content text of Grammar (a rule line, an example, a form) goes through here with the language it is written in,

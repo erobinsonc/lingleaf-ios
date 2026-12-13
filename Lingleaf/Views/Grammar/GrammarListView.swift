@@ -33,6 +33,8 @@ struct GrammarView: View {
                     IrregularVerbsView()
                 case .verb(let base):
                     if let verb = IrregularVerbs.shared.verb(base: base) { VerbPageView(verb: verb) }
+                case .reviewRules:
+                    GrammarReviewSessionView(origin: .grammar)
                 }
             }
         }
@@ -42,6 +44,11 @@ struct GrammarView: View {
 
     @ViewBuilder
     private func browse(_ rules: GrammarRules) -> some View {
+        // Only when a rule exercise is due (S25): no card otherwise, nothing at all with no rule in Review.
+        let due = GrammarRelease.showsReviewState ? dueRuleExercises(grammar, spanish: model.spanishEligible) : 0
+        if due > 0 {
+            Section { ReviewRulesCard(count: due) }
+        }
         // The first row: every irregular verb.
         Section {
             NavigationLink(value: GrammarRoute.verbs) {
