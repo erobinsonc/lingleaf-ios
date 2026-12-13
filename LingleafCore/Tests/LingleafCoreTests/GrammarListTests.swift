@@ -13,7 +13,7 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 25), .a)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 26), .b)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 200), .b)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "wave 1 has 15 rules")
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "wave 1 and the first shortcuts have 21 rules")
     }
 
     func testTheSectionsFollowTheFileAndSortEachCategoryByLevel() throws {

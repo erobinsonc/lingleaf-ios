@@ -6,7 +6,7 @@ Copy SPEC.md wholesale from iOS at merge time (S7, S20-S25 and "Grammar rules da
 SPEC.md also holds the spec of the Grammar screens and the verb pages: the pretest with "Skip" / "Omitir", the daily counter `itemsAnswered`, the counters table, the draw, the Recent and list-layout rules, the "English | Español" control, the integer rule of `itemsAnswered` (literal integers, as for day numbers) and the irregular-verb list, page, search and sentences file ('Verb sentences data'). None of it is mirrored in Kotlin yet: when Android resumes, copy the whole SPEC.md, then read this note against it. Where a line below disagrees with SPEC.md, SPEC.md wins (known cases: the toggle that names the other language, "Skip to the rule", "at most 2 rounds a day", now a count of 6 answered items). The Grammar and verb string keys (tab, pretest, rule page, verb pages) are added to the iOS catalogue in the implementation PR (among them "Saved to Words" / "Guardada en Palabras", which the catalogue does not have yet), and the Android strings at that copy. The Android readers of `tips.json`, `grammar-rules.json` and `irregular-verb-sentences.json` must be re-reviewed with android-security-reviewer when they are ported.
 
 ## Files that must be identical in both repos
-- `grammar-rules.json` (15 rules, 101 items, wave 1), byte for byte; the SHA-256 in SPEC.md is the gate. Bundled in the core module next to `irregular-verbs.json`.
+- `grammar-rules.json` (21 rules, 137 items: wave 1 and the first shortcuts), byte for byte; the SHA-256 in SPEC.md is the gate. Bundled in the core module next to `irregular-verbs.json`.
 - Keep `*.json -text` in `.gitattributes` on Android too, so no line-ending conversion changes the bytes.
 - Item fields `fixedOrder` (boolean) and `textLang` (only `"es"`, only on `choose` items) are part of the schema: the decoder refuses anything else.
 
@@ -72,3 +72,6 @@ once, on the Try it result after the first completed round (outside the result c
 Review" after the tap); the Grammar-tab card ("Review rules", "N exercises due", a prominent "Review now"); the Words-tab
 row "Review rules · N"; the session with "N of M" ("Exercise N of M" for TalkBack), repeats, "Done for now." / "Done for
 today.", "N more due today." with "Keep going", "N exercises tomorrow.", back to Words or Grammar. Counts above 50 say "50+".
+
+## Shortcuts for Spanish speakers (iOS PR "Add the first shortcuts", 0.5.1)
+No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate), then update the tests that count rules (21) and add the new category title to the list (the category is read from the file, "Shortcuts for Spanish speakers" / "Atajos para hispanohablantes"). The six rules (false-friends, ed-sounds, s-sounds, no-e-before-s, less-ful, ly-adverbs) use the existing rule page, Try it, Review and search; nothing else changes. Layout A still applies (21 rules, at most 25).

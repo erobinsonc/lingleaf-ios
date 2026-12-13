@@ -8,7 +8,7 @@ final class GrammarRulesTests: XCTestCase {
 
     func testTheBundledRulesLoad() throws {
         let grammar = GrammarRules.shared
-        XCTAssertEqual(grammar.rules.count, 15, "the bundled grammar-rules.json must load")
+        XCTAssertEqual(grammar.rules.count, 21, "the bundled grammar-rules.json must load")
         XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions"])
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), ["time-prepositions", "place-prepositions"])
         XCTAssertNil(grammar.rule(id: "nope"))
@@ -97,7 +97,7 @@ final class GrammarRulesTests: XCTestCase {
     }
 
     func testTheBundledDataLoadsFromBytes() throws {
-        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 15)
+        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 21)
     }
 
     func testAFileThatIsTooLargeTooDeepOrAnotherSchemaIsRefused() throws {
