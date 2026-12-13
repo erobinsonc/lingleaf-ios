@@ -59,7 +59,7 @@ struct GrammarView: View {
             }
             .accessibilityIdentifier("grammar-irregular-verbs")
         }
-        let recent = GrammarRecent.shown(progress: grammar.progress, in: rules)
+        let recent = GrammarRecent.shown(progress: grammar.progress, in: rules, spanishFirst: model.spanishEligible)
         if !recent.isEmpty {
             Section {
                 ForEach(recent, id: \.id) { GrammarRuleRow(rule: $0) }
@@ -69,7 +69,7 @@ struct GrammarView: View {
         }
         switch GrammarListLayout.layout(ruleCount: rules.rules.count) {
         case .a:
-            ForEach(GrammarListLayout.sections(in: rules), id: \.category.id) { section in
+            ForEach(GrammarListLayout.sections(in: rules, spanishFirst: model.spanishEligible), id: \.category.id) { section in
                 Section {
                     ForEach(section.rules, id: \.id) { GrammarRuleRow(rule: $0) }
                 } header: {
@@ -80,7 +80,7 @@ struct GrammarView: View {
             }
         case .b:
             Section {
-                ForEach(GrammarListLayout.sections(in: rules), id: \.category.id) { section in
+                ForEach(GrammarListLayout.sections(in: rules, spanishFirst: model.spanishEligible), id: \.category.id) { section in
                     NavigationLink(value: GrammarRoute.category(section.category.id)) {
                         HStack {
                             Text(verbatim: section.category.title.text(for: model.chromeLanguage)).font(.headline)

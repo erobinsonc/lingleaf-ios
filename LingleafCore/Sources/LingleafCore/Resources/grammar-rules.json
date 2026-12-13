@@ -21,6 +21,13 @@
     "en": "Prepositions",
     "es": "Preposiciones"
    }
+  },
+  {
+   "id": "shortcuts",
+   "title": {
+    "en": "Shortcuts for Spanish speakers",
+    "es": "Atajos para hispanohablantes"
+   }
   }
  ],
  "rules": [
@@ -3775,6 +3782,1688 @@
     "en": "Also with be: I am right, I am wrong (tener razón, estar equivocado).",
     "es": "También con be: I am right, I am wrong (tener razón, estar equivocado)."
    }
+  },
+  {
+   "id": "false-friends",
+   "category": "shortcuts",
+   "level": "A2",
+   "title": {
+    "en": "False friends: actually, realize, library",
+    "es": "Falsos amigos: actually, realize, library"
+   },
+   "rule": {
+    "en": [
+     "Some English words look like Spanish words but mean something else.",
+     "actually = en realidad (not actualmente). For now, say currently or at the moment.",
+     "realize usually = darse cuenta. To «realizar» a plan or a job, say do or carry out.",
+     "library = biblioteca (not librería). A shop that sells books is a bookstore."
+    ],
+    "es": [
+     "Algunas palabras en inglés se parecen a palabras en español pero significan otra cosa.",
+     "actually = en realidad (no actualmente). Para «ahora», di currently o at the moment.",
+     "realize casi siempre = darse cuenta. Para «realizar» un plan o un trabajo, di do o carry out.",
+     "library = biblioteca (no librería). Una tienda que vende libros es una bookstore."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Actually, I live in Cali, not Bogotá.",
+     "es": "En realidad, vivo en Cali, no en Bogotá."
+    },
+    {
+     "en": "I realized that I forgot my keys.",
+     "es": "Me di cuenta de que olvidé mis llaves."
+    },
+    {
+     "en": "We borrow books from the library.",
+     "es": "Pedimos libros prestados en la biblioteca."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Actually, I live in Cali.",
+     "Currently, I live in Cali."
+    ],
+    "gloss": {
+     "en": "actually = in fact; currently = now.",
+     "es": "actually = en realidad; currently = ahora."
+    }
+   },
+   "note": {
+    "en": "Not every similar word is a trap: hospital, animal and idea mean the same in both languages.",
+    "es": "No todas las palabras parecidas son una trampa: hospital, animal e idea significan lo mismo en los dos idiomas."
+   },
+   "spanish": {
+    "en": "Spanish «actualmente» means now. English actually means in fact.",
+    "es": "En español «actualmente» es ahora. En inglés actually significa en realidad."
+   },
+   "aliases": [
+    "actually",
+    "realize",
+    "realise",
+    "library",
+    "false friends",
+    "falsos amigos",
+    "actualmente",
+    "realizar",
+    "librería",
+    "biblioteca",
+    "bookstore",
+    "cognados",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "false-friends-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He said he was tired, but ___ he was just bored.",
+     "options": [
+      "actually",
+      "currently",
+      "now"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "actually = in fact: it says what is really true.",
+       "es": "actually = en realidad: dice lo que de verdad pasa."
+      },
+      {
+       "en": "currently = now, at this time; it does not mean in fact.",
+       "es": "currently = ahora, en este momento; no significa en realidad."
+      },
+      {
+       "en": "now is about this moment, not about what is really true.",
+       "es": "now habla de este momento, no de lo que de verdad pasa."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ my homework before dinner.",
+     "options": [
+      "did",
+      "realized",
+      "noticed"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "did = hice: you do homework.",
+       "es": "did = hice: la tarea se hace."
+      },
+      {
+       "en": "realized = me di cuenta, not realicé: it does not fit homework.",
+       "es": "realized = me di cuenta, no realicé: no encaja con la tarea."
+      },
+      {
+       "en": "noticed = me fijé en algo; you do not notice homework before dinner.",
+       "es": "noticed = me fijé en algo; la tarea no se nota antes de la cena."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I borrow books from the ___ for free.",
+     "options": [
+      "library",
+      "bookstore",
+      "classroom"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "library = biblioteca: you borrow books there.",
+       "es": "library = biblioteca: ahí se piden libros prestados."
+      },
+      {
+       "en": "A bookstore sells books; you do not borrow them.",
+       "es": "En una bookstore se venden libros; no se piden prestados."
+      },
+      {
+       "en": "A classroom is a room for lessons, not for borrowing books.",
+       "es": "Una classroom es un salón de clases, no un lugar para pedir libros."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She works at the ___, where they sell new books.",
+     "options": [
+      "bookstore",
+      "library",
+      "school"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bookstore = librería: a shop that sells books.",
+       "es": "bookstore = librería: una tienda que vende libros."
+      },
+      {
+       "en": "library = biblioteca, which lends books and does not sell them.",
+       "es": "library = biblioteca, que presta libros y no los vende."
+      },
+      {
+       "en": "A school is for lessons, not for selling books.",
+       "es": "Una escuela (school) es para clases, no para vender libros."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Actualmente vivo en Cali.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I currently live in Cali.",
+      "I actually live in Cali.",
+      "I actual live in Cali."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "currently = actualmente, ahora: right.",
+       "es": "currently = actualmente, ahora: correcto."
+      },
+      {
+       "en": "actually would mean en realidad, a different idea.",
+       "es": "actually significaría en realidad, otra idea."
+      },
+      {
+       "en": "The adverb is currently; actual is an adjective.",
+       "es": "El adverbio es currently; actual es un adjetivo."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "false-friends-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Me di cuenta de mi error.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I realized my mistake.",
+      "I realized of my mistake.",
+      "I noticed of my mistake."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "realized = me di cuenta: right.",
+       "es": "realized = me di cuenta: correcto."
+      },
+      {
+       "en": "English has no of here: I realized my mistake, not realized of.",
+       "es": "En inglés no va of aquí: I realized my mistake, no realized of."
+      },
+      {
+       "en": "noticed takes no of: I noticed my mistake.",
+       "es": "noticed no lleva of: I noticed my mistake."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "ed-sounds",
+   "category": "shortcuts",
+   "level": "A1",
+   "title": {
+    "en": "The three sounds of -ed",
+    "es": "Los tres sonidos de -ed"
+   },
+   "rule": {
+    "en": [
+     "A regular past verb ends in -ed, but -ed is said in three ways.",
+     "/t/ after the sounds p, k, f, s, sh, ch and th: walked, helped, washed.",
+     "/d/ after most other sounds: played, called, cleaned.",
+     "/ɪd/ after t or d, a new syllable: wanted, needed, decided."
+    ],
+    "es": [
+     "Un verbo regular en pasado termina en -ed, pero -ed se dice de tres maneras.",
+     "/t/ después de los sonidos p, k, f, s, sh, ch y th: walked, helped, washed.",
+     "/d/ después de la mayoría de los demás sonidos: played, called, cleaned.",
+     "/ɪd/ después de t o d, una sílaba nueva: wanted, needed, decided."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She walked home.",
+     "es": "Ella caminó a casa."
+    },
+    {
+     "en": "They played football.",
+     "es": "Ellos jugaron fútbol."
+    },
+    {
+     "en": "He wanted a coffee.",
+     "es": "Él quería un café."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I walked to school.",
+     "I wanted to go."
+    ],
+    "gloss": {
+     "en": "walked ends in /t/ and has one syllable; wanted ends in /ɪd/ and has two.",
+     "es": "walked termina en /t/ y tiene una sílaba; wanted termina en /ɪd/ y tiene dos."
+    }
+   },
+   "note": {
+    "en": "A few adjectives end in -ed said /ɪd/: naked, wicked, beloved.",
+    "es": "Unos pocos adjetivos terminan en -ed y se dicen /ɪd/: naked, wicked, beloved."
+   },
+   "spanish": {
+    "en": "In Spanish each ending (-ado, -ido) is always said the same way. English -ed is not: say the sound, not the letters.",
+    "es": "En español cada terminación (-ado, -ido) se dice siempre igual. En inglés -ed no: di el sonido, no las letras."
+   },
+   "aliases": [
+    "ed",
+    "-ed",
+    "past",
+    "pasado",
+    "pronunciation",
+    "pronunciación",
+    "walked",
+    "played",
+    "wanted",
+    "terminación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ed-sounds-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "walked",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "walked ends in /t/: k is a voiceless sound.",
+       "es": "walked termina en /t/: la k es un sonido sordo."
+      },
+      {
+       "en": "It is not /d/: after k the ending is /t/.",
+       "es": "No es /d/: después de k la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "played",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after a vowel sound the ending is /d/.",
+       "es": "No es /t/: después de un sonido vocálico la terminación es /d/."
+      },
+      {
+       "en": "played ends in /d/: after the vowel sound of play.",
+       "es": "played termina en /d/: después del sonido vocálico de play."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "wanted",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after t you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de t se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after t you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de t se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "wanted ends in /ɪd/: after t the ending is a new syllable.",
+       "es": "wanted termina en /ɪd/: después de t la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "washed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "washed ends in /t/: after the sound sh.",
+       "es": "washed termina en /t/: después del sonido sh."
+      },
+      {
+       "en": "It is not /d/: after sh the ending is /t/.",
+       "es": "No es /d/: después de sh la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "called",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after l the ending is /d/.",
+       "es": "No es /t/: después de l la terminación es /d/."
+      },
+      {
+       "en": "called ends in /d/: after the sound l.",
+       "es": "called termina en /d/: después del sonido l."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "needed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after d you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after d you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "needed ends in /ɪd/: after d the ending is a new syllable.",
+       "es": "needed termina en /ɪd/: después de d la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-7",
+     "level": "A1",
+     "kind": "choose",
+     "text": "laughed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "laughed ends in /t/: after the sound f.",
+       "es": "laughed termina en /t/: después del sonido f."
+      },
+      {
+       "en": "It is not /d/: gh sounds like f here, so the ending is /t/.",
+       "es": "No es /d/: aquí gh suena como f, así que la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-8",
+     "level": "A1",
+     "kind": "choose",
+     "text": "loved",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after v the ending is /d/.",
+       "es": "No es /t/: después de v la terminación es /d/."
+      },
+      {
+       "en": "loved ends in /d/: after the sound v.",
+       "es": "loved termina en /d/: después del sonido v."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "ed-sounds-9",
+     "level": "A1",
+     "kind": "choose",
+     "text": "decided",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after d you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after d you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "decided ends in /ɪd/: after d the ending is a new syllable.",
+       "es": "decided termina en /ɪd/: después de d la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    }
+   ]
+  },
+  {
+   "id": "s-sounds",
+   "category": "shortcuts",
+   "level": "A1",
+   "title": {
+    "en": "The three sounds of -s",
+    "es": "Los tres sonidos de -s"
+   },
+   "rule": {
+    "en": [
+     "The ending -s (plural, he/she/it verbs, 's) is said in three ways.",
+     "/s/ after p, t, k and f: cats, books, stops.",
+     "/z/ after vowels and most other sounds: dogs, days, plays.",
+     "/ɪz/ after s, z, x, sh, ch and j (also -ge, -dge), a new syllable: buses, boxes, watches, pages."
+    ],
+    "es": [
+     "La terminación -s (plural, verbos con he/she/it, 's) se dice de tres maneras.",
+     "/s/ después de p, t, k y f: cats, books, stops.",
+     "/z/ después de vocales y de la mayoría de los demás sonidos: dogs, days, plays.",
+     "/ɪz/ después de s, z, x, sh, ch y j (también -ge, -dge), una sílaba nueva: buses, boxes, watches, pages."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Two cats and three dogs.",
+     "es": "Dos gatos y tres perros."
+    },
+    {
+     "en": "She watches TV.",
+     "es": "Ella ve la tele."
+    },
+    {
+     "en": "My brother plays football.",
+     "es": "Mi hermano juega fútbol."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "The cats sleep.",
+     "The dogs sleep."
+    ],
+    "gloss": {
+     "en": "cats ends in /s/; dogs ends in /z/.",
+     "es": "cats termina en /s/; dogs termina en /z/."
+    }
+   },
+   "note": {
+    "en": "Same rule for the plural of nouns, the verb after he, she or it, and 's.",
+    "es": "La misma regla vale para el plural de los sustantivos, el verbo después de he, she o it, y 's."
+   },
+   "spanish": {
+    "en": "In Spanish a final s is almost always /s/. In English dogs ends in /z/, like a buzz.",
+    "es": "En español la s final casi siempre suena /s/. En inglés dogs termina en /z/, como un zumbido."
+   },
+   "aliases": [
+    "s",
+    "-s",
+    "plural",
+    "pronunciation",
+    "pronunciación",
+    "cats",
+    "dogs",
+    "buses",
+    "terminación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "s-sounds-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "cats",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "cats ends in /s/: after t.",
+       "es": "cats termina en /s/: después de t."
+      },
+      {
+       "en": "It is not /z/: after t the ending is /s/.",
+       "es": "No es /z/: después de t la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "dogs",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /s/: after g the ending is /z/.",
+       "es": "No es /s/: después de g la terminación es /z/."
+      },
+      {
+       "en": "dogs ends in /z/: after the voiced sound g.",
+       "es": "dogs termina en /z/: después del sonido sonoro g."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "buses",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after s you add a syllable, /ɪz/.",
+       "es": "No es /s/: después de s se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after s you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después de s se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "buses ends in /ɪz/: after s the ending is a new syllable.",
+       "es": "buses termina en /ɪz/: después de s la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "books",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "books ends in /s/: after k.",
+       "es": "books termina en /s/: después de k."
+      },
+      {
+       "en": "It is not /z/: after k the ending is /s/.",
+       "es": "No es /z/: después de k la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "plays",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /s/: after a vowel sound the ending is /z/.",
+       "es": "No es /s/: después de un sonido vocálico la terminación es /z/."
+      },
+      {
+       "en": "plays ends in /z/: after a vowel sound.",
+       "es": "plays termina en /z/: después de un sonido vocálico."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "watches",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after ch you add a syllable, /ɪz/.",
+       "es": "No es /s/: después de ch se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after ch you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después de ch se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "watches ends in /ɪz/: after ch the ending is a new syllable.",
+       "es": "watches termina en /ɪz/: después de ch la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-7",
+     "level": "A1",
+     "kind": "choose",
+     "text": "laughs",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "laughs ends in /s/: after the sound f.",
+       "es": "laughs termina en /s/: después del sonido f."
+      },
+      {
+       "en": "It is not /z/: gh sounds like f here, so the ending is /s/.",
+       "es": "No es /z/: aquí gh suena como f, así que la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true
+    },
+    {
+     "id": "s-sounds-8",
+     "level": "A1",
+     "kind": "choose",
+     "text": "pages",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after the j sound you add a syllable, /ɪz/.",
+       "es": "No es /s/: después del sonido j se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after the j sound you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después del sonido j se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "pages ends in /ɪz/: after the j sound of -ge, a new syllable.",
+       "es": "pages termina en /ɪz/: después del sonido j de -ge, una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true
+    }
+   ]
+  },
+  {
+   "id": "no-e-before-s",
+   "category": "shortcuts",
+   "level": "A1",
+   "title": {
+    "en": "No e- before s + consonant",
+    "es": "Sin e- antes de s + consonante"
+   },
+   "rule": {
+    "en": [
+     "Spanish puts e- before s + consonant: escuela, estado, especial.",
+     "English words that match them usually lose the e-: school, state, special.",
+     "Say the s first, then the next sound: student, not estudent."
+    ],
+    "es": [
+     "El español pone e- antes de s + consonante: escuela, estado, especial.",
+     "Las palabras en inglés que les corresponden casi siempre pierden la e-: school, state, special.",
+     "Di primero la s y luego el siguiente sonido: student, no estudent."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She goes to school by bus.",
+     "es": "Ella va a la escuela en bus."
+    },
+    {
+     "en": "I study Spanish at night.",
+     "es": "Estudio español de noche."
+    },
+    {
+     "en": "There is no space in my bag.",
+     "es": "No hay espacio en mi bolso."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "a special state",
+     "a school student"
+    ],
+    "gloss": {
+     "en": "special, state, school and student all start with s, with no e.",
+     "es": "special, state, school y student empiezan con s, sin e."
+    }
+   },
+   "note": {
+    "en": "Not every word loses it: escape, especially, estimate and establish keep the e.",
+    "es": "No toda palabra la pierde: escape, especially, estimate y establish conservan la e."
+   },
+   "spanish": {
+    "en": "Say a short s, like a hiss, then the next sound: s-kool, s-tate. In school, ch is said /k/.",
+    "es": "Di una s corta, como un silbido, y luego el siguiente sonido: s-kool, s-tate. En school, ch se dice /k/."
+   },
+   "aliases": [
+    "school",
+    "student",
+    "state",
+    "special",
+    "space",
+    "stomach",
+    "escuela",
+    "estudiante",
+    "estado",
+    "especial",
+    "pronunciation",
+    "pronunciación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "no-e-before-s-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "school",
+      "escape",
+      "essay"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "school = escuela: no e- in front of sch.",
+       "es": "school = escuela: sin e- delante de sch."
+      },
+      {
+       "en": "escape keeps the e at the start.",
+       "es": "escape conserva la e al principio."
+      },
+      {
+       "en": "essay keeps the e at the start.",
+       "es": "essay conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word that keeps the e at the start.",
+      "es": "Elige la palabra que conserva la e al principio."
+     },
+     "options": [
+      "escape",
+      "student",
+      "special"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "escape keeps the e: it is one of the exceptions.",
+       "es": "escape conserva la e: es una de las excepciones."
+      },
+      {
+       "en": "student = estudiante: it loses the e-.",
+       "es": "student = estudiante: pierde la e-."
+      },
+      {
+       "en": "special = especial: it loses the e-.",
+       "es": "special = especial: pierde la e-."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "state",
+      "estimate",
+      "establish"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "state = estado: no e- in front of st.",
+       "es": "state = estado: sin e- delante de st."
+      },
+      {
+       "en": "estimate keeps the e at the start.",
+       "es": "estimate conserva la e al principio."
+      },
+      {
+       "en": "establish keeps the e at the start.",
+       "es": "establish conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "special",
+      "especially",
+      "escape"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "special = especial: no e- in front of sp.",
+       "es": "special = especial: sin e- delante de sp."
+      },
+      {
+       "en": "especially keeps the e at the start.",
+       "es": "especially conserva la e al principio."
+      },
+      {
+       "en": "escape keeps the e at the start.",
+       "es": "escape conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "estómago",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "stomach",
+      "estomach",
+      "stomac"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "stomach = estómago: no e- in front of st.",
+       "es": "stomach = estómago: sin e- delante de st."
+      },
+      {
+       "en": "estomach is not English: there is no e- before st.",
+       "es": "estomach no existe en inglés: no hay e- antes de st."
+      },
+      {
+       "en": "stomac is missing the h: stomach.",
+       "es": "A stomac le falta la h: stomach."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "no-e-before-s-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "espacio",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "space",
+      "espace",
+      "spase"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "space = espacio: no e- in front of sp.",
+       "es": "space = espacio: sin e- delante de sp."
+      },
+      {
+       "en": "espace is not English: there is no e- before sp.",
+       "es": "espace no existe en inglés: no hay e- antes de sp."
+      },
+      {
+       "en": "The spelling is space, with c, not spase.",
+       "es": "Se escribe space, con c, no spase."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "less-ful",
+   "category": "shortcuts",
+   "level": "A2",
+   "title": {
+    "en": "-less and -ful: without and full of",
+    "es": "-less y -ful: sin y lleno de"
+   },
+   "rule": {
+    "en": [
+     "Many words with -less mean without: careless = sin cuidado, hopeless = sin esperanza, homeless = sin hogar.",
+     "-ful = full of: careful = con cuidado, helpful = que ayuda, peaceful = tranquilo.",
+     "care gives both: careful (with care), careless (without care).",
+     "-ful has one l: careful, not carefull."
+    ],
+    "es": [
+     "Muchas palabras con -less significan sin: careless = sin cuidado, hopeless = sin esperanza, homeless = sin hogar.",
+     "-ful = lleno de: careful = con cuidado, helpful = que ayuda, peaceful = tranquilo.",
+     "care da los dos: careful (con cuidado), careless (sin cuidado).",
+     "-ful lleva una sola l: careful, no carefull."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Be careful with the glass.",
+     "es": "Ten cuidado con el vaso."
+    },
+    {
+     "en": "The old man is homeless.",
+     "es": "El anciano no tiene hogar."
+    },
+    {
+     "en": "It was a peaceful morning.",
+     "es": "Fue una mañana tranquila."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "a careful driver",
+     "a careless driver"
+    ],
+    "gloss": {
+     "en": "careful = with care; careless = without care.",
+     "es": "careful = con cuidado; careless = sin cuidado."
+    }
+   },
+   "note": {
+    "en": "Careful with exceptions: priceless means very valuable, and awful means terrible.",
+    "es": "Cuidado con las excepciones: priceless significa muy valioso, y awful significa terrible."
+   },
+   "spanish": {
+    "en": "Spanish uses sin and lleno de; English glues -less and -ful to the end of the word.",
+    "es": "El español usa sin y lleno de; el inglés pega -less y -ful al final de la palabra."
+   },
+   "aliases": [
+    "less",
+    "-less",
+    "ful",
+    "-ful",
+    "without",
+    "sin",
+    "careful",
+    "careless",
+    "hopeless",
+    "sufijo",
+    "suffix",
+    "word parts",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "less-ful-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Be ___ with the glass; it breaks easily.",
+     "options": [
+      "careful",
+      "careless",
+      "carefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "careful = with care: right for a glass that breaks.",
+       "es": "careful = con cuidado: correcto para un vaso que se rompe."
+      },
+      {
+       "en": "careless = without care; that is the opposite.",
+       "es": "careless = sin cuidado; es lo contrario."
+      },
+      {
+       "en": "-ful has one l: careful.",
+       "es": "-ful lleva una sola l: careful."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "This pen is ___. It does not write.",
+     "options": [
+      "useless",
+      "useful",
+      "usefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "useless = without use: right.",
+       "es": "useless = sin uso: correcto."
+      },
+      {
+       "en": "useful = with use, good for something; the pen does not write.",
+       "es": "useful = útil; la pluma no escribe."
+      },
+      {
+       "en": "-ful has one l: useful, and it would be the opposite anyway.",
+       "es": "-ful lleva una sola l: useful, y además sería lo contrario."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The man has no home; he is ___.",
+     "options": [
+      "homeless",
+      "homeful",
+      "homeles"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "homeless = without a home: right.",
+       "es": "homeless = sin hogar: correcto."
+      },
+      {
+       "en": "homeful is not used: the word is homeless.",
+       "es": "homeful no se usa: la palabra es homeless."
+      },
+      {
+       "en": "-less has two s: homeless.",
+       "es": "-less lleva dos s: homeless."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "sin esperanza",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "hopeless",
+      "hopeful",
+      "hopefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hopeless = sin esperanza: right.",
+       "es": "hopeless = sin esperanza: correcto."
+      },
+      {
+       "en": "hopeful = lleno de esperanza, the opposite.",
+       "es": "hopeful = con esperanza, lo contrario."
+      },
+      {
+       "en": "-ful has one l: hopeful.",
+       "es": "-ful lleva una sola l: hopeful."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "less-ful-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The sea was calm and quiet, a very ___ morning.",
+     "options": [
+      "peaceful",
+      "peaceless",
+      "peacefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "peaceful = full of peace, calm: right.",
+       "es": "peaceful = lleno de paz, tranquilo: correcto."
+      },
+      {
+       "en": "peaceless is not used: the word is peaceful.",
+       "es": "peaceless no se usa: la palabra es peaceful."
+      },
+      {
+       "en": "-ful has one l: peaceful.",
+       "es": "-ful lleva una sola l: peaceful."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The painting is ___; no money can buy it.",
+     "options": [
+      "priceless",
+      "worthless",
+      "cheap"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "priceless = very valuable: an exception, it does not mean without price.",
+       "es": "priceless = muy valioso: es una excepción, no significa sin precio."
+      },
+      {
+       "en": "worthless = has no value, the opposite of this painting.",
+       "es": "worthless = no vale nada, lo contrario de este cuadro."
+      },
+      {
+       "en": "cheap = low price, the opposite of no money can buy it.",
+       "es": "cheap = de bajo precio, lo contrario de que ningún dinero lo compra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ly-adverbs",
+   "category": "shortcuts",
+   "level": "A2",
+   "title": {
+    "en": "-ly: how something is done",
+    "es": "-ly: cómo se hace algo"
+   },
+   "rule": {
+    "en": [
+     "Most adjectives take -ly to say how: slow → slowly, clear → clearly (like -mente).",
+     "-y becomes -ily: happy → happily, easy → easily.",
+     "Some words end in -ly but are adjectives: friendly, lovely, lonely, ugly. (early and daily are both.)",
+     "A few adverbs have no -ly: fast, hard, late. And hardly means almost not."
+    ],
+    "es": [
+     "La mayoría de los adjetivos llevan -ly para decir cómo: slow → slowly, clear → clearly (como -mente).",
+     "-y se vuelve -ily: happy → happily, easy → easily.",
+     "Algunas palabras terminan en -ly pero son adjetivos: friendly, lovely, lonely, ugly. (early y daily son las dos cosas.)",
+     "Algunos adverbios no llevan -ly: fast, hard, late. Y hardly significa casi no."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She speaks very clearly.",
+     "es": "Ella habla muy claro."
+    },
+    {
+     "en": "He opened the door slowly.",
+     "es": "Él abrió la puerta despacio."
+    },
+    {
+     "en": "They finished the test easily.",
+     "es": "Terminaron la prueba fácilmente."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She works hard.",
+     "She hardly works."
+    ],
+    "gloss": {
+     "en": "hard = a lot; hardly = almost not.",
+     "es": "hard = mucho; hardly = casi no."
+    }
+   },
+   "note": {
+    "en": "Do not add -ly to fast: He drives fast, not fastly.",
+    "es": "No agregues -ly a fast: He drives fast, no fastly."
+   },
+   "spanish": {
+    "en": "English -ly is like Spanish -mente: rápidamente, claramente. But friendly is not an adverb.",
+    "es": "El -ly del inglés es como -mente en español: rápidamente, claramente. Pero friendly no es un adverbio."
+   },
+   "aliases": [
+    "ly",
+    "-ly",
+    "mente",
+    "-mente",
+    "adverb",
+    "adverbio",
+    "slowly",
+    "friendly",
+    "hardly",
+    "sufijo",
+    "suffix",
+    "word parts",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "truco",
+    "trucos",
+    "tip",
+    "tips"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ly-adverbs-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She sings very ___. Everyone listens.",
+     "options": [
+      "beautifully",
+      "beautiful",
+      "beautifuly"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "beautifully = in a beautiful way: an adverb for how she sings.",
+       "es": "beautifully = de manera hermosa: un adverbio para cómo canta."
+      },
+      {
+       "en": "beautiful is an adjective; here we need the adverb.",
+       "es": "beautiful es un adjetivo; aquí va el adverbio."
+      },
+      {
+       "en": "The spelling is beautifully, with two l.",
+       "es": "Se escribe beautifully, con dos l."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He drives very ___.",
+     "options": [
+      "fast",
+      "fastly",
+      "fasting"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "fast is both adjective and adverb: no -ly.",
+       "es": "fast es adjetivo y adverbio: sin -ly."
+      },
+      {
+       "en": "fastly is not used: fast is also the adverb.",
+       "es": "fastly no se usa: fast también es el adverbio."
+      },
+      {
+       "en": "fasting means not eating; it does not fit here.",
+       "es": "fasting significa no comer; no encaja aquí."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "They finished the test ___.",
+     "options": [
+      "easily",
+      "easy",
+      "ease"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "easily = in an easy way: -y becomes -ily.",
+       "es": "easily = de manera fácil: -y se vuelve -ily."
+      },
+      {
+       "en": "easy is an adjective; after finished we need the adverb.",
+       "es": "easy es un adjetivo; después de finished va el adverbio."
+      },
+      {
+       "en": "ease is a noun, not a way of doing something.",
+       "es": "ease es un sustantivo, no una manera de hacer algo."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The neighbours are very ___; they always say hello.",
+     "options": [
+      "friendly",
+      "friendlily",
+      "friend"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "friendly is an adjective, even with -ly: it describes the neighbours.",
+       "es": "friendly es un adjetivo, aunque lleve -ly: describe a los vecinos."
+      },
+      {
+       "en": "friendlily is not used here; friendly describes the people.",
+       "es": "friendlily no se usa; friendly describe a las personas."
+      },
+      {
+       "en": "friend is a noun; are very needs an adjective.",
+       "es": "friend es un sustantivo; are very necesita un adjetivo."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He ___ speaks English; he only knows hello.",
+     "options": [
+      "hardly",
+      "hard",
+      "hardness"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hardly = almost not: he almost does not speak English.",
+       "es": "hardly = casi no: casi no habla inglés."
+      },
+      {
+       "en": "hard = a lot, and it goes after the verb: speaks hard; here it is in the wrong place.",
+       "es": "hard = mucho, y va después del verbo: speaks hard; aquí está mal ubicada."
+      },
+      {
+       "en": "hardness is a noun, not an adverb.",
+       "es": "hardness es un sustantivo, no un adverbio."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Ella canta felizmente.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "She sings happily.",
+      "She sings happy.",
+      "She sings happyly."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "happily = felizmente: -y becomes -ily.",
+       "es": "happily = felizmente: -y se vuelve -ily."
+      },
+      {
+       "en": "happy is an adjective; after sings we need the adverb.",
+       "es": "happy es un adjetivo; después de sings va el adverbio."
+      },
+      {
+       "en": "The spelling is happily, not happyly.",
+       "es": "Se escribe happily, no happyly."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
   }
  ]
 }
