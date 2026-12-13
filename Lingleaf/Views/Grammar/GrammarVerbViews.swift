@@ -124,6 +124,10 @@ struct VerbPageView: View {
                     if let meanings {
                         LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                     }
+                    // The base is also a noun (cost: "costo"): said in Spanish only for a Spanish translation language.
+                    if model.targetLanguage == "es", let noun = verb.nounEs {
+                        Text("Also a noun: \(noun.joined(separator: ", "))").font(.subheadline).foregroundStyle(Brand.secondaryText)
+                    }
                 }
                 heading("Forms")
                 formRow("Base form", forms: [verb.base], slot: .base)

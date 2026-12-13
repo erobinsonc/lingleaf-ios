@@ -15,6 +15,8 @@ final class IrregularVerbsTests: XCTestCase {
         XCTAssertTrue(table.verbs.allSatisfy { IrregularVerbs.levels.contains($0.level) })
         XCTAssertEqual(table.verb(base: "steal")?.past, ["stole"])
         XCTAssertNil(table.verb(base: "walk"))
+        XCTAssertEqual(table.verb(base: "cost")?.nounEs, ["costo"], "cost is also the noun \"costo\"")
+        XCTAssertNil(table.verb(base: "steal")?.nounEs)
     }
 
     /// The smallest valid table, edited by `edit` before it is encoded.
@@ -137,6 +139,8 @@ final class IrregularVerbsTests: XCTestCase {
         assertRefused(try table { self.editVerb(&$0) { $0["spokenAs"] = ["future": "x"] } }, "bad spokenAs slot")
         assertRefused(try table { self.editVerb(&$0) { $0["spokenAs"] = ["past": "sto le"] } }, "spokenAs not a–z")
         assertRefused(try table { self.editVerb(&$0) { $0["freq"] = -1 } }, "negative freq")
+        assertRefused(try table { self.editVerb(&$0) { $0["nounEs"] = [String]() } }, "empty noun meanings")
+        assertRefused(try table { self.editVerb(&$0) { $0["nounEs"] = ["costo\u{202E}"] } }, "invisible formatting in a noun meaning")
         assertRefused(try table { self.editVerb(&$0) { $0["present"] = ["a", "b", "c"] } }, "three present forms")
         assertRefused(try table {
             self.editVerb(&$0) {

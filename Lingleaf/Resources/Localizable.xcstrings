@@ -569,6 +569,16 @@
         }
       }
     },
+    "Also a noun: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También es sustantivo: %@"
+          }
+        }
+      }
+    },
     "and %lld more": {
       "comment": "Words: after the first three corrected words, how many more there are.",
       "localizations": {

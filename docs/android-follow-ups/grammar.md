@@ -79,3 +79,7 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 ### Pending after the shortcuts (learning-science-reviewer)
 - Audio on the sound items (ed-sounds, s-sounds): a button that plays the item's own word (for example "walked", not only the anchor), system TTS only, no new host, also on the rule card. Same on iOS and Android; planned as its own PR.
 - Possible split of "Shortcuts for Spanish speakers" into "Sounds" and "Words"; waits for the maintainer's decision.
+
+### Verb page: "Also a noun" note (iOS PR feat/verb-noun-note)
+- `irregular-verbs.json`: new optional verb field `nounEs` (Spanish meanings of the base as a noun; validated like the other Spanish meanings). First entry: cost → ["costo"]. Same file in both repos.
+- Verb page, Spanish translation language only: under the meanings a line "Also a noun: costo" / "También es sustantivo: costo". Other languages show nothing.
