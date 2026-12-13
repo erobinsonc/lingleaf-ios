@@ -21,6 +21,8 @@ struct GrammarSessionView: View {
     @State private var items: [PracticeItem] = []
     @State private var index = 0
     @State private var rights = 0
+    /// Right or wrong for each answered item of this round, in order (the result shows one mark per item).
+    @State private var answers: [Bool] = []
     @State private var isAnswered = false
     @State private var isFinished = false
     @State private var wasNew = false
@@ -80,6 +82,7 @@ struct GrammarSessionView: View {
         if items.isEmpty { return }
         index = 0
         rights = 0
+        answers = []
         isAnswered = false
         isFinished = false
         hasAnotherRound = false
@@ -103,6 +106,7 @@ struct GrammarSessionView: View {
                 onAnswered: { right in
                     grammar.answeredPractice(rule, item: item, right: right)
                     if right { rights += 1 }
+                    answers.append(right)
                     isAnswered = true
                     onAnswered(item.id)
                     // The why and the Next button come into view once they are laid out (no animation).
@@ -128,7 +132,23 @@ struct GrammarSessionView: View {
     /// reader, on one card.
     private var result: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("You got \(rights) of \(items.count) right").font(.title2.bold())
+            if rights == items.count {
+                Label { Text("You got \(rights) of \(items.count) right").font(.title2.bold()) } icon: {
+                    Image(systemName: "checkmark.seal.fill").foregroundStyle(Color("GrammarRight")).font(.title2)
+                        .accessibilityHidden(true)
+                }
+            } else {
+                Text("You got \(rights) of \(items.count) right").font(.title2.bold())
+            }
+            // One mark per item, in order; hidden from VoiceOver, which hears the count above.
+            HStack(spacing: 6) {
+                ForEach(Array(answers.enumerated()), id: \.offset) { _, right in
+                    Image(systemName: right ? "checkmark.circle.fill" : "xmark.circle.fill")
+                        .foregroundStyle(Color(right ? "GrammarRight" : "GrammarWrong"))
+                }
+            }
+            .font(.title3)
+            .accessibilityHidden(true)
             if rights < items.count && answeredToday < GrammarPractice.dailyMax {
                 Text("Read the rule again and try once more.").font(.body)
             }

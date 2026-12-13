@@ -73,7 +73,7 @@ extension LingleafUITests {
         // New words are first due tomorrow: a word due now comes from the test launch argument.
         launch(["-ui-testing", "-ui-testing-due"])
         app.tabBars.buttons["Words"].tap()
-        button(startingWith: "Review now").tap()
+        reviewButton().tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
         try visit("Review", false)
         app.buttons["Show meaning"].tap()

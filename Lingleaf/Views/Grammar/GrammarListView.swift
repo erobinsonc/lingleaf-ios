@@ -163,8 +163,11 @@ struct GrammarRuleRow: View {
     private func stateLabel(_ state: RuleState) -> some View {
         switch state {
         case .practised:
-            Label { Text("Practiced") } icon: { Image(systemName: "checkmark.circle.fill") }
-                .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            // The check in green, the word in the secondary colour: the word carries the meaning, not the colour.
+            Label { Text("Practiced").foregroundStyle(Brand.secondaryText) } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color("GrammarRight"))
+            }
+            .font(.subheadline)
         case .inReview:
             Label { Text("In Review") } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
                 .font(.subheadline).foregroundStyle(Brand.secondaryText)

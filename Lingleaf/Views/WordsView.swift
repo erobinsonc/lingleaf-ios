@@ -18,11 +18,17 @@ struct WordsView: View {
                     // A disabled link would be dimmed below readable contrast, so with
                     // nothing due the row is plain text instead.
                     if due > 0 {
+                        // The one thing to do on this tab when words are due: the app's prominent button, full width.
                         NavigationLink {
                             ReviewView()
                         } label: {
-                            reviewSummary(due: due)
+                            Text("Review \(due) words").frame(maxWidth: .infinity)
                         }
+                        .brandProminent()
+                        .controlSize(.large)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                        .accessibilityIdentifier("words-review")
                     } else {
                         reviewSummary(due: due)
                     }
@@ -51,14 +57,30 @@ struct WordsView: View {
                 if words.isEmpty {
                     Group {
                         if showLearned {
-                            Text("No known words yet.")
+                            ContentUnavailableView {
+                                Label("No known words yet", systemImage: "checkmark.circle")
+                            } description: {
+                                // The system's grey description measured 3.3:1 here; the brand's secondary text is 7:1.
+                                Text("Tap “I know it” on a word to see it here.").foregroundStyle(Brand.secondaryText)
+                            }
                         } else {
-                            Text("No words yet. While reading, tap a word and choose Save word.")
+                            ContentUnavailableView {
+                                // With every word known, Learning is empty but the learner has words.
+                                if model.state.words.isEmpty {
+                                    Label("No words yet", systemImage: "text.book.closed")
+                                } else {
+                                    Label("No words to learn", systemImage: "text.book.closed")
+                                }
+                            } description: {
+                                Text("While reading, tap a word and choose “Save word”.").foregroundStyle(Brand.secondaryText)
+                            } actions: {
+                                Button("Open a story") { model.selectedTab = .library }
+                                    .accessibilityIdentifier("words-open-a-story")
+                            }
                         }
                     }
-                    .foregroundStyle(Brand.secondaryText)
-                    .frame(maxWidth: .infinity)
-                    .multilineTextAlignment(.center)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
                 ForEach(words) { word in
                     WordRow(word: word, isFixed: fixedIDs.contains(word.id)) { delete(word) }

@@ -92,7 +92,7 @@ final class LingleafUITests: XCTestCase {
     func testReviewAWord() {
         relaunch("-ui-testing", "-ui-testing-due")
         app.tabBars.buttons["Words"].tap()
-        button(startingWith: "Review now").tap()
+        reviewButton().tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.buttons["I remembered"].exists, "recall first: no answers before the meaning")
         XCTAssertFalse(app.staticTexts["ES: sea"].exists)
@@ -175,18 +175,17 @@ final class LingleafUITests: XCTestCase {
 
     func testFilterRecommendedBooksByLevel() {
         app.tabBars.buttons["Discover"].tap()
-        let b2 = app.buttons["level-filter-B2"]
-        XCTAssertTrue(b2.waitForExistence(timeout: 10), "the level chips show above the recommended books")
-        b2.tap()
+        XCTAssertTrue(app.buttons["level-filter-B2"].waitForExistence(timeout: 10), "the level chips show above the recommended books")
+        levelChip("B2").tap()
         XCTAssertTrue(app.staticTexts["The Railway Children"].waitForExistence(timeout: 5), "B2 books stay")
         XCTAssertTrue(app.staticTexts["Little Wizard Stories of Oz"].waitForNonExistence(timeout: 5), "the B1 book is filtered out")
-        app.buttons["level-filter-A2"].tap()
+        levelChip("A2").tap()
         let story = app.buttons["Read A Day at the Market"]
         XCTAssertTrue(story.waitForExistence(timeout: 5), "a level without classics lists the app's own story")
-        app.buttons["level-filter-all"].tap()
+        levelChip("all").tap()
         XCTAssertTrue(app.staticTexts["Little Wizard Stories of Oz"].waitForExistence(timeout: 5), "All shows every book again")
         XCTAssertTrue(story.waitForNonExistence(timeout: 5), "All keeps to the classics: the stories are in the library")
-        app.buttons["level-filter-A2"].tap()
+        levelChip("A2").tap()
         XCTAssertTrue(story.waitForExistence(timeout: 5))
         story.tap()
         XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "Read opens the story in the reader")
@@ -203,7 +202,7 @@ final class LingleafUITests: XCTestCase {
             XCTAssertTrue(app.buttons["Read \(title)"].waitForExistence(timeout: 5), "\(title) is in the A1 stories")
         }
         XCTAssertTrue(app.staticTexts[Self.storiesNoticeText].waitForExistence(timeout: 5), "the AI-help note shows with the stories")
-        app.buttons["level-filter-C2"].tap()
+        levelChip("C2").tap()
         XCTAssertTrue(app.buttons["Read The Second Violin"].waitForExistence(timeout: 5), "the C2 stories are there too")
     }
 
@@ -415,7 +414,7 @@ final class LingleafUITests: XCTestCase {
     func testReviewSaysWhenAWordHasNoTranslationYet() {
         relaunch("-ui-testing-offline", "-ui-testing-due")
         app.tabBars.buttons["Words"].tap()
-        button(startingWith: "Review now").tap()
+        reviewButton().tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
         app.buttons["Show meaning"].tap()
         let noTranslation = app.staticTexts["No translation yet. Connect to the internet once to get it."]
@@ -458,7 +457,10 @@ final class LingleafUITests: XCTestCase {
 
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Words"].tap()
-        XCTAssertTrue(app.staticTexts["No words yet. While reading, tap a word and choose Save word."].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["No words yet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["While reading, tap a word and choose “Save word”."].exists, "the empty state says how to save one")
+        app.buttons["words-open-a-story"].tap()
+        XCTAssertTrue(app.tabBars.buttons["Library"].isSelected, "Open a story goes to the Library")
     }
 
     /// Deleting a word in Words (swipe action) offers Undo, which puts the word back.
@@ -573,6 +575,25 @@ final class LingleafUITests: XCTestCase {
 
     /// Rows combine their texts into one label ("The Red Boat, Level A1, …").
     /// The Library lists 21 stories, A1 to C2: a row further down is found by scrolling.
+    /// A Discover level chip, scrolled into view: with level names ("C2 · Proficient") the row is wider than the screen.
+    func levelChip(_ level: String) -> XCUIElement {
+        let chip = app.buttons["level-filter-\(level)"]
+        XCTAssertTrue(chip.waitForExistence(timeout: 10), "the \(level) chip")
+        let row = app.scrollViews.containing(.button, identifier: "level-filter-all").firstMatch
+        let width = app.windows.firstMatch.frame.width
+        for _ in 0..<8 where !chip.isHittable {
+            if chip.frame.midX > width / 2 { row.swipeLeft(velocity: .slow) } else { row.swipeRight(velocity: .slow) }
+        }
+        return chip
+    }
+
+    /// Words' prominent "Review N words" button (shown only when words are due).
+    func reviewButton() -> XCUIElement {
+        let element = app.buttons["words-review"]
+        XCTAssertTrue(element.waitForExistence(timeout: 10), "the Review button of Words")
+        return element
+    }
+
     func button(startingWith prefix: String) -> XCUIElement {
         let element = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
         _ = element.waitForExistence(timeout: 10)
