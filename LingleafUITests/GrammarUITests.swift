@@ -45,11 +45,14 @@ final class GrammarUITests: XCTestCase {
         app.staticTexts.matching(NSPredicate(format: "label ==[c] %@", text)).firstMatch
     }
 
-    /// The Undo message with this text is on screen. When it is not, the screen's tree goes to the log: a failure on a
-    /// runner can then be read without the result bundle.
-    func messageShows(_ text: String) -> Bool {
-        if app.staticTexts[text].waitForExistence(timeout: 5) { return true }
-        print("MESSAGE-MISSING '\(text)'\n\(app.debugDescription)")
+    /// The Undo message that names the rule (as the page shows it: the page may be in Spanish, "His, her, its (posesivos)")
+    /// and ends with `ending` is on screen. When it is not, the screen's tree goes to the log: a failure on a runner can
+    /// then be read without the result bundle.
+    func messageShows(containing name: String, ending: String) -> Bool {
+        let message = app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@ AND label CONTAINS %@ AND label ENDSWITH %@",
+                                                           "“", name, ending)).firstMatch
+        if message.waitForExistence(timeout: 5) { return true }
+        print("MESSAGE-MISSING '\(name)'\n\(app.debugDescription)")
         return false
     }
 
@@ -177,7 +180,7 @@ final class GrammarUITests: XCTestCase {
         let remove = app.buttons["Remove from Review"]
         XCTAssertTrue(reveal(remove))
         remove.tap()
-        XCTAssertTrue(messageShows("“The -s in the present” removed from Review"))
+        XCTAssertTrue(messageShows(containing: "The -s in the present", ending: "” removed from Review"))
         XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "Undo puts the rule back in Review")
@@ -191,7 +194,7 @@ final class GrammarUITests: XCTestCase {
         let add = app.buttons["Add to Review"]
         XCTAssertTrue(reveal(add))
         add.tap()
-        XCTAssertTrue(messageShows("“His, her, its” added to Review. Starts tomorrow."))
+        XCTAssertTrue(messageShows(containing: "His, her, its", ending: "” added to Review. Starts tomorrow."))
         XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5))
         app.buttons["Undo"].tap()
         XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5))
