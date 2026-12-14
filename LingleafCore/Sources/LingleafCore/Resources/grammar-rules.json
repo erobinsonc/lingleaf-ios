@@ -23,10 +23,17 @@
    }
   },
   {
-   "id": "shortcuts",
+   "id": "sounds",
    "title": {
-    "en": "Shortcuts for Spanish speakers",
-    "es": "Atajos para hispanohablantes"
+    "en": "Sounds",
+    "es": "Sonidos"
+   }
+  },
+  {
+   "id": "words",
+   "title": {
+    "en": "Words and word parts",
+    "es": "Palabras y partes de palabras"
    }
   }
  ],
@@ -3785,7 +3792,7 @@
   },
   {
    "id": "false-friends",
-   "category": "shortcuts",
+   "category": "words",
    "level": "A2",
    "title": {
     "en": "False friends: actually, realize, library",
@@ -4033,7 +4040,7 @@
   },
   {
    "id": "ed-sounds",
-   "category": "shortcuts",
+   "category": "sounds",
    "level": "A1",
    "title": {
     "en": "The three sounds of -ed",
@@ -4401,7 +4408,7 @@
   },
   {
    "id": "s-sounds",
-   "category": "shortcuts",
+   "category": "sounds",
    "level": "A1",
    "title": {
     "en": "The three sounds of -s",
@@ -4736,7 +4743,7 @@
   },
   {
    "id": "no-e-before-s",
-   "category": "shortcuts",
+   "category": "sounds",
    "level": "A1",
    "title": {
     "en": "No e- before s + consonant",
@@ -4998,7 +5005,7 @@
   },
   {
    "id": "less-ful",
-   "category": "shortcuts",
+   "category": "words",
    "level": "A2",
    "title": {
     "en": "-less and -ful: without and full of",
@@ -5241,7 +5248,7 @@
   },
   {
    "id": "ly-adverbs",
-   "category": "shortcuts",
+   "category": "words",
    "level": "A2",
    "title": {
     "en": "-ly: how something is done",

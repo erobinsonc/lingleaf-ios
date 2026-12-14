@@ -13,14 +13,15 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 25), .a)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 26), .b)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 200), .b)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "wave 1 and the first shortcuts have 21 rules")
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "wave 1 and the first sounds and words have 21 rules")
     }
 
-    func testTheShortcutsComeFirstOnlyForASpanishSpeaker() {
-        XCTAssertEqual(GrammarListLayout.sections(in: grammar).map(\.category.id).last, "shortcuts", "file order, last")
+    func testSoundsAndWordsComeFirstOnlyForASpanishSpeaker() {
+        XCTAssertEqual(GrammarListLayout.sections(in: grammar).map(\.category.id).suffix(2), ["sounds", "words"], "file order, last")
         let first = GrammarListLayout.sections(in: grammar, spanishFirst: true).map(\.category.id)
-        XCTAssertEqual(first, ["shortcuts", "sentence", "verbs", "prepositions"], "first, the others keep their order")
-        let withoutShortcuts = GrammarRules(categories: grammar.categories, rules: grammar.rules.filter { $0.category != "shortcuts" })
+        XCTAssertEqual(first, ["sounds", "words", "sentence", "verbs", "prepositions"], "first, the others keep their order")
+        let kept: Set<String> = ["sentence", "verbs", "prepositions"]
+        let withoutShortcuts = GrammarRules(categories: grammar.categories, rules: grammar.rules.filter { kept.contains($0.category) })
         XCTAssertEqual(
             GrammarListLayout.sections(in: withoutShortcuts, spanishFirst: true).map(\.category.id),
             ["sentence", "verbs", "prepositions"], "nothing to move"

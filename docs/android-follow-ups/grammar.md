@@ -88,3 +88,7 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 ### Verb page: "Also a noun" note (iOS PR feat/verb-noun-note)
 - `irregular-verbs.json`: new optional verb field `nounEs` (Spanish meanings of the base as a noun; validated like the other Spanish meanings). First entry: cost → ["costo"]. Same file in both repos.
 - Verb page, Spanish translation language only: under the meanings a line "Also a noun: costo" / "También es sustantivo: costo". Other languages show nothing.
+
+### Sounds and Words instead of one shortcuts category (iOS PR feat/shortcut-categories)
+- `grammar-rules.json`: the category `shortcuts` is replaced by `sounds` ("Sounds" / "Sonidos": ed-sounds, s-sounds, no-e-before-s) and `words` ("Words and word parts" / "Palabras y partes de palabras": false-friends, less-ful, ly-adverbs). Rule ids and items are unchanged, so saved progress keeps working. Same file in both repos.
+- Order (SPEC S20): for a learner whose translation or interface language is Spanish both categories come first, Sounds then Words, after Irregular verbs; otherwise they stay last. `GrammarListLayout.sections(in:spanishFirst:)` with the vectors of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.

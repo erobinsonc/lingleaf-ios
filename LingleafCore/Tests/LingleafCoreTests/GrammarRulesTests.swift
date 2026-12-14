@@ -9,11 +9,9 @@ final class GrammarRulesTests: XCTestCase {
     func testTheBundledRulesLoad() throws {
         let grammar = GrammarRules.shared
         XCTAssertEqual(grammar.rules.count, 21, "the bundled grammar-rules.json must load")
-        XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions", "shortcuts"])
-        XCTAssertEqual(
-            grammar.rules(in: "shortcuts").map(\.id),
-            ["false-friends", "ed-sounds", "s-sounds", "no-e-before-s", "less-ful", "ly-adverbs"]
-        )
+        XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions", "sounds", "words"])
+        XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s"])
+        XCTAssertEqual(grammar.rules(in: "words").map(\.id), ["false-friends", "less-ful", "ly-adverbs"])
         XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 142, "every item of every rule")
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), ["time-prepositions", "place-prepositions"])
         XCTAssertNil(grammar.rule(id: "nope"))
