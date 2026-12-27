@@ -5495,17 +5495,17 @@
    "level": "B1",
    "title": {
     "en": "Spanish «como»: how, like, as, such as, since",
-    "es": "El «como» del español: how, like, as, such as, since"
+    "es": "«Como» en inglés: how, like, as, such as, since"
    },
    "rule": {
     "en": [
      "Spanish uses «como» for many ideas. English picks a different word for each one.",
-     "how = cómo (a question). like = como (similar to). as = como (your job or role). such as = como (an example).",
+     "how = cómo (the way). like = como (similar to). as = como (your job or role). such as = como (an example).",
      "since = como (cause). about = como (more or less). as if = como si."
     ],
     "es": [
      "El español usa «como» para muchas ideas. El inglés elige una palabra distinta para cada una.",
-     "how = cómo (pregunta). like = como (parecido a). as = como (tu trabajo o función). such as = como (ejemplo).",
+     "how = cómo (la manera). like = como (parecido a). as = como (tu trabajo o función). such as = como (ejemplo).",
      "since = como (causa). about = como (más o menos). as if = como si."
     ]
    },
@@ -5538,12 +5538,12 @@
     }
    },
    "note": {
-    "en": "Only «cómo» with an accent is a question. Every other «como» needs a different English word.",
-    "es": "Solo «cómo» con tilde es pregunta. Cada otro «como» necesita otra palabra en inglés."
+    "en": "Only «cómo» with an accent asks about the way. Every other «como» needs a different English word.",
+    "es": "Solo «cómo» con tilde pregunta por la manera. Los demás «como» necesitan otra palabra en inglés."
    },
    "spanish": {
-    "en": "Before you write «how», ask: is it a question? If not, it is probably like, as, such as, since, about or as if.",
-    "es": "Antes de escribir «how», pregunta: ¿es una pregunta? Si no, casi seguro es like, as, such as, since, about o as if."
+    "en": "Before you write «how», ask: am I asking about the way? If not, it is probably like, as, such as, since, about or as if.",
+    "es": "Antes de escribir «how», pregunta: ¿estoy preguntando por la manera? Si no, casi seguro es like, as, such as, since, about o as if."
    },
    "aliases": [
     "como",
@@ -5555,7 +5555,7 @@
     "since",
     "about",
     "as if",
-    "tal como",
+    "words",
     "como si",
     "comparación",
     "ejemplo",
@@ -5585,7 +5585,7 @@
      "feedback": [
       {
        "en": "How = cómo: it asks the way.",
-       "es": "How = cómo: pregunta la manera."
+       "es": "How = cómo: pregunta por la manera."
       },
       {
        "en": "like means similar to; it does not ask a question.",
@@ -5615,11 +5615,11 @@
       },
       {
        "en": "as before a person would say you are your dad.",
-       "es": "as antes de una persona diría que eres tu papá."
+       "es": "as con una persona diría que eres tu papá."
       },
       {
-       "en": "how asks a question; here we compare.",
-       "es": "how pregunta; aquí comparamos."
+       "en": "how asks about the way; here we compare.",
+       "es": "how pregunta por la manera; aquí comparamos."
       }
      ]
     },
@@ -5666,8 +5666,8 @@
        "es": "such as = como (por ejemplo)."
       },
       {
-       "en": "how is only for questions.",
-       "es": "how es solo para preguntas."
+       "en": "how asks about the way, not an example.",
+       "es": "how pregunta por la manera, no da un ejemplo."
       },
       {
        "en": "since gives a cause, not an example.",
@@ -5692,8 +5692,8 @@
        "es": "Since = como (causa): estás cansado, así que nos vamos."
       },
       {
-       "en": "How is for questions.",
-       "es": "How es para preguntas."
+       "en": "How asks about the way, not a cause.",
+       "es": "How pregunta por la manera, no da una causa."
       },
       {
        "en": "About means more or less.",
@@ -5778,8 +5778,8 @@
        "es": "like a teacher = parecido a uno, no tu trabajo."
       },
       {
-       "en": "how is only for questions.",
-       "es": "how es solo para preguntas."
+       "en": "how asks about the way; it does not fit here.",
+       "es": "how pregunta por la manera; aquí no encaja."
       }
      ],
      "textLang": "es"
@@ -5809,8 +5809,8 @@
        "es": "like if no se usa en inglés; di as if."
       },
       {
-       "en": "how is only for questions.",
-       "es": "how es solo para preguntas."
+       "en": "how asks about the way; it does not fit here.",
+       "es": "how pregunta por la manera; aquí no encaja."
       }
      ],
      "textLang": "es"
@@ -5868,12 +5868,12 @@
     }
    },
    "note": {
-    "en": "wait always takes for before the thing you wait: wait for the bus, wait for Ana.",
-    "es": "wait siempre lleva for antes de lo que esperas: wait for the bus, wait for Ana."
+    "en": "To say what or who you wait for, use wait for: wait for the bus, wait for Ana.",
+    "es": "Para decir qué o a quién esperas, usa wait for: wait for the bus, wait for Ana."
    },
    "spanish": {
     "en": "Ask yourself: do I wait for it to arrive, want it, or think it will happen? Then pick wait for, hope or expect.",
-    "es": "Pregúntate: ¿lo espero porque llegue, lo deseo o creo que va a pasar? Luego elige wait for, hope o expect."
+    "es": "Pregúntate: ¿estoy esperando a que llegue algo, lo deseo o creo que va a pasar? Luego elige wait for, hope o expect."
    },
    "aliases": [
     "esperar",
@@ -5946,8 +5946,8 @@
        "es": "wait es para cosas que deben llegar."
       },
       {
-       "en": "expect needs to: I expect you to feel better.",
-       "es": "expect necesita to: I expect you to feel better."
+       "en": "expect means you think it will happen; here you want it.",
+       "es": "expect es creer que va a pasar; aquí lo deseas."
       }
      ]
     },
@@ -6020,12 +6020,12 @@
        "es": "expecting a baby = esperando un bebé."
       },
       {
-       "en": "waiting a baby is not English; use expecting.",
-       "es": "waiting a baby no existe en inglés; usa expecting."
+       "en": "waiting a baby is not said in English; use expecting.",
+       "es": "waiting a baby no se dice en inglés; usa expecting."
       },
       {
-       "en": "hoping a baby is not English; use expecting.",
-       "es": "hoping a baby no existe en inglés; usa expecting."
+       "en": "hoping a baby is not said in English; use expecting.",
+       "es": "hoping a baby no se dice en inglés; usa expecting."
       }
      ]
     },
@@ -6108,7 +6108,7 @@
      "carry = llevar in your hands or a bag. wear = llevar puesto."
     ],
     "es": [
-     "El «llevar» del español necesita a menudo cuatro verbos en inglés.",
+     "«Llevar» necesita a menudo cuatro verbos distintos en inglés.",
      "take = llevar a otro lugar. bring = traer, hasta donde estamos.",
      "carry = llevar en las manos o en una bolsa. wear = llevar puesto."
     ]
@@ -6195,7 +6195,7 @@
       },
       {
        "en": "bringing is for moving a thing to where we are.",
-       "es": "bringing es llevar algo hasta donde estamos."
+       "es": "bringing es traer algo hasta donde estamos."
       }
      ]
     },
@@ -6294,16 +6294,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "llevo + time = I have lived here for.",
-       "es": "llevo + tiempo = I have lived here for."
+       "en": "llevo + time = I have lived here for two years.",
+       "es": "llevo + tiempo = I have lived here for two years."
       },
       {
        "en": "carry is for things in your hands.",
        "es": "carry es para cosas en las manos."
       },
       {
-       "en": "take does not count time that way.",
-       "es": "take no cuenta el tiempo así."
+       "en": "take does not fit here; say have lived … for.",
+       "es": "take no encaja aquí; di have lived … for."
       }
      ],
      "textLang": "es"
@@ -6394,8 +6394,8 @@
     "es": "Frases fijas: on time = a tiempo; from time to time = de vez en cuando."
    },
    "spanish": {
-    "en": "For «el clima» English says weather, never time. For «una vez» it says one time, for «tres veces», three times.",
-    "es": "Para «el clima» el inglés dice weather, nunca time. Para «una vez» dice one time; para «tres veces», three times."
+    "en": "For «el clima» English says weather, never time. For «una vez» it says once, for «dos veces» twice, and from three on: three times.",
+    "es": "Para «el clima» el inglés dice weather, nunca time. Para «una vez» dice once; para «dos veces», twice; desde tres, three times."
    },
    "aliases": [
     "tiempo",
@@ -6469,8 +6469,8 @@
        "es": "Con three, usa el plural: times."
       },
       {
-       "en": "weathers is not used for a count of events.",
-       "es": "weathers no se usa para contar veces."
+       "en": "weathers does not count times.",
+       "es": "weathers no sirve para contar veces."
       }
      ]
     },
@@ -6491,8 +6491,8 @@
        "es": "What time is it? = ¿Qué hora es?"
       },
       {
-       "en": "What weather is it? is not a question in English.",
-       "es": "What weather is it? no es una pregunta en inglés."
+       "en": "What weather is it? is not said; ask What is the weather like?",
+       "es": "What weather is it? no se dice; pregunta What is the weather like?"
       },
       {
        "en": "times does not fit this question.",
