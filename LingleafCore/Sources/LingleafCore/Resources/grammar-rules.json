@@ -5533,8 +5533,8 @@
      "I work like a teacher."
     ],
     "gloss": {
-     "en": "as = it is your job; like = you are similar to one.",
-     "es": "as = es tu trabajo; like = te pareces a uno."
+     "en": "as = it is your job; like = you do it the way one would.",
+     "es": "as = es tu trabajo; like = lo haces como lo haría uno."
     }
    },
    "note": {
@@ -5584,7 +5584,7 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "How = cómo: it asks the way.",
+       "en": "How = cómo: it asks about the way.",
        "es": "How = cómo: pregunta por la manera."
       },
       {
@@ -5614,7 +5614,7 @@
        "es": "like = parecido a: hablas como él."
       },
       {
-       "en": "as before a person would say you are your dad.",
+       "en": "as with a person would mean you are your dad.",
        "es": "as con una persona diría que eres tu papá."
       },
       {
@@ -5942,8 +5942,8 @@
        "es": "hope = espero que: deseas que pase."
       },
       {
-       "en": "wait is for things that must arrive.",
-       "es": "wait es para cosas que deben llegar."
+       "en": "wait needs for: wait for someone or something to arrive.",
+       "es": "wait pide for: wait for algo o alguien que llega."
       },
       {
        "en": "expect means you think it will happen; here you want it.",
@@ -5998,8 +5998,8 @@
        "es": "wait necesita for y una llegada."
       },
       {
-       "en": "hope would say you want rain; here you only expect it.",
-       "es": "hope diría que quieres lluvia; aquí solo la esperas."
+       "en": "hope for rain would mean you want it; here you only expect it.",
+       "es": "hope for rain diría que quieres lluvia; aquí solo la esperas."
       }
      ]
     },
@@ -6024,8 +6024,8 @@
        "es": "waiting a baby no se dice en inglés; usa expecting."
       },
       {
-       "en": "hoping a baby is not said in English; use expecting.",
-       "es": "hoping a baby no se dice en inglés; usa expecting."
+       "en": "hoping for a baby means they want one; a baby on the way is expecting.",
+       "es": "hoping for a baby es desear uno; si ya viene en camino, se dice expecting."
       }
      ]
     },
@@ -6104,12 +6104,12 @@
    "rule": {
     "en": [
      "Spanish «llevar» often needs four English verbs.",
-     "take = llevar to another place. bring = traer, to where we are.",
+     "take = llevar to another place. bring = traer, toward the speaker or the listener.",
      "carry = llevar in your hands or a bag. wear = llevar puesto."
     ],
     "es": [
      "«Llevar» necesita a menudo cuatro verbos distintos en inglés.",
-     "take = llevar a otro lugar. bring = traer, hasta donde estamos.",
+     "take = llevar a otro lugar. bring = traer, hacia quien habla o quien escucha.",
      "carry = llevar en las manos o en una bolsa. wear = llevar puesto."
     ]
    },
@@ -6137,8 +6137,8 @@
      "Take the cake to her house."
     ],
     "gloss": {
-     "en": "bring = to where we are; take = to another place.",
-     "es": "bring = hasta donde estamos; take = a otro lugar."
+     "en": "bring = toward the speaker or listener; take = to another place.",
+     "es": "bring = hacia quien habla o escucha; take = a otro lugar."
     }
    },
    "note": {
@@ -6356,7 +6356,7 @@
      "times = veces: three times. weather = el tiempo: The weather is nice."
     ],
     "es": [
-     "«Tiempo» en español es time y weather. El inglés separa las ideas.",
+     "«Tiempo» en español significa time y weather. El inglés separa las ideas.",
      "time = tiempo: I do not have time. What time is it? = ¿Qué hora es?",
      "times = veces: three times. weather = el tiempo: The weather is nice."
     ]
