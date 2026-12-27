@@ -92,3 +92,7 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 ### Sounds and Words instead of one shortcuts category (iOS PR feat/shortcut-categories)
 - `grammar-rules.json`: the category `shortcuts` is replaced by `sounds` ("Sounds" / "Sonidos": ed-sounds, s-sounds, no-e-before-s) and `words` ("Words and word parts" / "Palabras y partes de palabras": false-friends, less-ful, ly-adverbs). Rule ids and items are unchanged, so saved progress keeps working. Same file in both repos.
 - Order (SPEC S20): for a learner whose translation or interface language is Spanish both categories come first, Sounds then Words, after Irregular verbs; otherwise they stay last. `GrammarListLayout.sections(in:spanishFirst:)` with the vectors of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.
+
+## Four more Words rules: como, esperar, llevar, tiempo
+
+No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate). Update the tests that count rules (25) and items (170), the list of the `words` category (false-friends, less-ful, ly-adverbs, como-how-like-as, esperar-wait-hope-expect, llevar-take-bring-carry-wear, tiempo-time-times-weather) and the layout test (25 rules is still layout A). The four rules use the existing rule page, Try it, Review and search. Each is one Spanish word that needs several English words, and each has the search aliases atajo, atajos, shortcut, shortcuts, tip, tips, palabras, words.

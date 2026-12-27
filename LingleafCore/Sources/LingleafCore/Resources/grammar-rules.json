@@ -5488,6 +5488,1107 @@
      "textLang": "es"
     }
    ]
+  },
+  {
+   "id": "como-how-like-as",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «como»: how, like, as, such as, since",
+    "es": "El «como» del español: how, like, as, such as, since"
+   },
+   "rule": {
+    "en": [
+     "Spanish uses «como» for many ideas. English picks a different word for each one.",
+     "how = cómo (a question). like = como (similar to). as = como (your job or role). such as = como (an example).",
+     "since = como (cause). about = como (more or less). as if = como si."
+    ],
+    "es": [
+     "El español usa «como» para muchas ideas. El inglés elige una palabra distinta para cada una.",
+     "how = cómo (pregunta). like = como (parecido a). as = como (tu trabajo o función). such as = como (ejemplo).",
+     "since = como (causa). about = como (más o menos). as if = como si."
+    ]
+   },
+   "examples": [
+    {
+     "en": "How did you do that?",
+     "es": "¿Cómo hiciste eso?"
+    },
+    {
+     "en": "You talk like your dad.",
+     "es": "Hablas como tu papá."
+    },
+    {
+     "en": "I work as a teacher.",
+     "es": "Trabajo como profesor."
+    },
+    {
+     "en": "I like fruits such as apples and pears.",
+     "es": "Me gustan frutas como las manzanas y las peras."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I work as a teacher.",
+     "I work like a teacher."
+    ],
+    "gloss": {
+     "en": "as = it is your job; like = you are similar to one.",
+     "es": "as = es tu trabajo; like = te pareces a uno."
+    }
+   },
+   "note": {
+    "en": "Only «cómo» with an accent is a question. Every other «como» needs a different English word.",
+    "es": "Solo «cómo» con tilde es pregunta. Cada otro «como» necesita otra palabra en inglés."
+   },
+   "spanish": {
+    "en": "Before you write «how», ask: is it a question? If not, it is probably like, as, such as, since, about or as if.",
+    "es": "Antes de escribir «how», pregunta: ¿es una pregunta? Si no, casi seguro es like, as, such as, since, about o as if."
+   },
+   "aliases": [
+    "como",
+    "cómo",
+    "how",
+    "like",
+    "as",
+    "such as",
+    "since",
+    "about",
+    "as if",
+    "tal como",
+    "como si",
+    "comparación",
+    "ejemplo",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "como-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "___ do you spell your name?",
+     "options": [
+      "How",
+      "Like",
+      "As"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "How = cómo: it asks the way.",
+       "es": "How = cómo: pregunta la manera."
+      },
+      {
+       "en": "like means similar to; it does not ask a question.",
+       "es": "like significa parecido a; no hace una pregunta."
+      },
+      {
+       "en": "as is for a job or role, not a question.",
+       "es": "as es para un trabajo o función, no una pregunta."
+      }
+     ]
+    },
+    {
+     "id": "como-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You talk ___ your dad.",
+     "options": [
+      "like",
+      "as",
+      "how"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "like = similar to: you sound like him.",
+       "es": "like = parecido a: hablas como él."
+      },
+      {
+       "en": "as before a person would say you are your dad.",
+       "es": "as antes de una persona diría que eres tu papá."
+      },
+      {
+       "en": "how asks a question; here we compare.",
+       "es": "how pregunta; aquí comparamos."
+      }
+     ]
+    },
+    {
+     "id": "como-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My sister works ___ a nurse.",
+     "options": [
+      "as",
+      "like",
+      "such as"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "as = in the role of: she is a nurse.",
+       "es": "as = en la función de: ella es enfermera."
+      },
+      {
+       "en": "like a nurse = similar to one, but she is not one.",
+       "es": "like a nurse = parecida a una, pero no lo es."
+      },
+      {
+       "en": "such as gives an example; it is not a job.",
+       "es": "such as da un ejemplo; no es un trabajo."
+      }
+     ]
+    },
+    {
+     "id": "como-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I like fruits ___ apples, grapes and pears.",
+     "options": [
+      "such as",
+      "how",
+      "since"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "such as = como (for example).",
+       "es": "such as = como (por ejemplo)."
+      },
+      {
+       "en": "how is only for questions.",
+       "es": "how es solo para preguntas."
+      },
+      {
+       "en": "since gives a cause, not an example.",
+       "es": "since da una causa, no un ejemplo."
+      }
+     ]
+    },
+    {
+     "id": "como-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "___ you are tired, we will go home.",
+     "options": [
+      "Since",
+      "How",
+      "About"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Since = como (cause): you are tired, so we go.",
+       "es": "Since = como (causa): estás cansado, así que nos vamos."
+      },
+      {
+       "en": "How is for questions.",
+       "es": "How es para preguntas."
+      },
+      {
+       "en": "About means more or less.",
+       "es": "About significa más o menos."
+      }
+     ]
+    },
+    {
+     "id": "como-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I have ___ twenty students in my class.",
+     "options": [
+      "about",
+      "as",
+      "such as"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "about = more or less: around twenty.",
+       "es": "about = más o menos: unos veinte."
+      },
+      {
+       "en": "as is for a role or a job.",
+       "es": "as es para una función o un trabajo."
+      },
+      {
+       "en": "such as introduces examples, not a number.",
+       "es": "such as introduce ejemplos, no un número."
+      }
+     ]
+    },
+    {
+     "id": "como-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "He talks ___ he knew everything.",
+     "options": [
+      "as if",
+      "such as",
+      "since"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "as if = como si: it is not true, it only seems so.",
+       "es": "as if = como si: no es verdad, solo lo parece."
+      },
+      {
+       "en": "such as is for examples.",
+       "es": "such as es para ejemplos."
+      },
+      {
+       "en": "since gives a cause and does not fit here.",
+       "es": "since da una causa y aquí no encaja."
+      }
+     ]
+    },
+    {
+     "id": "como-8",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Trabajo como profesor.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I work as a teacher.",
+      "I work like a teacher.",
+      "I work how a teacher."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Your job: as, not like.",
+       "es": "Tu trabajo: as, no like."
+      },
+      {
+       "en": "like a teacher = similar to one, not your job.",
+       "es": "like a teacher = parecido a uno, no tu trabajo."
+      },
+      {
+       "en": "how is only for questions.",
+       "es": "how es solo para preguntas."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "como-9",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Habla como si fuera el jefe.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "He talks as if he were the boss.",
+      "He talks like if he is the boss.",
+      "He talks how the boss."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "como si = as if, with were.",
+       "es": "como si = as if, con were."
+      },
+      {
+       "en": "like if is not used in English; say as if.",
+       "es": "like if no se usa en inglés; di as if."
+      },
+      {
+       "en": "how is only for questions.",
+       "es": "how es solo para preguntas."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "esperar-wait-hope-expect",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «esperar»: wait, hope, expect",
+    "es": "«Esperar» en inglés: wait, hope, expect"
+   },
+   "rule": {
+    "en": [
+     "One Spanish verb, three English verbs: esperar.",
+     "wait for = esperar a alguien o algo: I wait for the bus.",
+     "hope = esperar que, because you want it: I hope you feel better.",
+     "expect = esperar, because you think it will happen: I expect rain."
+    ],
+    "es": [
+     "Un verbo en español, tres en inglés: esperar.",
+     "wait for = esperar a alguien o algo: I wait for the bus.",
+     "hope = esperar que, porque lo deseas: I hope you feel better.",
+     "expect = esperar, porque crees que va a pasar: I expect rain."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I am waiting for the bus.",
+     "es": "Estoy esperando el bus."
+    },
+    {
+     "en": "I hope you feel better.",
+     "es": "Espero que te mejores."
+    },
+    {
+     "en": "I expect to arrive at six.",
+     "es": "Espero llegar a las seis."
+    },
+    {
+     "en": "They are expecting a baby.",
+     "es": "Están esperando un bebé."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I hope it rains.",
+     "I expect it to rain."
+    ],
+    "gloss": {
+     "en": "hope = you want it; expect = you think it will happen.",
+     "es": "hope = lo deseas; expect = crees que va a pasar."
+    }
+   },
+   "note": {
+    "en": "wait always takes for before the thing you wait: wait for the bus, wait for Ana.",
+    "es": "wait siempre lleva for antes de lo que esperas: wait for the bus, wait for Ana."
+   },
+   "spanish": {
+    "en": "Ask yourself: do I wait for it to arrive, want it, or think it will happen? Then pick wait for, hope or expect.",
+    "es": "Pregúntate: ¿lo espero porque llegue, lo deseo o creo que va a pasar? Luego elige wait for, hope o expect."
+   },
+   "aliases": [
+    "esperar",
+    "espero",
+    "esperando",
+    "wait",
+    "wait for",
+    "hope",
+    "expect",
+    "waiting",
+    "hoping",
+    "expecting",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "esperar-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I am ___ the bus. It is late.",
+     "options": [
+      "waiting for",
+      "waiting",
+      "hoping"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "waiting for = esperando: you wait for the bus.",
+       "es": "waiting for = esperando: esperas el bus."
+      },
+      {
+       "en": "wait needs for before the thing: waiting for the bus.",
+       "es": "wait lleva for antes de la cosa: waiting for the bus."
+      },
+      {
+       "en": "hoping needs something you want to happen; a bus is just something you wait for.",
+       "es": "hoping pide algo que deseas que pase; un bus es algo que esperas."
+      }
+     ]
+    },
+    {
+     "id": "esperar-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ you feel better soon.",
+     "options": [
+      "hope",
+      "wait",
+      "expect"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hope = espero que: you want it to happen.",
+       "es": "hope = espero que: deseas que pase."
+      },
+      {
+       "en": "wait is for things that must arrive.",
+       "es": "wait es para cosas que deben llegar."
+      },
+      {
+       "en": "expect needs to: I expect you to feel better.",
+       "es": "expect necesita to: I expect you to feel better."
+      }
+     ]
+    },
+    {
+     "id": "esperar-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "We ___ for Ana at the door.",
+     "options": [
+      "wait",
+      "hope",
+      "expect"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wait for = esperar a alguien.",
+       "es": "wait for = esperar a alguien."
+      },
+      {
+       "en": "hope for needs a thing you want, not a person who is coming.",
+       "es": "hope for pide algo que deseas, no una persona que viene."
+      },
+      {
+       "en": "expect does not take for.",
+       "es": "expect no lleva for."
+      }
+     ]
+    },
+    {
+     "id": "esperar-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The forecast says rain, so I ___ rain tomorrow.",
+     "options": [
+      "expect",
+      "wait",
+      "hope"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "expect = you think it will happen.",
+       "es": "expect = crees que va a pasar."
+      },
+      {
+       "en": "wait needs for and an arrival.",
+       "es": "wait necesita for y una llegada."
+      },
+      {
+       "en": "hope would say you want rain; here you only expect it.",
+       "es": "hope diría que quieres lluvia; aquí solo la esperas."
+      }
+     ]
+    },
+    {
+     "id": "esperar-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "They are ___ a baby in May.",
+     "options": [
+      "expecting",
+      "waiting",
+      "hoping"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "expecting a baby = esperando un bebé.",
+       "es": "expecting a baby = esperando un bebé."
+      },
+      {
+       "en": "waiting a baby is not English; use expecting.",
+       "es": "waiting a baby no existe en inglés; usa expecting."
+      },
+      {
+       "en": "hoping a baby is not English; use expecting.",
+       "es": "hoping a baby no existe en inglés; usa expecting."
+      }
+     ]
+    },
+    {
+     "id": "esperar-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Espero que llueva.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I hope it rains.",
+      "I wait that it rains.",
+      "I expect that rains."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "espero que = I hope.",
+       "es": "espero que = I hope."
+      },
+      {
+       "en": "wait does not take that; use hope.",
+       "es": "wait no lleva that; usa hope."
+      },
+      {
+       "en": "expect that needs a subject: I expect that it rains.",
+       "es": "expect that necesita sujeto: I expect that it rains."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "esperar-7",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Te espero en la puerta.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I will wait for you at the door.",
+      "I will wait you at the door.",
+      "I will hope you at the door."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wait for + person = esperar a alguien.",
+       "es": "wait for + persona = esperar a alguien."
+      },
+      {
+       "en": "Do not drop for: wait for you.",
+       "es": "No quites for: wait for you."
+      },
+      {
+       "en": "hope does not mean wait for a person.",
+       "es": "hope no significa esperar a una persona."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "llevar-take-bring-carry-wear",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «llevar»: take, bring, carry, wear",
+    "es": "«Llevar» en inglés: take, bring, carry, wear"
+   },
+   "rule": {
+    "en": [
+     "Spanish «llevar» often needs four English verbs.",
+     "take = llevar to another place. bring = traer, to where we are.",
+     "carry = llevar in your hands or a bag. wear = llevar puesto."
+    ],
+    "es": [
+     "El «llevar» del español necesita a menudo cuatro verbos en inglés.",
+     "take = llevar a otro lugar. bring = traer, hasta donde estamos.",
+     "carry = llevar en las manos o en una bolsa. wear = llevar puesto."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Take an umbrella with you.",
+     "es": "Lleva un paraguas contigo."
+    },
+    {
+     "en": "Can you bring me a glass of water?",
+     "es": "¿Me traes un vaso de agua?"
+    },
+    {
+     "en": "He is wearing a blue shirt.",
+     "es": "Lleva una camisa azul."
+    },
+    {
+     "en": "She carries her books in a bag.",
+     "es": "Lleva sus libros en una bolsa."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Bring the cake to my house.",
+     "Take the cake to her house."
+    ],
+    "gloss": {
+     "en": "bring = to where we are; take = to another place.",
+     "es": "bring = hasta donde estamos; take = a otro lugar."
+    }
+   },
+   "note": {
+    "en": "llevar also counts time: «llevo dos años aquí» = I have been here for two years.",
+    "es": "llevar también cuenta tiempo: «llevo dos años aquí» = I have been here for two years."
+   },
+   "spanish": {
+    "en": "«Lleva una camisa azul» is He is wearing a blue shirt. He takes a blue shirt would mean he grabs it and goes.",
+    "es": "«Lleva una camisa azul» es He is wearing a blue shirt. He takes a blue shirt significaría que la agarra y se va."
+   },
+   "aliases": [
+    "llevar",
+    "llevo",
+    "lleva",
+    "traer",
+    "take",
+    "bring",
+    "carry",
+    "wear",
+    "wearing",
+    "llevar puesto",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "llevar-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She is ___ a red coat, so she looks warm.",
+     "options": [
+      "wearing",
+      "taking",
+      "bringing"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wearing = lleva puesto: it is on her.",
+       "es": "wearing = lleva puesto: lo tiene puesto."
+      },
+      {
+       "en": "taking a coat means she grabs it and goes.",
+       "es": "taking a coat significa que lo agarra y se va."
+      },
+      {
+       "en": "bringing is for moving a thing to where we are.",
+       "es": "bringing es llevar algo hasta donde estamos."
+      }
+     ]
+    },
+    {
+     "id": "llevar-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Please ___ me a glass of water.",
+     "options": [
+      "bring",
+      "take",
+      "wear"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bring = traer: to where I am.",
+       "es": "bring = traer: hasta donde estoy."
+      },
+      {
+       "en": "take goes away from me; I want it here.",
+       "es": "take se aleja de mí; lo quiero aquí."
+      },
+      {
+       "en": "wear is for clothes.",
+       "es": "wear es para la ropa."
+      }
+     ]
+    },
+    {
+     "id": "llevar-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Come to my house tomorrow and ___ your photos.",
+     "options": [
+      "bring",
+      "take",
+      "wear"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bring = to my house, where I am.",
+       "es": "bring = a mi casa, donde estoy."
+      },
+      {
+       "en": "take would be away from my house.",
+       "es": "take sería alejándose de mi casa."
+      },
+      {
+       "en": "wear is for clothes.",
+       "es": "wear es para la ropa."
+      }
+     ]
+    },
+    {
+     "id": "llevar-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She ___ her books in a heavy bag.",
+     "options": [
+      "carries",
+      "wears",
+      "dresses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "carries = lleva: in her hands or in a bag.",
+       "es": "carries = lleva: en las manos o en una bolsa."
+      },
+      {
+       "en": "wears is for clothes on the body.",
+       "es": "wears es para ropa en el cuerpo."
+      },
+      {
+       "en": "dresses means puts on clothes.",
+       "es": "dresses significa vestirse."
+      }
+     ]
+    },
+    {
+     "id": "llevar-5",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Llevo dos años viviendo aquí.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I have lived here for two years.",
+      "I carry two years living here.",
+      "I take two years living here."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "llevo + time = I have lived here for.",
+       "es": "llevo + tiempo = I have lived here for."
+      },
+      {
+       "en": "carry is for things in your hands.",
+       "es": "carry es para cosas en las manos."
+      },
+      {
+       "en": "take does not count time that way.",
+       "es": "take no cuenta el tiempo así."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "llevar-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Él lleva una camisa azul.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "He is wearing a blue shirt.",
+      "He is taking a blue shirt.",
+      "He is bringing a blue shirt."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "llevar for clothes = wear.",
+       "es": "llevar para ropa = wear."
+      },
+      {
+       "en": "taking a shirt means he grabs it and goes.",
+       "es": "taking a shirt significa que la agarra y se va."
+      },
+      {
+       "en": "bringing a shirt means he brings it to where we are.",
+       "es": "bringing a shirt significa que la trae hasta donde estamos."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "tiempo-time-times-weather",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "Spanish «tiempo»: time, times, weather",
+    "es": "«Tiempo» en inglés: time, times, weather"
+   },
+   "rule": {
+    "en": [
+     "Spanish «tiempo» is time and weather. English splits the ideas.",
+     "time = tiempo: I do not have time. What time is it? = ¿Qué hora es?",
+     "times = veces: three times. weather = el tiempo: The weather is nice."
+    ],
+    "es": [
+     "«Tiempo» en español es time y weather. El inglés separa las ideas.",
+     "time = tiempo: I do not have time. What time is it? = ¿Qué hora es?",
+     "times = veces: three times. weather = el tiempo: The weather is nice."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I do not have time today.",
+     "es": "Hoy no tengo tiempo."
+    },
+    {
+     "en": "I have seen this movie three times.",
+     "es": "He visto esta película tres veces."
+    },
+    {
+     "en": "What time is it?",
+     "es": "¿Qué hora es?"
+    },
+    {
+     "en": "The weather is nice today.",
+     "es": "Hoy hace buen tiempo."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "What time is it?",
+     "What is the weather like?"
+    ],
+    "gloss": {
+     "en": "time = the hour on the clock; weather = sun, rain or cold.",
+     "es": "time = la hora del reloj; weather = sol, lluvia o frío."
+    }
+   },
+   "note": {
+    "en": "Fixed phrases: on time = a tiempo; from time to time = de vez en cuando.",
+    "es": "Frases fijas: on time = a tiempo; from time to time = de vez en cuando."
+   },
+   "spanish": {
+    "en": "For «el clima» English says weather, never time. For «una vez» it says one time, for «tres veces», three times.",
+    "es": "Para «el clima» el inglés dice weather, nunca time. Para «una vez» dice one time; para «tres veces», three times."
+   },
+   "aliases": [
+    "tiempo",
+    "vez",
+    "veces",
+    "hora",
+    "time",
+    "times",
+    "weather",
+    "what time",
+    "clima",
+    "qué hora es",
+    "a tiempo",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "tiempo-1",
+     "level": "A1",
+     "kind": "gap",
+     "text": "I do not have ___ to talk right now.",
+     "options": [
+      "time",
+      "times",
+      "weather"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "time = tiempo: how much you have.",
+       "es": "time = tiempo: cuánto tienes."
+      },
+      {
+       "en": "times = veces, not tiempo.",
+       "es": "times = veces, no tiempo."
+      },
+      {
+       "en": "weather is the sun, rain or cold.",
+       "es": "weather es el sol, la lluvia o el frío."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-2",
+     "level": "A1",
+     "kind": "gap",
+     "text": "I have seen this movie three ___.",
+     "options": [
+      "times",
+      "time",
+      "weathers"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "times = veces: three times.",
+       "es": "times = veces: three times."
+      },
+      {
+       "en": "With three, use the plural: times.",
+       "es": "Con three, usa el plural: times."
+      },
+      {
+       "en": "weathers is not used for a count of events.",
+       "es": "weathers no se usa para contar veces."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-3",
+     "level": "A1",
+     "kind": "gap",
+     "text": "What ___ is it? I think I am late.",
+     "options": [
+      "time",
+      "weather",
+      "times"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "What time is it? = ¿Qué hora es?",
+       "es": "What time is it? = ¿Qué hora es?"
+      },
+      {
+       "en": "What weather is it? is not a question in English.",
+       "es": "What weather is it? no es una pregunta en inglés."
+      },
+      {
+       "en": "times does not fit this question.",
+       "es": "times no encaja en esta pregunta."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-4",
+     "level": "A1",
+     "kind": "gap",
+     "text": "The ___ is very nice today. Let us go to the park.",
+     "options": [
+      "weather",
+      "time",
+      "times"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "weather = el tiempo: sun, rain or cold.",
+       "es": "weather = el tiempo: sol, lluvia o frío."
+      },
+      {
+       "en": "time is the hour or how much you have.",
+       "es": "time es la hora o cuánto tienes."
+      },
+      {
+       "en": "times = veces; it is not the weather.",
+       "es": "times = veces; no es el clima."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "¿Cuántas veces has ido a Cartagena?",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "How many times have you been to Cartagena?",
+      "How much time have you been to Cartagena?",
+      "How many time have you been to Cartagena?"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "veces = times, plural.",
+       "es": "veces = times, en plural."
+      },
+      {
+       "en": "How much time asks about duration, not how many occasions.",
+       "es": "How much time pregunta la duración, no cuántas veces."
+      },
+      {
+       "en": "many needs the plural: times.",
+       "es": "many pide el plural: times."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "tiempo-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "Hoy hace buen tiempo.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "The weather is nice today.",
+      "Today makes good time.",
+      "Today is good time."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "el tiempo = the weather.",
+       "es": "el tiempo = the weather."
+      },
+      {
+       "en": "hace is not make here; say the weather is nice.",
+       "es": "hace no es make aquí; di the weather is nice."
+      },
+      {
+       "en": "time is the clock, not the weather.",
+       "es": "time es el reloj, no el clima."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
   }
  ]
 }
