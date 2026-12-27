@@ -195,4 +195,49 @@ PY
 )"
 [ "$n" = 5 ] && ok "shards: attributes and modifiers are understood (5 tests)" || bad "shards: parsed $n tests, want 5"
 python3 -I -B "$here/test-shards.py" --matrix | python3 -I -B -c "import json,sys; m=json.load(sys.stdin)['include']; assert all(isinstance(x['count'],int) and x['count']>0 for x in m)" && ok "shards: every shard has a count" || bad "shards: counts"
+
+# --- rerun-unacquired.py: re-run only when every failure is a job that never got a runner ---
+sha="$(printf 'a%.0s' $(seq 40))"; other="$(printf 'b%.0s' $(seq 40))"
+rerun_case() { # <want: rerun|skip> <label> <run json fields> <jobs python list>
+  local want="$1" label="$2" runjson="$3" jobs="$4"
+  python3 -I -B - "$t" "$runjson" "$jobs" <<'PY'
+import json, sys
+d, run, jobs = sys.argv[1], json.loads(sys.argv[2]), eval(sys.argv[3])
+base = {"conclusion": "failure", "event": "pull_request", "run_attempt": 1, "head_sha": "a" * 40, "head_repository": {"full_name": "o/r"}}
+base.update(run)
+json.dump(base, open(d + "/run.json", "w"))
+json.dump({"total_count": len(jobs), "jobs": jobs}, open(d + "/jobs.json", "w"))
+PY
+  local out rc; out="$(REPO=o/r CURRENT_HEAD="${HEAD_NOW:-$sha}" python3 -I -B "$here/rerun-unacquired.py" "$t/run.json" "$t/jobs.json" 2>&1)"; rc=$?
+  if { [ "$want" = rerun ] && [ $rc -eq 0 ]; } || { [ "$want" = skip ] && [ $rc -eq 10 ]; }; then ok "rerun: $label"; else bad "rerun: $label (rc=$rc: $out)"; fi
+}
+G1='{"name":"Core logic (tests, coverage ≥90%)","conclusion":"failure","steps":[1]}'
+G2='{"name":"App (SwiftLint, build, UI + accessibility tests)","conclusion":"failure","steps":[1]}'
+OK='{"name":"Tests tours-1 (macOS)","conclusion":"success","steps":[1]}'
+NA='{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[]}'
+rerun_case rerun "a job without a runner and the gates" '{}' "[$OK,$NA,$G1,$G2]"
+rerun_case skip "no job without a runner" '{}' "[$OK,$G1,$G2]"
+rerun_case skip "a test job failed for real" '{}' "[$OK,$NA,{'name':'Tests ui-rest (macOS)','conclusion':'failure','steps':[1]},$G2]"
+rerun_case skip "a job cancelled while it ran" '{}' "[$OK,$NA,{'name':'Tests tours-2 (macOS)','conclusion':'cancelled','steps':[1]},$G2]"
+rerun_case skip "a timed out job" '{}' "[$NA,{'name':'x','conclusion':'timed_out','steps':[1]}]"
+rerun_case skip "the run was cancelled (a newer push)" '{"conclusion":"cancelled"}' "[$NA]"
+rerun_case skip "a fork" '{"head_repository":{"full_name":"x/r"}}' "[$NA,$G2]"
+rerun_case skip "another event" '{"event":"schedule"}' "[$NA,$G2]"
+rerun_case rerun "attempt 4 still re-runs" '{"run_attempt":4}' "[$NA,$G2]"
+rerun_case skip "attempt 5 does not" '{"run_attempt":5}' "[$NA,$G2]"
+rerun_case skip "attempt is not a number" '{"run_attempt":"1"}' "[$NA,$G2]"
+rerun_case skip "the commit is no longer the head" '{"head_sha":"'"$other"'"}' "[$NA,$G2]"
+HEAD_NOW="$other" rerun_case skip "the head moved on" '{}' "[$NA,$G2]"
+rerun_case skip "a head that is not a sha" '{"head_sha":"main"}' "[$NA,$G2]"
+python3 -I -B - "$t" <<'PY'
+import json, sys
+d = sys.argv[1]
+json.dump({"conclusion": "failure", "event": "push", "run_attempt": 1, "head_sha": "a" * 40, "head_repository": {"full_name": "o/r"}}, open(d + "/run.json", "w"))
+json.dump({"total_count": 3, "jobs": [{"name": "x", "conclusion": "cancelled", "steps": []}]}, open(d + "/jobs.json", "w"))
+PY
+REPO=o/r CURRENT_HEAD="$sha" python3 -I -B "$here/rerun-unacquired.py" "$t/run.json" "$t/jobs.json" >/dev/null 2>&1; [ $? -eq 10 ] && ok "rerun: an incomplete job list is a skip" || bad "rerun: incomplete list"
+# The gate names the script trusts exist in the workflow, so a rename cannot silently turn the automation off.
+for name in "Core logic (tests, coverage ≥90%)" "App (SwiftLint, build, UI + accessibility tests)" "Prepare screenshots"; do
+  grep -qF "name: $name" "$root/.github/workflows/ios.yml" && ok "workflow still has the gate '$name'" || bad "gate '$name' is not in ios.yml"
+done
 exit $fail
