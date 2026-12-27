@@ -67,7 +67,9 @@ final class GrammarUITests: XCTestCase {
 
     func testTheListShowsTheCategoriesWithTheirRulesLevelsAndStates() {
         launch("-ui-testing-grammar-states")
-        XCTAssertTrue(header("Sentence building").exists)
+        // With a Spanish translation language (the default test setup) Sounds and Words come first (SPEC S20), so the first
+        // file category is below the fold until the list is scrolled.
+        XCTAssertTrue(reveal(header("Sentence building")), "the first category of the file has its header")
         let new = row("His, her, its")
         XCTAssertEqual(new.label, "His, her, its, A1, Beginner", "commas, no dot, in what a screen reader says")
         XCTAssertEqual(new.value as? String, "New", "a New rule draws no state, VoiceOver says New")

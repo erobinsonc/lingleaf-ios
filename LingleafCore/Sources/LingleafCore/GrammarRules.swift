@@ -5,7 +5,7 @@ import os
 /// examples and practice items bundled in the app. Read once and strictly (SPEC.md, Grammar rules
 /// data): anything unexpected refuses the whole file.
 public struct GrammarRules: Sendable {
-    /// Largest file accepted, in bytes (the first wave is about 43 KB).
+    /// Largest file accepted, in bytes (the file is about 170 KB with 25 rules).
     static let maxBytes = 256 * 1024
     static let maxDepth = 8
     static let schemaVersion = 1
