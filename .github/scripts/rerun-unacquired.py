@@ -15,7 +15,10 @@ import re
 import sys
 
 MAX_ATTEMPT = 4  # the run that failed may be attempt 1..4: at most 3 automatic re-runs
-# The jobs that only report on the others: they fail when a job they need was cancelled (.github/scripts/ci-gate.py).
+# The jobs that fail when a job they need was cancelled (.github/scripts/ci-gate.py). "Prepare screenshots" has steps of its own,
+# but it is red whenever a tour shard was cancelled, which is the case this exists for. If it fails for real next to a job without a
+# runner, the re-run fails again the same way (at most 3 times) and the last attempt is the one a person reads: nothing is hidden.
+# A job cancelled by hand before its first step, on the same commit, is also re-run: accepted, and bounded by MAX_ATTEMPT.
 GATES = {
     "Core logic (tests, coverage ≥90%)",
     "App (SwiftLint, build, UI + accessibility tests)",
@@ -33,7 +36,7 @@ def decide(run, jobs, repo, current_head):
     if (run.get("head_repository") or {}).get("full_name") != repo:
         return False, "the run is from a fork"
     attempt = run.get("run_attempt")
-    if not isinstance(attempt, int) or not 1 <= attempt <= MAX_ATTEMPT:
+    if type(attempt) is not int or not 1 <= attempt <= MAX_ATTEMPT:
         return False, "no automatic re-runs left"
     head = run.get("head_sha")
     if not isinstance(head, str) or not SHA.fullmatch(head) or head != current_head:

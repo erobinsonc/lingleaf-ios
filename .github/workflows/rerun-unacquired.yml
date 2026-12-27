@@ -20,7 +20,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: rerun-unacquired-${{ github.event.workflow_run.id }}
+  group: rerun-unacquired-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
   cancel-in-progress: false
 
 jobs:
@@ -65,5 +65,12 @@ jobs:
           REPO="$REPO" CURRENT_HEAD="$current" python3 -I -B .github/scripts/rerun-unacquired.py run.json jobs.json || status=$?
           if [ "$status" -eq 10 ]; then exit 0; fi
           [ "$status" -eq 0 ] || exit "$status"
+          # A push may have landed while the script ran: look at the head once more right before asking for the re-run.
+          if [[ "$PR_NUMBER" =~ ^[0-9]+$ ]]; then
+            again="$(gh api "repos/$REPO/pulls/$PR_NUMBER" --jq .head.sha)"
+          else
+            again="$(gh api "repos/$REPO/git/ref/heads/$BRANCH" --jq .object.sha)"
+          fi
+          [ "$again" = "$current" ] || { echo "A newer commit arrived: nothing re-run."; exit 0; }
           gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
           echo "Re-ran the failed jobs of run $RUN_ID (attempt $(jq .run_attempt run.json))."
