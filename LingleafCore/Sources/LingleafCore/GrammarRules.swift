@@ -126,6 +126,11 @@ public struct GrammarRules: Sendable {
         }
     }
 
+    /// One English word of a–z, 1 to 20 letters (what Listen says on a sound item).
+    private static func isListenWord(_ text: String) -> Bool {
+        (1...20).contains(text.utf8.count) && text.utf8.allSatisfy { (0x61...0x7A).contains($0) }
+    }
+
     private static func isBookWord(_ word: Substring) -> Bool {
         word == "*" || word.split(separator: "|", omittingEmptySubsequences: false).allSatisfy { alternative in
             !alternative.isEmpty && alternative.utf8.allSatisfy { (0x61...0x7A).contains($0) }
@@ -144,6 +149,9 @@ public struct GrammarRules: Sendable {
         try check(isPair(item.ask), "\(item.id): ask")
         let spanishOK = item.textLang == nil || (item.textLang == "es" && item.kind == .choose)
         try check(spanishOK, "\(item.id): textLang is es, on a choose item only")
+        // Listen says the stimulus, so the stimulus is one English word of a–z on a choose item.
+        let listenOK = !item.listen || (item.kind == .choose && item.textLang == nil && item.text.map(isListenWord) == true)
+        try check(listenOK, "\(item.id): listen is on a choose item with one English word as its text")
         switch item.kind {
         case .gap:
             try check(item.ask == nil, "\(item.id): a gap item has no ask")
@@ -299,6 +307,8 @@ public struct PracticeItem: Equatable, Sendable {
     /// "es" when `text` is a Spanish sentence (a `choose` item): drawn only for a learner whose translation or
     /// interface language is Spanish. nil for English text.
     public let textLang: String?
+    /// True: the item shows a Listen button that says its `text`, one English word (the sound items of -ed and -s).
+    public let listen: Bool
 
     public var correct: String { options[answer] }
 
@@ -430,7 +440,7 @@ extension PracticeItem.Kind: Decodable {}
 extension PracticeItem: Decodable {
     public init(from decoder: Decoder) throws {
         let c = try decoder.strictObject(
-            ["id", "level", "kind", "options", "answer", "feedback"], optional: ["text", "ask", "fixedOrder", "textLang"]
+            ["id", "level", "kind", "options", "answer", "feedback"], optional: ["text", "ask", "fixedOrder", "textLang", "listen"]
         )
         id = try c.value("id")
         level = try c.value("level")
@@ -442,6 +452,7 @@ extension PracticeItem: Decodable {
         feedback = try c.value("feedback")
         fixedOrder = try c.optional("fixedOrder") ?? false
         textLang = try c.optional("textLang")
+        listen = try c.optional("listen") ?? false
     }
 }
 

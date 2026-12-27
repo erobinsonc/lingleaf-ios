@@ -77,8 +77,13 @@ today.", "N more due today." with "Keep going", "N exercises tomorrow.", back to
 No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate), then update the tests that count rules (21) and add the new category title to the list (the category is read from the file, "Shortcuts for Spanish speakers" / "Atajos para hispanohablantes"). The six rules (false-friends, ed-sounds, s-sounds, no-e-before-s, less-ful, ly-adverbs) use the existing rule page, Try it, Review and search; nothing else changes. Layout A still applies (21 rules, at most 25). Order: for a learner whose translation or interface language is Spanish the shortcuts category is the first section (after "Irregular verbs"), otherwise last: `GrammarListLayout.sections(in:spanishFirst:)` and `GrammarRecent.shown(..., spanishFirst:)` (SPEC S20), with the vectors of `testTheShortcutsComeFirstOnlyForASpanishSpeaker`. Every shortcut has the search aliases atajo, atajos, shortcut, shortcuts, truco, trucos, tip, tips.
 
 ### Pending after the shortcuts (learning-science-reviewer)
-- Audio on the sound items (ed-sounds, s-sounds): a button that plays the item's own word (for example "walked", not only the anchor), system TTS only, no new host, also on the rule card. Same on iOS and Android; planned as its own PR.
+- Audio on the sound items (ed-sounds, s-sounds; done in iOS PR feat/sound-audio, see below): a button that plays the item's own word (for example "walked", not only the anchor), system TTS only, no new host; the rule card needs nothing new, its examples already have Listen. Same on iOS and Android.
 - Possible split of "Shortcuts for Spanish speakers" into "Sounds" and "Words"; waits for the maintainer's decision.
+
+### Listen on the sound items (iOS PR feat/sound-audio)
+- `grammar-rules.json`: new optional item field `listen` (boolean). True only on a `choose` item whose `text` is one English word of a–z (1–20 letters); the loader refuses it anywhere else. Set on every item of `ed-sounds` and `s-sounds` (17 items). Same file in both repos; the SHA-256 in SPEC.md is the gate.
+- The item shows a Listen button beside the word, before any answer, that speaks the word with the system voice (no host, same voice and rate as the verb Listen). Screen-reader label "Listen, <word>" / "Escuchar, <word>"; 44 dp target.
+- Listen to a few -ed and -s words on the Android voice by hand: its engine may say /ɪd/ and /z/ differently from the iOS voice.
 
 ### Verb page: "Also a noun" note (iOS PR feat/verb-noun-note)
 - `irregular-verbs.json`: new optional verb field `nounEs` (Spanish meanings of the base as a noun; validated like the other Spanish meanings). First entry: cost → ["costo"]. Same file in both repos.
