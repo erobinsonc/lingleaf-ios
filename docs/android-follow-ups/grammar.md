@@ -96,3 +96,10 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 ## Four more Words rules: como, esperar, llevar, tiempo
 
 No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate). Update the tests that count rules (25) and items (170), the list of the `words` category (false-friends, less-ful, ly-adverbs, como-how-like-as, esperar-wait-hope-expect, llevar-take-bring-carry-wear, tiempo-time-times-weather) and the layout test (25 rules is still layout A). The four rules use the existing rule page, Try it, Review and search. Each is one Spanish word that needs several English words, and each has the search aliases atajo, atajos, shortcut, shortcuts, tip, tips, palabras, words.
+
+### Layout B from 13 rules, with practiced counts (iOS PR feat/grammar-layout-b)
+- SPEC S20: `GrammarListLayout.maxDirect` goes from 25 to 12, so 13 or more rules are layout B. With 25 rules the Grammar list is now one row per category (vectors: 0 → A, 12 → A, 13 → B, 25 → B).
+- The category row says its rule count and, once at least one of its rules is Practiced, "· 2 practiced" / "· 2 practicadas" (singular "1 practiced" / "1 practicada"; nothing at 0; a rule In Review is not counted: `GrammarListLayout.practicedCount(in:progress:)`). New plural string "%lld practiced" in both languages.
+- At the largest text sizes (the two lines stack, 44 dp target) the row keeps the title above the count. TalkBack reads one element: "Words and word parts, 7 rules, 2 practiced".
+- "See other rules" on the finished-today card returns to the category page (one level up), not to the list.
+- Tests: the layout vectors above, the practiced count (In Review not counted), and a UI test that "Sentence building" is on the first screen for a Spanish learner with no scrolling.

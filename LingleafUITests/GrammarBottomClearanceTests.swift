@@ -46,20 +46,33 @@ final class GrammarBottomClearanceTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
     }
 
+    /// With 25 rules the list is one row per category (SPEC S20), which fits the screen at the default size: the largest regular
+    /// size makes it taller than the screen, so there is something to scroll to the bar.
     func testTheListEndsClearOfTheBar() throws {
-        launch()
+        launch(size: "UICTContentSizeCategoryXXXL")
         scrollToEnd()
         let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))
         print("CLEARANCE list \(distance)")
         XCTAssertGreaterThanOrEqual(distance, 32, "the last line of the list rests clear of the bar's scroll-edge effect")
     }
 
+    /// A category page (the seven rules of Words) has the same bottom clearance as the list.
+    func testACategoryPageEndsClearOfTheBar() throws {
+        launch(size: "UICTContentSizeCategoryXXXL")
+        let words = app.grammarCategoryRow(["Words and word parts", "Palabras y partes de palabras"])
+        _ = words.waitForExistence(timeout: 10)
+        for _ in 0..<8 where !words.isHittable { app.swipeUp() }
+        words.tap()
+        XCTAssertTrue(app.navigationBars["Words and word parts"].waitForExistence(timeout: 10))
+        scrollToEnd()
+        let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))
+        print("CLEARANCE category \(distance)")
+        XCTAssertGreaterThanOrEqual(distance, 32, "the last line of a category page rests clear of the bar's scroll-edge effect")
+    }
+
     func testTheRulePageEndsClearOfTheBars() throws {
         launch()
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "His, her, its")).firstMatch
-        _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
-        row.tap()
+        app.grammarRuleRow("His, her, its").tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
@@ -70,10 +83,7 @@ final class GrammarBottomClearanceTests: XCTestCase {
     }
 
     private func openRule(startingWith title: String) {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
-        row.tap()
+        app.grammarRuleRow(title).tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
     }
