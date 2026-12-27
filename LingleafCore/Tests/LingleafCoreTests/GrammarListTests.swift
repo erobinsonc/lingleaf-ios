@@ -17,7 +17,7 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .b, "25 rules: one row per category")
     }
 
-    func testAnInReviewRuleIsNotCountedAsPracticedOnItsCategoryRow() {
+    func testAPracticedRuleStaysCountedWhenItIsAddedToReviewAndAnUnpracticedOneIsNeverCounted() {
         let verbs = grammar.rules(in: "verbs")
         XCTAssertGreaterThanOrEqual(verbs.count, 3)
         var progress = GrammarProgress()
@@ -28,7 +28,11 @@ final class GrammarListTests: XCTestCase {
         }
         XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2)
         progress.addToReview(verbs[0], today: 101)
-        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 1, "In Review overrides Practiced")
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "adding to Review never lowers the count")
+        progress.addToReview(verbs[2], today: 101)
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "only In Review, never practiced: not counted")
+        _ = progress.removeFromReview(verbs[0].id)
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "removing it keeps the count")
     }
 
     func testSoundsAndWordsComeFirstOnlyForASpanishSpeaker() {

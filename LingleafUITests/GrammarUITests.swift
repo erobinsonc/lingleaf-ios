@@ -71,7 +71,8 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(sentence.isHittable, "…and is reachable without scrolling")
         XCTAssertTrue((sentence.value as? String)?.hasSuffix("rules") == true, "its count, and nothing practiced: no 'practiced' part")
         let verbs = app.buttons["Verbs and tenses"]
-        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 1 practiced") == true, "one Practiced, one In Review (not counted)")
+        let counted = "one Practiced, one In Review that earned Practiced: both count"
+        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 2 practiced") == true, counted)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "en-light-grammar-list"
         shot.lifetime = .keepAlways
@@ -294,7 +295,7 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(header("Recientes").exists)
         let verbs = app.buttons["Verbos y tiempos"]
         XCTAssertTrue(verbs.waitForExistence(timeout: 5), "a category row, in Spanish")
-        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 1 practicada") == true, "the count in Spanish: one practiced")
+        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 2 practicadas") == true, "the count in Spanish")
         let words = app.buttons["Palabras y partes de palabras"]
         XCTAssertTrue(words.waitForExistence(timeout: 5), "the longest title, first for a Spanish speaker")
         XCTAssertLessThan(words.frame.height, 80, "its title and count are two short lines, not a wrapped block")

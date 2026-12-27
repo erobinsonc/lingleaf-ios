@@ -18,9 +18,10 @@ public enum GrammarListLayout: Equatable, Sendable {
         public let rules: [GrammarRule]
     }
 
-    /// How many of `rules` a screen shows as Practiced (a rule In Review is not counted: In Review overrides Practiced).
+    /// How many of `rules` have earned Practiced (2 right answers on 2 different days), even when a rule is also In Review: adding a
+    /// rule to Review never lowers the count. A rule that is only In Review (never practiced) is not counted.
     public static func practicedCount(in rules: [GrammarRule], progress: GrammarProgress) -> Int {
-        rules.filter { GrammarRelease.visible(progress.state(of: $0.id)) == .practised }.count
+        rules.filter { progress[$0.id].rightDays.count >= 2 }.count
     }
 
     /// The categories in file order, each with its rules by level (A1, A2, B1), file order inside a level. A
