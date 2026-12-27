@@ -78,6 +78,7 @@ final class ScreenTour: XCTestCase {
         tab(3)
         _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("60-grammar-list-ax5")
+        // The rule is on its category page: this snapshot is that page, not the list.
         let first = app.grammarRuleRow(labels.grammarRule)
         snap("60b-grammar-category-ax5")
         if first.exists {

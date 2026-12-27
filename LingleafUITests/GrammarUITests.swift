@@ -113,6 +113,12 @@ final class GrammarUITests: XCTestCase {
                                                     "His, her, its", "Irregular past", "Questions and negatives"))
         // The seed opened his-her-its, irregular-past, do-does-did (oldest first): Recent shows the newest first.
         XCTAssertTrue(rows.element(boundBy: 0).label.hasPrefix("Questions and negatives"), "newest first")
+        rows.element(boundBy: 0).tap()
+        let skip = app.buttons["grammar-skip-pretest"]
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
+        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 5) || app.buttons["Practice"].exists, "a Recent row opens its rule")
+        back()
+        XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 5), "back to the list it came from")
     }
 
     // MARK: Search
@@ -289,6 +295,9 @@ final class GrammarUITests: XCTestCase {
         let verbs = app.buttons["Verbos y tiempos"]
         XCTAssertTrue(verbs.waitForExistence(timeout: 5), "a category row, in Spanish")
         XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 1 practicada") == true, "the count in Spanish: one practiced")
+        let words = app.buttons["Palabras y partes de palabras"]
+        XCTAssertTrue(words.waitForExistence(timeout: 5), "the longest title, first for a Spanish speaker")
+        XCTAssertLessThan(words.frame.height, 80, "its title and count are two short lines, not a wrapped block")
         verbs.tap()
         let practiced = app.buttons.matching(NSPredicate(format: "value == %@", "Practicada")).firstMatch
         XCTAssertTrue(reveal(practiced), "the state word in Spanish")

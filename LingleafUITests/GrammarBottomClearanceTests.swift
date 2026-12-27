@@ -46,10 +46,10 @@ final class GrammarBottomClearanceTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
     }
 
-    /// With 25 rules the list is one row per category (SPEC S20), which fits the screen at the default size: the largest regular
-    /// size makes it taller than the screen, so there is something to scroll to the bar.
+    /// With 25 rules the list is one row per category (SPEC S20), which fits the screen at the default size: an accessibility size
+    /// makes it taller than the screen on every device, so there is always something to scroll to the bar.
     func testTheListEndsClearOfTheBar() throws {
-        launch(size: "UICTContentSizeCategoryXXXL")
+        launch(size: "UICTContentSizeCategoryAccessibilityM")
         scrollToEnd()
         let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))
         print("CLEARANCE list \(distance)")
@@ -58,7 +58,7 @@ final class GrammarBottomClearanceTests: XCTestCase {
 
     /// A category page (the seven rules of Words) has the same bottom clearance as the list.
     func testACategoryPageEndsClearOfTheBar() throws {
-        launch(size: "UICTContentSizeCategoryXXXL")
+        launch(size: "UICTContentSizeCategoryAccessibilityM")
         let words = app.grammarCategoryRow(["Words and word parts", "Palabras y partes de palabras"])
         _ = words.waitForExistence(timeout: 10)
         for _ in 0..<8 where !words.isHittable { app.swipeUp() }

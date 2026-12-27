@@ -16,7 +16,13 @@ extension XCUIApplication {
     /// through its category page (from the list, or from the page of another category).
     func grammarRuleRow(_ title: String) -> XCUIElement {
         let row = buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        if !row.waitForExistence(timeout: 3), let names = Self.categoryOfRule[title] { openGrammarCategory(names) }
+        if !row.waitForExistence(timeout: 3) {
+            if let names = Self.categoryOfRule[title] {
+                openGrammarCategory(names)
+            } else {
+                XCTFail("\"\(title)\" is not on screen and has no category in `categoryOfRule`: add it there")
+            }
+        }
         _ = row.waitForExistence(timeout: 5)
         for _ in 0..<8 where !row.exists || !row.isHittable { swipeUp() }
         return row

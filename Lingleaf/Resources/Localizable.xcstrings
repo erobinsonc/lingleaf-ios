@@ -282,6 +282,7 @@
       }
     },
     "%lld practiced": {
+      "comment": "How many rules of a Grammar category are Practiced, shown after the rule count on the category row (\"7 rules · 2 practiced\") and read by VoiceOver.",
       "localizations": {
         "en": {
           "variations": {
