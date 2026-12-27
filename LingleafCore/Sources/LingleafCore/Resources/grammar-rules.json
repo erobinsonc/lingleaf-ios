@@ -5538,8 +5538,8 @@
     }
    },
    "note": {
-    "en": "Only «cómo» with an accent asks about the way. Every other «como» needs a different English word.",
-    "es": "Solo «cómo» con tilde pregunta por la manera. Los demás «como» necesitan otra palabra en inglés."
+    "en": "In everyday speech like can also give an example; such as is the safer choice.",
+    "es": "En el habla diaria like también puede dar un ejemplo; such as es la opción más segura."
    },
    "spanish": {
     "en": "Before you write «how», ask: am I asking about the way? If not, it is probably like, as, such as, since, about or as if.",
@@ -5625,9 +5625,9 @@
     },
     {
      "id": "como-3",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
-     "text": "My sister works ___ a nurse.",
+     "text": "My sister is a nurse. She works ___ a nurse at City Hospital.",
      "options": [
       "as",
       "like",
@@ -5651,7 +5651,7 @@
     },
     {
      "id": "como-4",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
      "text": "I like fruits ___ apples, grapes and pears.",
      "options": [
@@ -5805,8 +5805,8 @@
        "es": "como si = as if, con were."
       },
       {
-       "en": "like if is not used in English; say as if.",
-       "es": "like if no se usa en inglés; di as if."
+       "en": "like if is not standard here; use as if.",
+       "es": "like if no es estándar aquí; usa as if."
       },
       {
        "en": "how asks about the way; it does not fit here.",
@@ -5849,8 +5849,8 @@
      "es": "Espero que te mejores."
     },
     {
-     "en": "I expect to arrive at six.",
-     "es": "Espero llegar a las seis."
+     "en": "I expect the package on Monday.",
+     "es": "Espero el paquete el lunes."
     },
     {
      "en": "They are expecting a baby.",
@@ -6054,8 +6054,8 @@
        "es": "wait no lleva that; usa hope."
       },
       {
-       "en": "expect that needs a subject: I expect that it rains.",
-       "es": "expect that necesita sujeto: I expect that it rains."
+       "en": "expect that needs a real sentence: I expect that it will rain. Here you wish it, so hope fits.",
+       "es": "expect that pide una frase completa: I expect that it will rain. Aquí lo deseas, así que hope."
       }
      ],
      "textLang": "es"
@@ -6229,7 +6229,7 @@
      "id": "llevar-3",
      "level": "A2",
      "kind": "gap",
-     "text": "Come to my house tomorrow and ___ your photos.",
+     "text": "Come to my house tomorrow and ___ your laptop.",
      "options": [
       "bring",
       "take",
@@ -6302,8 +6302,8 @@
        "es": "carry es para cosas en las manos."
       },
       {
-       "en": "take does not fit here; say have lived … for.",
-       "es": "take no encaja aquí; di have lived … for."
+       "en": "take counts how long a task needs (It takes two years); for how long you have been somewhere, use have lived.",
+       "es": "take cuenta cuánto dura una tarea (It takes two years); para cuánto llevas en un lugar, usa have lived."
       }
      ],
      "textLang": "es"
@@ -6450,9 +6450,9 @@
     },
     {
      "id": "tiempo-2",
-     "level": "A1",
+     "level": "A2",
      "kind": "gap",
-     "text": "I have seen this movie three ___.",
+     "text": "I see my grandmother three ___ a week.",
      "options": [
       "times",
       "time",
@@ -6530,15 +6530,15 @@
      "id": "tiempo-5",
      "level": "A2",
      "kind": "choose",
-     "text": "¿Cuántas veces has ido a Cartagena?",
+     "text": "¿Cuántas veces vas a Cartagena al año?",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "How many times have you been to Cartagena?",
-      "How much time have you been to Cartagena?",
-      "How many time have you been to Cartagena?"
+      "How many times do you go to Cartagena a year?",
+      "How much time do you go to Cartagena a year?",
+      "How many time do you go to Cartagena a year?"
      ],
      "answer": 0,
      "feedback": [
