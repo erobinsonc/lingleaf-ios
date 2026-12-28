@@ -29,7 +29,9 @@ concurrency:
 #
 # Retries (`-2`, `-3`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
 # reports it as `abandoned`. Only then does the next try run, with the same steps (a YAML anchor). A job that ran and failed is
-# never retried: `failure` and `cancelled` are results. For the shards, missing-shards.py also checks each one through the API.
+# never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
+# 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
+# and must pass whole.
 
 jobs:
   scripts:
@@ -136,7 +138,7 @@ jobs:
   core:
     name: Core logic (tests, coverage ≥90%)
     needs: [plan, scripts, core-tests, core-tests-2, core-tests-3, release-verify]
-    if: ${{ !cancelled() }}
+    if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -300,7 +302,6 @@ jobs:
     outputs:
       shards: ${{ steps.missing.outputs.shards }}
     env:
-      GH_TOKEN: ${{ github.token }}
       SHARDS: ${{ needs.plan.outputs.shards }}
       TRY: "1"
     steps: &missing-shards-steps
@@ -308,6 +309,8 @@ jobs:
         with:
           persist-credentials: false
       - id: missing
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/jobs.json"
@@ -336,7 +339,6 @@ jobs:
     outputs:
       shards: ${{ steps.missing.outputs.shards }}
     env:
-      GH_TOKEN: ${{ github.token }}
       SHARDS: ${{ needs.missing-shards.outputs.shards }}
       TRY: "2"
     steps: *missing-shards-steps
@@ -354,7 +356,7 @@ jobs:
   app:
     name: App (SwiftLint, build, UI + accessibility tests)
     needs: [plan, scripts, app-build, app-build-2, app-build-3, app-tests, app-tests-2, app-tests-3, release-verify]
-    if: ${{ !cancelled() }}
+    if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

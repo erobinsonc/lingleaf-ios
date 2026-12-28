@@ -245,4 +245,20 @@ missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"
 for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try 2)'; do
   [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
 done
+# Every retry waits for `abandoned` (or for missing-shards.py), and the gates always run.
+retry_if() { # <workflow> <job> <condition>
+  awk -v job="  $2:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    if: /{print;exit}' "$root/.github/workflows/$1" | grep -qF "$3" \
+    && ok "$1: $2 runs only if $3" || bad "$1: the condition of $2 is not $3"
+}
+for job in core-tests app-build; do
+  retry_if ios.yml "$job-2" "{ !cancelled() && needs.$job.result == 'abandoned' }"
+  retry_if ios.yml "$job-3" "{ !cancelled() && needs.$job-2.result == 'abandoned' }"
+done
+retry_if security.yml codeql-2 "{ !cancelled() && needs.codeql.result == 'abandoned' }"
+retry_if security.yml codeql-3 "{ !cancelled() && needs.codeql-2.result == 'abandoned' }"
+retry_if ios.yml missing-shards "{ !cancelled() && needs.app-tests.result == 'abandoned' }"
+retry_if ios.yml missing-shards-2 "{ !cancelled() && needs.app-tests-2.result == 'abandoned' }"
+retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == 'success' }"
+retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
+retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 exit $fail
