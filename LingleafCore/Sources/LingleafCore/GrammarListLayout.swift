@@ -28,7 +28,7 @@ public enum GrammarListLayout: Equatable, Sendable {
     /// category without rules is left out.
     /// With `spanishFirst` (the translation or interface language is Spanish) the categories of `spanishFirstCategories`
     /// (Sounds, Words and word parts) come first, in their file order, before the others; for any other learner they keep
-    /// their place in the file, last.
+    /// their place in the file.
     public static func sections(in grammar: GrammarRules, spanishFirst: Bool = false) -> [Section] {
         let all = grammar.categories.compactMap { category -> Section? in
             let rules = sorted(grammar.rules(in: category.id))

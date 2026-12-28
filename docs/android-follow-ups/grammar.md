@@ -6,7 +6,7 @@ Copy SPEC.md wholesale from iOS at merge time (S7, S20-S25 and "Grammar rules da
 SPEC.md also holds the spec of the Grammar screens and the verb pages: the pretest with "Skip" / "Omitir", the daily counter `itemsAnswered`, the counters table, the draw, the Recent and list-layout rules, the "English | Español" control, the integer rule of `itemsAnswered` (literal integers, as for day numbers) and the irregular-verb list, page, search and sentences file ('Verb sentences data'). None of it is mirrored in Kotlin yet: when Android resumes, copy the whole SPEC.md, then read this note against it. Where a line below disagrees with SPEC.md, SPEC.md wins (known cases: the toggle that names the other language, "Skip to the rule", "at most 2 rounds a day", now a count of 6 answered items). The Grammar and verb string keys (tab, pretest, rule page, verb pages) are added to the iOS catalogue in the implementation PR (among them "Saved to Words" / "Guardada en Palabras", which the catalogue does not have yet), and the Android strings at that copy. The Android readers of `tips.json`, `grammar-rules.json` and `irregular-verb-sentences.json` must be re-reviewed with android-security-reviewer when they are ported.
 
 ## Files that must be identical in both repos
-- `grammar-rules.json` (25 rules, 170 items: wave 1, the shortcuts and four more Words rules), byte for byte; the SHA-256 in SPEC.md is the gate. Bundled in the core module next to `irregular-verbs.json`.
+- `grammar-rules.json` (30 rules, 205 items: wave 1, the shortcuts and Phrasal verbs), byte for byte; the SHA-256 in SPEC.md is the gate. Bundled in the core module next to `irregular-verbs.json`.
 - Keep `*.json -text` in `.gitattributes` on Android too, so no line-ending conversion changes the bytes.
 - Item fields `fixedOrder` (boolean) and `textLang` (only `"es"`, only on `choose` items) are part of the schema: the decoder refuses anything else.
 
@@ -91,7 +91,7 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 
 ### Sounds and Words instead of one shortcuts category (iOS PR feat/shortcut-categories)
 - `grammar-rules.json`: the category `shortcuts` is replaced by `sounds` ("Sounds" / "Sonidos": ed-sounds, s-sounds, no-e-before-s) and `words` ("Words and word parts" / "Palabras y partes de palabras": false-friends, less-ful, ly-adverbs). Rule ids and items are unchanged, so saved progress keeps working. Same file in both repos.
-- Order (SPEC S20): for a learner whose translation or interface language is Spanish both categories come first, Sounds then Words, after Irregular verbs; otherwise they stay last. `GrammarListLayout.sections(in:spanishFirst:)` with the vectors of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.
+- Order (SPEC S20): for a learner whose translation or interface language is Spanish both categories come first, Sounds then Words, after Irregular verbs; otherwise every category keeps its place in the file. `GrammarListLayout.sections(in:spanishFirst:)` with the vectors of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.
 
 ## Four more Words rules: como, esperar, llevar, tiempo
 
@@ -109,4 +109,4 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 
 ### Phrasal verbs category (iOS PR feat/phrasal-verbs)
 - No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): new category `phrasal-verbs` ("Phrasal verbs" in both languages), last in the file and never moved to the front for a Spanish speaker, with 5 rules of 7 items: phrasal-routine and phrasal-movement (A2), phrasal-look, phrasal-story and phrasal-it (B1). `books` is `none` until S23.
-- Update the tests that count rules (30), items (205) and categories (6), and the two category orders of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.
+- Update the tests that count rules (30), items (205) and categories (6), and the two category orders of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`: sentence, verbs, prepositions, sounds, words, phrasal-verbs; for a Spanish speaker sounds, words, sentence, verbs, prepositions, phrasal-verbs.
