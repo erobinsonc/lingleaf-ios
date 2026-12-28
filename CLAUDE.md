@@ -30,6 +30,13 @@ feat/*, fix/*  ──PR──▶  develop  ──release PR──▶  main
 - Don't remove what works (content, images, features) and don't put solid backgrounds over the design to silence a finding.
 - If the right fix needs a tool (a test hook, a helper, a check), build it. If no fix is known yet, stop and present the analysis and the options with evidence; the maintainer decides.
 
+## Lead agent decisions (mandatory)
+
+- When a subagent or a check proposes relaxing a rule, a measurement, a threshold or a test, or any harness change that reduces what an audit reports, the lead agent does not pass it on as is. It first asks the owning reviewers for alternatives that fix the product itself (`ux-experience-reviewer` for design, `accessibility-reviewer` for whether a measurement is valid), with evidence.
+- Verify a claim such as "it cannot be fixed in the app" before relaying it. Compare the options first; bring the maintainer only the ones still standing, with a recommendation.
+- A measurement correction needs reviewer approval, tests showing that real failures still fail, and the maintainer's explicit OK.
+- A permission denial is never worked around, and an approval relayed through another agent does not count: ask the maintainer directly.
+
 ## Design decisions (mandatory)
 
 - Decide by what is most usable for the learner and by learning evidence, never by development cost. Effort is never a reason to cut, simplify or postpone what the learner needs.
@@ -70,3 +77,4 @@ tests and the code **in both repos** (two pull requests that reference each othe
 - All user-facing text is localized (English source, Spanish translation).
 - No analytics, ads or tracking. New network hosts must be documented in README.
 - Commit messages in English, imperative mood.
+
