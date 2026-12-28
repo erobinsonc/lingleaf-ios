@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# As in ios.yml: a newer push to a pull request cancels the superseded run (its tries could wait for hours), except on a release.
+concurrency:
+  group: security-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.base_ref != 'main' }}
+
 jobs:
   secrets:
     name: Secret scan (gitleaks)
@@ -45,6 +50,7 @@ jobs:
     # Code scanning is free for public repositories.
     if: ${{ !github.event.repository.private }}
     runs-on: macos-15
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -85,6 +91,7 @@ jobs:
     needs: codeql-pause
     if: ${{ !cancelled() && needs.codeql-pause.result == 'success' }}
     runs-on: macos-15-intel
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -105,6 +112,7 @@ jobs:
     needs: codeql-pause-2
     if: ${{ !cancelled() && needs.codeql-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -125,6 +133,7 @@ jobs:
     needs: codeql-pause-3
     if: ${{ !cancelled() && needs.codeql-pause-3.result == 'success' }}
     runs-on: macos-15-intel
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -145,6 +154,7 @@ jobs:
     needs: codeql-pause-4
     if: ${{ !cancelled() && needs.codeql-pause-4.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read

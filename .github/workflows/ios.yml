@@ -105,6 +105,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: macos-15
+    timeout-minutes: 30
     steps: &core-tests-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -141,6 +142,7 @@ jobs:
     needs: core-tests-pause
     if: ${{ !cancelled() && needs.core-tests-pause.result == 'success' }}
     runs-on: macos-15-intel
+    timeout-minutes: 30
     steps: *core-tests-steps
 
   core-tests-pause-2:
@@ -158,6 +160,7 @@ jobs:
     needs: core-tests-pause-2
     if: ${{ !cancelled() && needs.core-tests-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 30
     steps: *core-tests-steps
 
   core-tests-pause-3:
@@ -175,6 +178,7 @@ jobs:
     needs: core-tests-pause-3
     if: ${{ !cancelled() && needs.core-tests-pause-3.result == 'success' }}
     runs-on: macos-15-intel
+    timeout-minutes: 30
     steps: *core-tests-steps
 
   core-tests-pause-4:
@@ -192,6 +196,7 @@ jobs:
     needs: core-tests-pause-4
     if: ${{ !cancelled() && needs.core-tests-pause-4.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 30
     steps: *core-tests-steps
 
   core:
@@ -214,6 +219,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -270,6 +276,7 @@ jobs:
     needs: app-build-pause
     if: ${{ !cancelled() && needs.app-build-pause.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -290,6 +297,7 @@ jobs:
     needs: app-build-pause-2
     if: ${{ !cancelled() && needs.app-build-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -310,6 +318,7 @@ jobs:
     needs: app-build-pause-3
     if: ${{ !cancelled() && needs.app-build-pause-3.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -330,6 +339,7 @@ jobs:
     needs: app-build-pause-4
     if: ${{ !cancelled() && needs.app-build-pause-4.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -340,6 +350,7 @@ jobs:
     needs: [plan, app-build, app-build-2, app-build-3, app-build-4, app-build-5]
     if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && (needs.app-build.result == 'success' || needs.app-build-2.result == 'success' || needs.app-build-3.result == 'success' || needs.app-build-4.result == 'success' || needs.app-build-5.result == 'success') }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.shards) }}
@@ -443,6 +454,7 @@ jobs:
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards]
     if: ${{ !cancelled() && needs.missing-shards.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards.outputs.shards) }}
@@ -469,6 +481,7 @@ jobs:
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-2]
     if: ${{ !cancelled() && needs.missing-shards-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards-2.outputs.shards) }}
@@ -495,6 +508,7 @@ jobs:
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-3]
     if: ${{ !cancelled() && needs.missing-shards-3.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards-3.outputs.shards) }}
@@ -521,6 +535,7 @@ jobs:
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-4]
     if: ${{ !cancelled() && needs.missing-shards-4.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards-4.outputs.shards) }}

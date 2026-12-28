@@ -285,6 +285,14 @@ for job in core-tests app-build app-tests; do
   grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
 done
 grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
+# Intel only on the even tries of the jobs that stand alone.
+for pair in ios.yml:core-tests security.yml:codeql; do
+  for n in "" -2 -3 -4 -5; do
+    case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
+    awk -v job="  ${pair#*:}$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/${pair%%:*}" | grep -qxF "    runs-on: $want" \
+      && ok "${pair%%:*}: ${pair#*:}$n runs on $want" || bad "${pair%%:*}: ${pair#*:}$n is not on $want"
+  done
+done
 # What app-build compiled runs only on the kind of machine that compiled it.
 for job in app-build app-tests; do
   for n in "" -2 -3 -4 -5; do
