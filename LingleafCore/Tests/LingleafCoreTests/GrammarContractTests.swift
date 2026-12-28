@@ -267,16 +267,17 @@ final class GrammarContractTests: XCTestCase {
             .appending(path: "../../Sources/LingleafCore/Resources/grammar-rules.json").standardizedFileURL
         let text = try XCTUnwrap(String(data: Data(contentsOf: url), encoding: .utf8))
         XCTAssertNoThrow(try GrammarRules.load(Data(text.utf8)))
-        let broken = text.replacingOccurrences(of: #""id": "his-her-its""#, with: "\"id\": \"his-her-\u{01}its\"")
+        let broken = text.replacingOccurrences(of: #""id":"his-her-its""#, with: "\"id\":\"his-her-\u{01}its\"")
         XCTAssertNotEqual(broken, text)
         XCTAssertThrowsError(try GrammarRules.load(Data(broken.utf8)), "a raw control character")
-        let schema = text.replacingOccurrences(of: #""schema": 1"#, with: #""schema": 1.0"#)
+        let schema = text.replacingOccurrences(of: #""schema":1"#, with: #""schema":1.0"#)
         XCTAssertNotEqual(schema, text)
         XCTAssertThrowsError(try GrammarRules.load(Data(schema.utf8)), "schema written as 1.0")
-        let answer = text.replacingOccurrences(of: #""answer": 0"#, with: #""answer": 0.0"#)
+        let answer = text.replacingOccurrences(of: #""answer":0"#, with: #""answer":0.0"#)
         XCTAssertNotEqual(answer, text)
         XCTAssertThrowsError(try GrammarRules.load(Data(answer.utf8)), "answer written as 0.0")
-        let null = text.replacingOccurrences(of: #""schema": 1"#, with: #""schema": 1, "extra": null"#)
+        let null = text.replacingOccurrences(of: #""schema":1"#, with: #""schema":1, "extra": null"#)
+        XCTAssertNotEqual(null, text)
         XCTAssertThrowsError(try GrammarRules.load(Data(null.utf8)), "a null anywhere")
     }
 }
