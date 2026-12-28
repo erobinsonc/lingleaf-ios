@@ -1357,7 +1357,7 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "then = luego, en ese momento. To compare, use than.",
+       "en": "then = next, or at that time. To compare, use than.",
        "es": "then = luego, en ese momento. Para comparar, usa than."
       },
       {
@@ -3094,15 +3094,15 @@
      "id": "indirect-questions-6",
      "level": "B1",
      "kind": "choose",
-     "text": "¿Sabes dónde están mis gafas?",
+     "text": "¿Sabes dónde están mis llaves?",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Do you know where are my glasses?",
-      "Do you know where do my glasses are?",
-      "Do you know where my glasses are?"
+      "Do you know where are my keys?",
+      "Do you know where do my keys are?",
+      "Do you know where my keys are?"
      ],
      "answer": 2,
      "feedback": [
@@ -3115,8 +3115,8 @@
        "es": "Sin do dentro de una oración."
       },
       {
-       "en": "Normal order after where: my glasses are.",
-       "es": "Orden normal después de where: my glasses are."
+       "en": "Normal order after where: my keys are.",
+       "es": "Orden normal después de where: my keys are."
       }
      ],
      "textLang": "es"
@@ -3574,7 +3574,7 @@
      "id": "age-and-feelings-2",
      "level": "A1",
      "kind": "gap",
-     "text": "She ___ hungry. Let's eat.",
+     "text": "She ___ thirsty. Give her some water.",
      "options": [
       "has",
       "is",
@@ -3583,12 +3583,12 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "Feelings take be, not have: she is hungry.",
-       "es": "Los estados llevan be, no have: she is hungry."
+       "en": "Feelings take be, not have: she is thirsty.",
+       "es": "Los estados llevan be, no have: she is thirsty."
       },
       {
-       "en": "be + adjective: She is hungry.",
-       "es": "be + adjetivo: She is hungry."
+       "en": "be + adjective: She is thirsty.",
+       "es": "be + adjetivo: She is thirsty."
       },
       {
        "en": "does doesn't describe a feeling; use is.",
@@ -3600,29 +3600,29 @@
      "id": "age-and-feelings-3",
      "level": "A1",
      "kind": "choose",
-     "text": "Tengo frío.",
+     "text": "Tienen sueño.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I have cold.",
-      "I do cold.",
-      "I am cold."
+      "They have sleep.",
+      "They do sleepy.",
+      "They are sleepy."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "Feelings take be: I am cold.",
-       "es": "Los estados llevan be: I am cold."
+       "en": "Feelings take be: They are sleepy.",
+       "es": "Los estados llevan be: They are sleepy."
       },
       {
-       "en": "do doesn't carry a feeling; use am.",
-       "es": "do no lleva un estado; usa am."
+       "en": "do doesn't carry a feeling; use are.",
+       "es": "do no lleva un estado; usa are."
       },
       {
-       "en": "be + adjective: I am cold.",
-       "es": "be + adjetivo: I am cold."
+       "en": "be + adjective: They are sleepy.",
+       "es": "be + adjetivo: They are sleepy."
       }
      ],
      "textLang": "es"
@@ -3631,7 +3631,7 @@
      "id": "age-and-feelings-4",
      "level": "A1",
      "kind": "gap",
-     "text": "How ___ are you?",
+     "text": "How ___ is this house?",
      "options": [
       "years",
       "old",
@@ -3644,12 +3644,12 @@
        "es": "La pregunta es How old, no How years."
       },
       {
-       "en": "How old are you? asks the age.",
-       "es": "How old are you? pregunta la edad."
+       "en": "How old asks the age, also of things.",
+       "es": "How old pregunta la edad, también de las cosas."
       },
       {
-       "en": "The word is old: How old are you?",
-       "es": "La palabra es old: How old are you?"
+       "en": "The word is old: How old is it?",
+       "es": "La palabra es old: How old is it?"
       }
      ]
     },
@@ -3944,7 +3944,7 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "library = biblioteca: you borrow books there.",
+       "en": "library = a place where you borrow books.",
        "es": "library = biblioteca: ahí se piden libros prestados."
       },
       {
@@ -3987,15 +3987,15 @@
      "id": "false-friends-5",
      "level": "A2",
      "kind": "choose",
-     "text": "Actualmente vivo en Cali.",
+     "text": "Actualmente trabajo en un hotel.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I currently live in Cali.",
-      "I actually live in Cali.",
-      "I actual live in Cali."
+      "I currently work in a hotel.",
+      "I actually work in a hotel.",
+      "I actual work in a hotel."
      ],
      "answer": 0,
      "feedback": [
@@ -5766,15 +5766,15 @@
      "id": "como-8",
      "level": "A2",
      "kind": "choose",
-     "text": "Trabaja como enfermera en un hospital.",
+     "text": "Trabaja como cocinera en un hotel.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "She works as a nurse in a hospital.",
-      "She works like a nurse in a hospital.",
-      "She works how a nurse in a hospital."
+      "She works as a cook in a hotel.",
+      "She works like a cook in a hotel.",
+      "She works how a cook in a hotel."
      ],
      "answer": 0,
      "feedback": [
@@ -5783,8 +5783,8 @@
        "es": "Su trabajo: as, no like."
       },
       {
-       "en": "like a nurse = similar to one, not her job.",
-       "es": "like a nurse = parecido a una, no su trabajo."
+       "en": "like a cook = similar to one, not her job.",
+       "es": "like a cook = parecido a una, no su trabajo."
       },
       {
        "en": "how asks about the way; it does not fit here.",
@@ -6016,7 +6016,7 @@
      "id": "esperar-5",
      "level": "B1",
      "kind": "gap",
-     "text": "We are ___ rain tomorrow. The sky is very dark.",
+     "text": "We are ___ ten people for dinner tonight.",
      "options": [
       "expecting",
       "waiting",
@@ -6025,16 +6025,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "expect = think that it will come: expecting rain.",
-       "es": "expect = creer que va a venir: expecting rain."
+       "en": "expect = think that they will come: expecting ten people.",
+       "es": "expect = creer que van a venir: expecting ten people."
       },
       {
-       "en": "waiting needs for: waiting for the rain to stop.",
-       "es": "waiting pide for: waiting for the rain to stop."
+       "en": "waiting needs for: waiting for ten people.",
+       "es": "waiting pide for: waiting for ten people."
       },
       {
-       "en": "hoping needs for, and it means that you want it. The dark sky only tells us that it will rain.",
-       "es": "hoping pide for y quiere decir que lo deseas. El cielo oscuro solo indica que va a llover."
+       "en": "hoping means that you want it, and it needs for or a sentence: I hope they come.",
+       "es": "hoping quiere decir que lo deseas, y pide for o una frase: I hope they come."
       }
      ]
     },
@@ -6281,8 +6281,8 @@
        "es": "wears es para ropa en el cuerpo."
       },
       {
-       "en": "dresses means puts on clothes.",
-       "es": "dresses significa vestirse."
+       "en": "dresses = puts clothes on someone. Here she moves him: carries.",
+       "es": "dresses = viste a alguien. Aquí lo lleva de un lugar a otro: carries."
       }
      ]
     },
@@ -6513,7 +6513,7 @@
      "id": "tiempo-4",
      "level": "A1",
      "kind": "gap",
-     "text": "The ___ is very nice today. Let us go to the park.",
+     "text": "The ___ was terrible, so we stayed at home.",
      "options": [
       "weather",
       "time",
@@ -6815,15 +6815,15 @@
      "id": "phrasal-routine-6",
      "level": "A2",
      "kind": "choose",
-     "text": "Me levanto a las siete.",
+     "text": "Mi papá se levanta muy temprano.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I get up at seven.",
-      "I wake up at seven.",
-      "I go out at seven."
+      "My dad gets up very early.",
+      "My dad wakes up very early.",
+      "My dad goes out very early."
      ],
      "answer": 0,
      "feedback": [
@@ -7545,7 +7545,7 @@
      "id": "phrasal-story-3",
      "level": "B1",
      "kind": "gap",
-     "text": "We got lost in the fog and ___ in another village.",
+     "text": "The ball flew over the wall and ___ in the neighbour's garden.",
      "options": [
       "ended up",
       "turned out",
@@ -7554,16 +7554,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "ended up = arrived there with no plan.",
-       "es": "ended up = terminamos allí sin planearlo."
+       "en": "ended up = finished there, with no plan.",
+       "es": "ended up = terminó allí sin que nadie lo planeara."
       },
       {
        "en": "turned out is for a surprise, not a place: he turned out to be a king.",
        "es": "turned out es para una sorpresa, no para un lugar: he turned out to be a king."
       },
       {
-       "en": "went on = continued. The village is where the trip finished.",
-       "es": "went on = siguió. El pueblo es donde terminó el viaje."
+       "en": "went on = continued. The garden is where the ball stopped.",
+       "es": "went on = siguió. El jardín es donde se detuvo la pelota."
       }
      ]
     },
@@ -7623,15 +7623,15 @@
      "id": "phrasal-story-6",
      "level": "B1",
      "kind": "choose",
-     "text": "No te rindas.",
+     "text": "¿Por qué te rendiste?",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Don't give up.",
-      "Don't go on.",
-      "Don't end up."
+      "Why did you give up?",
+      "Why did you go on?",
+      "Why did you end up?"
      ],
      "answer": 0,
      "feedback": [
@@ -8100,7 +8100,7 @@
      "id": "past-continuous-4",
      "level": "A2",
      "kind": "gap",
-     "text": "What ___ doing when I called?",
+     "text": "Where ___ going when I saw you?",
      "options": [
       "were you",
       "you were",
@@ -8117,8 +8117,8 @@
        "es": "Ese es el orden de una afirmación. En la pregunta: were you."
       },
       {
-       "en": "With doing, the question uses were, not did.",
-       "es": "Con doing, la pregunta usa were, no did."
+       "en": "With going, the question uses were, not did.",
+       "es": "Con going, la pregunta usa were, no did."
       }
      ]
     },
@@ -12076,25 +12076,25 @@
      "id": "for-since-ago-5",
      "level": "B1",
      "kind": "gap",
-     "text": "I ___ him two days ago.",
+     "text": "I ___ my wallet three days ago.",
      "options": [
-      "have seen",
-      "saw",
-      "see"
+      "have lost",
+      "lost",
+      "lose"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "ago never goes with have seen. Use saw.",
-       "es": "ago nunca va con have seen. Va saw."
+       "en": "ago never goes with have lost. Use lost.",
+       "es": "ago nunca va con have lost. Va lost."
       },
       {
-       "en": "ago takes the past simple: saw.",
-       "es": "ago va con past simple: saw."
+       "en": "ago takes the past simple: lost.",
+       "es": "ago va con past simple: lost."
       },
       {
-       "en": "two days ago is past: saw.",
-       "es": "two days ago es pasado: saw."
+       "en": "three days ago is past: lost.",
+       "es": "three days ago es pasado: lost."
       }
      ]
     },
@@ -12758,15 +12758,15 @@
      "id": "must-might-guess-4",
      "level": "B1",
      "kind": "choose",
-     "text": "She might know the answer.",
+     "text": "The shop might be closed.",
      "ask": {
       "en": "What does it mean?",
       "es": "¿Qué significa?"
      },
      "options": [
-      "Maybe she knows the answer.",
-      "I'm sure that she knows the answer.",
-      "She doesn't know the answer."
+      "Maybe the shop is closed.",
+      "I'm sure that the shop is closed.",
+      "The shop isn't closed."
      ],
      "answer": 0,
      "feedback": [
@@ -12775,12 +12775,12 @@
        "es": "might = tal vez."
       },
       {
-       "en": "For almost sure, use must: She must know the answer.",
-       "es": "Para casi seguro va must: She must know the answer."
+       "en": "For almost sure, use must: It must be closed.",
+       "es": "Para casi seguro va must: It must be closed."
       },
       {
-       "en": "For that, use can't: She can't know the answer.",
-       "es": "Para eso va can't: She can't know the answer."
+       "en": "For that, use can't: It can't be closed.",
+       "es": "Para eso va can't: It can't be closed."
       }
      ]
     },
@@ -12788,7 +12788,7 @@
      "id": "must-might-guess-5",
      "level": "B1",
      "kind": "gap",
-     "text": "You've worked all day, so you must ___ tired.",
+     "text": "They live in a castle. They must ___ very rich.",
      "options": [
       "are",
       "be",
@@ -12814,17 +12814,17 @@
      "id": "must-might-guess-6",
      "level": "B1",
      "kind": "gap",
-     "text": "Ask Ana. She ___ the answer.",
+     "text": "I'm not sure, but they ___ a key.",
      "options": [
-      "might knows",
-      "might to know",
-      "might know"
+      "might has",
+      "might to have",
+      "might have"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "After might the verb has no -s.",
-       "es": "Después de might el verbo no lleva -s."
+       "en": "After might, use the plain verb: have.",
+       "es": "Después de might va el verbo sin cambios: have."
       },
       {
        "en": "After might there is no to.",
@@ -12937,11 +12937,11 @@
      "id": "preposition-ing-2",
      "level": "B1",
      "kind": "gap",
-     "text": "She left without ___ goodbye.",
+     "text": "Don't go out without ___ the door.",
      "options": [
-      "say",
-      "saying",
-      "to say"
+      "close",
+      "closing",
+      "to close"
      ],
      "answer": 1,
      "feedback": [
