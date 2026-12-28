@@ -7,9 +7,10 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dir="${1:?directory}"
 out="${GITHUB_OUTPUT:-/dev/null}"
-max_files=200
+# The tours and the audit of 0.5.1 make about 200 files and 52 MiB: room for a few screens more, no further.
+max_files=240
 max_bytes=$((5 * 1024 * 1024))
-max_total=$((50 * 1024 * 1024))
+max_total=$((64 * 1024 * 1024))
 total=0
 
 if [ ! -d "$dir" ] || [ -z "$(ls -A "$dir")" ]; then
