@@ -18629,13 +18629,15 @@
 "rule": {
 "en": [
 "Many words end in vowel + consonant + e. That e is silent, but it changes the vowel before it.",
-"The vowel says its name, as in the alphabet: hat, hate; bit, bite; hop, hope; cut, cute. After r, l or j, u is just /uː/: rule, June.",
-"Without the e, the vowel is short: hat, bit, hop, cut."
+"The vowel says its name, as in the alphabet: hat, hate; bit, bite; hop, hope; cut, cute.",
+"Without the e, the vowel is short: hat, bit, hop, cut.",
+"After r, l or j, u is just /uː/: rule, June."
 ],
 "es": [
 "Muchas palabras terminan en vocal + consonante + e. Esa e es muda, pero cambia la vocal anterior.",
-"La vocal suena como su nombre en el alfabeto inglés: hat, hate; bit, bite; hop, hope; cut, cute. Después de r, l o j, la u es solo /uː/: rule, June.",
-"Sin la e, la vocal es corta: hat, bit, hop, cut."
+"La vocal suena como su nombre en el alfabeto inglés: hat, hate; bit, bite; hop, hope; cut, cute.",
+"Sin la e, la vocal es corta: hat, bit, hop, cut.",
+"Después de r, l o j, la u es solo /uː/: rule, June."
 ]
 },
 "examples": [
@@ -19515,7 +19517,7 @@
 "es": "La primera i es una y: mystery."
 },
 {
-"en": "Spanish «misterio», with y: mystery.",
+"en": "The sound i is written y here: mystery.",
 "es": "«Misterio», con y: mystery."
 },
 {
