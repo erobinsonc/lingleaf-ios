@@ -7943,6 +7943,1848 @@
      ]
     }
    ]
+  },
+  {
+   "id": "past-continuous",
+   "category": "verbs",
+   "level": "A2",
+   "title": {
+    "en": "In the middle of the past: was reading",
+    "es": "En medio del pasado: was reading"
+   },
+   "rule": {
+    "en": [
+     "was / were + -ing = an action in progress at a past moment: At eight I was reading.",
+     "The long action takes was / were + -ing. The short one that cuts in takes the simple past: I was reading when the phone rang.",
+     "I, he, she, it → was. You, we, they → were."
+    ],
+    "es": [
+     "was / were + -ing = una acción en curso en un momento del pasado: At eight I was reading.",
+     "La acción larga va con was / were + -ing. La corta que la interrumpe va en pasado simple: I was reading when the phone rang.",
+     "I, he, she, it → was. You, we, they → were."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The moon was shining and the dogs were sleeping.",
+     "es": "La luna brillaba y los perros dormían."
+    },
+    {
+     "en": "I was cooking when the lights went out.",
+     "es": "Estaba cocinando cuando se fue la luz."
+    },
+    {
+     "en": "What were you doing at six o'clock?",
+     "es": "¿Qué estabas haciendo a las seis?"
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "When she arrived, we were eating.",
+     "When she arrived, we ate."
+    ],
+    "gloss": {
+     "en": "were eating = we started before she arrived; ate = we started after she arrived.",
+     "es": "were eating = empezamos antes de que ella llegara; ate = empezamos después de que llegó."
+    }
+   },
+   "note": {
+    "en": "Verbs like know, want and like don't take -ing here: I knew her, not I was knowing her.",
+    "es": "Verbos como know, want y like no llevan -ing aquí: I knew her, no I was knowing her."
+   },
+   "spanish": {
+    "en": "«Estaba leyendo» and «leía» at that moment are both was reading. «Leía» as a habit is not: I read every night.",
+    "es": "«Estaba leyendo» y «leía» en ese momento son was reading. «Leía» como costumbre no: I read every night."
+   },
+   "aliases": [
+    "was doing",
+    "were doing",
+    "past continuous",
+    "past progressive",
+    "pasado continuo",
+    "pasado progresivo",
+    "estaba haciendo",
+    "estaba",
+    "while",
+    "mientras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "past-continuous-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "At eight o'clock last night, we ___ dinner.",
+     "options": [
+      "were having",
+      "have",
+      "was having"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "In progress at a past moment, with we: were having.",
+       "es": "En curso en un momento pasado, con we: were having."
+      },
+      {
+       "en": "last night is past: were having.",
+       "es": "last night es pasado: were having."
+      },
+      {
+       "en": "With we, use were.",
+       "es": "Con we se usa were."
+      }
+     ]
+    },
+    {
+     "id": "past-continuous-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ in the garden when it started to rain.",
+     "options": [
+      "am working",
+      "was working",
+      "were working"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "started is past, so am becomes was.",
+       "es": "started es pasado: am pasa a was."
+      },
+      {
+       "en": "The long action, already in progress: was working.",
+       "es": "La acción larga, ya en curso: was working."
+      },
+      {
+       "en": "With I, use was.",
+       "es": "Con I se usa was."
+      }
+     ]
+    },
+    {
+     "id": "past-continuous-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She was reading when the lights ___ out.",
+     "options": [
+      "go",
+      "were going",
+      "went"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "The story is in the past: went.",
+       "es": "La historia está en pasado: went."
+      },
+      {
+       "en": "The lights went out in one moment: simple past.",
+       "es": "La luz se fue en un momento: pasado simple."
+      },
+      {
+       "en": "The short action that cuts in: simple past.",
+       "es": "La acción corta que interrumpe: pasado simple."
+      }
+     ]
+    },
+    {
+     "id": "past-continuous-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "What ___ doing when I called?",
+     "options": [
+      "were you",
+      "you were",
+      "did you"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "In a question, were goes before you.",
+       "es": "En la pregunta, were va antes de you."
+      },
+      {
+       "en": "That is the order of a statement. In a question: were you.",
+       "es": "Ese es el orden de una afirmación. En la pregunta: were you."
+      },
+      {
+       "en": "With doing, the question uses were, not did.",
+       "es": "Con doing, la pregunta usa were, no did."
+      }
+     ]
+    },
+    {
+     "id": "past-continuous-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "When we arrived, they were eating.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "They started to eat after we arrived.",
+      "They started to eat before we arrived.",
+      "They finished eating before we arrived."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "That is: When we arrived, they ate.",
+       "es": "Eso sería: When we arrived, they ate."
+      },
+      {
+       "en": "The meal was in progress when we came in.",
+       "es": "La comida ya estaba en curso cuando llegamos."
+      },
+      {
+       "en": "were eating = not finished yet.",
+       "es": "were eating = todavía no habían terminado."
+      }
+     ]
+    },
+    {
+     "id": "past-continuous-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The children ___ listening, so the teacher stopped.",
+     "options": [
+      "didn't",
+      "wasn't",
+      "weren't"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "With listening, use weren't, not didn't.",
+       "es": "Con listening se usa weren't, no didn't."
+      },
+      {
+       "en": "The children = they, so weren't.",
+       "es": "The children = they: va weren't."
+      },
+      {
+       "en": "The children = they: weren't listening.",
+       "es": "The children = they: weren't listening."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "used-to",
+   "category": "verbs",
+   "level": "A2",
+   "title": {
+    "en": "Not any more: used to",
+    "es": "Antes sí, ahora no: used to"
+   },
+   "rule": {
+    "en": [
+     "used to + verb = a habit or a situation in the past that is not true now: I used to live here.",
+     "Negatives and questions use did, and used loses its d: I didn't use to run. Did you use to run?",
+     "For a habit today, use usually: I usually run in the morning."
+    ],
+    "es": [
+     "used to + verbo = una costumbre o una situación del pasado que ya no es verdad: I used to live here.",
+     "Las negativas y las preguntas usan did, y used pierde la d: I didn't use to run. Did you use to run?",
+     "Para una costumbre de hoy se usa usually: I usually run in the morning."
+    ]
+   },
+   "examples": [
+    {
+     "en": "We used to swim in this river.",
+     "es": "Antes nadábamos en este río."
+    },
+    {
+     "en": "She used to be afraid of the dark.",
+     "es": "Antes le tenía miedo a la oscuridad."
+    },
+    {
+     "en": "Did you use to have a dog?",
+     "es": "¿Antes tenías perro?"
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I used to work at night.",
+     "I usually work at night."
+    ],
+    "gloss": {
+     "en": "used to work = before, not now; usually work = now.",
+     "es": "used to work = antes, ya no; usually work = ahora."
+    }
+   },
+   "note": {
+    "en": "For something that happened once, use the simple past: I went to Lima in 2019.",
+    "es": "Para algo que pasó una sola vez, usa el pasado simple: I went to Lima in 2019."
+   },
+   "spanish": {
+    "en": "used to is «antes vivía» or «solía vivir». «Suelo correr», in the present, is I usually run.",
+    "es": "used to es «antes vivía» o «solía vivir». «Suelo correr», en presente, es I usually run."
+   },
+   "aliases": [
+    "used to",
+    "use to",
+    "didn't use to",
+    "solía",
+    "soler",
+    "suelo",
+    "antes",
+    "ya no",
+    "costumbre",
+    "usually"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "used-to-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ live in a small town, but now I live in the city.",
+     "options": [
+      "used to",
+      "use to",
+      "am used to"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Before, not now: used to + verb.",
+       "es": "Antes sí, ahora no: used to + verbo."
+      },
+      {
+       "en": "Without did, it keeps its d: used to.",
+       "es": "Sin did, conserva la d: used to."
+      },
+      {
+       "en": "am used to means that something is normal for me: I'm used to the noise.",
+       "es": "am used to significa que estoy acostumbrado: I'm used to the noise."
+      }
+     ]
+    },
+    {
+     "id": "used-to-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She used to ___ the piano every day. Now she never plays.",
+     "options": [
+      "played",
+      "play",
+      "playing"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "used already shows the past: play.",
+       "es": "used ya marca el pasado: play."
+      },
+      {
+       "en": "used to + the plain verb.",
+       "es": "used to + el verbo sin cambios."
+      },
+      {
+       "en": "After used to for old habits, the verb has no -ing.",
+       "es": "Después de used to para costumbres de antes, el verbo no lleva -ing."
+      }
+     ]
+    },
+    {
+     "id": "used-to-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Did you ___ have long hair?",
+     "options": [
+      "used to",
+      "using to",
+      "use to"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After did, write use to, with no d.",
+       "es": "Después de did se escribe use to, sin d."
+      },
+      {
+       "en": "After did, use the plain form: use to.",
+       "es": "Después de did va la forma base: use to."
+      },
+      {
+       "en": "did already shows the past, so use has no d.",
+       "es": "did ya marca el pasado: use va sin d."
+      }
+     ]
+    },
+    {
+     "id": "used-to-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "There ___ be a cinema here. Now it's a bank.",
+     "options": [
+      "used to",
+      "was",
+      "use to"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "It was here before and is not here now.",
+       "es": "Antes estaba aquí y ya no."
+      },
+      {
+       "en": "was doesn't go with be: There was a cinema, or There used to be a cinema.",
+       "es": "was no va con be: There was a cinema, o There used to be a cinema."
+      },
+      {
+       "en": "Without did, it keeps its d: used to.",
+       "es": "Sin did, conserva la d: used to."
+      }
+     ]
+    },
+    {
+     "id": "used-to-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "My grandfather used to smoke.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "He smokes every day.",
+      "He smoked in the past, but he doesn't smoke now.",
+      "He smoked only once."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "That is: He usually smokes, or He smokes every day.",
+       "es": "Eso sería: He smokes every day."
+      },
+      {
+       "en": "used to = a past habit that is finished.",
+       "es": "used to = una costumbre pasada que ya terminó."
+      },
+      {
+       "en": "used to is for a habit, not for one time.",
+       "es": "used to es para una costumbre, no para una sola vez."
+      }
+     ]
+    },
+    {
+     "id": "used-to-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He ___ drinks coffee in the morning. He's having some now.",
+     "options": [
+      "used to",
+      "use to",
+      "usually"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "used to is for the past, and its verb has no -s.",
+       "es": "used to es para el pasado, y su verbo no lleva -s."
+      },
+      {
+       "en": "use to only goes after did.",
+       "es": "use to solo va después de did."
+      },
+      {
+       "en": "A habit today: usually + present.",
+       "es": "Una costumbre de hoy: usually + presente."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "will-going-to",
+   "category": "verbs",
+   "level": "A2",
+   "title": {
+    "en": "The future: going to or will",
+    "es": "El futuro: going to o will"
+   },
+   "rule": {
+    "en": [
+     "going to = a plan you already have, or something you can see coming: We're going to move in June.",
+     "will = you decide while you speak, you offer or you promise: I'll open the door.",
+     "will + the plain verb, with no to: She will call."
+    ],
+    "es": [
+     "going to = un plan que ya tienes, o algo que se ve venir: We're going to move in June.",
+     "will = lo decides mientras hablas, ofreces o prometes: I'll open the door.",
+     "will + el verbo sin cambios, sin to: She will call."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Be careful! You're going to fall.",
+     "es": "¡Cuidado! Te vas a caer."
+    },
+    {
+     "en": "I'm going to study tonight.",
+     "es": "Voy a estudiar esta noche."
+    },
+    {
+     "en": "Don't worry, I'll help you.",
+     "es": "No te preocupes, yo te ayudo."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I'm going to buy a car. I have the money.",
+     "That's cheap! I'll buy it."
+    ],
+    "gloss": {
+     "en": "going to = I planned it before; 'll = I decide now.",
+     "es": "going to = ya lo tenía planeado; 'll = lo decido ahora."
+    }
+   },
+   "note": {
+    "en": "To say what you think will happen, both are often right: I think it will rain. I think it's going to rain.",
+    "es": "Para decir lo que crees que pasará, muchas veces valen los dos: I think it will rain. I think it's going to rain."
+   },
+   "spanish": {
+    "en": "To offer something, Spanish uses the present: «Te ayudo». English uses will: I'll help you.",
+    "es": "Para ofrecer algo, el español usa el presente: «Te ayudo». El inglés usa will: I'll help you."
+   },
+   "aliases": [
+    "will",
+    "going to",
+    "gonna",
+    "won't",
+    "future",
+    "futuro",
+    "voy a",
+    "plan",
+    "planes",
+    "promise",
+    "promesa"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "will-going-to-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Look at those black clouds! It ___ rain.",
+     "options": [
+      "is going to",
+      "will",
+      "goes to"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "You can see it coming: is going to.",
+       "es": "Se ve venir: is going to."
+      },
+      {
+       "en": "When you can see it coming, English uses going to.",
+       "es": "Cuando se ve venir, el inglés usa going to."
+      },
+      {
+       "en": "The form is be + going to: is going to.",
+       "es": "La forma es be + going to: is going to."
+      }
+     ]
+    },
+    {
+     "id": "will-going-to-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "We have the tickets. We ___ visit Rome in May.",
+     "options": [
+      "will to",
+      "are going to",
+      "go to"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "will never takes to, and a plan takes going to.",
+       "es": "will nunca lleva to, y un plan va con going to."
+      },
+      {
+       "en": "A plan you already have: are going to.",
+       "es": "Un plan que ya tienes: are going to."
+      },
+      {
+       "en": "The form is be + going to: are going to.",
+       "es": "La forma es be + going to: are going to."
+      }
+     ]
+    },
+    {
+     "id": "will-going-to-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "\"The phone is ringing.\" \"I ___ it!\"",
+     "options": [
+      "'m going to answer",
+      "answer",
+      "'ll answer"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "going to is for a plan from before. You decide this now.",
+       "es": "going to es para un plan de antes. Esto lo decides ahora."
+      },
+      {
+       "en": "Spanish says «contesto», but English needs will: I'll answer.",
+       "es": "En español se dice «contesto», pero en inglés va will: I'll answer."
+      },
+      {
+       "en": "You decide at this moment: I'll.",
+       "es": "Lo decides en este momento: I'll."
+      }
+     ]
+    },
+    {
+     "id": "will-going-to-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "That bag looks heavy. I ___ you.",
+     "options": [
+      "'ll help",
+      "help",
+      "'m helping"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "An offer: I'll help you.",
+       "es": "Un ofrecimiento: I'll help you."
+      },
+      {
+       "en": "«Te ayudo», as an offer, is I'll help you.",
+       "es": "«Te ayudo», como ofrecimiento, es I'll help you."
+      },
+      {
+       "en": "I'm helping means that I am doing it now.",
+       "es": "I'm helping significa que ya lo estoy haciendo."
+      }
+     ]
+    },
+    {
+     "id": "will-going-to-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She will ___ you tomorrow.",
+     "options": [
+      "to call",
+      "call",
+      "calls"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After will there is no to.",
+       "es": "Después de will no va to."
+      },
+      {
+       "en": "will + the plain verb: will call.",
+       "es": "will + el verbo sin cambios: will call."
+      },
+      {
+       "en": "After will the verb has no -s.",
+       "es": "Después de will el verbo no lleva -s."
+      }
+     ]
+    },
+    {
+     "id": "will-going-to-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "___ going to cook tonight?",
+     "options": [
+      "Do you",
+      "Will you",
+      "Are you"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "With going to, the question uses are, not do.",
+       "es": "Con going to, la pregunta usa are, no do."
+      },
+      {
+       "en": "Use one or the other: Are you going to cook? or Will you cook?",
+       "es": "Es uno o el otro: Are you going to cook? o Will you cook?"
+      },
+      {
+       "en": "going to needs be: Are you going to…?",
+       "es": "going to necesita be: Are you going to…?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "comparatives",
+   "category": "sentence",
+   "level": "A2",
+   "title": {
+    "en": "Bigger, more beautiful, the best",
+    "es": "Bigger, more beautiful, the best"
+   },
+   "rule": {
+    "en": [
+     "Short words add -er, and -est for the top one: old, older, the oldest.",
+     "Long words take more and the most: more famous, the most famous. A final y becomes -ier: easy, easier.",
+     "good → better → the best. bad → worse → the worst.",
+     "Compare two things with than: older than me."
+    ],
+    "es": [
+     "Las palabras cortas llevan -er, y -est para el máximo: old, older, the oldest.",
+     "Las largas llevan more y the most: more famous, the most famous. La y final pasa a -ier: easy, easier.",
+     "good → better → the best. bad → worse → the worst.",
+     "Para comparar dos cosas se usa than: older than me."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The sea is colder than the lake.",
+     "es": "El mar está más frío que el lago."
+    },
+    {
+     "en": "This story is more exciting than the last one.",
+     "es": "Este cuento es más emocionante que el anterior."
+    },
+    {
+     "en": "It was the best day of the summer.",
+     "es": "Fue el mejor día del verano."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Ana is taller than Luis.",
+     "Ana is the tallest in the class."
+    ],
+    "gloss": {
+     "en": "taller than = two people; the tallest = number one in a group.",
+     "es": "taller than = dos personas; the tallest = la número uno de un grupo."
+    }
+   },
+   "note": {
+    "en": "One mark is enough: bigger, never more bigger. big doubles its g: bigger.",
+    "es": "Con una marca basta: bigger, nunca more bigger. big duplica la g: bigger."
+   },
+   "spanish": {
+    "en": "In «más alto que», que is than, not that. «De la clase», after the tallest, is in the class.",
+    "es": "En «más alto que», que es than, no that. «De la clase», después de the tallest, es in the class."
+   },
+   "aliases": [
+    "than",
+    "more",
+    "most",
+    "better",
+    "worse",
+    "best",
+    "worst",
+    "comparative",
+    "superlative",
+    "comparativos",
+    "superlativos",
+    "más que",
+    "mejor",
+    "peor"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "comparatives-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My brother is ___ than me.",
+     "options": [
+      "taller",
+      "more tall",
+      "tallest"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "tall is short: taller.",
+       "es": "tall es corta: taller."
+      },
+      {
+       "en": "Short words take -er, not more.",
+       "es": "Las palabras cortas llevan -er, no more."
+      },
+      {
+       "en": "tallest is for number one in a group. With than, use taller.",
+       "es": "tallest es para el número uno de un grupo. Con than va taller."
+      }
+     ]
+    },
+    {
+     "id": "comparatives-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The book is ___ than the film.",
+     "options": [
+      "interestinger",
+      "more interesting",
+      "most interesting"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "Long words don't take -er.",
+       "es": "Las palabras largas no llevan -er."
+      },
+      {
+       "en": "interesting is long: more interesting.",
+       "es": "interesting es larga: more interesting."
+      },
+      {
+       "en": "With than, use more, not most.",
+       "es": "Con than va more, no most."
+      }
+     ]
+    },
+    {
+     "id": "comparatives-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I feel ___ than yesterday. I can walk again!",
+     "options": [
+      "gooder",
+      "more good",
+      "better"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "good is irregular: better.",
+       "es": "good es irregular: better."
+      },
+      {
+       "en": "good is irregular: better, with no more.",
+       "es": "good es irregular: better, sin more."
+      },
+      {
+       "en": "good and well change: better.",
+       "es": "good y well cambian: better."
+      }
+     ]
+    },
+    {
+     "id": "comparatives-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The river is wider ___ the road.",
+     "options": [
+      "than",
+      "that",
+      "as"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Compare with than.",
+       "es": "Para comparar se usa than."
+      },
+      {
+       "en": "«Que», in a comparison, is than.",
+       "es": "«Que», en una comparación, es than."
+      },
+      {
+       "en": "as goes with the plain word: as wide as the road.",
+       "es": "as va con la palabra sin cambios: as wide as the road."
+      }
+     ]
+    },
+    {
+     "id": "comparatives-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "It's the ___ house in the village.",
+     "options": [
+      "older",
+      "oldest",
+      "most old"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "In a whole village, use -est: the oldest.",
+       "es": "Entre todas las de un pueblo va -est: the oldest."
+      },
+      {
+       "en": "Number one in a group: the oldest.",
+       "es": "La número uno de un grupo: the oldest."
+      },
+      {
+       "en": "old is short: oldest.",
+       "es": "old es corta: oldest."
+      }
+     ]
+    },
+    {
+     "id": "comparatives-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "This exercise is ___ than the first one.",
+     "options": [
+      "more easy",
+      "easyer",
+      "easier"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Words like easy, happy and funny take -ier.",
+       "es": "Palabras como easy, happy y funny llevan -ier."
+      },
+      {
+       "en": "The y becomes i: easier.",
+       "es": "La y se vuelve i: easier."
+      },
+      {
+       "en": "easy ends in y: easier.",
+       "es": "easy termina en y: easier."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "possessive-s",
+   "category": "sentence",
+   "level": "A2",
+   "title": {
+    "en": "Ana's house: the owner first",
+    "es": "Ana's house: primero el dueño"
+   },
+   "rule": {
+    "en": [
+     "Put the owner first and add 's: Ana's house, my brother's car.",
+     "Plurals that end in s only add ': my parents' house.",
+     "Other plurals add 's: the children's room.",
+     "For things, of is more common: the end of the story."
+    ],
+    "es": [
+     "Primero va el dueño, con 's: Ana's house, my brother's car.",
+     "Los plurales que terminan en s solo agregan ': my parents' house.",
+     "Los demás plurales llevan 's: the children's room.",
+     "Con las cosas es más común of: the end of the story."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The king's horse was white.",
+     "es": "El caballo del rey era blanco."
+    },
+    {
+     "en": "I found Marta's keys.",
+     "es": "Encontré las llaves de Marta."
+    },
+    {
+     "en": "My grandparents' farm is near here.",
+     "es": "La finca de mis abuelos está cerca de aquí."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "my brother's friends",
+     "my brothers' friends"
+    ],
+    "gloss": {
+     "en": "brother's = one brother; brothers' = two or more.",
+     "es": "brother's = un hermano; brothers' = dos o más."
+    }
+   },
+   "note": {
+    "en": "'s can also be is or has: Ana's here = Ana is here.",
+    "es": "'s también puede ser is o has: Ana's here = Ana is here."
+   },
+   "spanish": {
+    "en": "Turn «la casa de Ana» around: Ana's house. The article la goes away.",
+    "es": "«La casa de Ana» se dice al revés: Ana's house. El artículo la desaparece."
+   },
+   "aliases": [
+    "'s",
+    "apostrophe",
+    "apóstrofo",
+    "apóstrofe",
+    "possessive",
+    "posesivo",
+    "genitivo",
+    "whose",
+    "de quién",
+    "casa de"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "possessive-s-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "This is ___ bike.",
+     "options": [
+      "María's",
+      "of María",
+      "the María's"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Owner + 's: María's bike.",
+       "es": "Dueño + 's: María's bike."
+      },
+      {
+       "en": "With a person, use 's and put her first.",
+       "es": "Con una persona se usa 's y va primero."
+      },
+      {
+       "en": "A name takes no the.",
+       "es": "Un nombre propio no lleva the."
+      }
+     ]
+    },
+    {
+     "id": "possessive-s-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My ___ car is red. He bought it last year.",
+     "options": [
+      "brothers",
+      "brother's",
+      "brothers'"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "brothers is only a plural. The owner needs an apostrophe.",
+       "es": "brothers es solo plural. El dueño necesita apóstrofo."
+      },
+      {
+       "en": "He = one brother: brother's.",
+       "es": "He = un solo hermano: brother's."
+      },
+      {
+       "en": "brothers' = two or more brothers, but here it's he.",
+       "es": "brothers' = dos o más hermanos, pero aquí es he."
+      }
+     ]
+    },
+    {
+     "id": "possessive-s-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The two ___ room is very small. They share it.",
+     "options": [
+      "boy's",
+      "boys",
+      "boys'"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "boy's = one boy, but here there are two.",
+       "es": "boy's = un niño, pero aquí son dos."
+      },
+      {
+       "en": "The owners need an apostrophe: boys'.",
+       "es": "Los dueños necesitan apóstrofo: boys'."
+      },
+      {
+       "en": "Two boys, a plural in s: only add '.",
+       "es": "Dos niños, plural en s: solo se agrega '."
+      }
+     ]
+    },
+    {
+     "id": "possessive-s-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "\"Whose coat is this?\" \"It's ___.\"",
+     "options": [
+      "Daniel's",
+      "of Daniel",
+      "Daniel"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "You can leave out coat: It's Daniel's.",
+       "es": "Se puede omitir coat: It's Daniel's."
+      },
+      {
+       "en": "«Es de Daniel» is It's Daniel's.",
+       "es": "«Es de Daniel» es It's Daniel's."
+      },
+      {
+       "en": "It's Daniel = he is Daniel. The owner needs 's.",
+       "es": "It's Daniel = es Daniel. El dueño necesita 's."
+      }
+     ]
+    },
+    {
+     "id": "possessive-s-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "la casa de mis padres",
+     "ask": {
+      "en": "Choose the English words.",
+      "es": "Elige las palabras en inglés."
+     },
+     "options": [
+      "my parent's house",
+      "my parents' house",
+      "the house my parents"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "parent's = only one of them.",
+       "es": "parent's = solo uno de los dos."
+      },
+      {
+       "en": "parents ends in s: only add '.",
+       "es": "parents termina en s: solo se agrega '."
+      },
+      {
+       "en": "The owner goes first, with an apostrophe.",
+       "es": "El dueño va primero, con apóstrofo."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "possessive-s-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The ___ toys are on the floor.",
+     "options": [
+      "childrens'",
+      "children",
+      "children's"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "childrens isn't a word: the plural is children.",
+       "es": "childrens no existe: el plural es children."
+      },
+      {
+       "en": "The owners need 's: children's.",
+       "es": "Los dueños necesitan 's: children's."
+      },
+      {
+       "en": "children has no final s: children's.",
+       "es": "children no termina en s: children's."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "must-have-to",
+   "category": "verbs",
+   "level": "A2",
+   "title": {
+    "en": "Necessary or not: must, have to",
+    "es": "Obligatorio o no: must, have to"
+   },
+   "rule": {
+    "en": [
+     "must and have to = it is necessary: I must go. I have to go.",
+     "mustn't = it is not allowed. don't have to = it is not necessary, but you can.",
+     "must never changes and has no to after it: she must go. have to changes: she has to go.",
+     "In the past, both become had to: We had to wait."
+    ],
+    "es": [
+     "must y have to = es necesario: I must go. I have to go.",
+     "mustn't = está prohibido. don't have to = no hace falta, pero puedes.",
+     "must no cambia y no lleva to después: she must go. have to sí cambia: she has to go.",
+     "En pasado, los dos son had to: We had to wait."
+    ]
+   },
+   "examples": [
+    {
+     "en": "You must tell the truth.",
+     "es": "Debes decir la verdad."
+    },
+    {
+     "en": "He has to get up at five.",
+     "es": "Tiene que levantarse a las cinco."
+    },
+    {
+     "en": "You don't have to pay. It's free.",
+     "es": "No tienes que pagar. Es gratis."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "You mustn't open the box.",
+     "You don't have to open the box."
+    ],
+    "gloss": {
+     "en": "mustn't = don't do it; don't have to = open it only if you want.",
+     "es": "mustn't = no lo hagas; don't have to = ábrela solo si quieres."
+    }
+   },
+   "spanish": {
+    "en": "«No tienes que gritar» can mean «don't». In English, you don't have to never forbids: for that, use you mustn't or don't.",
+    "es": "«No tienes que gritar» puede ser una prohibición. En inglés, you don't have to nunca prohíbe: para eso se usa you mustn't o don't."
+   },
+   "aliases": [
+    "must",
+    "mustn't",
+    "have to",
+    "has to",
+    "had to",
+    "don't have to",
+    "tener que",
+    "deber",
+    "debe",
+    "obligación",
+    "prohibido",
+    "modal"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "must-have-to-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You ___ touch that! It's very hot.",
+     "options": [
+      "mustn't",
+      "don't have to",
+      "must"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Don't do it: mustn't.",
+       "es": "No lo hagas: mustn't."
+      },
+      {
+       "en": "don't have to = you can, but it isn't necessary. Here it is dangerous.",
+       "es": "don't have to = puedes, pero no hace falta. Aquí es peligroso."
+      },
+      {
+       "en": "must = do it. You want the opposite.",
+       "es": "must = hazlo. Aquí es lo contrario."
+      }
+     ]
+    },
+    {
+     "id": "must-have-to-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Tomorrow is Sunday, so I ___ get up early. I can sleep!",
+     "options": [
+      "mustn't",
+      "don't have to",
+      "have to"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "mustn't = it is not allowed.",
+       "es": "mustn't = está prohibido."
+      },
+      {
+       "en": "It isn't necessary: don't have to.",
+       "es": "No hace falta: don't have to."
+      },
+      {
+       "en": "have to = it is necessary, but you can sleep.",
+       "es": "have to = es necesario, pero puedes dormir."
+      }
+     ]
+    },
+    {
+     "id": "must-have-to-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She ___ work on Saturdays.",
+     "options": [
+      "have to",
+      "must to",
+      "has to"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "With she, use has to.",
+       "es": "Con she se usa has to."
+      },
+      {
+       "en": "must has no to after it: she must work.",
+       "es": "must no lleva to después: she must work."
+      },
+      {
+       "en": "With she, have becomes has: has to.",
+       "es": "Con she, have se vuelve has: has to."
+      }
+     ]
+    },
+    {
+     "id": "must-have-to-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You must ___ your passport.",
+     "options": [
+      "bring",
+      "to bring",
+      "bringing"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "must + the plain verb.",
+       "es": "must + el verbo sin cambios."
+      },
+      {
+       "en": "After must there is no to.",
+       "es": "Después de must no va to."
+      },
+      {
+       "en": "After must the verb has no -ing.",
+       "es": "Después de must el verbo no lleva -ing."
+      }
+     ]
+    },
+    {
+     "id": "must-have-to-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Yesterday we ___ wait for two hours.",
+     "options": [
+      "must",
+      "had to",
+      "have to"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "must is not for the past: had to.",
+       "es": "must no sirve para el pasado: had to."
+      },
+      {
+       "en": "The past of must and have to is had to.",
+       "es": "El pasado de must y have to es had to."
+      },
+      {
+       "en": "Yesterday needs the past: had to.",
+       "es": "Yesterday pide pasado: had to."
+      }
+     ]
+    },
+    {
+     "id": "must-have-to-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "You don't have to come.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "You can't come.",
+      "It is necessary for you to come.",
+      "You can come, but it isn't necessary."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "That is: You mustn't come, or You can't come.",
+       "es": "Eso sería: You mustn't come o You can't come."
+      },
+      {
+       "en": "That is: You have to come.",
+       "es": "Eso sería: You have to come."
+      },
+      {
+       "en": "You decide.",
+       "es": "Tú decides."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "say-tell",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "Decir: say or tell",
+    "es": "Decir: say o tell"
+   },
+   "rule": {
+    "en": [
+     "say + the words: She said \"Hello\". She said that she was tired.",
+     "tell + the person: She told me that she was tired. There is no to after tell.",
+     "With say, the person takes to: What did you say to her?",
+     "Always tell: a story, a joke, a lie, the truth."
+    ],
+    "es": [
+     "say + las palabras: She said \"Hello\". She said that she was tired.",
+     "tell + la persona: She told me that she was tired. Después de tell no va to.",
+     "Con say, la persona lleva to: What did you say to her?",
+     "Siempre tell: a story, a joke, a lie, the truth."
+    ]
+   },
+   "examples": [
+    {
+     "en": "He said that the bridge was closed.",
+     "es": "Dijo que el puente estaba cerrado."
+    },
+    {
+     "en": "He told us that the bridge was closed.",
+     "es": "Nos dijo que el puente estaba cerrado."
+    },
+    {
+     "en": "Tell me a story.",
+     "es": "Cuéntame un cuento."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She said that it was late.",
+     "She told me that it was late."
+    ],
+    "gloss": {
+     "en": "said + the message; told + the person + the message.",
+     "es": "said + el mensaje; told + la persona + el mensaje."
+    }
+   },
+   "note": {
+    "en": "tell + person + to = an order or a request: She told me to wait.",
+    "es": "tell + persona + to = una orden o una petición: She told me to wait."
+   },
+   "spanish": {
+    "en": "«Decir» is both verbs. Is there a me, te, le or nos? Then it is usually tell: «me dijo» = she told me.",
+    "es": "«Decir» son los dos verbos. ¿Hay un me, te, le o nos? Entonces casi siempre es tell: «me dijo» = she told me."
+   },
+   "aliases": [
+    "say",
+    "said",
+    "tell",
+    "told",
+    "decir",
+    "dijo",
+    "me dijo",
+    "contar",
+    "contó",
+    "say or tell"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "say-tell-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She ___ me that she was tired.",
+     "options": [
+      "told",
+      "said",
+      "spoke"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "There is a person, me: told.",
+       "es": "Hay una persona, me: told."
+      },
+      {
+       "en": "said needs to before the person: said to me.",
+       "es": "said necesita to antes de la persona: said to me."
+      },
+      {
+       "en": "speak is for a language or a conversation: she spoke to me.",
+       "es": "speak es para un idioma o una conversación: she spoke to me."
+      }
+     ]
+    },
+    {
+     "id": "say-tell-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He ___ that the shop was closed.",
+     "options": [
+      "told",
+      "said",
+      "talked"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "told needs a person: he told me that…",
+       "es": "told necesita una persona: he told me that…"
+      },
+      {
+       "en": "No person after the verb: said.",
+       "es": "No hay persona después del verbo: said."
+      },
+      {
+       "en": "talk is «hablar»: we talked for an hour.",
+       "es": "talk es «hablar»: we talked for an hour."
+      }
+     ]
+    },
+    {
+     "id": "say-tell-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My grandmother ___ us a story every night.",
+     "options": [
+      "said",
+      "talked",
+      "told"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "A story goes with tell.",
+       "es": "A story va con tell."
+      },
+      {
+       "en": "talk is «hablar». A story goes with tell.",
+       "es": "talk es «hablar». A story va con tell."
+      },
+      {
+       "en": "Always tell a story.",
+       "es": "Siempre tell a story."
+      }
+     ]
+    },
+    {
+     "id": "say-tell-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "What did you ___ to her?",
+     "options": [
+      "say",
+      "tell",
+      "said"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "to her: say something to someone.",
+       "es": "to her: say something to someone."
+      },
+      {
+       "en": "tell has no to: What did you tell her?",
+       "es": "tell no lleva to: What did you tell her?"
+      },
+      {
+       "en": "After did, use the plain verb: say.",
+       "es": "Después de did va el verbo sin cambios: say."
+      }
+     ]
+    },
+    {
+     "id": "say-tell-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Please tell ___ your name.",
+     "options": [
+      "to me",
+      "me",
+      "at me"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After tell there is no to: tell me.",
+       "es": "Después de tell no va to: tell me."
+      },
+      {
+       "en": "tell + person, with no to.",
+       "es": "tell + persona, sin to."
+      },
+      {
+       "en": "tell goes directly with the person: tell me.",
+       "es": "tell va directo con la persona: tell me."
+      }
+     ]
+    },
+    {
+     "id": "say-tell-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You can trust Leo. He always ___ the truth.",
+     "options": [
+      "says",
+      "talks",
+      "tells"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "The truth goes with tell.",
+       "es": "The truth va con tell."
+      },
+      {
+       "en": "talk is «hablar». The truth goes with tell.",
+       "es": "talk es «hablar». The truth va con tell."
+      },
+      {
+       "en": "Always tell the truth.",
+       "es": "Siempre tell the truth."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "much-many",
+   "category": "sentence",
+   "level": "A2",
+   "title": {
+    "en": "A lot: much, many, a lot of",
+    "es": "Mucho: much, many, a lot of"
+   },
+   "rule": {
+    "en": [
+     "many + things you can count: many books, many people.",
+     "much + things you don't count one by one: much water, much time.",
+     "a lot of works with both. In sentences without not or a question, it sounds more natural than much: She drinks a lot of water.",
+     "To ask: How many books? How much water? For a price: How much is it?"
+    ],
+    "es": [
+     "many + cosas que se cuentan: many books, many people.",
+     "much + cosas que no se cuentan una por una: much water, much time.",
+     "a lot of sirve para las dos. En frases afirmativas suena más natural que much: She drinks a lot of water.",
+     "Para preguntar: How many books? How much water? Para un precio: How much is it?"
+    ]
+   },
+   "examples": [
+    {
+     "en": "There aren't many trees here.",
+     "es": "Aquí no hay muchos árboles."
+    },
+    {
+     "en": "We don't have much food.",
+     "es": "No tenemos mucha comida."
+    },
+    {
+     "en": "He has a lot of friends.",
+     "es": "Tiene muchos amigos."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "How many eggs do we need?",
+     "How much milk do we need?"
+    ],
+    "gloss": {
+     "en": "eggs: one egg, two eggs. milk: you don't say one milk, two milks at home.",
+     "es": "eggs: one egg, two eggs. milk: se mide, no se cuenta por unidades."
+    }
+   },
+   "note": {
+    "en": "a lot has no of when nothing comes after it: I read a lot.",
+    "es": "a lot va sin of cuando no le sigue nada: I read a lot."
+   },
+   "spanish": {
+    "en": "Some words that Spanish counts are not counted in English: money, bread, advice, information, furniture. So: much money, not many money.",
+    "es": "Algunas palabras que contamos en español no se cuentan en inglés: money, bread, advice, information, furniture. Por eso: much money, no many money."
+   },
+   "aliases": [
+    "much",
+    "many",
+    "a lot",
+    "a lot of",
+    "lots of",
+    "how much",
+    "how many",
+    "mucho",
+    "muchos",
+    "cuánto",
+    "cuántos",
+    "cantidad",
+    "countable",
+    "contables"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "much-many-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "How ___ brothers do you have?",
+     "options": [
+      "many",
+      "much",
+      "a lot of"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "You can count brothers: many.",
+       "es": "Los hermanos se cuentan: many."
+      },
+      {
+       "en": "much is for things you don't count.",
+       "es": "much es para lo que no se cuenta."
+      },
+      {
+       "en": "After how, use many or much.",
+       "es": "Después de how va many o much."
+      }
+     ]
+    },
+    {
+     "id": "much-many-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Hurry up! We don't have ___ time.",
+     "options": [
+      "many",
+      "much",
+      "a lot"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "many is for things you count: many hours.",
+       "es": "many es para lo que se cuenta: many hours."
+      },
+      {
+       "en": "You don't count time: much.",
+       "es": "El tiempo no se cuenta: much."
+      },
+      {
+       "en": "Before a noun it needs of: a lot of time.",
+       "es": "Antes de un sustantivo necesita of: a lot of time."
+      }
+     ]
+    },
+    {
+     "id": "much-many-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "There were ___ people in the square.",
+     "options": [
+      "much",
+      "a lot",
+      "many"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "people is plural, so not much.",
+       "es": "people es plural: no va much."
+      },
+      {
+       "en": "Before a noun it needs of: a lot of people.",
+       "es": "Antes de un sustantivo necesita of: a lot of people."
+      },
+      {
+       "en": "people is plural: many.",
+       "es": "people es plural: many."
+      }
+     ]
+    },
+    {
+     "id": "much-many-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "How ___ does this hat cost?",
+     "options": [
+      "much",
+      "many",
+      "lot"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "For a price: How much?",
+       "es": "Para un precio: How much?"
+      },
+      {
+       "en": "A price is money, and money takes much.",
+       "es": "Un precio es dinero, y money va con much."
+      },
+      {
+       "en": "After how, use much or many.",
+       "es": "Después de how va much o many."
+      }
+     ]
+    },
+    {
+     "id": "much-many-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She drinks ___ coffee. Five cups a day!",
+     "options": [
+      "many",
+      "a lot of",
+      "a lot"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "You don't count coffee here: a lot of.",
+       "es": "Aquí coffee no se cuenta: a lot of."
+      },
+      {
+       "en": "a lot of + coffee.",
+       "es": "a lot of + coffee."
+      },
+      {
+       "en": "Before a noun it needs of: a lot of coffee.",
+       "es": "Antes de un sustantivo necesita of: a lot of coffee."
+      }
+     ]
+    },
+    {
+     "id": "much-many-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "There isn't ___ bread. Can you buy some?",
+     "options": [
+      "many",
+      "a lot",
+      "much"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "bread has no plural here: much.",
+       "es": "bread no lleva plural aquí: much."
+      },
+      {
+       "en": "Before a noun it needs of: a lot of bread.",
+       "es": "Antes de un sustantivo necesita of: a lot of bread."
+      },
+      {
+       "en": "You don't count bread in English: much.",
+       "es": "En inglés bread no se cuenta: much."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

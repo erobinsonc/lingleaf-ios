@@ -110,3 +110,7 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 ### Phrasal verbs category (iOS PR feat/phrasal-verbs)
 - No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): new category `phrasal-verbs` ("Phrasal verbs" in both languages), last in the file and never moved to the front for a Spanish speaker, with 5 rules of 7 items: phrasal-routine and phrasal-movement (A2), phrasal-look, phrasal-story and phrasal-it (B1). `books` is `none` until S23.
 - Update the tests that count rules (30), items (205) and categories (6), and the two category orders of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`: sentence, verbs, prepositions, sounds, words, phrasal-verbs; for a Spanish speaker sounds, words, sentence, verbs, prepositions, phrasal-verbs.
+
+### Grammar wave 2, first part: eight A2 rules (iOS PR feat/grammar-wave2-a2, 0.6)
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): past-continuous, used-to, will-going-to and must-have-to (`verbs`), comparatives, possessive-s and much-many (`sentence`), say-tell (`words`), 6 items each. `books` is `none` until S23.
+- Update the tests that count rules (38) and items (253), and the list of the `words` category.
