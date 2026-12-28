@@ -112,6 +112,8 @@ public struct VocabWord: Codable, Identifiable, Hashable, Sendable {
         word.phonetic = TextTools.truncated(phonetic, DictionaryEntry.maxShortField)
         word.translation = TextTools.truncated(translation, Self.maxTranslation)
         word.contextTranslation = contextTranslation.map { TextTools.truncated($0, Self.maxTranslation) }
+        word.translationLanguage = translationLanguage.flatMap(TranslationLanguages.bounded)
+        word.contextTranslationLanguage = contextTranslationLanguage.flatMap(TranslationLanguages.bounded)
         word.source = TextTools.truncated(source, TextTools.maxLabel)
         if let sense, !Sense.isValid(sense) { word.sense = nil }
         if let form, form.utf16.count > 40 || TextTools.wordRanges(form) != [WordRange(0, (form as NSString).length)] {
@@ -178,6 +180,7 @@ public struct Settings: Codable, Equatable, Sendable {
     public func bounded() -> Settings {
         var settings = self
         settings.dailyGoalMinutes = min(max(dailyGoalMinutes, 5), 60)
+        settings.targetLanguage = targetLanguage.flatMap(TranslationLanguages.bounded)
         settings.fontSize = fontSize.isFinite ? min(max(fontSize, 14), 34) : Settings().fontSize
         settings.speechRate = speechRate.isFinite ? min(max(speechRate, 0.3), 0.6) : Settings().speechRate
         return settings
@@ -230,19 +233,6 @@ public struct LibraryState: Equatable, Sendable {
         return words.first { $0.id == id }
     }
 
-    /// The record a word saved as `sense` is: that one, else the same spelling saved before senses
-    /// existed (it becomes this sense when saved again).
-    /// The other way round, a base whose sentence proves no sense ("I take the bus") is the verb saved from its page or from
-    /// "took": the reader underlines it there too, so the card says it is saved instead of saving it twice.
-    public func saved(_ base: String, sense: String?) -> VocabWord? {
-        if let exact = word(base, sense: sense) { return exact }
-        guard sense == nil else { return word(base, sense: nil).flatMap { $0.isUnsure ? nil : $0 } }
-        // Not for a spelling that is also another word ("lie", "wind"): there the sense matters.
-        let key = VocabWord.key(base)
-        guard !IrregularVerbs.shared.namesItsSense(key) else { return nil }
-        return words.first { $0.word == key && $0.sense == Sense.verb }
-    }
-
     /// How Words and Review name `word` (SPEC S4): its spelling, or "to wind" / "the wind" when
     /// another sense of the spelling is saved too, or always for a spelling that is also another
     /// word (a homograph, a base mostly a noun, a verb with a twin). Two verb senses add their first
@@ -258,7 +248,9 @@ public struct LibraryState: Equatable, Sendable {
             let short = first.prefix { $0 != "," && $0 != "(" }.trimmingCharacters(in: .whitespaces)
             return short.isEmpty ? word.word : "\(word.word) (\(short))"
         }
-        guard !others.isEmpty || IrregularVerbs.shared.namesItsSense(word.word) else { return word.word }
+        // "break" (a rest) saved without a sense beside the verb: the verb is "to break".
+        let hasPlain = words.contains { $0.word == word.word && $0.sense == nil }
+        guard !others.isEmpty || hasPlain || IrregularVerbs.shared.namesItsSense(word.word) else { return word.word }
         if sense == Sense.noun { return "the \(word.word)" }
         // Review's prompt names it without its meaning: recall comes first (SPEC S7).
         guard withMeaning, others.contains(where: { $0.sense != Sense.noun }) else { return "to \(word.word)" }
@@ -506,9 +498,14 @@ public final class Library {
         let asked = kind == nil ? sense.flatMap { Sense.isValid($0) ? $0 : nil } : nil
         // The tapped form with both readings, or a helper verb's group, is only itself.
         let isItself = kind != nil || (asked == nil && meanings != nil)
-        let existing = isItself ? state.word(key, sense: nil) : state.saved(key, sense: asked)
-        // Saved as the verb and now from a sentence that proves no sense: it stays the verb.
-        let sense = asked ?? (isItself ? nil : existing?.sense)
+        let mayBeVerb = formRange.map { IrregularVerbs.shared.mayBeVerb(in: context, at: $0) } ?? false
+        let existing = isItself ? state.word(key, sense: nil) : state.saved(key, sense: asked, mayBeVerb: mayBeVerb)
+        // Already saved as the verb, now from a sentence that proves no sense: only its state changes, never its meaning.
+        if asked == nil, let existing, existing.sense != nil {
+            setLearned(existing, learned)
+            return existing
+        }
+        let sense = asked
         // The same form saved unsure, now saved as one of its readings: it takes its place.
         let unsure = sense == nil ? nil : form
             .flatMap { state.word(VocabWord.key($0), sense: nil) }
@@ -567,6 +564,8 @@ public final class Library {
             if context != entry.context {
                 entry.contextTranslation = nil
                 entry.contextTranslationLanguage = nil
+                // Another sentence is not from the book of the old one.
+                entry.source = ""
             }
             entry.context = context
         }

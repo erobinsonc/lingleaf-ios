@@ -370,6 +370,8 @@ public struct LearningIndex: Equatable, Sendable {
     var plain: Set<String> = []
     var sensed: Set<String> = []
     var sensedBases: Set<String> = []
+    /// The bases saved with a sense other than the verb.
+    var otherSensed: Set<String> = []
     var exact: Set<String> = []
 
     public init() {}
@@ -380,6 +382,7 @@ public struct LearningIndex: Equatable, Sendable {
             if let sense = word.sense {
                 sensed.insert("\(word.word)#\(sense)")
                 sensedBases.insert(word.word)
+                if sense != Sense.verb { otherSensed.insert(word.word) }
             } else if word.meanings != nil {
                 exact.insert(word.word)
             } else {
@@ -395,7 +398,7 @@ public struct LearningIndex: Equatable, Sendable {
     func matches(_ occurrence: Occurrence) -> Bool {
         !occurrence.keys.isDisjoint(with: plain) || exact.contains(occurrence.form)
             || occurrence.senses.contains { sensed.contains("\($0.key)#\($0.value)") }
-            || !occurrence.anySense.isDisjoint(with: sensedBases)
+            || occurrence.anySense.contains { sensedBases.contains($0) && ($0 != occurrence.notVerb || otherSensed.contains($0)) }
     }
 }
 
@@ -406,6 +409,8 @@ struct Occurrence {
     let keys: Set<String>
     let senses: [String: String]
     let anySense: Set<String>
+    /// A base its sentence doesn't let be the verb ("a break"): the saved verb doesn't mark it.
+    var notVerb: String?
 }
 
 extension TextTools {
@@ -416,7 +421,8 @@ extension TextTools {
         let isHomograph = table.homographs[w] != nil
         guard let reading = table.resolve(words, i) else {
             // An ordinary word: any sense of its forms.
-            return Occurrence(form: w, keys: keys, senses: [:], anySense: keys)
+            let notVerb = table.verb(base: w) != nil && !table.mayBeVerb(words, i) ? w : nil
+            return Occurrence(form: w, keys: keys, senses: [:], anySense: keys, notVerb: notVerb)
         }
         // A certain reading: its sense of its base; the spelling itself may be any sense ("stolen").
         if let sense = table.sense(of: reading) {

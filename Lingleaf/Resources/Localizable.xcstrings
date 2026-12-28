@@ -489,16 +489,6 @@
         }
       }
     },
-    "A condition (how something is)": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cómo está algo"
-          }
-        }
-      }
-    },
     "About": {
       "localizations": {
         "es": {
@@ -637,12 +627,12 @@
         }
       }
     },
-    "Asking about before now": {
+    "Asking if something has happened": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preguntar sobre antes de ahora"
+            "value": "Preguntar si algo ha pasado"
           }
         }
       }
@@ -667,12 +657,82 @@
         }
       }
     },
+    "Before another past moment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de otro momento del pasado"
+          }
+        }
+      }
+    },
+    "Didn’t (past negative)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn’t (negativo en pasado)"
+          }
+        }
+      }
+    },
+    "Done to someone or something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que le hacen a alguien o a algo"
+          }
+        }
+      }
+    },
     "Exercise %lld of %lld": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Ejercicio %lld de %lld"
+          }
+        }
+      }
+    },
+    "Habits and facts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Costumbres y hechos"
+          }
+        }
+      }
+    },
+    "He, she, it: habits and facts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Él, ella (he, she, it): costumbres y hechos"
+          }
+        }
+      }
+    },
+    "How something is": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo está algo"
+          }
+        }
+      }
+    },
+    "Marked as known": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcada como conocida"
           }
         }
       }
@@ -746,16 +806,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antes de ahora"
-          }
-        }
-      }
-    },
-    "Before that": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antes de eso"
           }
         }
       }
@@ -911,16 +961,6 @@
         }
       }
     },
-    "Didn't (past negative)": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Didn't (negativo en pasado)"
-          }
-        }
-      }
-    },
     "Discover": {
       "localizations": {
         "es": {
@@ -961,16 +1001,6 @@
         }
       }
     },
-    "Done to something": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que le hacen a algo"
-          }
-        }
-      }
-    },
     "Download": {
       "localizations": {
         "es": {
@@ -1007,16 +1037,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elemental"
-          }
-        }
-      }
-    },
-    "Every day": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos los días"
           }
         }
       }
@@ -1662,16 +1682,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
-          }
-        }
-      }
-    },
-    "One person, every day": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una persona, todos los días"
           }
         }
       }

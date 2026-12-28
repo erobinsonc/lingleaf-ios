@@ -150,8 +150,7 @@ final class VerbSentencesFileTests: XCTestCase {
 
     /// Completeness is required as soon as the app shows the sentences (`GrammarRelease.showsVerbSentences`), on every
     /// run: the pull request that turns them on fails until every verb has its sentences. While they are held back
-    /// (0.5.0) the file may be partial, the test above checks that what is in it is valid, and
-    /// `GrammarVerbsUITests.testTheVerbPageShowsNothingThatIsHeldBackForNow` checks that the verb page shows none of it.
+    /// (0.5.0) the file may be partial, and the test above checks that what is in it is valid.
     func testTheFileIsCompleteWhenTheAppShowsTheSentences() throws {
         let problems = VerbSentencesLint.completenessProblems(in: try VerbSentences.load(data()))
         if GrammarRelease.showsVerbSentences {
