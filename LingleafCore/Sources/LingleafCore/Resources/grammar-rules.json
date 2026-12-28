@@ -11711,11 +11711,11 @@
     }
    },
    "note": {
-    "en": "It is also for something that has just stopped and you can see the result: You're wet! Have you been swimming?",
-    "es": "También sirve para algo que acaba de parar y cuyo resultado se ve: You're wet! Have you been swimming?"
+    "en": "Use it also when something has just stopped and you can see the result: You're wet! Have you been swimming? With live and work, both forms are right: I have lived here for years. I have been living here for years.",
+    "es": "También sirve para algo que acaba de parar y cuyo resultado se ve: You're wet! Have you been swimming? Con live y work sirven las dos formas: I have lived here for years. I have been living here for years."
    },
    "spanish": {
-    "en": "«Llevo dos horas esperando» is I have been waiting for two hours. «Trabajo aquí desde 2020» is not in the present in English: I have been working here since 2020.",
+    "en": "«Llevo dos horas esperando» is I have been waiting for two hours. For «trabajo aquí desde 2020», English doesn't use the present: I have been working here since 2020.",
     "es": "«Llevo dos horas esperando» es I have been waiting for two hours. «Trabajo aquí desde 2020» no va en presente en inglés: I have been working here since 2020."
    },
    "aliases": [
@@ -11775,8 +11775,8 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "With for three days until now, use has been.",
-       "es": "Con for three days hasta ahora va has been."
+       "en": "for three days, and it is still raining: has been.",
+       "es": "for three days, y sigue lloviendo: has been."
       },
       {
        "en": "It started three days ago and goes on: has been.",
@@ -11904,7 +11904,7 @@
    "level": "B1",
    "title": {
     "en": "How long, since when: for, since, ago",
-    "es": "Cuánto, desde cuándo: for, since, ago"
+    "es": "Cuánto dura, desde cuándo: for, since, ago"
    },
    "rule": {
     "en": [
@@ -11961,7 +11961,8 @@
     "durante",
     "hace dos años",
     "hace mucho",
-    "since when"
+    "since when",
+    "cuánto tiempo"
    ],
    "books": {
     "mode": "none"
@@ -12135,19 +12136,19 @@
    "category": "verbs",
    "level": "B1",
    "title": {
-    "en": "Allow and oblige: let me go, make me go",
-    "es": "Permitir y obligar: let me go, make me go"
+    "en": "Allow or force: let me go, make me go",
+    "es": "Permitir u obligar: let me go, make me go"
    },
    "rule": {
     "en": [
      "let + person + plain verb = allow: She let me go.",
-     "make + person + plain verb = oblige, or cause: He made me wait. The film made me cry.",
-     "No to after them: let me go, not let me to go. The past of let is also let."
+     "make + person + plain verb = force, or cause: He made me wait. The film made me cry.",
+     "There is no to after the person: let me go, not let me to go. The past of let is also let."
     ],
     "es": [
      "let + persona + verbo sin cambios = permitir: She let me go.",
      "make + persona + verbo sin cambios = obligar o causar: He made me wait. The film made me cry.",
-     "Después no va to: let me go, no let me to go. El pasado de let también es let."
+     "Después de la persona no va to: let me go, no let me to go. El pasado de let también es let."
     ]
    },
    "examples": [
@@ -12175,8 +12176,8 @@
     }
    },
    "note": {
-    "en": "allow means let, but it takes to: They allowed me to go. help takes both: She helped me cook. She helped me to cook.",
-    "es": "allow significa let, pero lleva to: They allowed me to go. help acepta los dos: She helped me cook. She helped me to cook."
+    "en": "allow means let, but it takes to: They allowed me to go. help takes both: She helped me cook. She helped me to cook. In the passive, make takes to: He was made to wait.",
+    "es": "allow significa let, pero lleva to: They allowed me to go. help acepta los dos: She helped me cook. She helped me to cook. En pasiva, make lleva to: He was made to wait."
    },
    "spanish": {
     "en": "«Dejar» is let for permission (let me see) and leave for a thing or a place (leave it here). «Me hizo llorar» is it made me cry.",
@@ -12194,7 +12195,9 @@
     "hacer que",
     "me hizo",
     "déjame",
-    "leave"
+    "leave",
+    "force",
+    "permiso"
    ],
    "books": {
     "mode": "none"
@@ -12303,7 +12306,7 @@
        "es": "Eso sería: The teacher let him read it again."
       },
       {
-       "en": "He read it. The teacher obliged him.",
+       "en": "He read it, not the teacher. The teacher made him do it.",
        "es": "Lo leyó él. El maestro lo obligó."
       }
      ]
@@ -12374,12 +12377,12 @@
     "en": [
      "To agree with a positive sentence: So + do / am / can… + person. \"I like tea.\" \"So do I.\"",
      "To agree with a negative sentence: Neither + do / am / can… + person. \"I don't smoke.\" \"Neither do I.\"",
-     "Repeat the helper verb of the first sentence. With no helper, use do, does or did."
+     "Repeat be or the helper verb of the first sentence, in the form for the new person: \"I'm cold.\" \"So is Ana.\" With no be or helper, use do, does or did."
     ],
     "es": [
-     "Para coincidir con una frase afirmativa: So + do / am / can… + persona. \"I like tea.\" \"So do I.\"",
-     "Para coincidir con una frase negativa: Neither + do / am / can… + persona. \"I don't smoke.\" \"Neither do I.\"",
-     "Repite el verbo auxiliar de la primera frase. Si no hay, usa do, does o did."
+     "Para decir «yo también» a una frase afirmativa: So + do / am / can… + persona. \"I like tea.\" \"So do I.\"",
+     "Para decir «yo tampoco» a una frase negativa: Neither + do / am / can… + persona. \"I don't smoke.\" \"Neither do I.\"",
+     "Repite be o el auxiliar de la primera frase, en la forma de la nueva persona: \"I'm cold.\" \"So is Ana.\" Si no hay be ni auxiliar, usa do, does o did."
     ]
    },
    "examples": [
@@ -12402,7 +12405,7 @@
      "\"I don't like it.\" \"Neither do I.\""
     ],
     "gloss": {
-     "en": "So = I do too; Neither = I don't like it, just like you.",
+     "en": "So = I like it too; Neither = I don't like it either.",
      "es": "So = a mí también me gusta; Neither = a mí tampoco me gusta."
     }
    },
@@ -12426,7 +12429,9 @@
     "también",
     "tampoco",
     "agree",
-    "either"
+    "either",
+    "a mí también",
+    "a mí tampoco"
    ],
    "books": {
     "mode": "none"
@@ -12604,15 +12609,15 @@
    },
    "rule": {
     "en": [
-     "must + verb = I'm almost sure: You must be hungry.",
+     "must + be, have, know… = I'm almost sure: You must be hungry. With an action, must is usually an obligation: You must go.",
      "might or could + verb = maybe: It might rain. It could be Ana.",
-     "can't + verb = I'm almost sure that it isn't true: That can't be right.",
+     "can't be = I'm almost sure that it isn't true: That can't be right.",
      "After them, the plain verb: she might know, not she mights know."
     ],
     "es": [
-     "must + verbo = estoy casi seguro: You must be hungry.",
+     "must + be, have, know… = es casi seguro: You must be hungry. Con una acción, must suele ser obligación: You must go.",
      "might o could + verbo = tal vez: It might rain. It could be Ana.",
-     "can't + verbo = estoy casi seguro de que no: That can't be right.",
+     "can't be = es casi seguro que no: That can't be right.",
      "Después va el verbo sin cambios: she might know, no she mights know."
     ]
    },
@@ -12636,13 +12641,13 @@
      "He might be at home."
     ],
     "gloss": {
-     "en": "must = I'm almost sure, because his lights are on; might = I have no idea, it is possible.",
+     "en": "must = I'm almost sure, because his lights are on; might = it is possible, but I don't know.",
      "es": "must = casi seguro, porque tiene la luz encendida; might = es posible, pero no lo sé."
     }
    },
    "note": {
-    "en": "The opposite of this must is can't, not mustn't: She can't be ill. mustn't = it is not allowed.",
-    "es": "Lo contrario de este must es can't, no mustn't: She can't be ill. mustn't = está prohibido."
+    "en": "The opposite of this must is usually can't: She can't be ill. In American English you will also hear must not: She must not be hungry. To forbid: You mustn't go.",
+    "es": "Lo contrario de este must suele ser can't: She can't be ill. En inglés americano también oirás must not: She must not be hungry. Para prohibir: You mustn't go."
    },
    "spanish": {
     "en": "«Debe de estar cansado» is he must be tired. «Puede que llueva» and «tal vez llueva» are both it might rain.",
@@ -12663,7 +12668,9 @@
     "tal vez",
     "quizás",
     "a lo mejor",
-    "suposición"
+    "suposición",
+    "supongo",
+    "probablemente"
    ],
    "books": {
     "mode": "none"
@@ -12686,12 +12693,12 @@
        "es": "Es casi seguro: must."
       },
       {
-       "en": "can't = I'm sure she isn't. After twenty hours?",
-       "es": "can't = seguro que no. ¿Después de veinte horas?"
+       "en": "can't = I'm sure she isn't tired. But twenty hours is a long trip: must.",
+       "es": "can't = seguro que no está cansada. Pero veinte horas es un viaje largo: must."
       },
       {
-       "en": "mustn't = it is not allowed. It isn't for a guess.",
-       "es": "mustn't = está prohibido. No sirve para suponer."
+       "en": "mustn't is negative. After twenty hours, she is surely tired: must.",
+       "es": "mustn't es negativo. Después de veinte horas, seguro que está cansada: must."
       }
      ]
     },
@@ -12703,7 +12710,7 @@
      "options": [
       "must",
       "can't",
-      "mustn't"
+      "might"
      ],
      "answer": 1,
      "feedback": [
@@ -12716,8 +12723,8 @@
        "es": "Es imposible: can't."
       },
       {
-       "en": "The opposite of this must is can't.",
-       "es": "Lo contrario de este must es can't."
+       "en": "might = maybe. But Tom is in Peru, so it is impossible: can't.",
+       "es": "might = tal vez. Pero Tom está en Perú, así que es imposible: can't."
       }
      ]
     },
@@ -12734,12 +12741,12 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "must = almost sure. Here you aren't sure.",
-       "es": "must = casi seguro. Aquí no estás seguro."
+       "en": "must = almost sure. Here you aren't sure: might.",
+       "es": "must = casi seguro. Aquí hay dudas: might."
       },
       {
-       "en": "can't = it won't happen. Then why take an umbrella?",
-       "es": "can't = no va a pasar. ¿Para qué el paraguas?"
+       "en": "can't = it won't happen. The umbrella shows that it is possible: might.",
+       "es": "can't = no va a pasar. El paraguas indica que es posible: might."
       },
       {
        "en": "Maybe: might.",
