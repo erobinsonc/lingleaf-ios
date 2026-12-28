@@ -7,6 +7,9 @@ updates:
     schedule:
       interval: weekly
     open-pull-requests-limit: 5
+    # No automatic rebases: each one runs the full CI (7 macOS jobs per pull request) for a bump that nobody is reviewing yet.
+    # Update the branch when its review starts (docs/dependabot.md).
+    rebase-strategy: disabled
     commit-message:
       prefix: "chore(ci)"
     # Let a new release age a week before Dependabot proposes it, so a hijacked tag
