@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local tests for ci-plan.sh, ci-gate.py, verify-prior-ci.py and test-shards.py.
+# Local tests for ci-plan.sh, ci-gate.py, verify-prior-ci.py, test-shards.py and missing-shards.py.
 # Usage: .github/scripts/test-ci-scripts.sh
 set -uo pipefail
 # Python runs as `python3 -I -B`: -I ignores PYTHON* variables, so the flag -B (not an env var) is what keeps
@@ -80,7 +80,7 @@ case "$2" in
     case "$FAKE_CASE" in
       none) echo '{"workflow_runs":[]}' ;;
       pending) run develop in_progress null ;;
-      failed) run develop completed '"failure"' ;;
+      failed|norunner*) run develop completed '"failure"' ;;
       otherbranch) run feat/x completed '"success"' ;;
       *) run "${FAKE_BRANCH:-develop}" completed '"success"' ;;
     esac ;;
@@ -90,6 +90,11 @@ case "$2" in
     case "$FAKE_CASE" in
       missingjob) echo '{"jobs":['"$ok"']}' ;;
       skippedapp) echo '{"jobs":['"$ok"',{"name":"App (SwiftLint, build, UI + accessibility tests)","conclusion":"skipped"}]}' ;;
+      norunner) echo '{"total_count":4,"jobs":['"$ok,$app"',{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[]}]}' ;;
+      norunner-stopped) echo '{"total_count":4,"jobs":['"$ok,$app"',{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[{}]}]}' ;;
+      norunner-failure) echo '{"total_count":5,"jobs":['"$ok,$app"',{"name":"x","conclusion":"cancelled","steps":[]},{"name":"y","conclusion":"failure","steps":[{}]}]}' ;;
+      norunner-partial) echo '{"total_count":101,"jobs":['"$ok,$app"',{"name":"x","conclusion":"cancelled","steps":[]}]}' ;;
+      norunner-redgate) echo '{"total_count":3,"jobs":['"$ok"',{"name":"x","conclusion":"cancelled","steps":[]}]}' ;;
       duplicate) echo '{"jobs":['"$ok,$app,$app"']}' ;;
       *) echo '{"jobs":['"$ok,$app"']}' ;;
     esac ;;
@@ -133,7 +138,8 @@ cd "$t" || exit 1
 sha=0123456789abcdef0123456789abcdef01234567
 verify() { FAKE_CASE="$1" PATH="$t/bin:$PATH" python3 -I -B "$here/verify-prior-ci.py" "$sha" "${@:2}" >/dev/null 2>&1; }
 verify good && ok "verify: green develop push run passes" || bad "verify: good case"
-for c in none pending failed otherbranch missingjob skippedapp duplicate; do verify "$c" && bad "verify: $c passed" || ok "verify: $c fails"; done
+verify norunner && ok "verify: a job without a runner that a later try covered passes" || bad "verify: norunner"
+for c in none pending failed otherbranch missingjob skippedapp duplicate norunner-stopped norunner-failure norunner-partial norunner-redgate; do verify "$c" && bad "verify: $c passed" || ok "verify: $c fails"; done
 FAKE_BRANCH=main verify good --branch main && ok "verify: --branch main passes for a main run" || bad "verify: --branch"
 verify good --branch "--evil" && bad "verify: option-like branch accepted" || ok "verify: option-like branch refused"
 # ancestry re-check at verify time (inside the sandbox repo: origin/main vs develop's tip)
@@ -195,4 +201,64 @@ PY
 )"
 [ "$n" = 5 ] && ok "shards: attributes and modifiers are understood (5 tests)" || bad "shards: parsed $n tests, want 5"
 python3 -I -B "$here/test-shards.py" --matrix | python3 -I -B -c "import json,sys; m=json.load(sys.stdin)['include']; assert all(isinstance(x['count'],int) and x['count']>0 for x in m)" && ok "shards: every shard has a count" || bad "shards: counts"
+# --- gate: retries of a job that never got a runner ---
+chain() { # <want-rc> <mode> <a> <a-2> <a-3>
+  local rc; MODE="$2" NEEDS="$(printf '{"a":{"result":"%s"},"a-2":{"result":"%s"},"a-3":{"result":"%s"}}' "$3" "$4" "$5")" \
+    python3 -I -B "$here/ci-gate.py" --no-plan --heavy "a>a-2>a-3" >/dev/null 2>&1; rc=$?
+  if { [ "$1" = 0 ] && [ $rc -eq 0 ]; } || { [ "$1" != 0 ] && [ $rc -ne 0 ]; }; then ok "gate chain ${*:2} -> $1"; else bad "gate chain ${*:2} (rc=$rc)"; fi
+}
+chain 0 full success skipped skipped
+chain 0 full abandoned success skipped
+chain 0 full abandoned abandoned success
+chain 1 full abandoned abandoned abandoned
+chain 1 full abandoned skipped skipped
+chain 1 full abandoned failure success
+chain 1 full abandoned success failure
+for r in failure cancelled skipped missing; do chain 1 full "$r" success success; chain 1 full "$r" success skipped; done
+chain 0 same-tree skipped skipped skipped
+chain 1 same-tree abandoned success skipped
+chain 1 release skipped success skipped
+MODE=full NEEDS='{"a":{"result":"abandoned"}}' python3 -I -B "$here/ci-gate.py" --no-plan --heavy "a>a-2" >/dev/null 2>&1 && bad "gate chain: missing try passed" || ok "gate chain: a missing try fails"
+MODE=full NEEDS='{"a":{"result":"success"}}' python3 -I -B "$here/ci-gate.py" --heavy a >/dev/null 2>&1 && bad "gate: no plan passed without --no-plan" || ok "gate: a missing plan still fails"
+
+# --- missing-shards.py: only shards that never started are tried again ---
+shards='{"include":[{"name":"one","args":"-x","count":2},{"name":"two","args":"-y","count":3}]}'
+job() { printf '{"name":"%s","conclusion":%s,"steps":%s}' "$1" "$2" "$3"; }
+missing() { # <want output, or "fail"> <label> <try> <total> <jobs>
+  local out rc; printf '{"total_count":%s,"jobs":[%s]}' "$4" "$5" > "$t/jobs.json"
+  out="$(SHARDS="$shards" TRY="$3" python3 -I -B "$here/missing-shards.py" "$t/jobs.json" 2>/dev/null)"; rc=$?
+  if { [ "$1" = fail ] && [ $rc -ne 0 ] && [ -z "$out" ]; } || { [ $rc -eq 0 ] && [ "$out" = "$1" ]; }; then ok "missing shards: $2"; else bad "missing shards: $2 (rc=$rc: $out)"; fi
+}
+one="$(job 'Tests one (macOS)' '"success"' '[{}]')"; lost="$(job 'Tests two (macOS)' '"cancelled"' '[]')"
+missing '{"include":[{"name":"two","args":"-y","count":3}]}' "the one without a runner, with its arguments and count" 1 2 "$one,$lost"
+missing "$shards" "all of them" 1 2 "$(job 'Tests one (macOS)' '"cancelled"' '[]'),$lost"
+missing '{"include":[{"name":"two","args":"-y","count":3}]}' "second try, by its own job names" 2 3 \
+  "$(job 'Tests one (macOS, try 2)' '"success"' '[{}]'),$(job 'Tests two (macOS, try 2)' '"cancelled"' '[]'),$lost"
+missing fail "a failed shard next to a missing one" 1 2 "$(job 'Tests one (macOS)' '"failure"' '[{}]'),$lost"
+missing fail "a shard cancelled while it ran" 1 2 "$one,$(job 'Tests two (macOS)' '"cancelled"' '[{}]')"
+missing fail "a cancelled shard without a list of steps" 1 2 "$one,{\"name\":\"Tests two (macOS)\",\"conclusion\":\"cancelled\"}"
+missing fail "a shard still running" 1 2 "$(job 'Tests one (macOS)' null '[]'),$lost"
+missing fail "a shard that is not listed" 1 1 "$lost"
+missing fail "a shard listed twice" 1 3 "$one,$one,$lost"
+missing fail "an incomplete job list" 1 120 "$one,$lost"
+missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"' '[{}]')"
+for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try 2)'; do
+  [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
+done
+# Every retry waits for `abandoned` (or for missing-shards.py), and the gates always run.
+retry_if() { # <workflow> <job> <condition>
+  awk -v job="  $2:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    if: /{print;exit}' "$root/.github/workflows/$1" | grep -qF "$3" \
+    && ok "$1: $2 runs only if $3" || bad "$1: the condition of $2 is not $3"
+}
+for job in core-tests app-build; do
+  retry_if ios.yml "$job-2" "{ !cancelled() && needs.$job.result == 'abandoned' }"
+  retry_if ios.yml "$job-3" "{ !cancelled() && needs.$job-2.result == 'abandoned' }"
+done
+retry_if security.yml codeql-2 "{ !cancelled() && needs.codeql.result == 'abandoned' }"
+retry_if security.yml codeql-3 "{ !cancelled() && needs.codeql-2.result == 'abandoned' }"
+retry_if ios.yml missing-shards "{ !cancelled() && needs.app-tests.result == 'abandoned' }"
+retry_if ios.yml missing-shards-2 "{ !cancelled() && needs.app-tests-2.result == 'abandoned' }"
+retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == 'success' }"
+retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
+retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 exit $fail

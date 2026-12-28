@@ -3,8 +3,10 @@
 
 Usage: GH_TOKEN=... GITHUB_REPOSITORY=o/r verify-prior-ci.py <sha> [--branch develop] [--require-ancestor main]
 Reads (GitHub API, read-only): the latest `iOS CI` push run on <branch> for exactly that commit and
-its jobs. Fails unless that run completed successfully and each required job concluded success once
-(a name that appears twice is ambiguous and fails). With --require-ancestor REF, also fails unless
+its jobs. Fails unless that run completed and each required job concluded success once (a name that
+appears twice is ambiguous and fails). The run itself must have concluded success, or every job that
+is not green must be one that GitHub dropped before its first step (no macOS runner), which ios.yml
+tries again: such a run is not "success" even when the next try passed. With --require-ancestor REF, also fails unless
 origin/REF is an ancestor of <sha> right now (the release merge tree is the head tree only then).
 """
 import argparse
@@ -55,9 +57,13 @@ if not runs:
 run = max(runs, key=lambda r: (r["run_number"], r.get("run_attempt", 1)))
 if run["status"] != "completed":
     sys.exit(f"::error::iOS CI on {branch} for {sha[:7]} is still {run['status']}. Re-run this check when it ends.")
+listing = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")
+jobs = listing["jobs"]
 if run["conclusion"] != "success":
-    sys.exit(f"::error::iOS CI on {branch} for {sha[:7]} concluded {run['conclusion']}.")
-jobs = api(f"repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
+    never_ran = [j for j in jobs if j["conclusion"] == "cancelled" and j.get("steps") == []]
+    others = [j["name"] for j in jobs if j["conclusion"] not in ("success", "skipped") and j not in never_ran]
+    if others or not never_ran or listing.get("total_count") != len(jobs):
+        sys.exit(f"::error::iOS CI on {branch} for {sha[:7]} concluded {run['conclusion']}.")
 names = [j["name"] for j in jobs]
 result = {j["name"]: j["conclusion"] for j in jobs}
 bad = [n for n in REQUIRED if names.count(n) != 1 or result.get(n) != "success"]

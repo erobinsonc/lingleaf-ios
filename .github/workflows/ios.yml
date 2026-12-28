@@ -26,6 +26,12 @@ concurrency:
 #         └─ release-verify (release PRs only) ─▶ both gates
 # The required checks are the two gate jobs, which run on a cheap runner and decide from the
 # exact result of the jobs they need (.github/scripts/ci-gate.py); the macOS work has other names.
+#
+# Retries (`-2`, `-3`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
+# reports it as `abandoned`. Only then does the next try run, with the same steps (a YAML anchor). A job that ran and failed is
+# never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
+# 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
+# and must pass whole.
 
 jobs:
   scripts:
@@ -94,7 +100,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: macos-15
-    steps:
+    steps: &core-tests-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -115,10 +121,24 @@ jobs:
           sys.exit(0 if percent >= 90 else f"Coverage {percent:.1f}% is below 90%")
           PY
 
+  core-tests-2:
+    name: Core tests (macOS, try 2)
+    needs: core-tests
+    if: ${{ !cancelled() && needs.core-tests.result == 'abandoned' }}
+    runs-on: macos-15
+    steps: *core-tests-steps
+
+  core-tests-3:
+    name: Core tests (macOS, try 3)
+    needs: core-tests-2
+    if: ${{ !cancelled() && needs.core-tests-2.result == 'abandoned' }}
+    runs-on: macos-15
+    steps: *core-tests-steps
+
   core:
     name: Core logic (tests, coverage ≥90%)
-    needs: [plan, scripts, core-tests, release-verify]
-    if: ${{ !cancelled() }}
+    needs: [plan, scripts, core-tests, core-tests-2, core-tests-3, release-verify]
+    if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -128,7 +148,7 @@ jobs:
       - env:
           MODE: ${{ needs.plan.outputs.mode }}
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --heavy core-tests --verify release-verify --required scripts
+        run: python3 -I -B .github/scripts/ci-gate.py --heavy "core-tests>core-tests-2>core-tests-3" --verify release-verify --required scripts
 
   app-build:
     name: Lint and build for testing (macOS)
@@ -138,7 +158,7 @@ jobs:
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
-    steps:
+    steps: &app-build-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -176,15 +196,35 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
+  app-build-2:
+    name: Lint and build for testing (macOS, try 2)
+    needs: app-build
+    if: ${{ !cancelled() && needs.app-build.result == 'abandoned' }}
+    runs-on: macos-15
+    outputs:
+      xcode: ${{ steps.toolchain.outputs.xcode }}
+      runtime: ${{ steps.toolchain.outputs.runtime }}
+    steps: *app-build-steps
+
+  app-build-3:
+    name: Lint and build for testing (macOS, try 3)
+    needs: app-build-2
+    if: ${{ !cancelled() && needs.app-build-2.result == 'abandoned' }}
+    runs-on: macos-15
+    outputs:
+      xcode: ${{ steps.toolchain.outputs.xcode }}
+      runtime: ${{ steps.toolchain.outputs.runtime }}
+    steps: *app-build-steps
+
   app-tests:
     name: Tests ${{ matrix.name }} (macOS)
-    needs: [plan, app-build]
-    if: needs.plan.outputs.mode == 'full'
+    needs: [plan, app-build, app-build-2, app-build-3]
+    if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && (needs.app-build.result == 'success' || needs.app-build-2.result == 'success' || needs.app-build-3.result == 'success') }}
     runs-on: macos-15
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.shards) }}
-    steps:
+    steps: &app-tests-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -204,8 +244,8 @@ jobs:
           TEST_ARGS: ${{ matrix.args }}
           SHARD: ${{ matrix.name }}
           EXPECTED_COUNT: ${{ matrix.count }}
-          BUILT_WITH_XCODE: ${{ needs.app-build.outputs.xcode }}
-          BUILT_FOR_RUNTIME: ${{ needs.app-build.outputs.runtime }}
+          BUILT_WITH_XCODE: ${{ needs.app-build.outputs.xcode || needs.app-build-2.outputs.xcode || needs.app-build-3.outputs.xcode }}
+          BUILT_FOR_RUNTIME: ${{ needs.app-build.outputs.runtime || needs.app-build-2.outputs.runtime || needs.app-build-3.outputs.runtime }}
         run: |
           set -o pipefail
           read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py)
@@ -250,10 +290,73 @@ jobs:
           path: screenshots
           if-no-files-found: ignore
 
+  missing-shards:
+    name: Shards without a runner (try 1)
+    needs: [plan, app-tests]
+    if: ${{ !cancelled() && needs.app-tests.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.plan.outputs.shards }}
+      TRY: "1"
+    steps: &missing-shards-steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/jobs.json"
+          shards="$(python3 -I -B .github/scripts/missing-shards.py "$RUNNER_TEMP/jobs.json")"
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  app-tests-2:
+    name: Tests ${{ matrix.name }} (macOS, try 2)
+    needs: [app-build, app-build-2, app-build-3, missing-shards]
+    if: ${{ !cancelled() && needs.missing-shards.result == 'success' }}
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards.outputs.shards) }}
+    steps: *app-tests-steps
+
+  missing-shards-2:
+    name: Shards without a runner (try 2)
+    needs: [missing-shards, app-tests-2]
+    if: ${{ !cancelled() && needs.app-tests-2.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards.outputs.shards }}
+      TRY: "2"
+    steps: *missing-shards-steps
+
+  app-tests-3:
+    name: Tests ${{ matrix.name }} (macOS, try 3)
+    needs: [app-build, app-build-2, app-build-3, missing-shards-2]
+    if: ${{ !cancelled() && needs.missing-shards-2.result == 'success' }}
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-2.outputs.shards) }}
+    steps: *app-tests-steps
+
   app:
     name: App (SwiftLint, build, UI + accessibility tests)
-    needs: [plan, scripts, app-build, app-tests, release-verify]
-    if: ${{ !cancelled() }}
+    needs: [plan, scripts, app-build, app-build-2, app-build-3, app-tests, app-tests-2, app-tests-3, release-verify]
+    if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -263,7 +366,7 @@ jobs:
       - env:
           MODE: ${{ needs.plan.outputs.mode }}
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --heavy app-build,app-tests --verify release-verify --required scripts
+        run: python3 -I -B .github/scripts/ci-gate.py --heavy "app-build>app-build-2>app-build-3,app-tests>app-tests-2>app-tests-3" --verify release-verify --required scripts
 
   # Two jobs on purpose. The first runs the bumped actions with a read-only token and
   # hands over only files that passed a strict check. The second holds the write token
