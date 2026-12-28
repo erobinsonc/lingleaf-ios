@@ -13068,22 +13068,22 @@
   {
    "id": "false-friends-things",
    "category": "words",
-   "level": "A2",
+   "level": "B1",
    "title": {
-    "en": "More false friends: parents, embarrassed, success",
-    "es": "Más falsos amigos: parents, embarrassed, success"
+    "en": "False friends: parents, embarrassed, success",
+    "es": "Falsos amigos: parents, embarrassed, success"
    },
    "rule": {
     "en": [
-     "parents = your mother and father. The rest of the family are relatives.",
+     "parents = your mother and father. All the people in your family are your relatives.",
      "embarrassed = you feel uncomfortable because other people are looking. A woman who is going to have a baby is pregnant.",
      "success = a good result. Something that happens is an event.",
-     "sensible = with good judgement. Someone who feels things strongly is sensitive."
+     "sensible = makes good decisions. Someone who feels things strongly is sensitive."
     ],
     "es": [
-     "parents = los padres (papá y mamá). Los parientes son relatives.",
+     "parents = los padres (papá y mamá). Los parientes, todos los de la familia, son relatives.",
      "embarrassed = avergonzado, con pena. Embarazada es pregnant.",
-     "success = éxito. Un suceso es an event.",
+     "success = éxito. Un suceso es event.",
      "sensible = sensato. Sensible, en español, es sensitive."
     ]
    },
@@ -13135,7 +13135,10 @@
     "sensible",
     "sensitive",
     "vergüenza",
-    "cognados"
+    "cognados",
+    "atajos",
+    "shortcuts",
+    "tips"
    ],
    "books": {
     "mode": "none"
@@ -13143,7 +13146,7 @@
    "practice": [
     {
      "id": "false-friends-things-1",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
      "text": "I fell in front of the whole class. I was so ___!",
      "options": [
@@ -13162,14 +13165,14 @@
        "es": "pregnant = embarazada."
       },
       {
-       "en": "sensible = with good judgement. A fall doesn't show that.",
+       "en": "sensible = makes good decisions. A fall doesn't show that.",
        "es": "sensible = sensato. Una caída no muestra eso."
       }
      ]
     },
     {
      "id": "false-friends-things-2",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
      "text": "My ___ are called Rosa and Luis. I'm their only child.",
      "options": [
@@ -13195,7 +13198,7 @@
     },
     {
      "id": "false-friends-things-3",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
      "text": "Her first book was a big ___. A million people bought it.",
      "options": [
@@ -13221,7 +13224,7 @@
     },
     {
      "id": "false-friends-things-4",
-     "level": "A2",
+     "level": "B1",
      "kind": "choose",
      "text": "My brother is very sensible.",
      "ask": {
@@ -13236,12 +13239,12 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "sensible = with good judgement.",
-       "es": "sensible = sensato."
+       "en": "sensible = with a clear head, not too emotional.",
+       "es": "sensible = sensato, que piensa bien las cosas."
       },
       {
-       "en": "That is sensitive.",
-       "es": "Eso es sensitive."
+       "en": "That is: He is sensitive.",
+       "es": "Eso sería: He is sensitive."
       },
       {
        "en": "sensible is not about health.",
@@ -13251,7 +13254,7 @@
     },
     {
      "id": "false-friends-things-5",
-     "level": "A2",
+     "level": "B1",
      "kind": "choose",
      "text": "Mi tía está embarazada.",
      "ask": {
@@ -13282,7 +13285,7 @@
     },
     {
      "id": "false-friends-things-6",
-     "level": "A2",
+     "level": "B1",
      "kind": "gap",
      "text": "There's a fire! Where is the ___?",
      "options": [
@@ -13313,14 +13316,14 @@
    "category": "words",
    "level": "B1",
    "title": {
-    "en": "False friends that are verbs: attend, pretend, support",
-    "es": "Falsos amigos que son verbos: attend, pretend, support"
+    "en": "False friends: attend, pretend, support",
+    "es": "Falsos amigos: attend, pretend, support"
    },
    "rule": {
     "en": [
      "attend = go to a class or a meeting. assist = help.",
      "pretend = act as if something were true. For a plan, say intend or try.",
-     "support = help, or be on someone's side. If you can't accept something, you can't stand it.",
+     "support = help, or be on someone's side. For something you hate, say I can't stand it.",
      "remove = take away. To move a spoon round in the soup is to stir."
     ],
     "es": [
@@ -13359,8 +13362,8 @@
     "es": "Al conversar, go to y help son más comunes que attend y assist."
    },
    "spanish": {
-    "en": "«Asistir» is attend. «Atender» a customer is serve or help. The two look crossed.",
-    "es": "«Asistir» es attend. «Atender» a un cliente es serve o help. Parecen cruzados."
+    "en": "«Asistir» is attend. «Atender» a customer is serve or help. Careful: attend is not «atender».",
+    "es": "«Asistir» es attend. «Atender» a un cliente es serve o help. Ojo: attend no es «atender»."
    },
    "aliases": [
     "false friends",
@@ -13379,8 +13382,10 @@
     "remove",
     "remover",
     "stir",
-    "quitar",
-    "cognados"
+    "cognados",
+    "atajos",
+    "shortcuts",
+    "tips"
    ],
    "books": {
     "mode": "none"
@@ -13390,7 +13395,7 @@
      "id": "false-friends-verbs-1",
      "level": "B1",
      "kind": "gap",
-     "text": "All the students must ___ the class on Monday.",
+     "text": "You must ___ at least ten classes to pass the course.",
      "options": [
       "attend",
       "assist",
@@ -13567,13 +13572,13 @@
    },
    "rule": {
     "en": [
-     "In a long word one part is stronger: longer, louder and higher. That is the stress. Here it is in capitals.",
+     "In a long word, one part (syllable) is stronger: longer, louder and higher. That is the stress, here in capitals.",
      "-tion and -sion: the stress is just before the ending: STAtion, inforMAtion, deCIsion.",
      "-ic and -ity: also just before: fanTAStic, eLECtric, uniVERsity, elecTRIcity.",
      "When the ending changes, the stress can move: eLECtric, elecTRIcity."
     ],
     "es": [
-     "En una palabra larga hay una parte más fuerte: más larga, más alta y más aguda. Es el acento. Aquí va en mayúsculas.",
+     "En una palabra larga, una parte (sílaba) es más fuerte: más larga, con más volumen y más aguda. Es el acento, aquí en mayúsculas.",
      "-tion y -sion: el acento va justo antes de la terminación: STAtion, inforMAtion, deCIsion.",
      "-ic y -ity: también justo antes: fanTAStic, eLECtric, uniVERsity, elecTRIcity.",
      "Si cambia la terminación, el acento se puede mover: eLECtric, elecTRIcity."
@@ -13604,12 +13609,12 @@
     }
    },
    "note": {
-    "en": "Some words are different: POlitics, ARabic, TElevision.",
-    "es": "Algunas palabras son distintas: POlitics, ARabic, TElevision."
+    "en": "Some words are different. In POlitics, ARabic and TElevision, the first part is the strong one.",
+    "es": "Algunas palabras son distintas. En POlitics, ARabic y TElevision, la primera parte es la fuerte."
    },
    "spanish": {
-    "en": "Spanish puts the stress on the ending: informaCIÓN, universiDAD. English puts it just before: inforMAtion, uniVERsity.",
-    "es": "El español pone el acento en la terminación: informaCIÓN, universiDAD. El inglés lo pone justo antes: inforMAtion, uniVERsity."
+    "en": "In words with «-ción» and «-dad», Spanish stresses the ending: informaCIÓN, universiDAD. English stresses the part just before: inforMAtion, uniVERsity. With -ic, both are often the same: fanTÁStico, fanTAStic.",
+    "es": "En palabras con «-ción» y «-dad», el español acentúa la terminación: informaCIÓN, universiDAD. El inglés acentúa la parte anterior: inforMAtion, uniVERsity. Con -ic suelen coincidir: fanTÁStico, fanTAStic."
    },
    "aliases": [
     "stress",
@@ -13627,8 +13632,10 @@
     "university",
     "pronunciation",
     "pronunciación",
-    "sonidos",
-    "sounds"
+    "sounds",
+    "atajos",
+    "shortcuts",
+    "tips"
    ],
    "books": {
     "mode": "none"
@@ -13644,15 +13651,15 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "in-for-MA-tion",
-      "in-FOR-ma-tion",
-      "in-for-ma-TION"
+      "3: in-for-MA-tion",
+      "2: in-FOR-ma-tion",
+      "4: in-for-ma-TION"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Just before -tion: MA.",
-       "es": "Justo antes de -tion: MA."
+       "en": "Just before -tion: part 3, MA.",
+       "es": "Justo antes de -tion: parte 3, MA."
       },
       {
        "en": "The stress goes just before -tion: MA.",
@@ -13676,23 +13683,23 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "FAN-tas-tic",
-      "fan-TAS-tic",
-      "fan-tas-TIC"
+      "1: FAN-tas-tic",
+      "2: fan-TAS-tic",
+      "3: fan-tas-TIC"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "With -ic, the stress goes just before the ending: TAS.",
-       "es": "Con -ic, el acento va justo antes de la terminación: TAS."
+       "en": "The stress goes just before the ending, not at the start: part 2, TAS.",
+       "es": "El acento va justo antes de la terminación, no al principio: parte 2, TAS."
       },
       {
-       "en": "Just before -tic: TAS.",
-       "es": "Justo antes de -tic: TAS."
+       "en": "With -ic, the stress goes just before the ending: part 2, TAS.",
+       "es": "Con -ic, el acento va justo antes de la terminación: parte 2, TAS."
       },
       {
-       "en": "The ending -tic isn't the strong part.",
-       "es": "La terminación -tic no es la parte fuerte."
+       "en": "The ending isn't the strong part.",
+       "es": "La terminación no es la parte fuerte."
       }
      ],
      "fixedOrder": true,
@@ -13708,9 +13715,9 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "u-NI-ver-si-ty",
-      "u-ni-ver-si-TY",
-      "u-ni-VER-si-ty"
+      "2: u-NI-ver-si-ty",
+      "5: u-ni-ver-si-TY",
+      "3: u-ni-VER-si-ty"
      ],
      "answer": 2,
      "feedback": [
@@ -13719,12 +13726,12 @@
        "es": "Con -ity, el acento va justo antes de la terminación: VER."
       },
       {
-       "en": "In Spanish the ending is strong. In English it isn't.",
+       "en": "The ending -ity isn't the strong part.",
        "es": "En español la terminación es la fuerte. En inglés no."
       },
       {
-       "en": "Just before -ity: VER.",
-       "es": "Justo antes de -ity: VER."
+       "en": "-ity is the last two parts here. The stress is just before: part 3, VER.",
+       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 3, VER."
       }
      ],
      "fixedOrder": true,
@@ -13740,15 +13747,15 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "de-CI-sion",
-      "DE-ci-sion",
-      "de-ci-SION"
+      "2: de-CI-sion",
+      "1: DE-ci-sion",
+      "3: de-ci-SION"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Just before -sion: CI.",
-       "es": "Justo antes de -sion: CI."
+       "en": "Just before -sion: part 2, CI.",
+       "es": "Justo antes de -sion: parte 2, CI."
       },
       {
        "en": "With -sion, the stress goes just before the ending: CI.",
@@ -13772,9 +13779,9 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "e-LEC-tri-ci-ty",
-      "e-lec-TRI-ci-ty",
-      "e-lec-tri-ci-TY"
+      "2: e-LEC-tri-ci-ty",
+      "3: e-lec-TRI-ci-ty",
+      "5: e-lec-tri-ci-TY"
      ],
      "answer": 1,
      "feedback": [
@@ -13783,8 +13790,8 @@
        "es": "Ese es el acento de eLECtric. Con -ity se mueve: TRI."
       },
       {
-       "en": "Just before -ity: TRI.",
-       "es": "Justo antes de -ity: TRI."
+       "en": "-ity is the last two parts here. The stress is just before: part 3, TRI.",
+       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 3, TRI."
       },
       {
        "en": "The ending isn't the strong part.",
@@ -13804,9 +13811,9 @@
       "es": "¿Qué parte suena más fuerte?"
      },
      "options": [
-      "po-LI-tics",
-      "po-li-TICS",
-      "PO-li-tics"
+      "2: po-LI-tics",
+      "3: po-li-TICS",
+      "1: PO-li-tics"
      ],
      "answer": 2,
      "feedback": [
@@ -13819,8 +13826,8 @@
        "es": "La terminación no es la parte fuerte."
       },
       {
-       "en": "One of the words that are different: PO.",
-       "es": "Es una de las palabras distintas: PO."
+       "en": "politics is one of the different words: part 1, PO.",
+       "es": "politics es una de las palabras distintas: parte 1, PO."
       }
      ],
      "fixedOrder": true,
