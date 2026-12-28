@@ -9816,6 +9816,1844 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ing-ed-adjectives",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "Bored or boring?",
+    "es": "¿Bored o boring?"
+   },
+   "rule": {
+    "en": [
+     "-ed = how someone feels: I'm bored.",
+     "-ing = what gives you that feeling: The film is boring.",
+     "Other pairs: tired / tiring, interested / interesting, excited / exciting, surprised / surprising."
+    ],
+    "es": [
+     "-ed = cómo se siente alguien: I'm bored.",
+     "-ing = lo que causa esa sensación: The film is boring.",
+     "Otras parejas: tired / tiring, interested / interesting, excited / exciting, surprised / surprising."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The trip was long and tiring.",
+     "es": "El viaje fue largo y cansado."
+    },
+    {
+     "en": "We are excited about the party.",
+     "es": "Estamos emocionados por la fiesta."
+    },
+    {
+     "en": "She told us a surprising story.",
+     "es": "Nos contó una historia sorprendente."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I'm bored.",
+     "I'm boring."
+    ],
+    "gloss": {
+     "en": "bored = I have nothing interesting to do; boring = other people get bored with me.",
+     "es": "bored = no tengo nada interesante que hacer; boring = los demás se aburren conmigo."
+    }
+   },
+   "note": {
+    "en": "These words never take -s: two boring films.",
+    "es": "Estas palabras nunca llevan -s: two boring films."
+   },
+   "spanish": {
+    "en": "«Estoy aburrido» is I'm bored. «Soy aburrido» is I'm boring. Spanish changes the verb; English changes the ending.",
+    "es": "«Estoy aburrido» es I'm bored. «Soy aburrido» es I'm boring. El español cambia el verbo; el inglés cambia la terminación."
+   },
+   "aliases": [
+    "bored",
+    "boring",
+    "tired",
+    "tiring",
+    "interested",
+    "interesting",
+    "excited",
+    "exciting",
+    "surprised",
+    "adjectives",
+    "adjetivos",
+    "aburrido",
+    "interesado",
+    "emocionado",
+    "cansado"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ing-ed-adjectives-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "This film is so ___! I want to go home.",
+     "options": [
+      "boring",
+      "bored",
+      "bore"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "The film gives the feeling: boring.",
+       "es": "La película causa la sensación: boring."
+      },
+      {
+       "en": "bored is for the person who feels it.",
+       "es": "bored es para la persona que lo siente."
+      },
+      {
+       "en": "bore is a verb: This film bores me.",
+       "es": "bore es un verbo: This film bores me."
+      }
+     ]
+    },
+    {
+     "id": "ing-ed-adjectives-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The children were ___ because they had nothing to do.",
+     "options": [
+      "boring",
+      "bored",
+      "bore"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "boring children make other people feel bored.",
+       "es": "boring children serían niños que aburren a los demás."
+      },
+      {
+       "en": "How they felt: bored.",
+       "es": "Cómo se sentían: bored."
+      },
+      {
+       "en": "After were, use the adjective: bored.",
+       "es": "Después de were va el adjetivo: bored."
+      }
+     ]
+    },
+    {
+     "id": "ing-ed-adjectives-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I'm ___ in old maps. I have more than fifty.",
+     "options": [
+      "interesting",
+      "interest",
+      "interested"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "interesting is for the maps: old maps are interesting.",
+       "es": "interesting es para los mapas: old maps are interesting."
+      },
+      {
+       "en": "After I'm, use the adjective: interested.",
+       "es": "Después de I'm va el adjetivo: interested."
+      },
+      {
+       "en": "How I feel: interested in.",
+       "es": "Lo que siento: interested in."
+      }
+     ]
+    },
+    {
+     "id": "ing-ed-adjectives-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Tom is boring.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "People get bored when they talk to Tom.",
+      "Tom has nothing to do.",
+      "Tom needs to sleep."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "boring = he gives other people that feeling.",
+       "es": "boring = les causa esa sensación a los demás."
+      },
+      {
+       "en": "That is: Tom is bored.",
+       "es": "Eso sería: Tom is bored."
+      },
+      {
+       "en": "That is: Tom is tired.",
+       "es": "Eso sería: Tom is tired."
+      }
+     ]
+    },
+    {
+     "id": "ing-ed-adjectives-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The walk was very ___. We slept for ten hours after it.",
+     "options": [
+      "tired",
+      "tiring",
+      "tire"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "A walk can't feel tired. The people were tired.",
+       "es": "Una caminata no siente cansancio. Las personas estaban tired."
+      },
+      {
+       "en": "The walk gives the feeling: tiring.",
+       "es": "La caminata causa la sensación: tiring."
+      },
+      {
+       "en": "After very, use the adjective: tiring.",
+       "es": "Después de very va el adjetivo: tiring."
+      }
+     ]
+    },
+    {
+     "id": "ing-ed-adjectives-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "We were very ___ by the end of the story. Nobody expected it!",
+     "options": [
+      "surprising",
+      "surprise",
+      "surprised"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "surprising is for the end of the story.",
+       "es": "surprising es para el final de la historia."
+      },
+      {
+       "en": "After very, use the adjective: surprised.",
+       "es": "Después de very va el adjetivo: surprised."
+      },
+      {
+       "en": "How we felt: surprised.",
+       "es": "Cómo nos sentimos: surprised."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "like-doing-want-to",
+   "category": "verbs",
+   "level": "A2",
+   "title": {
+    "en": "enjoy reading, want to read",
+    "es": "enjoy reading, want to read"
+   },
+   "rule": {
+    "en": [
+     "want, need, decide, hope, learn + to + verb: I want to read.",
+     "enjoy, finish, mind, keep + -ing: I enjoy reading.",
+     "like and love take both: I like reading. I like to read. would like only takes to: I'd like to read.",
+     "want + person + to: I want you to read this."
+    ],
+    "es": [
+     "want, need, decide, hope, learn + to + verbo: I want to read.",
+     "enjoy, finish, mind, keep + -ing: I enjoy reading.",
+     "like y love aceptan los dos: I like reading. I like to read. would like solo lleva to: I'd like to read.",
+     "want + persona + to: I want you to read this."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I hope to see you soon.",
+     "es": "Espero verte pronto."
+    },
+    {
+     "en": "He kept walking in the rain.",
+     "es": "Siguió caminando bajo la lluvia."
+    },
+    {
+     "en": "They want us to sing.",
+     "es": "Quieren que cantemos."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I enjoy cooking.",
+     "I want to cook."
+    ]
+   },
+   "spanish": {
+    "en": "«Quiero que vengas» has no that in English: I want you to come. And «me gusta leer» is I like reading, not I like read.",
+    "es": "«Quiero que vengas» no lleva that en inglés: I want you to come. Y «me gusta leer» es I like reading, no I like read."
+   },
+   "aliases": [
+    "want to",
+    "like doing",
+    "enjoy",
+    "would like",
+    "gerund",
+    "infinitive",
+    "gerundio",
+    "infinitivo",
+    "quiero que",
+    "me gusta",
+    "decide",
+    "finish",
+    "ing o to"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "like-doing-want-to-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I want ___ a bike.",
+     "options": [
+      "to buy",
+      "buying",
+      "buy"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "want + to + verb.",
+       "es": "want + to + verbo."
+      },
+      {
+       "en": "After want, use to, not -ing.",
+       "es": "Después de want va to, no -ing."
+      },
+      {
+       "en": "to is missing: want to buy.",
+       "es": "Falta to: want to buy."
+      }
+     ]
+    },
+    {
+     "id": "like-doing-want-to-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She enjoys ___ in the sea.",
+     "options": [
+      "to swim",
+      "swimming",
+      "swim"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After enjoy, use -ing, not to.",
+       "es": "Después de enjoy va -ing, no to."
+      },
+      {
+       "en": "enjoy + -ing.",
+       "es": "enjoy + -ing."
+      },
+      {
+       "en": "After enjoy, the verb takes -ing: swimming.",
+       "es": "Después de enjoy el verbo lleva -ing: swimming."
+      }
+     ]
+    },
+    {
+     "id": "like-doing-want-to-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He decided ___ at home.",
+     "options": [
+      "staying",
+      "stay",
+      "to stay"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After decide, use to, not -ing.",
+       "es": "Después de decide va to, no -ing."
+      },
+      {
+       "en": "to is missing: decided to stay.",
+       "es": "Falta to: decided to stay."
+      },
+      {
+       "en": "decide + to + verb.",
+       "es": "decide + to + verbo."
+      }
+     ]
+    },
+    {
+     "id": "like-doing-want-to-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Have you finished ___ your room?",
+     "options": [
+      "cleaning",
+      "to clean",
+      "clean"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "finish + -ing.",
+       "es": "finish + -ing."
+      },
+      {
+       "en": "After finish, use -ing, not to.",
+       "es": "Después de finish va -ing, no to."
+      },
+      {
+       "en": "After finish, the verb takes -ing: cleaning.",
+       "es": "Después de finish el verbo lleva -ing: cleaning."
+      }
+     ]
+    },
+    {
+     "id": "like-doing-want-to-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I want ___ with us. It will be fun!",
+     "options": [
+      "that you come",
+      "you to come",
+      "you come"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "want never goes with that: I want you to come.",
+       "es": "want nunca va con that: I want you to come."
+      },
+      {
+       "en": "want + person + to + verb.",
+       "es": "want + persona + to + verbo."
+      },
+      {
+       "en": "to is missing: want you to come.",
+       "es": "Falta to: want you to come."
+      }
+     ]
+    },
+    {
+     "id": "like-doing-want-to-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Would you like ___ something?",
+     "options": [
+      "drinking",
+      "drink",
+      "to drink"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "like can take -ing, but would like takes to.",
+       "es": "like puede llevar -ing, pero would like lleva to."
+      },
+      {
+       "en": "to is missing: would like to drink.",
+       "es": "Falta to: would like to drink."
+      },
+      {
+       "en": "would like + to + verb.",
+       "es": "would like + to + verbo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "passive",
+   "category": "verbs",
+   "level": "B1",
+   "title": {
+    "en": "The passive: it was built",
+    "es": "La pasiva: it was built"
+   },
+   "rule": {
+    "en": [
+     "be + past participle = what happens to something. Who does it is not important, or not known: My bike was stolen.",
+     "The tense is in be: is made, was made, will be made.",
+     "To say who did it, use by: The song was written by a child."
+    ],
+    "es": [
+     "be + participio = lo que le pasa a algo. Quién lo hace no importa o no se sabe: My bike was stolen.",
+     "El tiempo va en be: is made, was made, will be made.",
+     "Para decir quién lo hizo se usa by: The song was written by a child."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The castle was built on a hill.",
+     "es": "El castillo fue construido en una colina."
+    },
+    {
+     "en": "Breakfast is served at seven.",
+     "es": "El desayuno se sirve a las siete."
+    },
+    {
+     "en": "The thief was seen near the river.",
+     "es": "Vieron al ladrón cerca del río."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "The dog bit the man.",
+     "The man was bitten by the dog."
+    ],
+    "gloss": {
+     "en": "Two ways to tell the same event: the first starts with the dog, the second with the man.",
+     "es": "Dos maneras de contar lo mismo: la primera empieza por el perro, la segunda por el hombre."
+    }
+   },
+   "spanish": {
+    "en": "Where Spanish uses «se» or an unnamed «they», English often uses the passive: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen.",
+    "es": "Donde el español usa «se» o un «ellos» sin nombre, el inglés suele usar la pasiva: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen."
+   },
+   "aliases": [
+    "passive",
+    "passive voice",
+    "voz pasiva",
+    "pasiva",
+    "was built",
+    "is made",
+    "by",
+    "se habla",
+    "se vende",
+    "fue construido",
+    "participle",
+    "participio"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "passive-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "This bridge ___ in 1890.",
+     "options": [
+      "was built",
+      "built",
+      "is built"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "The bridge didn't build anything: was built.",
+       "es": "El puente no construyó nada: was built."
+      },
+      {
+       "en": "be is missing: was built.",
+       "es": "Falta be: was built."
+      },
+      {
+       "en": "1890 is past: was built.",
+       "es": "1890 es pasado: was built."
+      }
+     ]
+    },
+    {
+     "id": "passive-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "A lot of coffee is ___ in Colombia.",
+     "options": [
+      "grow",
+      "grown",
+      "grew"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After is, use the participle: grown.",
+       "es": "Después de is va el participio: grown."
+      },
+      {
+       "en": "is + past participle: grown.",
+       "es": "is + participio: grown."
+      },
+      {
+       "en": "grew is the past simple. The participle is grown.",
+       "es": "grew es el past simple. El participio es grown."
+      }
+     ]
+    },
+    {
+     "id": "passive-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The window was broken ___ the ball.",
+     "options": [
+      "for",
+      "of",
+      "by"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "for doesn't say what broke it: by.",
+       "es": "for no dice qué la rompió: by."
+      },
+      {
+       "en": "Not of: in the passive, use by.",
+       "es": "No va of: en la pasiva se usa by."
+      },
+      {
+       "en": "by = who or what did it.",
+       "es": "by = quién o qué lo hizo."
+      }
+     ]
+    },
+    {
+     "id": "passive-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The king was saved by his brother.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "His brother saved the king.",
+      "The king saved his brother.",
+      "The king and his brother were saved."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "by his brother = his brother did it.",
+       "es": "by his brother = lo hizo su hermano."
+      },
+      {
+       "en": "That is: The king saved his brother. Here the king was saved.",
+       "es": "Eso sería al revés: aquí el rey fue el salvado."
+      },
+      {
+       "en": "Only the king was saved. by says who did it.",
+       "es": "Solo el rey fue salvado. by dice quién lo hizo."
+      }
+     ]
+    },
+    {
+     "id": "passive-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The doors ___ at six every evening.",
+     "options": [
+      "is closed",
+      "are closed",
+      "are close"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "doors is plural: are.",
+       "es": "doors es plural: are."
+      },
+      {
+       "en": "doors is plural: are + closed.",
+       "es": "doors es plural: are + closed."
+      },
+      {
+       "en": "The participle ends in -d: closed.",
+       "es": "El participio termina en -d: closed."
+      }
+     ]
+    },
+    {
+     "id": "passive-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My bag ___ yesterday! I must call the police.",
+     "options": [
+      "stole",
+      "is stolen",
+      "was stolen"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "My bag stole = the bag was the thief!",
+       "es": "My bag stole = ¡la ladrona sería la bolsa!"
+      },
+      {
+       "en": "yesterday is past: was stolen.",
+       "es": "yesterday es pasado: was stolen."
+      },
+      {
+       "en": "Someone stole it, in the past: was stolen.",
+       "es": "Alguien la robó, en pasado: was stolen."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "past-perfect",
+   "category": "verbs",
+   "level": "B1",
+   "title": {
+    "en": "Earlier in the past: had left",
+    "es": "Antes, en el pasado: had left"
+   },
+   "rule": {
+    "en": [
+     "had + past participle = it happened before another moment in the past: The train had left when we arrived.",
+     "had is the same for everyone: I had, she had, they had.",
+     "Not and questions: She hadn't eaten. Had they met before?"
+    ],
+    "es": [
+     "had + participio = pasó antes de otro momento del pasado: The train had left when we arrived.",
+     "had es igual para todas las personas: I had, she had, they had.",
+     "Negativas y preguntas: She hadn't eaten. Had they met before?"
+    ]
+   },
+   "examples": [
+    {
+     "en": "He was tired because he had walked all day.",
+     "es": "Estaba cansado porque había caminado todo el día."
+    },
+    {
+     "en": "I had never seen snow before that winter.",
+     "es": "Nunca había visto nieve antes de ese invierno."
+    },
+    {
+     "en": "When she opened the box, the ring had disappeared.",
+     "es": "Cuando abrió la caja, el anillo había desaparecido."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "When I got home, they had eaten.",
+     "When I got home, they ate."
+    ],
+    "gloss": {
+     "en": "had eaten = they ate before; ate = they started when I got home.",
+     "es": "had eaten = comieron antes; ate = empezaron cuando llegué."
+    }
+   },
+   "note": {
+    "en": "When after or before already shows the order, the past simple is often enough: After he ate, he slept.",
+    "es": "Cuando after o before ya muestran el orden, suele bastar el past simple: After he ate, he slept."
+   },
+   "spanish": {
+    "en": "«Había», «habías» and «habían» + «comido» are all had eaten.",
+    "es": "«Había», «habías» y «habían» + «comido» son siempre had eaten."
+   },
+   "aliases": [
+    "past perfect",
+    "had left",
+    "had been",
+    "had done",
+    "hadn't",
+    "pluscuamperfecto",
+    "había",
+    "habían",
+    "before",
+    "already",
+    "antes"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "past-perfect-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "When we got to the station, the train ___. The platform was empty.",
+     "options": [
+      "had left",
+      "has left",
+      "leaves"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "It left before we got there: had left.",
+       "es": "Salió antes de que llegáramos: had left."
+      },
+      {
+       "en": "The story is in the past: has becomes had.",
+       "es": "La historia está en pasado: has pasa a had."
+      },
+      {
+       "en": "The story is in the past: had left.",
+       "es": "La historia está en pasado: had left."
+      }
+     ]
+    },
+    {
+     "id": "past-perfect-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "She was sad because she ___ her ring.",
+     "options": [
+      "has lost",
+      "had lost",
+      "have lost"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "was sad is past, so has becomes had.",
+       "es": "was sad es pasado: has pasa a had."
+      },
+      {
+       "en": "First she lost it, then she was sad: had lost.",
+       "es": "Primero lo perdió y luego estuvo triste: had lost."
+      },
+      {
+       "en": "The story is in the past: had lost.",
+       "es": "La historia está en pasado: had lost."
+      }
+     ]
+    },
+    {
+     "id": "past-perfect-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I had never ___ the sea before that day.",
+     "options": [
+      "saw",
+      "see",
+      "seen"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "saw is the past simple. After had, use seen.",
+       "es": "saw es el past simple. Después de had va seen."
+      },
+      {
+       "en": "After had, use the participle: seen.",
+       "es": "Después de had va el participio: seen."
+      },
+      {
+       "en": "had + past participle: seen.",
+       "es": "had + participio: seen."
+      }
+     ]
+    },
+    {
+     "id": "past-perfect-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "When I called, Ana had gone to bed.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Ana went to bed before I called.",
+      "Ana went to bed after I called.",
+      "Ana never went to bed."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "had gone = earlier than the call.",
+       "es": "had gone = antes de la llamada."
+      },
+      {
+       "en": "had gone happens first, not second.",
+       "es": "had gone pasa primero, no después."
+      },
+      {
+       "en": "had gone = she did go to bed.",
+       "es": "had gone = sí se fue a la cama."
+      }
+     ]
+    },
+    {
+     "id": "past-perfect-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The boy was hungry because he ___ eaten all day.",
+     "options": [
+      "didn't",
+      "hadn't",
+      "hasn't"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "didn't goes with eat, not with eaten.",
+       "es": "didn't va con eat, no con eaten."
+      },
+      {
+       "en": "Before that moment, no food: hadn't eaten.",
+       "es": "Antes de ese momento, nada de comida: hadn't eaten."
+      },
+      {
+       "en": "was hungry is past: hadn't.",
+       "es": "was hungry es pasado: hadn't."
+      }
+     ]
+    },
+    {
+     "id": "past-perfect-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "___ they met before the party?",
+     "options": [
+      "Did",
+      "Was",
+      "Had"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Did goes with the plain verb: Did they meet?",
+       "es": "Did va con el verbo sin cambios: Did they meet?"
+      },
+      {
+       "en": "they never goes with was, and this question needs had.",
+       "es": "they nunca va con was, y esta pregunta necesita had."
+      },
+      {
+       "en": "Had + person + participle?",
+       "es": "Had + persona + participio?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "relative-clauses",
+   "category": "sentence",
+   "level": "B1",
+   "title": {
+    "en": "The man who…, the book that…",
+    "es": "The man who…, the book that…"
+   },
+   "rule": {
+    "en": [
+     "who = a person: the man who lives here. which or that = a thing: the book that I read.",
+     "where = a place: the town where I grew up. whose = owner: the girl whose dog ran away.",
+     "Don't add he, she or it: the man who called, not the man who he called."
+    ],
+    "es": [
+     "who = una persona: the man who lives here. which o that = una cosa: the book that I read.",
+     "where = un lugar: the town where I grew up. whose = el dueño: the girl whose dog ran away.",
+     "No agregues he, she o it: the man who called, no the man who he called."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I know a woman who speaks six languages.",
+     "es": "Conozco a una mujer que habla seis idiomas."
+    },
+    {
+     "en": "The key that opens this door is lost.",
+     "es": "La llave que abre esta puerta está perdida."
+    },
+    {
+     "en": "This is the café where we met.",
+     "es": "Este es el café donde nos conocimos."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "the woman who I called",
+     "the woman who called me"
+    ],
+    "gloss": {
+     "en": "I called her; she called me.",
+     "es": "yo la llamé; ella me llamó."
+    }
+   },
+   "note": {
+    "en": "You can leave out who or that when another person comes next: the book I read. Not here: the key that opens this door.",
+    "es": "Puedes omitir who o that si después viene otra persona: the book I read. Aquí no: the key that opens this door."
+   },
+   "spanish": {
+    "en": "«Que» is who for people and that for things. what is «lo que»: I heard what you said.",
+    "es": "«Que» es who con personas y that con cosas. what es «lo que»: I heard what you said."
+   },
+   "aliases": [
+    "who",
+    "which",
+    "that",
+    "where",
+    "whose",
+    "relative",
+    "relative clause",
+    "relativos",
+    "oraciones de relativo",
+    "que",
+    "cuyo",
+    "donde",
+    "quien",
+    "lo que"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "relative-clauses-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The woman ___ lives next door is a doctor.",
+     "options": [
+      "who",
+      "which",
+      "she"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "A person: who.",
+       "es": "Una persona: who."
+      },
+      {
+       "en": "which is for things.",
+       "es": "which es para cosas."
+      },
+      {
+       "en": "she can't join the two ideas: who.",
+       "es": "she no une las dos ideas: who."
+      }
+     ]
+    },
+    {
+     "id": "relative-clauses-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "This is the song ___ made her famous.",
+     "options": [
+      "who",
+      "that",
+      "what"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "who is for people.",
+       "es": "who es para personas."
+      },
+      {
+       "en": "A thing: that.",
+       "es": "Una cosa: that."
+      },
+      {
+       "en": "what doesn't go after a noun: the song that.",
+       "es": "what no va después de un sustantivo: the song that."
+      }
+     ]
+    },
+    {
+     "id": "relative-clauses-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "That's the house ___ I was born.",
+     "options": [
+      "which",
+      "who",
+      "where"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "which needs in: the house which I was born in.",
+       "es": "which necesita in: the house which I was born in."
+      },
+      {
+       "en": "who is for people.",
+       "es": "who es para personas."
+      },
+      {
+       "en": "A place, and I was born there: where.",
+       "es": "Un lugar, y allí nací: where."
+      }
+     ]
+    },
+    {
+     "id": "relative-clauses-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The boy ___ bike was stolen is very sad.",
+     "options": [
+      "whose",
+      "who",
+      "who's"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "The bike is his: whose bike.",
+       "es": "La bici es suya: whose bike."
+      },
+      {
+       "en": "For the owner, use whose.",
+       "es": "Para el dueño se usa whose."
+      },
+      {
+       "en": "who's = who is or who has. For the owner: whose.",
+       "es": "who's = who is o who has. Para el dueño: whose."
+      }
+     ]
+    },
+    {
+     "id": "relative-clauses-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The man ___ to me was very old.",
+     "options": [
+      "spoke",
+      "who spoke",
+      "who he spoke"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "The sentence already has was. Join the two ideas with who.",
+       "es": "La frase ya tiene was. Las dos ideas se unen con who."
+      },
+      {
+       "en": "who + verb: who spoke.",
+       "es": "who + verbo: who spoke."
+      },
+      {
+       "en": "who already means the man: don't add he.",
+       "es": "who ya es el hombre: no se agrega he."
+      }
+     ]
+    },
+    {
+     "id": "relative-clauses-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The girl that I met yesterday ___ from Chile.",
+     "options": [
+      "she is",
+      "are",
+      "is"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "The girl is already there: don't add she.",
+       "es": "The girl ya está en la frase: no se agrega she."
+      },
+      {
+       "en": "One girl: is.",
+       "es": "Una sola chica: is."
+      },
+      {
+       "en": "The girl … is from Chile.",
+       "es": "The girl … is from Chile."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "first-conditional",
+   "category": "sentence",
+   "level": "B1",
+   "title": {
+    "en": "If it rains, we'll stay",
+    "es": "If it rains, we'll stay"
+   },
+   "rule": {
+    "en": [
+     "if + present, will + verb = something possible and its result: If it rains, we'll stay at home.",
+     "After if there is no will, also when you talk about the future.",
+     "The same after when, before, after and until: I'll call you when I arrive."
+    ],
+    "es": [
+     "if + presente, will + verbo = algo posible y su resultado: If it rains, we'll stay at home.",
+     "Después de if no va will, aunque hables del futuro.",
+     "Lo mismo después de when, before, after y until: I'll call you when I arrive."
+    ]
+   },
+   "examples": [
+    {
+     "en": "If you open the window, the cat will escape.",
+     "es": "Si abres la ventana, el gato se escapará."
+    },
+    {
+     "en": "You'll be cold if you don't wear a coat.",
+     "es": "Tendrás frío si no te pones un abrigo."
+    },
+    {
+     "en": "We'll eat when your father gets home.",
+     "es": "Comeremos cuando llegue tu papá."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "If I see her, I'll tell her.",
+     "When I see her, I'll tell her."
+    ],
+    "gloss": {
+     "en": "if = maybe I'll see her; when = I know I'll see her.",
+     "es": "if = tal vez la vea; when = sé que la veré."
+    }
+   },
+   "note": {
+    "en": "unless = if not: You'll miss the bus unless you run.",
+    "es": "unless = si no, a menos que: You'll miss the bus unless you run."
+   },
+   "spanish": {
+    "en": "Spanish uses «cuando llegue». English uses the plain present: when I arrive.",
+    "es": "El español usa «cuando llegue». El inglés usa el presente: when I arrive."
+   },
+   "aliases": [
+    "if",
+    "will",
+    "first conditional",
+    "conditional",
+    "condicional",
+    "primer condicional",
+    "si",
+    "when",
+    "cuando",
+    "unless",
+    "a menos que"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "first-conditional-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If it ___ tomorrow, we'll stay at home.",
+     "options": [
+      "rains",
+      "will rain",
+      "raining"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "After if, the present: rains.",
+       "es": "Después de if va el presente: rains."
+      },
+      {
+       "en": "After if there is no will.",
+       "es": "Después de if no va will."
+      },
+      {
+       "en": "After if, use the present simple: rains.",
+       "es": "Después de if va el presente simple: rains."
+      }
+     ]
+    },
+    {
+     "id": "first-conditional-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If you study tonight, you ___ the exam tomorrow.",
+     "options": [
+      "passed",
+      "will pass",
+      "would pass"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "tomorrow is the future: will pass.",
+       "es": "tomorrow es futuro: will pass."
+      },
+      {
+       "en": "The result, in the future: will pass.",
+       "es": "El resultado, en el futuro: will pass."
+      },
+      {
+       "en": "would goes with the past: if you studied. Here it is study.",
+       "es": "would va con el pasado: if you studied. Aquí dice study."
+      }
+     ]
+    },
+    {
+     "id": "first-conditional-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I'll call you when I ___ home.",
+     "options": [
+      "will get",
+      "got",
+      "get"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After when there is no will here.",
+       "es": "Aquí no va will después de when."
+      },
+      {
+       "en": "I'll call is the future, so when takes the present.",
+       "es": "I'll call es futuro: when va con presente."
+      },
+      {
+       "en": "After when, the present: get.",
+       "es": "Después de when va el presente: get."
+      }
+     ]
+    },
+    {
+     "id": "first-conditional-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If she ___ come, I'll be sad.",
+     "options": [
+      "doesn't",
+      "didn't",
+      "don't"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "she + present, with not: doesn't come.",
+       "es": "she + presente en negativo: doesn't come."
+      },
+      {
+       "en": "didn't goes with would: I would be sad.",
+       "es": "didn't va con would: I would be sad."
+      },
+      {
+       "en": "With she, use doesn't.",
+       "es": "Con she se usa doesn't."
+      }
+     ]
+    },
+    {
+     "id": "first-conditional-5",
+     "level": "B1",
+     "kind": "choose",
+     "text": "If I see him, I'll tell him.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "I saw him and I told him.",
+      "Maybe I'll see him. Then I'll tell him.",
+      "I'm sure that I'll see him."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "That is the past: I saw him.",
+       "es": "Eso es pasado: I saw him."
+      },
+      {
+       "en": "if = it is possible.",
+       "es": "if = es posible."
+      },
+      {
+       "en": "For that, use when: When I see him.",
+       "es": "Para eso se usa when: When I see him."
+      }
+     ]
+    },
+    {
+     "id": "first-conditional-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "What will you do if you ___ your phone?",
+     "options": [
+      "will lose",
+      "losing",
+      "lose"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After if there is no will.",
+       "es": "Después de if no va will."
+      },
+      {
+       "en": "After if, use the present simple: lose.",
+       "es": "Después de if va el presente simple: lose."
+      },
+      {
+       "en": "After if, the present: lose.",
+       "es": "Después de if va el presente: lose."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "second-conditional",
+   "category": "sentence",
+   "level": "B1",
+   "title": {
+    "en": "If I had wings, I would fly",
+    "es": "If I had wings, I would fly"
+   },
+   "rule": {
+    "en": [
+     "if + past simple, would + verb = something imaginary now or not probable: If I had wings, I would fly.",
+     "It looks like the past, but it is about now or the future.",
+     "After if there is no would: If I knew, I would tell you."
+    ],
+    "es": [
+     "if + past simple, would + verbo = algo imaginario ahora o poco probable: If I had wings, I would fly.",
+     "Parece pasado, pero habla de ahora o del futuro.",
+     "Después de if no va would: If I knew, I would tell you."
+    ]
+   },
+   "examples": [
+    {
+     "en": "If I lived near the sea, I would swim every day.",
+     "es": "Si viviera cerca del mar, nadaría todos los días."
+    },
+    {
+     "en": "What would you do if you found a wallet?",
+     "es": "¿Qué harías si encontraras una billetera?"
+    },
+    {
+     "en": "If I were you, I would tell her the truth.",
+     "es": "Si yo fuera tú, le diría la verdad."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "If I win, I'll buy a house.",
+     "If I won the lottery, I'd buy a house."
+    ],
+    "gloss": {
+     "en": "win = it is possible; won = I'm only imagining.",
+     "es": "win = es posible; won = solo me lo imagino."
+    }
+   },
+   "note": {
+    "en": "With be, many people say If I was; in careful English it is If I were.",
+    "es": "Con be, mucha gente dice If I was; en inglés cuidado es If I were."
+   },
+   "spanish": {
+    "en": "«Si tuviera» is if I had, and «compraría» is I would buy. The -ía ending is would.",
+    "es": "«Si tuviera» es if I had, y «compraría» es I would buy. La terminación -ía de «compraría» es would."
+   },
+   "aliases": [
+    "would",
+    "if I were",
+    "if I had",
+    "second conditional",
+    "conditional",
+    "condicional",
+    "segundo condicional",
+    "si tuviera",
+    "si fuera",
+    "imaginary",
+    "haría"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "second-conditional-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If I ___ more money, I would buy a boat.",
+     "options": [
+      "had",
+      "have",
+      "would have"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Imaginary now: if + past simple.",
+       "es": "Imaginario ahora: if + past simple."
+      },
+      {
+       "en": "have goes with will. Here it is would: had.",
+       "es": "have va con will. Aquí dice would: had."
+      },
+      {
+       "en": "After if there is no would.",
+       "es": "Después de if no va would."
+      }
+     ]
+    },
+    {
+     "id": "second-conditional-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If you were a bird, where ___ fly?",
+     "options": [
+      "will you",
+      "would you",
+      "do you"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "will goes with something possible. Here it is imaginary: would.",
+       "es": "will va con algo posible. Aquí es imaginario: would."
+      },
+      {
+       "en": "You aren't a bird: would.",
+       "es": "No eres un pájaro: would."
+      },
+      {
+       "en": "The result of something imaginary takes would.",
+       "es": "El resultado de algo imaginario lleva would."
+      }
+     ]
+    },
+    {
+     "id": "second-conditional-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If she lived nearer, she ___ us every day.",
+     "options": [
+      "will visit",
+      "visits",
+      "would visit"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "lived shows that it is imaginary: would.",
+       "es": "lived muestra que es imaginario: would."
+      },
+      {
+       "en": "The result of something imaginary takes would.",
+       "es": "El resultado de algo imaginario lleva would."
+      },
+      {
+       "en": "She doesn't live near: would visit.",
+       "es": "No vive cerca: would visit."
+      }
+     ]
+    },
+    {
+     "id": "second-conditional-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "If I had a car, I would drive you home.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "I don't have a car.",
+      "I have a car.",
+      "I had a car last year."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "If I had = I don't have one now.",
+       "es": "If I had = ahora no tengo."
+      },
+      {
+       "en": "With a car, you would say: I'll drive you home.",
+       "es": "Si tuvieras carro, dirías: I'll drive you home."
+      },
+      {
+       "en": "had looks like the past, but here it is about now.",
+       "es": "had parece pasado, pero aquí habla de ahora."
+      }
+     ]
+    },
+    {
+     "id": "second-conditional-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I ___ do that if I were you.",
+     "options": [
+      "won't",
+      "wouldn't",
+      "don't"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "won't goes with something possible. I can't be you: wouldn't.",
+       "es": "won't va con algo posible. Yo no puedo ser tú: wouldn't."
+      },
+      {
+       "en": "if I were you takes would: wouldn't.",
+       "es": "if I were you va con would: wouldn't."
+      },
+      {
+       "en": "With if I were you, use wouldn't.",
+       "es": "Con if I were you va wouldn't."
+      }
+     ]
+    },
+    {
+     "id": "second-conditional-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "If I ___ how to swim, I'd go with you.",
+     "options": [
+      "know",
+      "would know",
+      "knew"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "I'd = I would, so the verb after if is past: knew.",
+       "es": "I'd = I would, así que después de if va el pasado: knew."
+      },
+      {
+       "en": "After if there is no would.",
+       "es": "Después de if no va would."
+      },
+      {
+       "en": "I can't swim, it's imaginary: knew.",
+       "es": "No sé nadar, es imaginario: knew."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reported-speech",
+   "category": "sentence",
+   "level": "B1",
+   "title": {
+    "en": "She said that she was tired",
+    "es": "She said that she was tired"
+   },
+   "rule": {
+    "en": [
+     "To tell what someone said, the verb usually goes one step back: \"I am tired\" → She said that she was tired.",
+     "am / is → was, do → did, will → would, can → could.",
+     "Questions take the order of a statement: She asked me where I lived.",
+     "Orders take to: She told me to wait."
+    ],
+    "es": [
+     "Para contar lo que alguien dijo, el verbo suele ir un paso atrás: \"I am tired\" → She said that she was tired.",
+     "am / is → was, do → did, will → would, can → could.",
+     "Las preguntas llevan el orden de una afirmación: She asked me where I lived.",
+     "Las órdenes llevan to: She told me to wait."
+    ]
+   },
+   "examples": [
+    {
+     "en": "He said that he couldn't swim.",
+     "es": "Dijo que no sabía nadar."
+    },
+    {
+     "en": "They told us that they would come back.",
+     "es": "Nos dijeron que volverían."
+    },
+    {
+     "en": "She asked me if I was hungry.",
+     "es": "Me preguntó si tenía hambre."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "\"Where do you live?\"",
+     "He asked me where I lived."
+    ]
+   },
+   "note": {
+    "en": "If it is still true, the present is also right: She said she lives in Lima.",
+    "es": "Si todavía es verdad, el presente también es correcto: She said she lives in Lima."
+   },
+   "spanish": {
+    "en": "«Me dijo que esperara» has no that in English: She told me to wait.",
+    "es": "«Me dijo que esperara» no lleva that en inglés: She told me to wait."
+   },
+   "aliases": [
+    "reported speech",
+    "indirect speech",
+    "estilo indirecto",
+    "discurso indirecto",
+    "she said that",
+    "told me",
+    "asked me",
+    "dijo que",
+    "me preguntó",
+    "would",
+    "could"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "reported-speech-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I'm tired.\" → Leo said that he ___ tired.",
+     "options": [
+      "was",
+      "were",
+      "be"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "I'm goes one step back: he was.",
+       "es": "I'm va un paso atrás: he was."
+      },
+      {
+       "en": "With he, use was.",
+       "es": "Con he se usa was."
+      },
+      {
+       "en": "After he, use was, not be.",
+       "es": "Después de he va was, no be."
+      }
+     ]
+    },
+    {
+     "id": "reported-speech-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I will help you.\" → He said that he ___ help me.",
+     "options": [
+      "did",
+      "would",
+      "was"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "will becomes would, not did.",
+       "es": "will pasa a would, no a did."
+      },
+      {
+       "en": "will goes one step back: would.",
+       "es": "will va un paso atrás: would."
+      },
+      {
+       "en": "was doesn't go with help. will becomes would.",
+       "es": "was no va con help. will pasa a would."
+      }
+     ]
+    },
+    {
+     "id": "reported-speech-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"Where do you live?\" → She asked me where I ___.",
+     "options": [
+      "did live",
+      "do live",
+      "lived"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "A reported question takes no did.",
+       "es": "Una pregunta indirecta no lleva did."
+      },
+      {
+       "en": "A reported question takes no do.",
+       "es": "Una pregunta indirecta no lleva do."
+      },
+      {
+       "en": "The order of a statement, with no do: I lived.",
+       "es": "Orden de afirmación, sin do: I lived."
+      }
+     ]
+    },
+    {
+     "id": "reported-speech-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"Wait here.\" → She told me ___ there.",
+     "options": [
+      "to wait",
+      "wait",
+      "that wait"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "An order: told me + to + verb.",
+       "es": "Una orden: told me + to + verbo."
+      },
+      {
+       "en": "to is missing: told me to wait.",
+       "es": "Falta to: told me to wait."
+      },
+      {
+       "en": "An order takes to, not that.",
+       "es": "Una orden lleva to, no that."
+      }
+     ]
+    },
+    {
+     "id": "reported-speech-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"Do you like fish?\" → He asked me ___ I liked fish.",
+     "options": [
+      "that",
+      "if",
+      "do"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "that is for statements. For questions: if.",
+       "es": "that es para afirmaciones. Para preguntas: if."
+      },
+      {
+       "en": "A yes or no question: asked me if.",
+       "es": "Pregunta de sí o no: asked me if."
+      },
+      {
+       "en": "do goes away in a reported question: if.",
+       "es": "do desaparece en la pregunta indirecta: if."
+      }
+     ]
+    },
+    {
+     "id": "reported-speech-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Eva: \"I can't swim.\"",
+     "ask": {
+      "en": "What did Eva say?",
+      "es": "¿Qué dijo Eva?"
+     },
+     "options": [
+      "Eva said that I couldn't swim.",
+      "Eva said that she can't to swim.",
+      "Eva said that she couldn't swim."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Eva talks about herself: I becomes she.",
+       "es": "Eva habla de ella misma: I pasa a she."
+      },
+      {
+       "en": "can't never takes to. One step back, it is couldn't.",
+       "es": "can't nunca lleva to. Un paso atrás es couldn't."
+      },
+      {
+       "en": "I → she, can't → couldn't.",
+       "es": "I → she, can't → couldn't."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

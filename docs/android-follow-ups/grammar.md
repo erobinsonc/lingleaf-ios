@@ -112,5 +112,5 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 - Update the tests that count rules (30), items (205) and categories (6), and the two category orders of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`: sentence, verbs, prepositions, sounds, words, phrasal-verbs; for a Spanish speaker sounds, words, sentence, verbs, prepositions, phrasal-verbs.
 
 ### Grammar wave 2, first part: seven A2 rules and one B1, used-to (iOS PR feat/grammar-wave2-a2, 0.6)
-- No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): past-continuous, used-to, will-going-to and must-have-to (`verbs`), comparatives, possessive-s and much-many (`sentence`), say-tell (`words`), 6 items each. `books` is `none` until S23.
-- Update the tests that count rules (38) and items (253), and the list of the `words` category.
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): past-continuous, used-to, will-going-to and must-have-to (`verbs`), comparatives, possessive-s and much-many (`sentence`), say-tell (`words`), 6 items each; then ing-ed-adjectives (`words`), like-doing-want-to, passive and past-perfect (`verbs`), relative-clauses, first-conditional, second-conditional and reported-speech (`sentence`), 6 items each. The rules file is read up to 512 KB and its levels go from A1 to C2. `books` is `none` until S23.
+- Update the tests that count rules (46) and items (301), and the list of the `words` category.

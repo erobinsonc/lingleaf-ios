@@ -8,16 +8,16 @@ final class GrammarRulesTests: XCTestCase {
 
     func testTheBundledRulesLoad() throws {
         let grammar = GrammarRules.shared
-        XCTAssertEqual(grammar.rules.count, 38, "the bundled grammar-rules.json must load")
+        XCTAssertEqual(grammar.rules.count, 46, "the bundled grammar-rules.json must load")
         XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions", "sounds", "words", "phrasal-verbs"])
         XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s"])
         let words = ["false-friends", "less-ful", "ly-adverbs", "como-how-like-as", "esperar-wait-hope-expect",
                      "llevar-take-bring-carry-wear", "tiempo-time-times-weather",
-                     "say-tell"]
+                     "say-tell", "ing-ed-adjectives"]
         XCTAssertEqual(grammar.rules(in: "words").map(\.id), words)
         let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it"]
         XCTAssertEqual(grammar.rules(in: "phrasal-verbs").map(\.id), phrasal)
-        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 253, "every item of every rule")
+        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 301, "every item of every rule")
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), ["time-prepositions", "place-prepositions"])
         XCTAssertNil(grammar.rule(id: "nope"))
         let time = try XCTUnwrap(grammar.rule(id: "time-prepositions"))
@@ -105,7 +105,7 @@ final class GrammarRulesTests: XCTestCase {
     }
 
     func testTheBundledDataLoadsFromBytes() throws {
-        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 38)
+        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 46)
     }
 
     func testAFileThatIsTooLargeTooDeepOrAnotherSchemaIsRefused() throws {
