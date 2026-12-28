@@ -13963,7 +13963,7 @@
      },
      "options": [
       "They had to go out.",
-      "I'm almost sure they went out.",
+      "I think they went out, because nobody answers.",
       "It was a good idea to go out, but they didn't."
      ],
      "answer": 1,
@@ -14019,7 +14019,7 @@
       "es": "¿Qué significa?"
      },
      "options": [
-      "It was possible, but we didn't do it.",
+      "There was a train, but we didn't take it.",
       "We took the train.",
       "We weren't able to take the train."
      ],
@@ -14070,29 +14070,29 @@
      "id": "modal-perfects-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Debiste llamarme antes. ¿Por qué no lo hiciste?",
+     "text": "Debiste traer un abrigo. ¡Qué frío hace!",
      "ask": {
-      "en": "Choose the English for the first sentence.",
-      "es": "Elige la primera frase en inglés."
+      "en": "Choose the translation of the first sentence.",
+      "es": "Elige la traducción de la primera frase."
      },
      "options": [
-      "You must have called me earlier.",
-      "You should call me earlier.",
-      "You should have called me earlier."
+      "You must have brought a coat.",
+      "You should bring a coat.",
+      "You should have brought a coat."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "must have = I'm almost sure you called.",
-       "es": "must have = casi seguro que llamaste."
+       "en": "must have = I'm almost sure you brought it.",
+       "es": "must have = casi seguro que lo trajiste."
       },
       {
-       "en": "should call = advice for now or later.",
-       "es": "should call = un consejo para ahora o después."
+       "en": "should bring = advice for now or later.",
+       "es": "should bring = un consejo para ahora o después."
       },
       {
-       "en": "A complaint about the past: should have called.",
-       "es": "Un reproche sobre el pasado: should have called."
+       "en": "A complaint about the past: should have brought.",
+       "es": "Un reproche sobre el pasado: should have brought."
       }
      ],
      "textLang": "es"
@@ -14287,32 +14287,32 @@
      "id": "third-conditional-5",
      "level": "B2",
      "kind": "choose",
-     "text": "If I'd known, I'd have cooked more.",
+     "text": "She'd have stayed if you'd asked her.",
      "ask": {
-      "en": "What is the long form of “I'd known”?",
-      "es": "¿Cuál es la forma completa de «I'd known»?"
+      "en": "What is the long form of “you'd asked”?",
+      "es": "¿Cuál es la forma completa de «you'd asked»?"
      },
      "options": [
-      "I would known",
-      "I had known",
-      "I did know"
+      "you would asked",
+      "you had asked",
+      "you did ask"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "After if we don't use would here, and would never goes before known.",
-       "es": "Después de if aquí no va would, y would nunca va delante de known."
+       "en": "After if we don't use would here, and would never goes before asked.",
+       "es": "Después de if aquí no va would, y would nunca va delante de asked."
       },
       {
-       "en": "After if, 'd is had: If I had known.",
-       "es": "Después de if, 'd es had: If I had known."
+       "en": "After if, 'd is had: if you had asked.",
+       "es": "Después de if, 'd es had: if you had asked."
       },
       {
-       "en": "'d isn't did here: a participle (known) follows had.",
-       "es": "'d aquí no es did: antes de un participio (known) va had."
+       "en": "'d isn't did here: a participle (asked) follows had.",
+       "es": "'d aquí no es did: antes de un participio (asked) va had."
       }
      ],
-     "focus": "I'd known"
+     "focus": "you'd asked"
     },
     {
      "id": "third-conditional-6",
@@ -14455,25 +14455,25 @@
      "id": "wish-if-only-2",
      "level": "B2",
      "kind": "gap",
-     "text": "My flat is so small! I wish I ___ a bigger one.",
+     "text": "I don't understand them. I wish I ___ French.",
      "options": [
-      "have",
-      "had",
-      "will have"
+      "speak",
+      "spoke",
+      "will speak"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "After wish the verb goes one step back: had.",
-       "es": "Después de wish el verbo da un paso atrás: had."
+       "en": "After wish the verb goes one step back: spoke.",
+       "es": "Después de wish el verbo da un paso atrás: spoke."
       },
       {
        "en": "The present, but different: wish + past simple.",
        "es": "El presente, pero distinto: wish + past simple."
       },
       {
-       "en": "After wish, will doesn't work here: had.",
-       "es": "Después de wish, will no funciona aquí: had."
+       "en": "After wish, will doesn't work here: spoke.",
+       "es": "Después de wish, will no funciona aquí: spoke."
       }
      ]
     },
@@ -14569,25 +14569,25 @@
      "id": "wish-if-only-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Ojalá no llueva mañana.",
+     "text": "Ojalá la tienda esté abierta.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I wish it didn't rain tomorrow.",
-      "I wish it hadn't rained tomorrow.",
-      "I hope it doesn't rain tomorrow."
+      "I wish the shop were open.",
+      "I wish the shop had been open.",
+      "I hope the shop is open."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "wish is for something that isn't true. Tomorrow is still open: hope.",
-       "es": "wish es para algo que no es verdad. Mañana todavía no se sabe: hope."
+       "en": "That is «ojalá estuviera abierta»: I know it's closed.",
+       "es": "Eso sería «ojalá estuviera abierta»: sé que está cerrada."
       },
       {
-       "en": "hadn't rained is about the past, not tomorrow.",
-       "es": "hadn't rained habla del pasado, no de mañana."
+       "en": "That is «ojalá hubiera estado abierta»: the past.",
+       "es": "Eso sería «ojalá hubiera estado abierta»: el pasado."
       },
       {
        "en": "Still possible: hope.",
@@ -14697,23 +14697,23 @@
        "es": "La frase no dice que sea obligatorio, solo que es normal para mí."
       }
      ],
-     "focus": "used to getting up"
+     "focus": "I'm used to getting up"
     },
     {
      "id": "used-to-be-used-to-2",
      "level": "B2",
      "kind": "gap",
-     "text": "She grew up on a farm, so she's used to ___ with animals.",
+     "text": "She grew up on a farm, so she's used to ___ horses.",
      "options": [
-      "work",
-      "working",
-      "worked"
+      "ride",
+      "riding",
+      "rode"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "With she's (she is), to is a preposition: used to working.",
-       "es": "Con she's (she is), to es una preposición: used to working."
+       "en": "With she's (she is), to is a preposition: used to riding.",
+       "es": "Con she's (she is), to es una preposición: used to riding."
       },
       {
        "en": "be used to + -ing.",
@@ -14793,7 +14793,7 @@
      },
      "options": [
       "He went to that school before.",
-      "Little by little, it feels normal to him.",
+      "The school feels less strange to him every day.",
       "He doesn't want to go to school."
      ],
      "answer": 1,
@@ -14811,7 +14811,7 @@
        "es": "La frase dice que cada vez le resulta más fácil."
       }
      ],
-     "focus": "getting used to"
+     "focus": "is getting used to"
     },
     {
      "id": "used-to-be-used-to-6",
@@ -14952,25 +14952,25 @@
      "id": "causative-have-2",
      "level": "B2",
      "kind": "gap",
-     "text": "My watch has stopped. I need to have it ___.",
+     "text": "I can't read this letter. I need to have it ___.",
      "options": [
-      "repair",
-      "repaired",
-      "repairing"
+      "translate",
+      "translated",
+      "translating"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "The watch doesn't repair anything. Someone repairs it: repaired.",
-       "es": "El reloj no repara nada. Alguien lo repara: repaired."
+       "en": "The letter doesn't translate anything. Someone translates it: translated.",
+       "es": "La carta no traduce nada. Alguien la traduce: translated."
       },
       {
-       "en": "have + thing + participle: have it repaired.",
-       "es": "have + cosa + participio: have it repaired."
+       "en": "have + thing + participle: have it translated.",
+       "es": "have + cosa + participio: have it translated."
       },
       {
-       "en": "Here we need the participle: repaired.",
-       "es": "Aquí va el participio: repaired."
+       "en": "Here we need the participle: translated.",
+       "es": "Aquí va el participio: translated."
       }
      ]
     },
@@ -15009,25 +15009,25 @@
      "id": "causative-have-4",
      "level": "B2",
      "kind": "gap",
-     "text": "I can't cut my own hair. I ___ at the barber's on the corner.",
+     "text": "I never clean this coat myself. I ___ at the cleaner's on the corner.",
      "options": [
-      "have it cut",
-      "have cut it",
-      "cut it"
+      "have it cleaned",
+      "have cleaned it",
+      "clean it"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "have + it + cut: another person does it.",
-       "es": "have + it + cut: lo hace otra persona."
+       "en": "have + it + cleaned: another person does it.",
+       "es": "have + it + cleaned: lo hace otra persona."
       },
       {
-       "en": "have cut it = I did it, in the present perfect.",
-       "es": "have cut it = lo hice yo, en present perfect."
+       "en": "have cleaned it = I did it, in the present perfect.",
+       "es": "have cleaned it = lo hice yo, en present perfect."
       },
       {
-       "en": "cut it = I do it myself, and I can't.",
-       "es": "cut it = lo hago yo, y no puedo."
+       "en": "clean it = I do it myself, and I never do.",
+       "es": "clean it = lo hago yo, y nunca lo hago."
       }
      ]
     },
@@ -15035,21 +15035,21 @@
      "id": "causative-have-5",
      "level": "B2",
      "kind": "choose",
-     "text": "They had their car stolen on holiday.",
+     "text": "They had their windows broken in the storm.",
      "ask": {
       "en": "What does it mean?",
       "es": "¿Qué significa?"
      },
      "options": [
-      "They stole a car.",
-      "Someone stole their car.",
-      "They paid someone to steal their car."
+      "They broke their windows.",
+      "The storm broke their windows.",
+      "They paid someone to break their windows."
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "They are the ones who lost the car.",
-       "es": "Ellos son los que perdieron el carro."
+       "en": "They didn't do it. The storm did.",
+       "es": "No lo hicieron ellos. Fue la tormenta."
       },
       {
        "en": "With something bad, have + thing + participle = it happened to you.",
@@ -15060,35 +15060,35 @@
        "es": "Si es algo malo, nadie lo pidió. Les pasó."
       }
      ],
-     "focus": "had their car stolen"
+     "focus": "had their windows broken"
     },
     {
      "id": "causative-have-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Mandé a pintar la casa.",
+     "text": "Mandé hacer una llave.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I had painted the house.",
-      "I painted the house.",
-      "I had the house painted."
+      "I had made a key.",
+      "I made a key.",
+      "I had a key made."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "had painted = I did it, before another past moment.",
-       "es": "had painted = lo hice yo, antes de otro momento pasado."
+       "en": "had made = I did it, before another past moment.",
+       "es": "had made = lo hice yo, antes de otro momento pasado."
       },
       {
-       "en": "painted = I did it myself.",
-       "es": "painted = lo hice yo."
+       "en": "made = I did it myself.",
+       "es": "made = lo hice yo."
       },
       {
-       "en": "Another person painted it: had the house painted.",
-       "es": "La pintó otra persona: had the house painted."
+       "en": "Another person made it: had a key made.",
+       "es": "La hizo otra persona: had a key made."
       }
      ],
      "textLang": "es"
@@ -15313,15 +15313,15 @@
      "id": "although-despite-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Aunque era tarde, no estaba cansada.",
+     "text": "Aunque vivían cerca, nunca venían a vernos.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Although it was late, but she wasn't tired.",
-      "Despite it was late, she wasn't tired.",
-      "Although it was late, she wasn't tired."
+      "Although they lived nearby, but they never came to see us.",
+      "Despite they lived nearby, they never came to see us.",
+      "Although they lived nearby, they never came to see us."
      ],
      "answer": 2,
      "feedback": [
@@ -15330,8 +15330,8 @@
        "es": "Con una basta: although o but, no las dos."
       },
       {
-       "en": "despite can't go before it was. Use although.",
-       "es": "despite no puede ir antes de it was. Usa although."
+       "en": "despite can't go before they lived. Use although.",
+       "es": "despite no puede ir antes de they lived. Usa although."
       },
       {
        "en": "although + subject + verb, and no but.",
@@ -15354,12 +15354,12 @@
     "en": [
      "You can leave out who, which or that when another subject comes after it: the book (that) I read.",
      "You can't leave it out when the verb comes right after it: the man who lives here.",
-     "So two nouns or a noun and a pronoun together often hide a that: the house we saw = the house that we saw."
+     "So when a noun is followed by another noun or a pronoun, that is often missing: the house we saw = the house that we saw."
     ],
     "es": [
      "Puedes quitar who, which o that cuando después viene otro sujeto: the book (that) I read (el libro que leí).",
      "No lo puedes quitar si el verbo viene justo después: the man who lives here (el hombre que vive aquí).",
-     "Por eso, dos sustantivos juntos, o un sustantivo y un pronombre, suelen esconder un that: the house we saw = la casa que vimos."
+     "Por eso, si después de un sustantivo viene otro sustantivo o un pronombre, suele faltar that: the house we saw = la casa que vimos."
     ]
    },
    "examples": [
@@ -15387,8 +15387,8 @@
     }
    },
    "note": {
-    "en": "A preposition stays at the end: the chair I was sitting on.",
-    "es": "La preposición se queda al final: the chair I was sitting on."
+    "en": "A preposition stays at the end: the chair I was sitting on. Between commas, who and which always stay: My aunt, who you met, is here.",
+    "es": "La preposición se queda al final: the chair I was sitting on. Entre comas, who y which siempre se quedan: My aunt, who you met, is here."
    },
    "spanish": {
     "en": "Spanish always needs «que»: «la carta que escribió». English can leave it out: the letter she wrote.",
@@ -15407,7 +15407,8 @@
     "relativos",
     "quitar that",
     "contact clause",
-    "omitir"
+    "omitir",
+    "leave out"
    ],
    "books": {
     "mode": "none"
@@ -15442,17 +15443,17 @@
        "es": "El jardín es donde estaba la llave, no lo que abre."
       }
      ],
-     "focus": "The key he lost"
+     "focus": "The key he"
     },
     {
      "id": "hidden-relatives-2",
      "level": "B2",
      "kind": "gap",
-     "text": "The woman ___ next door is a doctor.",
+     "text": "The girl ___ the race is my cousin.",
      "options": [
-      "lives",
-      "who lives",
-      "she lives"
+      "won",
+      "who won",
+      "she won"
      ],
      "answer": 1,
      "feedback": [
@@ -15465,8 +15466,8 @@
        "es": "El verbo viene justo después, así que who se queda."
       },
       {
-       "en": "Not she: The woman who lives next door.",
-       "es": "Sin she: The woman who lives next door."
+       "en": "Not she: The girl who won the race.",
+       "es": "Sin she: The girl who won the race."
       }
      ]
     },
@@ -15499,7 +15500,7 @@
        "es": "The dog (that) the children found = ellos lo encontraron."
       }
      ],
-     "focus": "the children found"
+     "focus": "The dog the children"
     },
     {
      "id": "hidden-relatives-4",
@@ -15522,8 +15523,8 @@
        "es": "Tú me hablaste de ella. La película no me contó nada: you told me."
       },
       {
-       "en": "Without it: the film is already there.",
-       "es": "Sin it: the film ya está ahí."
+       "en": "Don't add it: the film is already there.",
+       "es": "No se agrega it: the film ya está ahí."
       }
      ]
     },
@@ -15556,35 +15557,35 @@
        "es": "never came = no vino."
       }
      ],
-     "focus": "The man she was waiting for"
+     "focus": "The man she"
     },
     {
      "id": "hidden-relatives-6",
      "level": "B2",
      "kind": "choose",
-     "text": "El libro que compré es muy bueno.",
+     "text": "El carro que alquilamos era rojo.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "The book I bought it is very good.",
-      "The book what I bought is very good.",
-      "The book I bought is very good."
+      "The car we rented it was red.",
+      "The car what we rented was red.",
+      "The car we rented was red."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "Without it: the book is already there.",
-       "es": "Sin it: the book ya está ahí."
+       "en": "Don't add it: the car is already there.",
+       "es": "No se agrega it: the car ya está ahí."
       },
       {
        "en": "«Que» after a noun is that or which, not what.",
        "es": "«Que» después de un sustantivo es that o which, no what."
       },
       {
-       "en": "that can go away here: The book (that) I bought.",
-       "es": "Aquí se puede quitar that: The book (that) I bought."
+       "en": "that can go away here: The car (that) we rented.",
+       "es": "Aquí se puede quitar that: The car (that) we rented."
       }
      ],
      "textLang": "es"
@@ -15601,13 +15602,13 @@
    },
    "rule": {
     "en": [
-     "The passive has the same tenses as any verb. Only be changes: is, was, has been, will be + participle.",
+     "The passive has almost all the tenses of other verbs. Only be changes: is, was, has been, will be + participle.",
      "is / was being + participle = in progress: The house is being painted.",
      "has / had been + participle = already done: The house has been sold.",
      "After can, must or will: be + participle: It can be repaired."
     ],
     "es": [
-     "La pasiva tiene los mismos tiempos que cualquier verbo. Solo cambia be: is, was, has been, will be + participio.",
+     "La pasiva tiene casi todos los tiempos de los demás verbos. Solo cambia be: is, was, has been, will be + participio.",
      "is / was being + participio = en curso: The house is being painted (la están pintando).",
      "has / had been + participio = ya hecho: The house has been sold (se vendió, ya está vendida).",
      "Después de can, must o will: be + participio: It can be repaired (se puede reparar)."
@@ -15809,29 +15810,29 @@
      "id": "passive-tenses-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Están construyendo una escuela aquí.",
+     "text": "Están revisando las maletas.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "A school is building here.",
-      "A school has been built here.",
-      "A school is being built here."
+      "The bags are checking.",
+      "The bags have been checked.",
+      "The bags are being checked."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "The school doesn't build anything: is being built.",
-       "es": "La escuela no construye nada: is being built."
+       "en": "The bags don't check anything: are being checked.",
+       "es": "Las maletas no revisan nada: are being checked."
       },
       {
-       "en": "has been built = it is ready.",
-       "es": "has been built = ya está lista."
+       "en": "have been checked = it is finished.",
+       "es": "have been checked = ya terminaron."
       },
       {
-       "en": "In progress, with no person: is being built.",
-       "es": "En curso y sin decir quién: is being built."
+       "en": "In progress, with no person: are being checked.",
+       "es": "En curso y sin decir quién: are being checked."
       }
      ],
      "textLang": "es"
@@ -15901,7 +15902,8 @@
     "pluscuamperfecto continuo",
     "for an hour",
     "since",
-    "desde hacía"
+    "desde hacía",
+    "llevaban"
    ],
    "books": {
     "mode": "none"
@@ -15942,7 +15944,7 @@
      "id": "past-perfect-continuous-2",
      "level": "B2",
      "kind": "gap",
-     "text": "Her eyes were red because she ___.",
+     "text": "When we met that day, her eyes were red because she ___.",
      "options": [
       "has been crying",
       "had been crying",
@@ -15999,25 +16001,25 @@
      "id": "past-perfect-continuous-4",
      "level": "B2",
      "kind": "gap",
-     "text": "We ___ for two hours when the bus finally came.",
+     "text": "He ___ the same book for weeks when he lost it.",
      "options": [
-      "had been waiting",
-      "have been waiting",
-      "are waiting"
+      "had been reading",
+      "has been reading",
+      "is reading"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Up to a past moment (the bus came): had been waiting.",
-       "es": "Hasta un momento pasado (llegó el bus): had been waiting."
+       "en": "Up to a past moment (he lost it): had been reading.",
+       "es": "Hasta un momento pasado (lo perdió): had been reading."
       },
       {
-       "en": "have been = up to now. The bus came in the past.",
-       "es": "have been = hasta ahora. El bus llegó en el pasado."
+       "en": "has been = up to now. He lost it in the past.",
+       "es": "has been = hasta ahora. Lo perdió en el pasado."
       },
       {
-       "en": "With for two hours and a past moment: had been waiting.",
-       "es": "Con for two hours y un momento pasado: had been waiting."
+       "en": "With for weeks and a past moment: had been reading.",
+       "es": "Con for weeks y un momento pasado: had been reading."
       }
      ]
     },
@@ -16025,25 +16027,25 @@
      "id": "past-perfect-continuous-5",
      "level": "B2",
      "kind": "gap",
-     "text": "When they got married, they ___ each other for ten years.",
+     "text": "When the doctor came, the boy ___ ill for three days.",
      "options": [
-      "had been knowing",
-      "had known",
-      "have known"
+      "had been being",
+      "had been",
+      "has been"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "know is a state, not an action: had known.",
-       "es": "know es un estado, no una acción: had known."
+       "en": "be is a state, not an action: had been.",
+       "es": "be es un estado, no una acción: had been."
       },
       {
-       "en": "know has no -ing form here: had known.",
-       "es": "know no lleva -ing aquí: had known."
+       "en": "be has no -ing form here: had been.",
+       "es": "be no lleva -ing aquí: had been."
       },
       {
-       "en": "Up to a past moment: had, not have.",
-       "es": "Hasta un momento pasado: had, no have."
+       "en": "Up to a past moment: had, not has.",
+       "es": "Hasta un momento pasado: had, no has."
       }
      ]
     },
@@ -16085,19 +16087,19 @@
    "category": "sentence",
    "level": "B2",
    "title": {
-    "en": "Shorter in books: Opening the door, he…",
-    "es": "Más corto en los libros: Opening the door, he…"
+    "en": "Joining two actions: Opening the door, he…",
+    "es": "Unir dos acciones: Opening the door, he…"
    },
    "rule": {
     "en": [
      "Stories join two actions of the same person with -ing: Opening the door, he saw a light.",
-     "The -ing part can be at the same time, just before, or the reason: Feeling tired, she went to bed.",
-     "A participle has a passive meaning: Built in 1900, the house is still strong."
+     "The -ing action happens at the same time or just before, or it gives the reason: Feeling tired, she went to bed.",
+     "A past participle (built, seen) has a passive meaning: Built in 1900, the house is still strong."
     ],
     "es": [
      "Los relatos unen dos acciones de la misma persona con -ing: Opening the door, he saw a light (al abrir la puerta, vio una luz).",
-     "La parte con -ing puede ser a la vez, justo antes o la razón: Feeling tired, she went to bed (como estaba cansada, se acostó).",
-     "El participio tiene sentido pasivo: Built in 1900, the house is still strong (construida en 1900)."
+     "La acción con -ing pasa a la vez o justo antes, o da la razón: Feeling tired, she went to bed (como estaba cansada, se acostó).",
+     "El participio pasado (built, seen) tiene sentido pasivo: Built in 1900, the house is still strong (construida en 1900)."
     ]
    },
    "examples": [
@@ -16129,8 +16131,8 @@
     "es": "Having + participio = la primera acción ya había terminado: Having eaten, they left (después de comer, se fueron)."
    },
    "spanish": {
-    "en": "Spanish says «al abrir» or «como estaba». English uses only the -ing form: Opening the door…, Being tired…",
-    "es": "El español dice «al abrir» o «como estaba». El inglés usa solo la forma -ing: Opening the door…, Being tired…"
+    "en": "Spanish says «al abrir» or «como estaba». In English, the -ing form alone can say both: Opening the door…, Being tired…",
+    "es": "El español dice «al abrir» o «como estaba». En inglés, la forma -ing sola puede decir las dos cosas: Opening the door…, Being tired…"
    },
    "aliases": [
     "participle",
@@ -16146,7 +16148,8 @@
     "literary",
     "libros",
     "relatos",
-    "novels"
+    "novels",
+    "having"
    ],
    "books": {
     "mode": "none"
@@ -16174,7 +16177,7 @@
       },
       {
        "en": "She heard the noise. She didn't make it.",
-       "es": "Ella oyó el ruido. No lo hizo."
+       "es": "Ella oyó el ruido, pero no fue ella quien lo hizo."
       },
       {
        "en": "The noise came first. She didn't get up to hear something.",
@@ -16187,21 +16190,21 @@
      "id": "participle-clauses-2",
      "level": "B2",
      "kind": "gap",
-     "text": "___ the window, he looked at the street below.",
+     "text": "___ her coat, she left the house.",
      "options": [
-      "Opened",
-      "Opening",
-      "Open"
+      "Taken",
+      "Taking",
+      "Take"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "opened would be passive: the window was opened by someone.",
-       "es": "opened sería pasivo: alguien abrió la ventana."
+       "en": "taken would be passive: someone took her.",
+       "es": "taken sería pasivo: alguien se la llevó a ella."
       },
       {
-       "en": "He opens it himself: -ing.",
-       "es": "La abre él mismo: -ing."
+       "en": "She takes it herself: -ing.",
+       "es": "Lo toma ella misma: -ing."
       },
       {
        "en": "Two actions of the same person: -ing joins them.",
@@ -16244,25 +16247,25 @@
      "id": "participle-clauses-4",
      "level": "B2",
      "kind": "gap",
-     "text": "Not ___ the way, they asked a farmer.",
+     "text": "Not ___ to wake the baby, they spoke quietly.",
      "options": [
-      "knowing",
-      "known",
-      "know"
+      "wanting",
+      "wanted",
+      "want"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Not + -ing = because they didn't know.",
-       "es": "Not + -ing = porque no lo sabían."
+       "en": "Not + -ing = because they didn't want to.",
+       "es": "Not + -ing = porque no querían."
       },
       {
-       "en": "known is passive. They are the ones who don't know: knowing.",
-       "es": "known es pasivo. Son ellos los que no saben: knowing."
+       "en": "wanted is passive. They are the ones who don't want to: wanting.",
+       "es": "wanted es pasivo. Son ellos los que no quieren: wanting."
       },
       {
-       "en": "To join the two parts: not knowing.",
-       "es": "Para unir las dos partes: not knowing."
+       "en": "To join the two parts: not wanting.",
+       "es": "Para unir las dos partes: not wanting."
       }
      ]
     },
@@ -16301,29 +16304,29 @@
      "id": "participle-clauses-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Como estaba cansado, se durmió.",
+     "text": "Como vivía solo, cocinaba poco.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Been tired, he fell asleep.",
-      "How he was tired, he fell asleep.",
-      "Being tired, he fell asleep."
+      "Lived alone, he cooked very little.",
+      "How he lived alone, he cooked very little.",
+      "Living alone, he cooked very little."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "been always follows have: he has been tired.",
-       "es": "been siempre va después de have: he has been tired."
+       "en": "lived doesn't join the two parts here: living.",
+       "es": "lived no une aquí las dos partes: living."
       },
       {
        "en": "«Como» for a reason is as or because, not how.",
-       "es": "«Como» de razón es as o because, no how."
+       "es": "«Como», para dar una razón, es as o because, no how."
       },
       {
-       "en": "Being tired = because he was tired.",
-       "es": "Being tired = como estaba cansado."
+       "en": "Living alone = because he lived alone.",
+       "es": "Living alone = como vivía solo."
       }
      ],
      "textLang": "es"
@@ -16341,12 +16344,12 @@
    "rule": {
     "en": [
      "as if / as though + subject + verb = how something seems: You look as if you need a rest.",
-     "With the past or were, it isn't true: He talks as if he knew everything.",
+     "After a present verb, the past simple or were shows that it isn't true: He talks as if he knew everything. In a past story it may be true or not: She smiled as if she knew.",
      "For the past: as if + had + participle: She looked as if she had seen a ghost."
     ],
     "es": [
-     "as if / as though + sujeto + verbo = lo que algo parece: You look as if you need a rest (parece que necesitas descansar).",
-     "Con pasado o were, no es verdad: He talks as if he knew everything (habla como si lo supiera todo).",
+     "as if / as though + sujeto + verbo = cómo parece algo: You look as if you need a rest (parece que necesitas descansar).",
+     "Después de un verbo en presente, el past simple o were indica que no es verdad: He talks as if he knew everything (habla como si lo supiera todo). En un relato en pasado puede ser verdad o no: She smiled as if she knew.",
      "Para el pasado: as if + had + participio: She looked as if she had seen a ghost (como si hubiera visto un fantasma)."
     ]
    },
@@ -16416,8 +16419,8 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "as if + past = it isn't true.",
-       "es": "as if + pasado = no es verdad."
+       "en": "as if + past simple = it isn't true.",
+       "es": "as if + past simple = no es verdad."
       },
       {
        "en": "owned after as if tells us that it isn't true.",
@@ -16500,8 +16503,8 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "«Como si» = as if.",
-       "es": "«Como si» = as if."
+       "en": "as if + subject + verb: the room seemed empty for years.",
+       "es": "as if + sujeto + verbo = como si nadie hubiera vivido ahí."
       },
       {
        "en": "like if doesn't exist in standard English: as if.",
@@ -16517,21 +16520,21 @@
      "id": "as-if-5",
      "level": "B2",
      "kind": "gap",
-     "text": "She smiled as though she ___ a secret.",
+     "text": "He looked at the soup as though he ___ it.",
      "options": [
-      "is knowing",
-      "knew",
-      "to know"
+      "is hating",
+      "hated",
+      "to hate"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "know has no -ing form here.",
-       "es": "know no lleva -ing aquí."
+       "en": "hate has no -ing form here.",
+       "es": "hate no lleva -ing aquí."
       },
       {
-       "en": "In a past story: as though she knew.",
-       "es": "En un relato en pasado: as though she knew."
+       "en": "In a past story: as though he hated.",
+       "es": "En un relato en pasado: as though he hated."
       },
       {
        "en": "After as though: subject + verb, not to.",
@@ -16589,7 +16592,7 @@
     "es": [
      "En un relato en pasado, will se vuelve would: She knew that he would come (sabía que él vendría).",
      "was / were going to = un plan en el pasado, y muchas veces no se cumplió: I was going to call you, but I forgot (te iba a llamar).",
-     "was about to + verbo = estaba a punto de pasar: He was about to leave when the phone rang."
+     "was about to + verbo = estaba a punto de pasar: He was about to leave when the phone rang (estaba a punto de irse)."
     ]
    },
    "examples": [
@@ -16702,21 +16705,21 @@
      "id": "future-in-past-3",
      "level": "B2",
      "kind": "choose",
-     "text": "The train was about to leave when I got on.",
+     "text": "She was about to sign when she saw the mistake.",
      "ask": {
       "en": "What does it mean?",
       "es": "¿Qué significa?"
      },
      "options": [
-      "It had already left.",
-      "It was going to leave many hours later.",
-      "It hadn't left yet, but it was the last moment."
+      "She had already signed.",
+      "She was going to sign many hours later.",
+      "She hadn't signed yet, but it was the last moment."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "I got on, so it hadn't left.",
-       "es": "Me subí, así que no había salido."
+       "en": "She saw the mistake first, so she hadn't signed.",
+       "es": "Vio el error antes, así que no había firmado."
       },
       {
        "en": "about to = almost now, not hours later.",
@@ -16727,13 +16730,13 @@
        "es": "be about to = en el momento siguiente."
       }
      ],
-     "focus": "was about to leave"
+     "focus": "was about to sign"
     },
     {
      "id": "future-in-past-4",
      "level": "B2",
      "kind": "gap",
-     "text": "We ___ to go to the beach, but it started to rain.",
+     "text": "Yesterday we ___ to go to the beach, but it started to rain.",
      "options": [
       "were going",
       "are going",

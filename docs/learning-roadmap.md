@@ -49,6 +49,10 @@ How the items change with the level:
 - A meaning item is a `choose` asking "What does it mean?" with 3 plain paraphrases one level below the rule.
   The pretest of a B2+ rule is a meaning item.
 - Optional item field `focus`: a substring of `text` shown in bold (required on B2+ meaning items).
+- Practice never repeats a sentence, or the solved word or phrase, that the rule page already shows: the right answer
+  would come from memory, not from the rule.
+- `focus` marks the form, never the analysis: on `hidden-relatives` only the two subjects side by side, on `be used to`
+  the verb be as well.
 - B2+ rules carry `patterns` for "In your books" (except `hidden-relatives` and `long-sentences`, 8 items each).
 
 Candidate rules (the content PRs pick the final list and check levels against the English Grammar Profile):
