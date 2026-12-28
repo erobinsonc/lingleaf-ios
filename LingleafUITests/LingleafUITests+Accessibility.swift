@@ -92,7 +92,7 @@ extension LingleafUITests {
         // does on some audits and not on others), and then the exemption below can't see where
         // it is. Such unresolved contrast findings are accepted only up to the number of elements
         // under the bar right now, and one more for each row that rests in the blur strip clear of the bar and
-        // whose own text measures at WCAG AA (`rowsInStrip`); any more still fail, with a screenshot.
+        // whose own text measures at WCAG AA (`listRows`); any more still fail, with a screenshot.
         let underBar = Self.elementsUnder(bars, in: app)
         let strip = Glass.zone(above: bars)
         var unresolved: [String] = []
@@ -194,9 +194,11 @@ extension LingleafUITests {
             issues += Self.weakLabels(above: strip, pixels: lastPixels, in: app, screen: screen)
         }
         // A row in the strip is judged by its pixels, as a resolved finding there is: only the audit's reading is the blur's.
-        let inStrip = unresolved.isEmpty ? [] : Self.rowsInStrip(strip, bars: bars, pixels: lastPixels, in: app, screen: screen)
-        issues += inStrip.filter { !$0.isLegible }.map(\.line)
-        let allowance = underBar + inStrip.filter(\.isLegible).count
+        // It counts only when every other row in view measures at WCAG AA too: a finding without an element may be theirs.
+        let rows = unresolved.count > underBar ? Self.listRows(strip, bars: bars, pixels: lastPixels, in: app, screen: screen) : []
+        let weakRows = rows.filter { !$0.isLegible }
+        issues += weakRows.map(\.line)
+        let allowance = underBar + (weakRows.isEmpty ? rows.filter(\.isInStrip).count : 0)
         if unresolved.count > allowance {
             issues.append("[\(screen)] \(unresolved.count) unresolved contrast findings, allowance \(allowance)"
                 + " (\(underBar) elements under the tab bar, \(allowance - underBar) legible rows in the blur above it)")
@@ -422,25 +424,33 @@ extension LingleafUITests {
         return weak
     }
 
-    /// The list rows that rest in the blur strip without reaching the bar, each with what its own text measures. A row whose
-    /// text cannot be measured is not legible. Every reading is printed, so a finding can be traced without the screenshot.
-    private static func rowsInStrip(
+    /// A row of a Grammar list, clear of the bars, and whether its weakest text measures at WCAG AA.
+    private struct ListRow {
+        let isInStrip: Bool
+        let isLegible: Bool
+        let line: String
+    }
+
+    /// The rows in view of the two Grammar lists (rows of one button with a chevron, which `Glass.rowContrast` leaves out);
+    /// none on other screens, whose rows hold covers and progress bars. A row whose text cannot be measured is not legible.
+    /// Every reading is printed, so a finding can be traced without the screenshot.
+    private static func listRows(
         _ strip: CGRect, bars: CGRect, pixels: Pixels?, in app: XCUIApplication, screen: String
-    ) -> [(isLegible: Bool, line: String)] {
-        guard !strip.isNull, let root = try? app.snapshot() else { return [] }
+    ) -> [ListRow] {
+        guard ["Grammar", "Grammar category"].contains(screen), !strip.isNull, let root = try? app.snapshot() else { return [] }
         let window = app.windows.firstMatch.frame
-        var rows: [(isLegible: Bool, line: String)] = []
+        var rows: [ListRow] = []
         func visit(_ node: XCUIElementSnapshot) {
-            if node.elementType == .tabBar { return }
+            if [.tabBar, .navigationBar, .searchField].contains(node.elementType) { return }
             // A row is one button; what a snapshot may list inside it is the same text again.
-            guard node.elementType == .button || node.children.isEmpty else { return node.children.forEach(visit) }
-            guard node.elementType == .button, !node.label.isEmpty,
-                  Glass.restsInStrip(node.frame, strip: strip, bars: bars) else { return }
+            guard node.elementType == .button else { return node.children.forEach(visit) }
+            guard !node.label.isEmpty, window.contains(node.frame), !node.frame.intersects(bars) else { return }
             let ratio = Glass.rowContrast(node.frame, window: window, pixels: pixels)
-            let line = "[\(screen)] row '\(node.label.prefix(40))' frame \(node.frame) in the blur strip measures "
+            let inStrip = Glass.restsInStrip(node.frame, strip: strip, bars: bars)
+            let line = "[\(screen)] row '\(node.label.prefix(40))' frame \(node.frame)\(inStrip ? " in the blur strip" : "") measures "
                 + (ratio.map { String(format: "%.2f:1", $0) } ?? "nothing") + " while a finding is unresolved"
-            print("AUDITSTRIP \(line)")
-            rows.append(((ratio ?? 0) >= Glass.minimumContrast, line))
+            print("AUDITROW \(line)")
+            rows.append(ListRow(isInStrip: inStrip, isLegible: (ratio ?? 0) >= Glass.minimumContrast, line: line))
         }
         visit(root)
         return rows

@@ -60,6 +60,8 @@ enum Glass {
         return !inside.isNull && inside.height >= minimumOverlapInStrip
     }
 
+    /// For a row that ends in a chevron and keeps its state on the title's line (`GrammarRuleRow`): a state between the title and
+    /// the level would join their lines into one block, and the grey level would hide behind the black title.
     /// The weakest text of a list row (its title, its level, "Practiced"), against the row's own background. Left out: the
     /// system's disclosure chevron at the trailing edge (decorative, not text; iOS draws it light grey on every list) and the
     /// separators and the round corners at the row's edges (the page shows there). Nil when there is nothing to measure.

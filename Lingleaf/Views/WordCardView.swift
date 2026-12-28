@@ -394,36 +394,12 @@ struct WordCardView: View {
                 if let chunk = selection.chunk, chunk != selection.word {
                     Text(verbatim: chunk).font(.headline).multilineTextAlignment(.center)
                 }
-                if let translation {
-                    // On one line with its language while both fit, so "Read from here" stays in view at half height.
-                    ViewThatFits(in: .horizontal) {
-                        HStack(spacing: 8) {
-                            Text(translation).font(.title2).lineLimit(1).fixedSize()
-                            languageMenu(target)
-                        }
-                        VStack(spacing: 4) {
-                            Text(translation).font(.title2).multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                            languageMenu(target)
-                        }
-                    }
-                } else if isUnsure && chosen == nil && !translationFailed {
-                    // Nothing to translate until a reading is chosen: the rows below carry the meanings.
-                    languageMenu(target)
-                } else if wordSource == nil {
-                    languageMenu(target)
-                } else if translationFailed {
-                    Text("Translation unavailable. Connect to the internet once to download the language.")
-                        .font(.footnote)
-                        .foregroundStyle(Brand.secondaryText)
-                        .multilineTextAlignment(.center)
-                    languageMenu(target)
-                } else {
-                    // Where the translation will be: nothing moves when it arrives.
-                    HStack(spacing: 8) {
-                        ProgressView().accessibilityLabel(Text("Translating…"))
-                        languageMenu(target)
-                    }
+                // On one line while both fit, so "Read from here" stays in view at half height (SPEC S3). The language button is
+                // one view whatever stands beside it: it keeps the focus, and its menu open, when the translation arrives.
+                FlowLayout(spacing: 8) {
+                    translationSlot
+                    // A name has no meaning to translate: no language button either.
+                    if !storyHasNoMeaning { LanguageMenu(current: target) }
                 }
                 if let line = storyGroupLine {
                     Text(verbatim: line).font(.callout).foregroundStyle(Brand.secondaryText).multilineTextAlignment(.center)
@@ -435,10 +411,24 @@ struct WordCardView: View {
         }
     }
 
-    /// A name has no meaning to translate: no language button either.
+    /// The translation, or what stands in its place: nothing, why there is none, or that it is on its way.
     @ViewBuilder
-    private func languageMenu(_ target: String) -> some View {
-        if !storyHasNoMeaning { LanguageMenu(current: target) }
+    private var translationSlot: some View {
+        if let translation {
+            Text(translation).font(.title2).multilineTextAlignment(.center)
+        } else if isUnsure && chosen == nil && !translationFailed {
+            // Nothing to translate until a reading is chosen: the rows below carry the meanings.
+            EmptyView()
+        } else if wordSource == nil {
+            EmptyView()
+        } else if translationFailed {
+            Text("Translation unavailable. Connect to the internet once to download the language.")
+                .font(.footnote)
+                .foregroundStyle(Brand.secondaryText)
+                .multilineTextAlignment(.center)
+        } else {
+            ProgressView().accessibilityLabel(Text("Translating…"))
+        }
     }
 
     private func contextView(readFromHere: Bool) -> some View {
