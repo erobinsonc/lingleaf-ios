@@ -17,9 +17,10 @@ extension GrammarModel {
             }
         }
         if arguments.contains("-ui-testing-grammar-states") {
-            // irregular-past is Practiced (2 right answers on 2 days to 2 items); present-s is In Review.
+            // irregular-past and present-s are Practiced (2 right answers on 2 days to 2 items); then present-s goes to Review, so
+            // its row says In Review and its category still counts it as Practiced (S20).
             update { progress, today in
-                if let practiced = rule("irregular-past") {
+                for practiced in [rule("irregular-past"), rule("present-s")].compactMap({ $0 }) {
                     progress.answered(practiced, item: practiced.practice[1].id, right: true, day: today - 2, in: .tryIt)
                     progress.answered(practiced, item: practiced.practice[2].id, right: true, day: today - 1, in: .tryIt)
                 }

@@ -117,9 +117,7 @@ final class GrammarTranslationUITests: XCTestCase {
     }
 
     func testExamplesAreTranslatedOnTheDeviceAndTheBundledSpanishIsNotShown() {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "His, her, its")).firstMatch
-        XCTAssertTrue(row.waitForExistence(timeout: 10))
-        row.tap()
+        app.grammarRuleRow("His, her, its").tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 5) { skip.tap() }
         XCTAssertTrue(app.staticTexts["ES: The prince lost his shoe."].waitForExistence(timeout: 10), "translated on the device")
