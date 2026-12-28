@@ -9,7 +9,8 @@ extension XCUIApplication {
         "Irregular past": ["Verbs and tenses", "Verbos y tiempos"],
         "Questions and negatives": ["Verbs and tenses", "Verbos y tiempos"],
         "The -s in the present": ["Verbs and tenses", "Verbos y tiempos"],
-        "In, on, at: time": ["Prepositions", "Preposiciones"]
+        "In, on, at: time": ["Prepositions", "Preposiciones"],
+        "In, on, at": ["Prepositions", "Preposiciones"]
     ]
 
     /// The row of the rule whose title starts with `title`, scrolled into reach: found where it is on screen, or else

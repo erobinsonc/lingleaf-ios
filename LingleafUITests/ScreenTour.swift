@@ -249,8 +249,10 @@ final class ScreenTour: XCTestCase {
         }
         launch(labels, ["-ui-testing", "-ui-testing-grammar-limit"])
         app.tabBars.buttons[labels.grammarTab].tap()
-        let limited = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "In, on, at")).firstMatch
-        if limited.waitForExistence(timeout: 10) {
+        _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
+        // The first rule of Prepositions, on its category page; its title starts the same in English and Spanish.
+        let limited = app.grammarRuleRow("In, on, at")
+        if limited.exists {
             limited.tap()
             if app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 5) { app.buttons["grammar-skip-pretest"].tap() }
             RunLoop.current.run(until: Date().addingTimeInterval(1))
