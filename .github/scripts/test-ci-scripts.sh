@@ -261,4 +261,7 @@ retry_if ios.yml missing-shards-2 "{ !cancelled() && needs.app-tests-2.result ==
 retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == 'success' }"
 retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
+# A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
+awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \
+  && ok "ios.yml: the full-history checkouts leave the file contents out" || bad "ios.yml: a full-history checkout downloads every file version"
 exit $fail
