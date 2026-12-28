@@ -8,16 +8,16 @@ final class GrammarRulesTests: XCTestCase {
 
     func testTheBundledRulesLoad() throws {
         let grammar = GrammarRules.shared
-        XCTAssertEqual(grammar.rules.count, 52, "the bundled grammar-rules.json must load")
+        XCTAssertEqual(grammar.rules.count, 55, "the bundled grammar-rules.json must load")
         XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions", "sounds", "words", "phrasal-verbs"])
-        XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s"])
+        XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s", "stress-tion"])
         let words = ["false-friends", "less-ful", "ly-adverbs", "como-how-like-as", "esperar-wait-hope-expect",
                      "llevar-take-bring-carry-wear", "tiempo-time-times-weather",
-                     "say-tell", "ing-ed-adjectives"]
+                     "say-tell", "ing-ed-adjectives", "false-friends-things", "false-friends-verbs"]
         XCTAssertEqual(grammar.rules(in: "words").map(\.id), words)
         let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it"]
         XCTAssertEqual(grammar.rules(in: "phrasal-verbs").map(\.id), phrasal)
-        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 337, "every item of every rule")
+        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 355, "every item of every rule")
         let prepositions = ["time-prepositions", "place-prepositions", "for-since-ago", "preposition-ing"]
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), prepositions)
         XCTAssertNil(grammar.rule(id: "nope"))
@@ -106,7 +106,7 @@ final class GrammarRulesTests: XCTestCase {
     }
 
     func testTheBundledDataLoadsFromBytes() throws {
-        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 52)
+        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 55)
     }
 
     func testAFileThatIsTooLargeTooDeepOrAnotherSchemaIsRefused() throws {

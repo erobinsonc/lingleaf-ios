@@ -13064,6 +13064,769 @@
      ]
     }
    ]
+  },
+  {
+   "id": "false-friends-things",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "More false friends: parents, embarrassed, success",
+    "es": "Más falsos amigos: parents, embarrassed, success"
+   },
+   "rule": {
+    "en": [
+     "parents = your mother and father. The rest of the family are relatives.",
+     "embarrassed = you feel uncomfortable because other people are looking. A woman who is going to have a baby is pregnant.",
+     "success = a good result. Something that happens is an event.",
+     "sensible = with good judgement. Someone who feels things strongly is sensitive."
+    ],
+    "es": [
+     "parents = los padres (papá y mamá). Los parientes son relatives.",
+     "embarrassed = avergonzado, con pena. Embarazada es pregnant.",
+     "success = éxito. Un suceso es an event.",
+     "sensible = sensato. Sensible, en español, es sensitive."
+    ]
+   },
+   "examples": [
+    {
+     "en": "My parents met at school.",
+     "es": "Mis padres se conocieron en el colegio."
+    },
+    {
+     "en": "I was so embarrassed that my face went red.",
+     "es": "Me dio tanta vergüenza que me puse rojo."
+    },
+    {
+     "en": "The party was a great success.",
+     "es": "La fiesta fue todo un éxito."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She is sensible.",
+     "She is sensitive."
+    ],
+    "gloss": {
+     "en": "sensible = she makes good decisions; sensitive = she feels things strongly.",
+     "es": "sensible = es sensata, toma buenas decisiones; sensitive = es sensible, siente mucho las cosas."
+    }
+   },
+   "note": {
+    "en": "exit is not «éxito»: it is the way out of a building.",
+    "es": "exit no es «éxito»: es la salida de un edificio."
+   },
+   "spanish": {
+    "en": "«Mis parientes» is my relatives. «Estoy embarazada» is I'm pregnant.",
+    "es": "«Mis parientes» es my relatives. «Estoy embarazada» es I'm pregnant."
+   },
+   "aliases": [
+    "false friends",
+    "falsos amigos",
+    "parents",
+    "relatives",
+    "parientes",
+    "embarrassed",
+    "embarazada",
+    "pregnant",
+    "success",
+    "éxito",
+    "suceso",
+    "exit",
+    "sensible",
+    "sensitive",
+    "vergüenza",
+    "cognados"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "false-friends-things-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I fell in front of the whole class. I was so ___!",
+     "options": [
+      "embarrassed",
+      "pregnant",
+      "sensible"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Everyone was looking, and I felt uncomfortable: embarrassed.",
+       "es": "Todos miraban y me dio vergüenza: embarrassed."
+      },
+      {
+       "en": "pregnant = going to have a baby.",
+       "es": "pregnant = embarazada."
+      },
+      {
+       "en": "sensible = with good judgement. A fall doesn't show that.",
+       "es": "sensible = sensato. Una caída no muestra eso."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-things-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My ___ are called Rosa and Luis. I'm their only child.",
+     "options": [
+      "relatives",
+      "parents",
+      "cousins"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "relatives = all the family. For a mother and father: parents.",
+       "es": "relatives = toda la familia. Para mamá y papá: parents."
+      },
+      {
+       "en": "A mother and a father: parents.",
+       "es": "Mamá y papá: parents."
+      },
+      {
+       "en": "I'm their child, so they are my parents.",
+       "es": "Soy su hijo o su hija: son mis parents."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-things-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Her first book was a big ___. A million people bought it.",
+     "options": [
+      "exit",
+      "accident",
+      "success"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "exit = the way out of a building.",
+       "es": "exit = la salida de un edificio."
+      },
+      {
+       "en": "accident = something bad that nobody wanted.",
+       "es": "accident = algo malo que nadie quería."
+      },
+      {
+       "en": "A very good result: success.",
+       "es": "Un resultado muy bueno: success."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-things-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "My brother is very sensible.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "He makes good decisions.",
+      "He cries easily.",
+      "He feels ill."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "sensible = with good judgement.",
+       "es": "sensible = sensato."
+      },
+      {
+       "en": "That is sensitive.",
+       "es": "Eso es sensitive."
+      },
+      {
+       "en": "sensible is not about health.",
+       "es": "sensible no habla de la salud."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-things-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Mi tía está embarazada.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "My aunt is embarrassed.",
+      "My aunt is pregnant.",
+      "My aunt has pregnant."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "embarrassed = avergonzada.",
+       "es": "embarrassed = avergonzada."
+      },
+      {
+       "en": "pregnant = embarazada.",
+       "es": "pregnant = embarazada."
+      },
+      {
+       "en": "pregnant goes with be: she is pregnant.",
+       "es": "pregnant va con be: she is pregnant."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "false-friends-things-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "There's a fire! Where is the ___?",
+     "options": [
+      "success",
+      "event",
+      "exit"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "success = a good result.",
+       "es": "success = éxito."
+      },
+      {
+       "en": "event = something that happens.",
+       "es": "event = suceso, algo que pasa."
+      },
+      {
+       "en": "The way out: exit.",
+       "es": "La salida: exit."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "false-friends-verbs",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "False friends that are verbs: attend, pretend, support",
+    "es": "Falsos amigos que son verbos: attend, pretend, support"
+   },
+   "rule": {
+    "en": [
+     "attend = go to a class or a meeting. assist = help.",
+     "pretend = act as if something were true. For a plan, say intend or try.",
+     "support = help, or be on someone's side. If you can't accept something, you can't stand it.",
+     "remove = take away. To move a spoon round in the soup is to stir."
+    ],
+    "es": [
+     "attend = asistir a una clase o a una reunión. assist = ayudar.",
+     "pretend = fingir. Para «pretender», di intend o try.",
+     "support = apoyar. «No lo soporto» es I can't stand it.",
+     "remove = quitar. «Remover» la sopa es stir the soup."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Two hundred people attended the meeting.",
+     "es": "Doscientas personas asistieron a la reunión."
+    },
+    {
+     "en": "The boy pretended to be asleep.",
+     "es": "El niño fingió estar dormido."
+    },
+    {
+     "en": "Remove your shoes before you come in.",
+     "es": "Quítate los zapatos antes de entrar."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He attended the doctor's talk.",
+     "He assisted the doctor."
+    ],
+    "gloss": {
+     "en": "attended = he was there and listened; assisted = he helped the doctor.",
+     "es": "attended = estuvo ahí y escuchó; assisted = ayudó al doctor."
+    }
+   },
+   "note": {
+    "en": "In conversation, go to and help are more common than attend and assist.",
+    "es": "Al conversar, go to y help son más comunes que attend y assist."
+   },
+   "spanish": {
+    "en": "«Asistir» is attend. «Atender» a customer is serve or help. The two look crossed.",
+    "es": "«Asistir» es attend. «Atender» a un cliente es serve o help. Parecen cruzados."
+   },
+   "aliases": [
+    "false friends",
+    "falsos amigos",
+    "attend",
+    "assist",
+    "asistir",
+    "atender",
+    "pretend",
+    "pretender",
+    "fingir",
+    "support",
+    "soportar",
+    "can't stand",
+    "apoyar",
+    "remove",
+    "remover",
+    "stir",
+    "quitar",
+    "cognados"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "false-friends-verbs-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "All the students must ___ the class on Monday.",
+     "options": [
+      "attend",
+      "assist",
+      "pretend"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Go to a class: attend.",
+       "es": "Ir a una clase: attend."
+      },
+      {
+       "en": "assist = help. You go to a class: attend.",
+       "es": "assist = ayudar. A una clase se va: attend."
+      },
+      {
+       "en": "pretend = act as if something were true.",
+       "es": "pretend = fingir."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-verbs-2",
+     "level": "B1",
+     "kind": "choose",
+     "text": "She pretended to be ill.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She wanted to be ill.",
+      "She wasn't really ill.",
+      "She was very ill."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "pretend is not about wishes. It is about acting.",
+       "es": "pretend no habla de deseos. Habla de fingir."
+      },
+      {
+       "en": "pretended = she acted, but it wasn't true.",
+       "es": "pretended = fingió, pero no era verdad."
+      },
+      {
+       "en": "pretended says that it wasn't true.",
+       "es": "pretended dice que no era verdad."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-verbs-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My friends always ___ me when I have problems.",
+     "options": [
+      "attend",
+      "remove",
+      "support"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "attend = go to a class or a meeting.",
+       "es": "attend = asistir a una clase o a una reunión."
+      },
+      {
+       "en": "remove = take away.",
+       "es": "remove = quitar."
+      },
+      {
+       "en": "Help, and be on my side: support.",
+       "es": "Ayudar y estar de mi lado: support."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-verbs-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "No soporto el ruido.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I can't stand the noise.",
+      "I don't support the noise.",
+      "I can't assist the noise."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "can't stand = no soportar.",
+       "es": "can't stand = no soportar."
+      },
+      {
+       "en": "support = apoyar: nobody supports a noise.",
+       "es": "support = apoyar: nadie apoya un ruido."
+      },
+      {
+       "en": "assist = ayudar.",
+       "es": "assist = ayudar."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "false-friends-verbs-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Please ___ your wet coat from the chair.",
+     "options": [
+      "stir",
+      "remove",
+      "attend"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "You stir a soup or a coffee with a spoon.",
+       "es": "stir es para la sopa o el café, con una cuchara."
+      },
+      {
+       "en": "Take it away: remove.",
+       "es": "Quitarlo de ahí: remove."
+      },
+      {
+       "en": "attend = go to a class or a meeting.",
+       "es": "attend = asistir a una clase o a una reunión."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-verbs-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Doctor Ruiz was assisted by a nurse.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "A nurse listened to the doctor's talk.",
+      "The doctor helped a nurse.",
+      "A nurse helped the doctor."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "That is attend: A nurse attended the talk.",
+       "es": "Eso es attend: A nurse attended the talk."
+      },
+      {
+       "en": "by a nurse says who helped.",
+       "es": "by a nurse dice quién ayudó."
+      },
+      {
+       "en": "assist = help. by a nurse = the nurse did it.",
+       "es": "assist = ayudar. by a nurse = lo hizo la enfermera."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "stress-tion",
+   "category": "sounds",
+   "level": "B1",
+   "title": {
+    "en": "The strong part before -tion, -ic, -ity",
+    "es": "La parte fuerte antes de -tion, -ic, -ity"
+   },
+   "rule": {
+    "en": [
+     "In a long word one part is stronger: longer, louder and higher. That is the stress. Here it is in capitals.",
+     "-tion and -sion: the stress is just before the ending: STAtion, inforMAtion, deCIsion.",
+     "-ic and -ity: also just before: fanTAStic, eLECtric, uniVERsity, elecTRIcity.",
+     "When the ending changes, the stress can move: eLECtric, elecTRIcity."
+    ],
+    "es": [
+     "En una palabra larga hay una parte más fuerte: más larga, más alta y más aguda. Es el acento. Aquí va en mayúsculas.",
+     "-tion y -sion: el acento va justo antes de la terminación: STAtion, inforMAtion, deCIsion.",
+     "-ic y -ity: también justo antes: fanTAStic, eLECtric, uniVERsity, elecTRIcity.",
+     "Si cambia la terminación, el acento se puede mover: eLECtric, elecTRIcity."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The station is near the university.",
+     "es": "La estación está cerca de la universidad."
+    },
+    {
+     "en": "That's fantastic information.",
+     "es": "Es una información fantástica."
+    },
+    {
+     "en": "It was a difficult decision.",
+     "es": "Fue una decisión difícil."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "electric",
+     "electricity"
+    ],
+    "gloss": {
+     "en": "eLECtric: the second part is strong; elecTRIcity: the third.",
+     "es": "eLECtric: la segunda parte es la fuerte; elecTRIcity: la tercera."
+    }
+   },
+   "note": {
+    "en": "Some words are different: POlitics, ARabic, TElevision.",
+    "es": "Algunas palabras son distintas: POlitics, ARabic, TElevision."
+   },
+   "spanish": {
+    "en": "Spanish puts the stress on the ending: informaCIÓN, universiDAD. English puts it just before: inforMAtion, uniVERsity.",
+    "es": "El español pone el acento en la terminación: informaCIÓN, universiDAD. El inglés lo pone justo antes: inforMAtion, uniVERsity."
+   },
+   "aliases": [
+    "stress",
+    "acento",
+    "sílaba tónica",
+    "syllable",
+    "-tion",
+    "-sion",
+    "-ic",
+    "-ity",
+    "tion",
+    "ción",
+    "dad",
+    "information",
+    "university",
+    "pronunciation",
+    "pronunciación",
+    "sonidos",
+    "sounds"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "stress-tion-1",
+     "level": "B1",
+     "kind": "choose",
+     "text": "information",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "in-for-MA-tion",
+      "in-FOR-ma-tion",
+      "in-for-ma-TION"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Just before -tion: MA.",
+       "es": "Justo antes de -tion: MA."
+      },
+      {
+       "en": "The stress goes just before -tion: MA.",
+       "es": "El acento va justo antes de -tion: MA."
+      },
+      {
+       "en": "-tion is never the strong part.",
+       "es": "-tion nunca es la parte fuerte."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "stress-tion-2",
+     "level": "B1",
+     "kind": "choose",
+     "text": "fantastic",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "FAN-tas-tic",
+      "fan-TAS-tic",
+      "fan-tas-TIC"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "With -ic, the stress goes just before the ending: TAS.",
+       "es": "Con -ic, el acento va justo antes de la terminación: TAS."
+      },
+      {
+       "en": "Just before -tic: TAS.",
+       "es": "Justo antes de -tic: TAS."
+      },
+      {
+       "en": "The ending -tic isn't the strong part.",
+       "es": "La terminación -tic no es la parte fuerte."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "stress-tion-3",
+     "level": "B1",
+     "kind": "choose",
+     "text": "university",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "u-NI-ver-si-ty",
+      "u-ni-ver-si-TY",
+      "u-ni-VER-si-ty"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "With -ity, the stress goes just before the ending: VER.",
+       "es": "Con -ity, el acento va justo antes de la terminación: VER."
+      },
+      {
+       "en": "In Spanish the ending is strong. In English it isn't.",
+       "es": "En español la terminación es la fuerte. En inglés no."
+      },
+      {
+       "en": "Just before -ity: VER.",
+       "es": "Justo antes de -ity: VER."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "stress-tion-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "decision",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "de-CI-sion",
+      "DE-ci-sion",
+      "de-ci-SION"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Just before -sion: CI.",
+       "es": "Justo antes de -sion: CI."
+      },
+      {
+       "en": "With -sion, the stress goes just before the ending: CI.",
+       "es": "Con -sion, el acento va justo antes de la terminación: CI."
+      },
+      {
+       "en": "-sion is not the strong part here.",
+       "es": "-sion no es la parte fuerte aquí."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "stress-tion-5",
+     "level": "B1",
+     "kind": "choose",
+     "text": "electricity",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "e-LEC-tri-ci-ty",
+      "e-lec-TRI-ci-ty",
+      "e-lec-tri-ci-TY"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "That is the stress of eLECtric. With -ity it moves: TRI.",
+       "es": "Ese es el acento de eLECtric. Con -ity se mueve: TRI."
+      },
+      {
+       "en": "Just before -ity: TRI.",
+       "es": "Justo antes de -ity: TRI."
+      },
+      {
+       "en": "The ending isn't the strong part.",
+       "es": "La terminación no es la parte fuerte."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "stress-tion-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "politics",
+     "ask": {
+      "en": "Which part is the strongest?",
+      "es": "¿Qué parte suena más fuerte?"
+     },
+     "options": [
+      "po-LI-tics",
+      "po-li-TICS",
+      "PO-li-tics"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "The rule would say LI, but politics is different: PO.",
+       "es": "La regla diría LI, pero politics es distinta: PO."
+      },
+      {
+       "en": "The ending isn't the strong part.",
+       "es": "La terminación no es la parte fuerte."
+      },
+      {
+       "en": "One of the words that are different: PO.",
+       "es": "Es una de las palabras distintas: PO."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    }
+   ]
   }
  ]
 }
