@@ -272,4 +272,10 @@ final class GlassContrastTests: XCTestCase {
         XCTAssertFalse(Glass.restsInStrip(rect(16, 40, 268, 60), strip: strip, bars: bar), "under the bar: the other rule")
         XCTAssertFalse(Glass.restsInStrip(rect(16, 40, 268, 40), strip: .null, bars: .null))
     }
+
+    func testTheInkOfAnIconIsMeasuredFromItsFirstRowToItsLast() {
+        let frame = rect(50, 30, 47, 47)
+        XCTAssertEqual(bitmap([(rect(56, 36, 34, 34), 0x55), (rect(66, 46, 12, 14), 255)]).inkExtent(in: frame), 34)
+        XCTAssertNil(bitmap([]).inkExtent(in: frame))
+    }
 }

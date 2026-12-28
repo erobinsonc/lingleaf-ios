@@ -47,6 +47,12 @@ enum TypeGrowth {
     /// Every text must reach this share of the smallest growth of any style (the large title's): the floor, and the whole
     /// requirement for a text whose style can't be told (several lines, a row with a cover).
     static let floorShare: CGFloat = 0.95
+    /// A text of several lines whose frame grows this much follows Dynamic Type whatever its first line reads. In a column as
+    /// wide, a text's height grows at most as the square of its font (taller lines, and more of them): 2.2 squared. A body
+    /// text that stopped at AX2 (33 of 17 pt, 1.94) reaches 3.8. Needed for one element drawn as lines of different styles (a
+    /// verb page's sentence: its label, the sentence, its translation), whose first line of ink is not of the same text at
+    /// both sizes: a short label is passed over as a mark at one size and is the first line at the other.
+    static let wrappedGrowth: CGFloat = 2.2 * 2.2
 
     /// The system's text styles, measured in this process with UIKit's own fonts at both sizes.
     static let system: [Style] = {
@@ -116,6 +122,10 @@ struct TypeMeasure: Equatable {
     /// style requires (`LingleafUITests.settle`).
     var texts: [String] = []
 
+    /// For a button: how tall all its ink is, from the first row to the last. Used only when no first line can be read at both
+    /// sizes: an icon, whose frame keeps the least size of a target (47 pt) at the default text size while the icon grows.
+    var extents: [CGFloat] = []
+
     /// The first lines of ink to judge by: those read clear of the strip, or else those read in it.
     var readInks: [CGFloat] { inks.isEmpty ? stripInks : inks }
 
@@ -136,6 +146,7 @@ struct TypeMeasure: Equatable {
     ///    whichever passes; a row's own texts are judged by 1 and 2.
     func growth(to large: TypeMeasure, styles: [TypeGrowth.Style] = TypeGrowth.system)
         -> (growth: CGFloat, required: CGFloat, evidence: String) {
+        if type != .button, let paired = pairedGrowth(to: large, styles: styles) { return paired }
         let small = heights.max() ?? 0, big = large.heights.min() ?? 0
         let frame = small > 0 ? big / small : 0
         if type != .button {
@@ -155,10 +166,42 @@ struct TypeMeasure: Equatable {
             let grown = bigInk / smallInk
             evidence += String(format: ", first line %.1f→%.1f pt (%.2f×, needs %.2f×, %@)", smallInk, bigInk, grown,
                                need.growth, need.basis)
+            if type != .button, grown < need.growth, frame >= TypeGrowth.wrappedGrowth {
+                return (frame, TypeGrowth.wrappedGrowth, evidence + ": its lines grew and wrapped")
+            }
             if need.basis != TypeGrowth.unknownBasis { return (grown, need.growth, evidence + ": the first line decides") }
             shortfall = max(shortfall, grown / need.growth)
+        } else if !holdsTexts, let smallInk = extents.max(), let bigInk = large.extents.min(), smallInk > 0, floor > 0 {
+            evidence += String(format: ", all its ink %.1f→%.1f pt (%.2f×)", smallInk, bigInk, bigInk / smallInk)
+            shortfall = max(shortfall, bigInk / smallInk / floor)
         }
         return (shortfall * floor, floor, evidence)
+    }
+
+    /// A text drawn in several styles on one screen (the verb "put": the page's title, and each form in the title 3 style):
+    /// the smallest copy at the default size against the smallest at the largest size, and so on, each by its own style; the
+    /// one that falls shortest decides. Nil unless there are as many distinct heights at both sizes, more than one, each one
+    /// line of a known style: then the worst case of `growth` applies (a fixed copy adds a height at one size, or fails here).
+    private func pairedGrowth(to large: TypeMeasure, styles: [TypeGrowth.Style])
+        -> (growth: CGFloat, required: CGFloat, evidence: String)? {
+        let small = Self.distinct(heights), big = Self.distinct(large.heights)
+        guard small.count > 1, small.count == big.count else { return nil }
+        let pairs = zip(small, big).map { pair in
+            (small: pair.0, big: pair.1, need: TypeGrowth.required(textHeight: pair.0, styles: styles))
+        }
+        guard pairs.allSatisfy({ $0.need.basis != TypeGrowth.unknownBasis }),
+              let worst = pairs.min(by: { $0.big / $0.small / $0.need.growth < $1.big / $1.small / $1.need.growth }) else { return nil }
+        let grown = worst.big / worst.small
+        return (grown, worst.need.growth, String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@), the weakest of %d copies",
+                                                 worst.small, worst.big, grown, worst.need.growth, worst.need.basis, pairs.count))
+    }
+
+    /// The heights in order, those within a point of the one before (rounding to the pixel) left out.
+    private static func distinct(_ heights: [CGFloat]) -> [CGFloat] {
+        heights.sorted().reduce(into: []) { kept, height in
+            if let last = kept.last, height - last <= 1 { return }
+            kept.append(height)
+        }
     }
 }
 
@@ -237,5 +280,22 @@ extension Pixels {
         let widest = runs.map(\.span).max() ?? 0
         let line = runs.first { $0.rows >= shortest && Double($0.span) >= Double(widest) * Self.markShare }
         return line.map { CGFloat($0.rows) / scale }
+    }
+
+    /// Height in points from the first row of ink inside `frame` to the last, against the frame's own border (its median): how
+    /// tall an icon is drawn, whatever the least size of its button. Nil when there is no ink.
+    func inkExtent(in frame: CGRect) -> CGFloat? {
+        let x0 = max(0, Int(((frame.minX - origin.x) * scale).rounded(.up)))
+        let x1 = min(width, Int(((frame.maxX - origin.x) * scale).rounded(.down)))
+        let y0 = max(0, Int(((frame.minY - origin.y) * scale).rounded(.up)))
+        let y1 = min(height, Int(((frame.maxY - origin.y) * scale).rounded(.down)))
+        guard x1 - x0 >= 4, y1 - y0 >= 4 else { return nil }
+        var border: [Double] = []
+        for y in y0..<y1 { border += [luminance(x0, y), luminance(x1 - 1, y)] }
+        for x in x0..<x1 { border += [luminance(x, y0), luminance(x, y1 - 1)] }
+        let background = border.sorted()[border.count / 2]
+        let inked = (y0..<y1).filter { y in (x0..<x1).contains { Self.ratio(luminance($0, y), background) >= Self.inkRatio } }
+        guard let first = inked.first, let last = inked.last else { return nil }
+        return CGFloat(last - first + 1) / scale
     }
 }

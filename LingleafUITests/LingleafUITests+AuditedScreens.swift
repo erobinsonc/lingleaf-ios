@@ -269,6 +269,10 @@ extension LingleafUITests {
                     if let ink = pixels?.firstLineInkHeight(in: frame, shaped: type == .button) {
                         if inStrip { found[key]?.stripInks.append(ink) } else { found[key]?.inks.append(ink) }
                     }
+                    if type == .button, found[key]?.holdsTexts == false, (found[key]?.extents.count ?? 0) < Self.inkSamples,
+                       let extent = pixels?.inkExtent(in: frame) {
+                        found[key]?.extents.append(extent)
+                    }
                 }
             }
             for child in node.children { visit(child) }
