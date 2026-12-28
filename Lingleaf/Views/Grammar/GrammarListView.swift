@@ -81,13 +81,7 @@ struct GrammarView: View {
         case .b:
             Section {
                 ForEach(GrammarListLayout.sections(in: rules, spanishFirst: model.spanishEligible), id: \.category.id) { section in
-                    NavigationLink(value: GrammarRoute.category(section.category.id)) {
-                        HStack {
-                            Text(verbatim: section.category.title.text(for: model.chromeLanguage)).font(.headline)
-                            Spacer(minLength: 8)
-                            Text(verbatim: GrammarLabels.ruleCount(section.rules.count)).foregroundStyle(Brand.secondaryText)
-                        }
-                    }
+                    GrammarCategoryRow(section: section)
                 }
             }
         }
@@ -113,6 +107,31 @@ struct GrammarView: View {
             SectionHeader("Rules").accessibilityAddTraits(.isHeader)
         }
         if !verbs.isEmpty { IrregularVerbResults(verbs: verbs, translator: translator) }
+    }
+}
+
+/// A category in layout B (SPEC S20): its title, and under it how many rules it has and, once one is Practiced, how many. Always
+/// stacked, like the "Irregular verbs" row: a Spanish title ("Palabras y partes de palabras") and its count do not fit one line.
+/// A screen reader says one element: "Words and word parts, 7 rules, 2 practiced".
+struct GrammarCategoryRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(GrammarModel.self) private var grammar
+    let section: GrammarListLayout.Section
+
+    var body: some View {
+        let title = section.category.title.text(for: model.chromeLanguage)
+        let practiced = GrammarListLayout.practicedCount(in: section.rules, progress: grammar.progress)
+        let spoken = GrammarLabels.categoryCount(rules: section.rules.count, practiced: practiced, separator: ", ")
+        NavigationLink(value: GrammarRoute.category(section.category.id)) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: title).font(.headline)
+                Text(verbatim: GrammarLabels.categoryCount(rules: section.rules.count, practiced: practiced))
+                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: title))
+            .accessibilityValue(Text(verbatim: spoken))
+        }
     }
 }
 

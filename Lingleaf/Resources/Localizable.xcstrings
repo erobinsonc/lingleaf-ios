@@ -281,6 +281,53 @@
         }
       }
     },
+    "%lld practiced": {
+      "comment": "How many rules of a Grammar category are Practiced, shown after the rule count on the category row (\"7 rules · 2 practiced\") and read by VoiceOver.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practiced"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practiced"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicada"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicadas"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicadas"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld rules": {
       "localizations": {
         "en": {

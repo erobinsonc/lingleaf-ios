@@ -8,12 +8,31 @@ final class GrammarListTests: XCTestCase {
 
     // MARK: Layout
 
-    func testTheLayoutChangesAtTwentySixRules() {
+    func testTheLayoutChangesAtThirteenRules() {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 0), .a)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: 25), .a)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: 26), .b)
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: 12), .a)
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: 13), .b)
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: 25), .b)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 200), .b)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .a, "25 rules is the most layout A takes")
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .b, "25 rules: one row per category")
+    }
+
+    func testAPracticedRuleStaysCountedWhenItIsAddedToReviewAndAnUnpracticedOneIsNeverCounted() {
+        let verbs = grammar.rules(in: "verbs")
+        XCTAssertGreaterThanOrEqual(verbs.count, 3)
+        var progress = GrammarProgress()
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 0, "nothing practiced: nothing to show")
+        for rule in verbs.prefix(2) {
+            progress.answered(rule, item: rule.practice[0].id, right: true, day: 100, in: .tryIt)
+            progress.answered(rule, item: rule.practice[1].id, right: true, day: 101, in: .tryIt)
+        }
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2)
+        progress.addToReview(verbs[0], today: 101)
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "adding to Review never lowers the count")
+        progress.addToReview(verbs[2], today: 101)
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "only In Review, never practiced: not counted")
+        _ = progress.removeFromReview(verbs[0].id)
+        XCTAssertEqual(GrammarListLayout.practicedCount(in: verbs, progress: progress), 2, "removing it keeps the count")
     }
 
     func testSoundsAndWordsComeFirstOnlyForASpanishSpeaker() {
@@ -105,19 +124,26 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarProgress.recentCount, 3)
     }
 
-    func testRecentLeavesOutTheRulesOfTheFirstScreen() {
-        let ordered = GrammarListLayout.sections(in: grammar).flatMap(\.rules)
+    func testRecentLeavesOutTheRulesOfTheFirstScreenInLayoutAAndNoneInLayoutB() {
+        // Layout A is the one that lists rules: a list of at most 12 rules (the first 12 of the file).
+        let small = GrammarRules(categories: grammar.categories, rules: Array(grammar.rules.prefix(GrammarListLayout.maxDirect)))
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: small.rules.count), .a)
+        let ordered = GrammarListLayout.sections(in: small).flatMap(\.rules)
         let late = ordered.suffix(from: GrammarRecent.initiallyVisible).prefix(3).map(\.id)
         var progress = GrammarProgress()
         for (index, id) in (late + [ordered[0].id]).enumerated() { progress.opened(id, at: moment.addingTimeInterval(Double(index))) }
-        XCTAssertEqual(GrammarRecent.rules(progress: progress, in: grammar).count, 3)
-        XCTAssertTrue(GrammarRecent.rules(progress: progress, in: grammar).contains { $0.id == ordered[0].id })
-        let shown = GrammarRecent.shown(progress: progress, in: grammar).map(\.id)
+        XCTAssertEqual(GrammarRecent.rules(progress: progress, in: small).count, 3)
+        XCTAssertTrue(GrammarRecent.rules(progress: progress, in: small).contains { $0.id == ordered[0].id })
+        let shown = GrammarRecent.shown(progress: progress, in: small).map(\.id)
         XCTAssertFalse(shown.contains(ordered[0].id), "a rule of the first screen is not repeated under Recent")
         XCTAssertEqual(shown.count, 2)
         var firstOnly = GrammarProgress()
         for (index, rule) in ordered.prefix(3).enumerated() { firstOnly.opened(rule.id, at: moment.addingTimeInterval(Double(index))) }
-        XCTAssertEqual(GrammarRecent.shown(progress: firstOnly, in: grammar), [], "nothing left: Recent is not drawn")
+        XCTAssertEqual(GrammarRecent.shown(progress: firstOnly, in: small), [], "nothing left: Recent is not drawn")
+        // Layout B lists categories, not rules: the three rules opened all show under Recent.
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .b)
+        XCTAssertEqual(GrammarRecent.shown(progress: firstOnly, in: grammar).count, 3, "even the first rules of the list: none is left out")
+        XCTAssertEqual(GrammarRecent.shown(progress: progress, in: grammar).count, 3)
     }
 
     // MARK: Language of the rule text

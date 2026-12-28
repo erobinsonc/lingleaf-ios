@@ -13,10 +13,9 @@ final class GrammarPracticeUITests: XCTestCase {
         app.tabBars.buttons["Grammar"].tap()
     }
 
+    /// With 25 rules the list shows categories (SPEC S20): the rule is reached through its category page.
     func openRule(_ title: String) {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        for _ in 0..<8 where !row.exists || !row.isHittable { app.swipeUp() }
-        row.tap()
+        app.grammarRuleRow(title).tap()
     }
 
     func element(startingWith text: String) -> XCUIElement {
