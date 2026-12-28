@@ -122,6 +122,7 @@ struct VerbPageView: View {
     @AccessibilityFocusState private var focusedSave: VerbSaveFocus?
     @AccessibilityFocusState private var focusedTwin: Bool
     @State private var hasOpened = false
+    @State private var hasMoved = false
     private static let twinID = "verb-twin"
     let verb: IrregularVerb
     /// The sentence of the word card the page was opened from.
@@ -129,7 +130,16 @@ struct VerbPageView: View {
 
     var body: some View {
         ScrollViewReader { proxy in
-            page.onAppear { openAtTheTwin(proxy) }
+            page
+                .onAppear { openAtTheTwin(proxy) }
+                .onScrollPhaseChange { _, phase in
+                    if phase == .interacting { hasMoved = true }
+                }
+                // The translations arrive later and push the twin down: back to it, unless the learner has already moved.
+                .onChange(of: translator.translations.count) {
+                    guard origin?.senseIndex == 1, !hasMoved, saves.isEmpty else { return }
+                    DispatchQueue.main.async { proxy.scrollTo(Self.twinID, anchor: .top) }
+                }
         }
         .navigationTitle(verb.base)
         .navigationBarTitleDisplayMode(.inline)

@@ -68,7 +68,7 @@ final class VerbSavingTests: XCTestCase {
     func testASentenceLetsABaseBeTheVerbOrNot() throws {
         let verbs: [(String, [String])] = [
             ("take", ["I take the bus.", "The seat that I take is here.", "The children take turns.", "A quick take."]),
-            ("run", ["They want to run.", "Run!", "The dogs run fast.", "She had run a shop.", "We both run."]),
+            ("run", ["They want to run.", "Run!", "The dogs run fast.", "She had run a shop.", "She has run a shop.", "We both run."]),
             ("drink", ["Please drink it.", "They sit and drink tea.", "I never drink coffee.", "He gave it to her. Drink it."]),
             ("break", ["Glasses break easily.", "Those mustn't break.", "These cannot break.", "How often did the lamps break?",
                        "Would it break again?", "Did the boy break it?", "Things that break are sad.", "I don’t break things."]),
@@ -76,15 +76,19 @@ final class VerbSavingTests: XCTestCase {
             ("leave", ["Let the water leave slowly.", "They made her leave early.", "He let his feet leave the ground."]),
             ("feel", ["The day made her feel tired."]),
             ("fight", ["My brothers fight about everything."]), ("fall", ["It might simply fall."]),
+            ("go", ["She did not let go.", "Never let go of it."]), ("build", ["They helped build a school."]),
+            ("read", ["Thabo read it twice."]),
         ]
         let others: [(String, [String])] = [
             ("break", ["She needs a break from work.", "On break now.", "Coffee break ideas.", "They need more break time.",
-                       "We took a well earned break.", "There was a line break."]),
+                       "We took a well earned break.", "There was a line break.", "It was a lunch-break."]),
             ("drink", ["He took a long drink.", "A nice cold drink helps.", "Tom's drink is here.",
                        "One drink is enough."]),
             ("run", ["After his run he slept.", "It was a very long run."]), ("fall", ["They met in fall.", "It was a cool, steady fall."]),
             ("cut", ["The cut was deep."]), ("drive", ["It was a short drive.", "An hour's drive away.", "It is on the shared drive."]),
-            ("mistake", ["That was my mistake."]), ("sleep", ["He needs sleep."]), ("deal", ["He had a great deal of time."]),
+            ("mistake", ["That was my mistake.", "I made my worst mistake."]),
+            ("sleep", ["He needs sleep."]), ("pay", ["They cut his pay."]),
+            ("read", ["It was a good read."]), ("go", ["Have a go."]), ("deal", ["He had a great deal of time."]),
         ]
         for (cases, expected) in [(verbs, true), (others, false)] {
             for (word, texts) in cases {
@@ -108,6 +112,26 @@ final class VerbSavingTests: XCTestCase {
             }
         }
         XCTAssertLessThanOrEqual(missed.count, 12, missed.joined(separator: "\n"))
+    }
+
+    /// The bundled stories, read by hand when the rule was written: what it reads as not the verb. A change of the rule, or a
+    /// new story, shows here which places changed.
+    func testTheRuleReadsTheStories() throws {
+        let books = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../Lingleaf/Resources/Books")
+        var count = 0
+        var excluded: [String] = []
+        let files = try FileManager.default.contentsOfDirectory(at: books, includingPropertiesForKeys: nil)
+        for file in files.sorted(by: { $0.path < $1.path }) where file.pathExtension == "txt" {
+            for line in try String(contentsOf: file, encoding: .utf8).components(separatedBy: .newlines) {
+                let words = Words(line as NSString)
+                for i in 0..<words.count where IrregularVerbs.nounBases.contains(words.token(i)) {
+                    count += 1
+                    if !table.mayBeVerb(words, i) { excluded.append((max(0, i - 3)...i).map(words.token).joined(separator: " ")) }
+                }
+            }
+        }
+        // Only two of them are the verb: "the whole class go" and "let a meeting run".
+        XCTAssertEqual(excluded.count, 46, "of \(count):\n" + excluded.joined(separator: "\n"))
     }
 
     func testTheReaderAndTheCardAgree() throws {
@@ -185,6 +209,17 @@ final class VerbSavingTests: XCTestCase {
         let own = try XCTUnwrap(library.state.savedVerb("lie", senseIndex: 0))
         XCTAssertNotEqual(own.context, sentence)
         XCTAssertEqual(own.source, "")
+    }
+
+    /// Known since an old version, with no place in its sentence: its meaning may be the noun's, so the table's replaces it.
+    func testAnOldKnownWordGetsTheVerbsMeaning() throws {
+        for (language, expected) in [("es", table.tableMeaning(.verb, base: "break")), ("fr", "")] {
+            let library = library()
+            library.saveWord("break", learned: true, translation: "descanso", translationLanguage: "es", context: "A break.")
+            library.saveVerb(try verb("break"), senseIndex: 0, targetLanguage: language)
+            let saved = try XCTUnwrap(library.state.savedVerb("break", senseIndex: 0))
+            XCTAssertEqual([saved.translation, saved.context], [expected, "A break."])
+        }
     }
 
     /// A form saved unsure from a book, then saved from the page: our sentence is not that book's.

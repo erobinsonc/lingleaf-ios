@@ -83,6 +83,13 @@ extension Library {
             if known.sense != sense {
                 state.words.removeAll { $0.id == known.id }
                 known.sense = sense
+                // Saved by an old version, with no place in its sentence: its meaning may be the noun's.
+                if known.formRange == nil {
+                    let isSpanish = ReadingTranslation.isSpanish(targetLanguage)
+                    let meaning = IrregularVerbs.shared.tableMeaning(senseIndex == 1 ? .homonym : .verb, base: verb.base)
+                    known.translation = isSpanish ? meaning ?? "" : ""
+                    known.translationLanguage = known.translation.isEmpty ? nil : targetLanguage
+                }
             }
             setLearned(known, false)
             return true

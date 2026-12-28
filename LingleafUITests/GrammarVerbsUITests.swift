@@ -168,6 +168,17 @@ final class GrammarVerbsUITests: XCTestCase {
     /// S24: from "lied" the page opens at "mentir" and its own Save word, not at the other verb.
     func testTheCardOfTheTwinOpensThePageAtTheTwin() {
         relaunchWithVerbs(tab: "Library")
+        openTheTwinAndSaveIt(shotName: "en-light-card-verb-page-twin")
+    }
+
+    /// The same in a language whose translations arrive after the page and make it longer.
+    func testThePageStaysAtTheTwinWhenTheTranslationsArrive() {
+        app.launchArguments.append("-ui-testing-language-fr")
+        relaunchWithVerbs(tab: "Library")
+        openTheTwinAndSaveIt(shotName: nil)
+    }
+
+    private func openTheTwinAndSaveIt(shotName: String?) {
         reveal(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Two Friends")).firstMatch).tap()
         let word = app.links["lied"].firstMatch
         XCTAssertTrue(word.waitForExistence(timeout: 10))
@@ -179,10 +190,12 @@ final class GrammarVerbsUITests: XCTestCase {
         XCTAssertTrue(save.waitForExistence(timeout: 5))
         let inView = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: save)
         XCTAssertEqual(XCTWaiter.wait(for: [inView], timeout: 5), .completed, "the twin's Save word is in view without scrolling")
-        let shot = XCTAttachment(screenshot: app.screenshot())
-        shot.name = "en-light-card-verb-page-twin"
-        shot.lifetime = .keepAlways
-        add(shot)
+        if let shotName {
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = shotName
+            shot.lifetime = .keepAlways
+            add(shot)
+        }
         save.tap()
         XCTAssertTrue(app.descendants(matching: .any)["verb-saved-1"].waitForExistence(timeout: 5))
     }

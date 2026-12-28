@@ -6,7 +6,8 @@ extension IrregularVerbs {
     /// The bases that are also common nouns and carry no sense label; any other base is always the verb.
     static let nounBases: Set<String> = [
         "beat", "bite", "blow", "break", "build", "burst", "catch", "cut", "deal", "dig", "draw", "drink", "drive", "fall", "feed", "feel",
-        "fight", "find", "fly", "freeze", "grind", "hide", "hit", "hold", "hurt", "lean", "leave", "mistake", "ride", "rise", "run", "set",
+        "fight", "find", "fly", "freeze", "go", "grind", "hide", "hit", "hold", "hurt", "lean", "leave", "mistake", "pay", "read", "ride",
+        "rise", "run", "say", "set",
         "shake", "shine", "shoot", "show", "sleep", "sneak", "spill", "split", "spread", "stand", "steal", "stick", "strike", "sweep",
         "swim", "throw", "upset", "wake", "wear", "weave", "win",
     ]
@@ -52,14 +53,18 @@ extension IrregularVerbs {
 
     func mayBeVerb(_ words: Words, _ i: Int) -> Bool {
         let base = words.token(i)
-        guard Self.nounBases.contains(base), !words.startsSentence(i), words.gapOK(i - 1, i) else { return true }
+        guard Self.nounBases.contains(base) else { return true }
+        // "a lunch-break", "the cut-back plant".
+        if (i > 0 && words.gap(i - 1, i) == "-") || (i + 1 < words.count && words.gap(i, i + 1) == "-") { return false }
+        guard !words.startsSentence(i), words.gapOK(i - 1, i) else { return true }
         let previous = words.token(i - 1)
         let before = words.gapOK(i - 2, i - 1) ? words.token(i - 2) : ""
-        if Self.subjects.contains(previous) || Self.isHelper(previous) { return true }
+        // "let go", "helped build".
+        if Self.subjects.contains(previous) || Self.isHelper(previous) || Self.causatives.contains(previous) { return true }
         if previous == "her", Self.causatives.contains(before) { return true }
         if previous == "that", isPluralWord(before) { return true }
         // "He needs sleep": a verb in -s, not a plural.
-        if ["he", "she", "it"].contains(before), previous.hasSuffix("s") { return false }
+        if ["he", "she", "it"].contains(before), previous.hasSuffix("s"), !Self.breaks.contains(previous) { return false }
         if Self.isDeterminer(previous) || Self.prepositions.contains(previous) { return false }
         if Self.breaks.contains(previous) || isPluralWord(previous) || Self.objectPronouns.contains(previous) { return true }
         if words.gapOK(i, i + 1), Self.objects.contains(words.token(i + 1)) { return true }
@@ -77,7 +82,8 @@ extension IrregularVerbs {
             if Self.breaks.contains(word) || Self.isHelper(word) || (isAdverb && Self.subjects.contains(word)) { return true }
             guard Self.isDeterminer(word) else { continue }
             // "let the water take", "Did the man take"; not "made a quick drive".
-            guard word != "a", word != "an", words.gapOK(k - 1, k) else { return false }
+            // Nor "made my worst mistake".
+            guard word != "a", word != "an", words.token(i) != "mistake", words.gapOK(k - 1, k) else { return false }
             return Self.isHelper(words.token(k - 1)) || Self.causatives.contains(words.token(k - 1))
         }
         return isAdverb

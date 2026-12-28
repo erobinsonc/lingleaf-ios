@@ -106,7 +106,7 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 - Strings: "Will save: %@", "Done", "Marked as known", "Opens the verb’s page", the position labels of the SPEC table, and the announcements on saving and undoing.
 - Review says the saved sentence with the verb's sound (`spokenContext`: tear, wind, sow).
 - Language codes read from settings and words are bounded (`TranslationLanguages.bounded`: 2 to 20 ASCII letters, digits, `-` or `_`; anything else reads as none).
-- UI tests to port: sentences and Save word with Undo, the twin's two saves, the card's line to the page and back, the sentences translated for another language.
+- UI tests to port: sentences and Save word with Undo, the twin's two saves, the card's line to the page and back, the sentences translated for another language, the page from "lied" (also when translations arrive later), a known verb saved and undone.
 - Saved lookup (S4): a base whose sentence proves no sense ("I take the bus") finds the word saved with the sense `verb`, unless the spelling is also another word (`namesItsSense`: lie, wind) or the sentence doesn't show it is the verb (`mayBeVerb`, SPEC "Base as a verb": port its lists, its order and the vectors of `testASentenceLetsABaseBeTheVerbOrNot`). Saving it again changes only its state. A verb group, or a form saved with both readings, is only itself.
 - Word card: the line "take · **took** · taken ›" (`irregularForm`, `IrregularVerbLine.pieces`), which opens the verb page over the card.
 - The iOS SPEC.md had lost its S4 row (iOS PR #56); it is back, with the lookup sentence above added at its end.
