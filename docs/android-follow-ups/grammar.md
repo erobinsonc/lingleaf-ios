@@ -117,4 +117,4 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 
 ### B2 rules and `focus` (iOS PR feat/grammar-wave2-b2, 0.7)
 - Item field `focus` (optional string): the reader refuses it as SPEC.md says, with the vectors of `testFocusIsOnceInAnEnglishChooseTextAsWholeWords`; Try it, the pretest and Review show that part of the sentence in bold.
-- Copy `grammar-rules.json` byte for byte: modal-perfects, used-to-be-used-to and causative-have (`verbs`), third-conditional, wish-if-only and although-despite (`sentence`), 6 items each. Port `testB2RulesPractiseMeaningAndForm`.
+- Copy `grammar-rules.json` byte for byte: modal-perfects, used-to-be-used-to and causative-have (`verbs`), third-conditional, wish-if-only and although-despite (`sentence`); then passive-tenses, past-perfect-continuous and future-in-past (`verbs`), hidden-relatives, participle-clauses and as-if (`sentence`), 6 items each. Port `testB2RulesPractiseMeaningAndForm`.
