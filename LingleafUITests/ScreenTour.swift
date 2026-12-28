@@ -204,7 +204,7 @@ final class ScreenTour: XCTestCase {
         app.tabBars.buttons[labels.grammarTab].tap()
         _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("50-grammar-list")
-        // 25 rules: the list is one row per category (S20); the rule is on its category page.
+        // 13 rules or more: the list is one row per category (S20); the rule is on its category page.
         let rule = app.grammarRuleRow(labels.grammarRule)
         snap("50b-grammar-category")
         if rule.exists {

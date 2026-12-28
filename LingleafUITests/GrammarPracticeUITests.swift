@@ -13,7 +13,7 @@ final class GrammarPracticeUITests: XCTestCase {
         app.tabBars.buttons["Grammar"].tap()
     }
 
-    /// With 25 rules the list shows categories (SPEC S20): the rule is reached through its category page.
+    /// From 13 rules the list shows categories (SPEC S20): the rule is reached through its category page.
     func openRule(_ title: String) {
         app.grammarRuleRow(title).tap()
     }

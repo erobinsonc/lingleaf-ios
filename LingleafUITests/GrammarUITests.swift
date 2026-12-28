@@ -18,7 +18,7 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars[language == "es" ? "Gramática" : "Grammar"].waitForExistence(timeout: 10))
     }
 
-    /// A row of a rule: its label is "<title>, <level>", its value the state. With 25 rules the list shows categories (S20),
+    /// A row of a rule: its label is "<title>, <level>", its value the state. From 13 rules the list shows categories (S20),
     /// so the rule is reached through its category page unless "Recent" or a search shows it.
     func row(_ title: String) -> XCUIElement { app.grammarRuleRow(title) }
 
@@ -64,7 +64,7 @@ final class GrammarUITests: XCTestCase {
 
     func testTheListShowsTheCategoriesWithTheirRulesLevelsAndStates() {
         launch("-ui-testing-grammar-states")
-        // 25 rules: one row per category (S20). With a Spanish translation language (the default test setup) Sounds and Words
+        // 13 rules or more: one row per category (S20). With a Spanish translation language (the default test setup) Sounds and Words
         // come first and the core categories still start on the first screen, with no scrolling.
         let sentence = app.buttons["Sentence building"]
         XCTAssertTrue(sentence.waitForExistence(timeout: 5), "the first category of the file is on the first screen")
