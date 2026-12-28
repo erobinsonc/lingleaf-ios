@@ -118,3 +118,8 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 ### B2 rules and `focus` (iOS PR feat/grammar-wave2-b2, 0.7)
 - Item field `focus` (optional string): the reader refuses it as SPEC.md says, with the vectors of `testFocusIsOnceInAnEnglishChooseTextAsWholeWords`; Try it, the pretest and Review show that part of the sentence in bold.
 - Copy `grammar-rules.json` byte for byte: modal-perfects, used-to-be-used-to and causative-have (`verbs`), third-conditional, wish-if-only and although-despite (`sentence`); then passive-tenses, past-perfect-continuous and future-in-past (`verbs`), hidden-relatives, participle-clauses and as-if (`sentence`), 6 items each. Port `testB2RulesPractiseMeaningAndForm`.
+
+### Word parts and more shortcuts (iOS PR feat/more-shortcuts, 0.7)
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): un-in-dis, re-mis-over, er-or-ist, ness-ity-ment, able-ible, y-ous, make-do-take and spelling-ph-th (`words`), ship-sheep, magic-e and silent-letters (`sounds`, items with `listen`), phrasal-up-out-off (`phrasal-verbs`).
+- The file has no indentation from here on (one value per line), which keeps it under the 512 KB cap.
+- Update the tests that count rules (79) and items (500), and the lists of the `words`, `sounds` and `phrasal-verbs` categories.

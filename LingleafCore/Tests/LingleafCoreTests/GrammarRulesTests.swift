@@ -8,17 +8,20 @@ final class GrammarRulesTests: XCTestCase {
 
     func testTheBundledRulesLoad() throws {
         let grammar = GrammarRules.shared
-        XCTAssertEqual(grammar.rules.count, 73, "the bundled grammar-rules.json must load")
+        XCTAssertEqual(grammar.rules.count, 79, "the bundled grammar-rules.json must load")
         XCTAssertEqual(grammar.categories.map(\.id), ["sentence", "verbs", "prepositions", "sounds", "words", "phrasal-verbs"])
-        XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s", "stress-tion"])
+        XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s", "stress-tion",
+                                                              "ship-sheep", "magic-e", "silent-letters"])
         let words = ["false-friends", "less-ful", "ly-adverbs", "como-how-like-as", "esperar-wait-hope-expect",
                      "llevar-take-bring-carry-wear", "tiempo-time-times-weather",
                      "say-tell", "ing-ed-adjectives", "false-friends-things", "false-friends-verbs",
-                     "un-in-dis", "re-mis-over", "er-or-ist", "ness-ity-ment", "able-ible", "y-ous"]
+                     "un-in-dis", "re-mis-over", "er-or-ist", "ness-ity-ment", "able-ible", "y-ous",
+                     "make-do-take", "spelling-ph-th"]
         XCTAssertEqual(grammar.rules(in: "words").map(\.id), words)
-        let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it"]
+        let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it",
+                       "phrasal-up-out-off"]
         XCTAssertEqual(grammar.rules(in: "phrasal-verbs").map(\.id), phrasal)
-        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 463, "every item of every rule")
+        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 500, "every item of every rule")
         let prepositions = ["time-prepositions", "place-prepositions", "for-since-ago", "preposition-ing"]
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), prepositions)
         XCTAssertNil(grammar.rule(id: "nope"))
@@ -107,7 +110,7 @@ final class GrammarRulesTests: XCTestCase {
     }
 
     func testTheBundledDataLoadsFromBytes() throws {
-        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 73)
+        XCTAssertEqual(try GrammarRules.load(Self.bundled).rules.count, 79)
     }
 
     func testAFileThatIsTooLargeTooDeepOrAnotherSchemaIsRefused() throws {
