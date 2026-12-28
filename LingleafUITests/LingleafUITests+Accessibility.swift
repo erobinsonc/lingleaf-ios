@@ -17,6 +17,11 @@ extension LingleafUITests {
         var typeFindings: [String: [(key: String, line: String)]] = [:]
         var normal: [String: TypeSizes] = [:]
         try walkAuditedScreens(launch: { launchForType($0, largest: false) }, visit: { screen, scrolls in
+            if screen == "Word card (half height)" {
+                // The whole button is in view (SPEC S3), not cut by the edge above the card's buttons.
+                XCTAssertTrue(element(labelled: "ES: Every morning").waitForExistence(timeout: 10))
+                XCTAssertLessThanOrEqual(app.buttons["Read from here"].frame.maxY, app.buttons["Save word"].frame.minY)
+            }
             if screen == "Word card" {
                 // Evidence for the audit result: the full-height card exactly as audited (exported with the tour).
                 let fullHeight = XCTAttachment(screenshot: app.screenshot())

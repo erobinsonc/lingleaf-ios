@@ -21,7 +21,7 @@ final class LingleafUITests: XCTestCase {
 
         XCTAssertTrue(app.staticTexts["ES: beach"].waitForExistence(timeout: 10), "the card shows the translation")
         XCTAssertTrue(app.staticTexts["/test/"].exists, "the card shows the IPA")
-        XCTAssertTrue(app.buttons["Translation language: Español"].exists, "the language button sits under the translation")
+        XCTAssertTrue(app.buttons["Translation language: Español"].exists, "the language button sits by the translation")
         // One static text with its source (Wiktionary's CC BY-SA), and no doubled full stop.
         XCTAssertTrue(app.staticTexts[Self.beachDefinitionLabel].waitForExistence(timeout: 10), "the definition says where it comes from")
         app.buttons["Save word"].tap()

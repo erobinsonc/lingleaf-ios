@@ -232,14 +232,14 @@ struct WordCardView: View {
                 VStack(spacing: 10) {
                     header
                     translationView
-                    Divider().padding(.vertical, 4)
+                    Divider()
                     contextView(readFromHere: true)
                     if isUnsure { readingsView }
                     // A word whose sentence doesn't tell shows a definition only for the reading chosen.
                     if !isUnsure || chosen != nil { definitionView }
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 24)
+                .padding(.top, 16)
                 .padding(.bottom, 12)
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                     contentHeight = height
@@ -395,40 +395,63 @@ struct WordCardView: View {
                     Text(verbatim: chunk).font(.headline).multilineTextAlignment(.center)
                 }
                 if let translation {
-                    Text(translation).font(.title2).multilineTextAlignment(.center)
+                    // On one line with its language while both fit, so "Read from here" stays in view at half height.
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 8) {
+                            Text(translation).font(.title2).lineLimit(1).fixedSize()
+                            languageMenu(target)
+                        }
+                        VStack(spacing: 4) {
+                            Text(translation).font(.title2).multilineTextAlignment(.center)
+                                .fixedSize(horizontal: false, vertical: true)
+                            languageMenu(target)
+                        }
+                    }
                 } else if isUnsure && chosen == nil && !translationFailed {
                     // Nothing to translate until a reading is chosen: the rows below carry the meanings.
-                    EmptyView()
+                    languageMenu(target)
                 } else if wordSource == nil {
-                    EmptyView()
+                    languageMenu(target)
                 } else if translationFailed {
                     Text("Translation unavailable. Connect to the internet once to download the language.")
                         .font(.footnote)
                         .foregroundStyle(Brand.secondaryText)
                         .multilineTextAlignment(.center)
+                    languageMenu(target)
                 } else {
-                    ProgressView().accessibilityLabel(Text("Translating…"))
+                    // Where the translation will be: nothing moves when it arrives.
+                    HStack(spacing: 8) {
+                        ProgressView().accessibilityLabel(Text("Translating…"))
+                        languageMenu(target)
+                    }
                 }
                 if let line = storyGroupLine {
                     Text(verbatim: line).font(.callout).foregroundStyle(Brand.secondaryText).multilineTextAlignment(.center)
                         .accessibilityLabel(Text("Group: \(line)"))
                 }
-                // A name has no meaning to translate: no language chip either.
-                if !storyHasNoMeaning { LanguageMenu(current: target) }
             }
         } else {
             LanguageChooser()
         }
     }
 
+    /// A name has no meaning to translate: no language button either.
+    @ViewBuilder
+    private func languageMenu(_ target: String) -> some View {
+        if !storyHasNoMeaning { LanguageMenu(current: target) }
+    }
+
     private func contextView(readFromHere: Bool) -> some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(markedSentence).font(readingFont(size: 17)).italic()
-                    .fixedSize(horizontal: false, vertical: true)
-                if let sentenceTranslation {
-                    Text(sentenceTranslation).font(.callout).foregroundStyle(Brand.secondaryText)
+            // No gap above "Read from here": its own height already leaves air around the text.
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(markedSentence).font(readingFont(size: 17)).italic()
                         .fixedSize(horizontal: false, vertical: true)
+                    if let sentenceTranslation {
+                        Text(sentenceTranslation).font(.callout).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 if readFromHere { readFromHereButton }
             }
