@@ -20,8 +20,11 @@ def smaller(data):
     chunks, pos = [], 8
     while pos + 12 <= len(data):
         length, kind = struct.unpack(">I4s", data[pos:pos + 8])
-        chunks.append((kind, data[pos + 8:pos + 8 + length]))
-        pos += 12 + length
+        body, end = data[pos + 8:pos + 8 + length], pos + 12 + length
+        if data[end - 4:end] != struct.pack(">I", zlib.crc32(kind + body)):
+            return data  # damaged: verify-png.py must see it as it came
+        chunks.append((kind, body))
+        pos = end
     if pos != len(data) or not chunks or chunks[-1][0] != b"IEND":
         return data
     try:

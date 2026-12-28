@@ -140,4 +140,7 @@ then echo "ok   export: smaller, with the same pixels"; else echo "FAIL export: 
 expect 0 "export: the smaller image is acceptable" python3 -I -B "$here/verify-png.py" "$small"
 SOURCE_A="$t/cut.png" exported "en-light-01-library.png" "a cut image" "en-light-01-library$u" "en-light-grammar-list$u"
 expect 0 "export: a cut image is left as it came" cmp "$t/cut.png" "$(ls -t "$t"/exp.*/screenshots/en-light-01-library.png | head -1)"
+mk badcrc "$t/badcrc.png"
+SOURCE_A="$t/badcrc.png" exported "en-light-01-library.png" "a damaged image" "en-light-01-library$u" "en-light-grammar-list$u"
+expect 0 "export: a damaged image is left as it came" cmp "$t/badcrc.png" "$(ls -t "$t"/exp.*/screenshots/en-light-01-library.png | head -1)"
 exit $fail
