@@ -5,9 +5,9 @@ import XCTest
 extension LingleafUITests {
     /// Every audited screen, in the order the walk opens them.
     static let auditedScreens = [
-        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar pretest", "Grammar rule", "Verb page", "Reader",
-        "Word card (half height)", "Word card", "Reader with a learning word and the Undo message", "Words with a word",
-        "Review", "Review with the meaning",
+        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
+        "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
+        "Words with a word", "Review", "Review with the meaning",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -41,15 +41,27 @@ extension LingleafUITests {
             try visit(tab, true)
         }
         app.tabBars.buttons["Grammar"].tap()
-        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
+        // A category page (S20: the list shows one row per category), then one of its rules (its pretest first, then the rule
+        // with its button pinned to the bottom edge).
+        let list = app.navigationBars["Grammar"], category = app.navigationBars["Sentence building"]
+        app.openGrammarCategory(["Sentence building", "Armar oraciones"])
+        XCTAssertTrue(category.waitForExistence(timeout: 10))
+        try visit("Grammar category", true)
         app.grammarRuleRow("His, her, its").tap()
         XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
         try visit("Grammar pretest", true)
         app.buttons["grammar-skip-pretest"].tap()
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
         try visit("Grammar rule", true)
+        // Back to the category page, then to the list.
         app.navigationBars.buttons.element(boundBy: 0).tap()
-        app.buttons["grammar-irregular-verbs"].tap()
+        XCTAssertTrue(button(startingWith: "His, her, its").waitForExistence(timeout: 10), "back on the category page")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(list.waitForExistence(timeout: 10), "back on the Grammar list")
+        // At the largest size the list was scrolled to reach the category: its first row exists only at the top.
+        let verbs = app.buttons["grammar-irregular-verbs"]
+        for _ in 0..<8 where !verbs.exists || !verbs.isHittable { app.swipeDown() }
+        verbs.tap()
         let verb = app.descendants(matching: .any)["grammar-verb-row"].firstMatch
         XCTAssertTrue(verb.waitForExistence(timeout: 10))
         verb.tap()

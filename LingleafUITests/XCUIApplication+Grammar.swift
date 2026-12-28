@@ -34,7 +34,8 @@ extension XCUIApplication {
         buttons.matching(NSPredicate(format: "label == %@ OR label == %@", names[0], names[1])).firstMatch
     }
 
-    private func openGrammarCategory(_ names: [String]) {
+    /// Opens a category page from the list or from another category's page (nothing to do when it is the one on screen).
+    func openGrammarCategory(_ names: [String]) {
         if navigationBars.matching(NSPredicate(format: "identifier IN %@", names)).firstMatch.exists { return }
         let list = navigationBars.matching(NSPredicate(format: "identifier IN %@", ["Grammar", "Gramática"])).firstMatch
         if !list.exists { navigationBars.buttons.element(boundBy: 0).tap() }
