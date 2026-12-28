@@ -39,15 +39,16 @@ jobs:
         with:
           fail-on-severity: high
 
+  # Tries 2 and 3 run only when GitHub never gave the one before a macOS runner (`abandoned`; see ios.yml).
   codeql:
-    name: CodeQL
+    name: CodeQL analysis (macOS)
     # Code scanning is free for public repositories.
     if: ${{ !github.event.repository.private }}
     runs-on: macos-15
     permissions:
       security-events: write
       contents: read
-    steps:
+    steps: &codeql-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -65,3 +66,42 @@ jobs:
       - run: |
           xcodebuild build -project Lingleaf.xcodeproj -scheme Lingleaf -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO
       - uses: github/codeql-action/analyze@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3.39.1
+        with:
+          # The default category names the job; the tries share the first one's, so alerts keep one history.
+          category: ".github/workflows/security.yml:codeql"
+
+  codeql-2:
+    name: CodeQL analysis (macOS, try 2)
+    needs: codeql
+    if: ${{ !cancelled() && needs.codeql.result == 'abandoned' }}
+    runs-on: macos-15
+    permissions:
+      security-events: write
+      contents: read
+    steps: *codeql-steps
+
+  codeql-3:
+    name: CodeQL analysis (macOS, try 3)
+    needs: codeql-2
+    if: ${{ !cancelled() && needs.codeql-2.result == 'abandoned' }}
+    runs-on: macos-15
+    permissions:
+      security-events: write
+      contents: read
+    steps: *codeql-steps
+
+  # The required check: green only if the try that got a runner succeeded.
+  codeql-gate:
+    name: CodeQL
+    needs: [codeql, codeql-2, codeql-3]
+    if: ${{ !cancelled() && !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - env:
+          MODE: full
+          NEEDS: ${{ toJSON(needs) }}
+        run: python3 -I -B .github/scripts/ci-gate.py --no-plan --heavy "codeql>codeql-2>codeql-3"

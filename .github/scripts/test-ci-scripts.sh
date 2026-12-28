@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local tests for ci-plan.sh, ci-gate.py, verify-prior-ci.py and test-shards.py.
+# Local tests for ci-plan.sh, ci-gate.py, verify-prior-ci.py, test-shards.py and missing-shards.py.
 # Usage: .github/scripts/test-ci-scripts.sh
 set -uo pipefail
 # Python runs as `python3 -I -B`: -I ignores PYTHON* variables, so the flag -B (not an env var) is what keeps
@@ -80,7 +80,7 @@ case "$2" in
     case "$FAKE_CASE" in
       none) echo '{"workflow_runs":[]}' ;;
       pending) run develop in_progress null ;;
-      failed) run develop completed '"failure"' ;;
+      failed|norunner*) run develop completed '"failure"' ;;
       otherbranch) run feat/x completed '"success"' ;;
       *) run "${FAKE_BRANCH:-develop}" completed '"success"' ;;
     esac ;;
@@ -90,6 +90,11 @@ case "$2" in
     case "$FAKE_CASE" in
       missingjob) echo '{"jobs":['"$ok"']}' ;;
       skippedapp) echo '{"jobs":['"$ok"',{"name":"App (SwiftLint, build, UI + accessibility tests)","conclusion":"skipped"}]}' ;;
+      norunner) echo '{"total_count":4,"jobs":['"$ok,$app"',{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[]}]}' ;;
+      norunner-stopped) echo '{"total_count":4,"jobs":['"$ok,$app"',{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[{}]}]}' ;;
+      norunner-failure) echo '{"total_count":5,"jobs":['"$ok,$app"',{"name":"x","conclusion":"cancelled","steps":[]},{"name":"y","conclusion":"failure","steps":[{}]}]}' ;;
+      norunner-partial) echo '{"total_count":101,"jobs":['"$ok,$app"',{"name":"x","conclusion":"cancelled","steps":[]}]}' ;;
+      norunner-redgate) echo '{"total_count":3,"jobs":['"$ok"',{"name":"x","conclusion":"cancelled","steps":[]}]}' ;;
       duplicate) echo '{"jobs":['"$ok,$app,$app"']}' ;;
       *) echo '{"jobs":['"$ok,$app"']}' ;;
     esac ;;
@@ -133,7 +138,8 @@ cd "$t" || exit 1
 sha=0123456789abcdef0123456789abcdef01234567
 verify() { FAKE_CASE="$1" PATH="$t/bin:$PATH" python3 -I -B "$here/verify-prior-ci.py" "$sha" "${@:2}" >/dev/null 2>&1; }
 verify good && ok "verify: green develop push run passes" || bad "verify: good case"
-for c in none pending failed otherbranch missingjob skippedapp duplicate; do verify "$c" && bad "verify: $c passed" || ok "verify: $c fails"; done
+verify norunner && ok "verify: a job without a runner that a later try covered passes" || bad "verify: norunner"
+for c in none pending failed otherbranch missingjob skippedapp duplicate norunner-stopped norunner-failure norunner-partial norunner-redgate; do verify "$c" && bad "verify: $c passed" || ok "verify: $c fails"; done
 FAKE_BRANCH=main verify good --branch main && ok "verify: --branch main passes for a main run" || bad "verify: --branch"
 verify good --branch "--evil" && bad "verify: option-like branch accepted" || ok "verify: option-like branch refused"
 # ancestry re-check at verify time (inside the sandbox repo: origin/main vs develop's tip)
@@ -195,50 +201,48 @@ PY
 )"
 [ "$n" = 5 ] && ok "shards: attributes and modifiers are understood (5 tests)" || bad "shards: parsed $n tests, want 5"
 python3 -I -B "$here/test-shards.py" --matrix | python3 -I -B -c "import json,sys; m=json.load(sys.stdin)['include']; assert all(isinstance(x['count'],int) and x['count']>0 for x in m)" && ok "shards: every shard has a count" || bad "shards: counts"
-
-# --- rerun-unacquired.py: re-run only when every failure is a job that never got a runner ---
-sha="$(printf 'a%.0s' $(seq 40))"; other="$(printf 'b%.0s' $(seq 40))"
-rerun_case() { # <want: rerun|skip> <label> <run json fields> <jobs python list>
-  local want="$1" label="$2" runjson="$3" jobs="$4"
-  python3 -I -B - "$t" "$runjson" "$jobs" <<'PY'
-import json, sys
-d, run, jobs = sys.argv[1], json.loads(sys.argv[2]), eval(sys.argv[3])
-base = {"conclusion": "failure", "event": "pull_request", "run_attempt": 1, "head_sha": "a" * 40, "head_repository": {"full_name": "o/r"}}
-base.update(run)
-json.dump(base, open(d + "/run.json", "w"))
-json.dump({"total_count": len(jobs), "jobs": jobs}, open(d + "/jobs.json", "w"))
-PY
-  local out rc; out="$(REPO=o/r CURRENT_HEAD="${HEAD_NOW:-$sha}" python3 -I -B "$here/rerun-unacquired.py" "$t/run.json" "$t/jobs.json" 2>&1)"; rc=$?
-  if { [ "$want" = rerun ] && [ $rc -eq 0 ]; } || { [ "$want" = skip ] && [ $rc -eq 10 ]; }; then ok "rerun: $label"; else bad "rerun: $label (rc=$rc: $out)"; fi
+# --- gate: retries of a job that never got a runner ---
+chain() { # <want-rc> <mode> <a> <a-2> <a-3>
+  local rc; MODE="$2" NEEDS="$(printf '{"a":{"result":"%s"},"a-2":{"result":"%s"},"a-3":{"result":"%s"}}' "$3" "$4" "$5")" \
+    python3 -I -B "$here/ci-gate.py" --no-plan --heavy "a>a-2>a-3" >/dev/null 2>&1; rc=$?
+  if { [ "$1" = 0 ] && [ $rc -eq 0 ]; } || { [ "$1" != 0 ] && [ $rc -ne 0 ]; }; then ok "gate chain ${*:2} -> $1"; else bad "gate chain ${*:2} (rc=$rc)"; fi
 }
-G1='{"name":"Core logic (tests, coverage ≥90%)","conclusion":"failure","steps":[1]}'
-G2='{"name":"App (SwiftLint, build, UI + accessibility tests)","conclusion":"failure","steps":[1]}'
-OK='{"name":"Tests tours-1 (macOS)","conclusion":"success","steps":[1]}'
-NA='{"name":"Tests ui-rest (macOS)","conclusion":"cancelled","steps":[]}'
-rerun_case rerun "a job without a runner and the gates" '{}' "[$OK,$NA,$G1,$G2]"
-rerun_case skip "no job without a runner" '{}' "[$OK,$G1,$G2]"
-rerun_case skip "a test job failed for real" '{}' "[$OK,$NA,{'name':'Tests ui-rest (macOS)','conclusion':'failure','steps':[1]},$G2]"
-rerun_case skip "a job cancelled while it ran" '{}' "[$OK,$NA,{'name':'Tests tours-2 (macOS)','conclusion':'cancelled','steps':[1]},$G2]"
-rerun_case skip "a timed out job" '{}' "[$NA,{'name':'x','conclusion':'timed_out','steps':[1]}]"
-rerun_case skip "the run was cancelled (a newer push)" '{"conclusion":"cancelled"}' "[$NA]"
-rerun_case skip "a fork" '{"head_repository":{"full_name":"x/r"}}' "[$NA,$G2]"
-rerun_case skip "another event" '{"event":"schedule"}' "[$NA,$G2]"
-rerun_case rerun "attempt 4 still re-runs" '{"run_attempt":4}' "[$NA,$G2]"
-rerun_case skip "attempt 5 does not" '{"run_attempt":5}' "[$NA,$G2]"
-rerun_case skip "attempt is not a number" '{"run_attempt":"1"}' "[$NA,$G2]"
-rerun_case skip "attempt is a boolean" '{"run_attempt":true}' "[$NA,$G2]"
-rerun_case skip "the commit is no longer the head" '{"head_sha":"'"$other"'"}' "[$NA,$G2]"
-HEAD_NOW="$other" rerun_case skip "the head moved on" '{}' "[$NA,$G2]"
-rerun_case skip "a head that is not a sha" '{"head_sha":"main"}' "[$NA,$G2]"
-python3 -I -B - "$t" <<'PY'
-import json, sys
-d = sys.argv[1]
-json.dump({"conclusion": "failure", "event": "push", "run_attempt": 1, "head_sha": "a" * 40, "head_repository": {"full_name": "o/r"}}, open(d + "/run.json", "w"))
-json.dump({"total_count": 3, "jobs": [{"name": "x", "conclusion": "cancelled", "steps": []}]}, open(d + "/jobs.json", "w"))
-PY
-REPO=o/r CURRENT_HEAD="$sha" python3 -I -B "$here/rerun-unacquired.py" "$t/run.json" "$t/jobs.json" >/dev/null 2>&1; [ $? -eq 10 ] && ok "rerun: an incomplete job list is a skip" || bad "rerun: incomplete list"
-# The gate names the script trusts exist in the workflow, so a rename cannot silently turn the automation off.
-for name in "Core logic (tests, coverage ≥90%)" "App (SwiftLint, build, UI + accessibility tests)" "Prepare screenshots"; do
-  grep -qF "name: $name" "$root/.github/workflows/ios.yml" && ok "workflow still has the gate '$name'" || bad "gate '$name' is not in ios.yml"
+chain 0 full success skipped skipped
+chain 0 full abandoned success skipped
+chain 0 full abandoned abandoned success
+chain 1 full abandoned abandoned abandoned
+chain 1 full abandoned skipped skipped
+chain 1 full abandoned failure success
+chain 1 full abandoned success failure
+for r in failure cancelled skipped missing; do chain 1 full "$r" success success; chain 1 full "$r" success skipped; done
+chain 0 same-tree skipped skipped skipped
+chain 1 same-tree abandoned success skipped
+chain 1 release skipped success skipped
+MODE=full NEEDS='{"a":{"result":"abandoned"}}' python3 -I -B "$here/ci-gate.py" --no-plan --heavy "a>a-2" >/dev/null 2>&1 && bad "gate chain: missing try passed" || ok "gate chain: a missing try fails"
+MODE=full NEEDS='{"a":{"result":"success"}}' python3 -I -B "$here/ci-gate.py" --heavy a >/dev/null 2>&1 && bad "gate: no plan passed without --no-plan" || ok "gate: a missing plan still fails"
+
+# --- missing-shards.py: only shards that never started are tried again ---
+shards='{"include":[{"name":"one","args":"-x","count":2},{"name":"two","args":"-y","count":3}]}'
+job() { printf '{"name":"%s","conclusion":%s,"steps":%s}' "$1" "$2" "$3"; }
+missing() { # <want output, or "fail"> <label> <try> <total> <jobs>
+  local out rc; printf '{"total_count":%s,"jobs":[%s]}' "$4" "$5" > "$t/jobs.json"
+  out="$(SHARDS="$shards" TRY="$3" python3 -I -B "$here/missing-shards.py" "$t/jobs.json" 2>/dev/null)"; rc=$?
+  if { [ "$1" = fail ] && [ $rc -ne 0 ] && [ -z "$out" ]; } || { [ $rc -eq 0 ] && [ "$out" = "$1" ]; }; then ok "missing shards: $2"; else bad "missing shards: $2 (rc=$rc: $out)"; fi
+}
+one="$(job 'Tests one (macOS)' '"success"' '[{}]')"; lost="$(job 'Tests two (macOS)' '"cancelled"' '[]')"
+missing '{"include":[{"name":"two","args":"-y","count":3}]}' "the one without a runner, with its arguments and count" 1 2 "$one,$lost"
+missing "$shards" "all of them" 1 2 "$(job 'Tests one (macOS)' '"cancelled"' '[]'),$lost"
+missing '{"include":[{"name":"two","args":"-y","count":3}]}' "second try, by its own job names" 2 3 \
+  "$(job 'Tests one (macOS, try 2)' '"success"' '[{}]'),$(job 'Tests two (macOS, try 2)' '"cancelled"' '[]'),$lost"
+missing fail "a failed shard next to a missing one" 1 2 "$(job 'Tests one (macOS)' '"failure"' '[{}]'),$lost"
+missing fail "a shard cancelled while it ran" 1 2 "$one,$(job 'Tests two (macOS)' '"cancelled"' '[{}]')"
+missing fail "a cancelled shard without a list of steps" 1 2 "$one,{\"name\":\"Tests two (macOS)\",\"conclusion\":\"cancelled\"}"
+missing fail "a shard still running" 1 2 "$(job 'Tests one (macOS)' null '[]'),$lost"
+missing fail "a shard that is not listed" 1 1 "$lost"
+missing fail "a shard listed twice" 1 3 "$one,$one,$lost"
+missing fail "an incomplete job list" 1 120 "$one,$lost"
+missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"' '[{}]')"
+for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try 2)'; do
+  [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
 done
 exit $fail
