@@ -14070,7 +14070,7 @@
      "id": "modal-perfects-6",
      "level": "B2",
      "kind": "choose",
-     "text": "Debiste traer un abrigo. ¡Qué frío hace!",
+     "text": "Debiste traer un abrigo. ¡Mira cómo tiemblas!",
      "ask": {
       "en": "Choose the translation of the first sentence.",
       "es": "Elige la traducción de la primera frase."
@@ -14230,32 +14230,32 @@
      "id": "third-conditional-3",
      "level": "B2",
      "kind": "choose",
-     "text": "She wouldn't have fallen if she had worn good shoes.",
+     "text": "If we had had a map, we wouldn't have got lost.",
      "ask": {
       "en": "What does it mean?",
       "es": "¿Qué significa?"
      },
      "options": [
-      "She didn't fall.",
-      "She may fall.",
-      "She fell."
+      "We don't have a map now, so we are lost.",
+      "We had a map, and we didn't get lost.",
+      "We had no map then, so we got lost."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "wouldn't have fallen is the imagined past. In fact, she fell.",
-       "es": "wouldn't have fallen es el pasado imaginado. En realidad, se cayó."
+       "en": "For now: If we had a map, we wouldn't be lost.",
+       "es": "Para ahora: If we had a map, we wouldn't be lost."
       },
       {
-       "en": "The sentence is about the past, not the future.",
-       "es": "La frase habla del pasado, no del futuro."
+       "en": "The sentence imagines a different past. The real one was the opposite.",
+       "es": "La frase imagina un pasado distinto. El real fue lo contrario."
       },
       {
-       "en": "The real past is the opposite: she fell, and her shoes were bad.",
-       "es": "El pasado real es lo contrario: se cayó, y sus zapatos no eran buenos."
+       "en": "had had + wouldn't have got = the past: no map, and we got lost.",
+       "es": "had had + wouldn't have got = el pasado: no había mapa y nos perdimos."
       }
      ],
-     "focus": "wouldn't have fallen"
+     "focus": "had had a map"
     },
     {
      "id": "third-conditional-4",
@@ -15354,12 +15354,12 @@
     "en": [
      "You can leave out who, which or that when another subject comes after it: the book (that) I read.",
      "You can't leave it out when the verb comes right after it: the man who lives here.",
-     "So when a noun is followed by another noun or a pronoun, that is often missing: the house we saw = the house that we saw."
+     "So when a noun is followed by a pronoun, or by a new noun with the, a or my, that is often missing: the house we saw = the house that we saw."
     ],
     "es": [
      "Puedes quitar who, which o that cuando después viene otro sujeto: the book (that) I read (el libro que leí).",
      "No lo puedes quitar si el verbo viene justo después: the man who lives here (el hombre que vive aquí).",
-     "Por eso, si después de un sustantivo viene otro sustantivo o un pronombre, suele faltar that: the house we saw = la casa que vimos."
+     "Por eso, si después de un sustantivo viene un pronombre, u otro sustantivo con the, a o my, suele faltar that: the house we saw = la casa que vimos."
     ]
    },
    "examples": [
@@ -15420,8 +15420,8 @@
      "kind": "choose",
      "text": "The key he lost was in the garden.",
      "ask": {
-      "en": "What does it mean?",
-      "es": "¿Qué significa?"
+      "en": "What does the whole sentence mean?",
+      "es": "¿Qué significa toda la oración?"
      },
      "options": [
       "He lost a key. It was in the garden.",
@@ -15477,8 +15477,8 @@
      "kind": "choose",
      "text": "The dog the children found was hungry.",
      "ask": {
-      "en": "What does it mean?",
-      "es": "¿Qué significa?"
+      "en": "What does the whole sentence mean?",
+      "es": "¿Qué significa toda la oración?"
      },
      "options": [
       "The dog found the children. The dog was hungry.",
@@ -15534,8 +15534,8 @@
      "kind": "choose",
      "text": "The man she was waiting for never came.",
      "ask": {
-      "en": "What does it mean?",
-      "es": "¿Qué significa?"
+      "en": "What does the whole sentence mean?",
+      "es": "¿Qué significa toda la oración?"
      },
      "options": [
       "A man was waiting for her. She didn't come.",
@@ -16344,12 +16344,14 @@
    "rule": {
     "en": [
      "as if / as though + subject + verb = how something seems: You look as if you need a rest.",
-     "After a present verb, the past simple or were shows that it isn't true: He talks as if he knew everything. In a past story it may be true or not: She smiled as if she knew.",
+     "After a present verb, the past simple or were shows that it isn't true: He talks as if he knew everything.",
+     "In a past story, it may be true or not: She smiled as if she knew.",
      "For the past: as if + had + participle: She looked as if she had seen a ghost."
     ],
     "es": [
      "as if / as though + sujeto + verbo = cómo parece algo: You look as if you need a rest (parece que necesitas descansar).",
-     "Después de un verbo en presente, el past simple o were indica que no es verdad: He talks as if he knew everything (habla como si lo supiera todo). En un relato en pasado puede ser verdad o no: She smiled as if she knew.",
+     "Después de un verbo en presente, el past simple o were indica que no es verdad: He talks as if he knew everything (habla como si lo supiera todo).",
+     "En un relato en pasado, puede ser verdad o no: She smiled as if she knew (sonrió como si lo supiera).",
      "Para el pasado: as if + had + participio: She looked as if she had seen a ghost (como si hubiera visto un fantasma)."
     ]
    },
@@ -16503,7 +16505,7 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "as if + subject + verb: the room seemed empty for years.",
+       "en": "as if + subject + verb: it seemed that nobody had lived there.",
        "es": "as if + sujeto + verbo = como si nadie hubiera vivido ahí."
       },
       {
