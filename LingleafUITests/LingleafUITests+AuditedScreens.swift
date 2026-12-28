@@ -42,7 +42,7 @@ extension LingleafUITests {
         }
         app.tabBars.buttons["Grammar"].tap()
         // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
-        button(startingWith: "His, her, its").tap()
+        app.grammarRuleRow("His, her, its").tap()
         XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
         try visit("Grammar pretest", true)
         app.buttons["grammar-skip-pretest"].tap()
