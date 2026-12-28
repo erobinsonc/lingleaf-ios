@@ -238,7 +238,7 @@ struct ReviewView: View {
             }
             Spacer(minLength: 8)
             Button {
-                model.speaker.speak(word.context, rate: model.state.settings.speechRate)
+                model.speaker.speak(IrregularVerbs.shared.spokenContext(word), rate: model.state.settings.speechRate)
             } label: {
                 Label("Listen to the sentence", systemImage: "speaker.wave.1")
                     .labelStyle(.iconOnly)

@@ -28,13 +28,13 @@ struct WordCardView: View {
     /// dictionary gives a different one, the base form ("animals", "animal").
     @State var translations: [String: String] = [:]
     /// The language `translations` and `sentenceTranslation` are in.
-    @State private var translatedInto: String?
-    @State private var sentenceTranslation: String?
+    @State var translatedInto: String?
+    @State var sentenceTranslation: String?
     @State private var translationFailed = false
     @State private var configuration: TranslationSession.Configuration?
     /// The reading the learner chose when the sentence doesn't tell (SPEC S3), its dictionary
     /// entry, and each reading's meaning by `ReadingChoice.id`.
-    @State private var chosen: ReadingChoice?
+    @State var chosen: ReadingChoice?
     @State private var choiceEntry: DictionaryEntry?
     /// The chosen reading's look-up has answered: only then can there be "no definition".
     @State private var choiceLoaded = false
@@ -42,6 +42,8 @@ struct WordCardView: View {
     /// What the content and the buttons measure, to tell `onFittedHeight`.
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
+    /// The verb page opened from the card's line of forms (S24).
+    @State var verbPage: IrregularVerb?
 
     /// The sheet's drag indicator and, on iOS 26, the panel's margin: added to the content's height.
     private static let sheetChrome: CGFloat = 40
@@ -92,7 +94,7 @@ struct WordCardView: View {
 
     /// The verb or noun the word is read as, for its meaning (SPEC S3): its sentence's reading,
     /// or a form of the irregular-verb table ("stolen": the verb "steal").
-    private var meaningReading: Reading? {
+    var meaningReading: Reading? {
         guard selection.function == nil, !isUnsure else { return nil }
         // A name ("Aunt Rose") or an ordinary word ("the lights") is no reading: it is looked up
         // and translated as tapped.
@@ -194,6 +196,13 @@ struct WordCardView: View {
         return certainSense
     }
 
+    /// The word this card saves, as Words has it. A verb group and a form with both readings are only themselves.
+    private var savedRecord: VocabWord? {
+        if selection.function != nil || (isUnsure && chosen == nil) { return model.state.word(savedKey, sense: nil) }
+        let mayBeVerb = selection.rangeInSentence.map { IrregularVerbs.shared.mayBeVerb(in: selection.sentence, at: $0) } ?? false
+        return model.state.saved(savedKey, sense: savedSense, mayBeVerb: mayBeVerb)
+    }
+
     /// How messages name what was saved: "did not go"; without a verb group, the start of the sentence.
     private var savedName: String {
         if let storySense { return storySense.lemma }
@@ -265,6 +274,7 @@ struct WordCardView: View {
         .onChange(of: model.targetLanguage) { _, _ in
             startTranslation()
         }
+        .sheet(item: $verbPage) { VerbPageSheet(verb: $0, origin: verbOrigin) }
         // Inside the sheet: an alert from under it would not show.
         .noVoiceAlert(model.speaker)
     }
@@ -354,9 +364,11 @@ struct WordCardView: View {
                 Text(phonetic).font(.title3).foregroundStyle(Brand.secondaryText).accessibilityHidden(story != nil)
             }
             // A helper or modal verb shows its form in the verb group just below.
-            if selection.function == nil, TextTools.key(headword) != TextTools.key(selection.word), !storyShowsTheWord {
+            // The line of an irregular verb's forms marks the tapped one itself.
+            if verbLink == nil, selection.function == nil, TextTools.key(headword) != TextTools.key(selection.word), !storyShowsTheWord {
                 Text("In the text: \(selection.word)").font(.caption).foregroundStyle(Brand.secondaryText)
             }
+            if let link = verbLink { verbLinkButton(link) }
             if let label = selection.function?.kind.label {
                 Text(label).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.secondaryText)
             }
@@ -471,59 +483,25 @@ struct WordCardView: View {
     /// and tapping it removes the word. At accessibility sizes one above the other, full width,
     /// in the same order.
     private var actions: some View {
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         let known = saved?.learned == true
         let learning = saved?.learned == false
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             if known {
-                actionButton("I know it", checked: true, primary: false) { remove() }
+                WordActionButton("I know it", checked: true, primary: false) { remove() }
             } else {
-                actionButton("I know it", checked: false, primary: false) { save(learned: true) }
+                WordActionButton("I know it", checked: false, primary: false) { save(learned: true) }
             }
             if learning {
-                actionButton("Saved", checked: true, primary: true) { remove() }
+                WordActionButton("Saved", checked: true, primary: true) { remove() }
             } else {
-                actionButton("Save word", checked: false, primary: true) { save(learned: false) }
+                WordActionButton("Save word", checked: false, primary: true) { save(learned: false) }
             }
         }
         // Equal heights when one label wraps (e.g. "Guardar palabra" in Spanish).
         .fixedSize(horizontal: false, vertical: true)
         .padding(16)
-    }
-
-    /// Primary: the yellow marker that underlines saved words, black text (on iOS 26 the
-    /// prominent glass button tinted with it). Secondary: the system glass button on iOS 26,
-    /// a neutral tonal one before. Both share the system's button metrics on iOS 26.
-    /// A checked button shows ✓, has the selected trait and
-    /// a hint saying that tapping it removes the word.
-    private func actionButton(
-        _ title: LocalizedStringKey, checked: Bool, primary: Bool, action: @escaping () -> Void
-    ) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 12)
-        let background = Self.hasGlass ? Color.clear : primary ? Brand.marker : Color(uiColor: .secondarySystemFill)
-        return Button(action: action) {
-            HStack(spacing: 6) {
-                if checked {
-                    Image(systemName: "checkmark").fontWeight(.bold).accessibilityHidden(true)
-                }
-                Text(title)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.headline)
-            .foregroundStyle(primary ? Color.black : Color.primary)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: .infinity)
-            .background(background, in: shape)
-            .contentShape(shape)
-        }
-        .modifier(GlassButtonStyle(prominent: primary))
-        .tint(primary ? Brand.marker : nil)
-        .buttonBorderShape(.roundedRectangle(radius: 12))
-        .accessibilityAddTraits(checked ? .isSelected : [])
-        .accessibilityHint(checked ? Text("Remove from Words") : Text(verbatim: ""))
     }
 
     private func save(learned: Bool) {
@@ -587,7 +565,7 @@ struct WordCardView: View {
     /// Tapping a checked button: the word leaves Words (Undo puts it back as it was).
     private func remove() {
         let before = model.state.words
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         model.library.deleteWord(saved?.word ?? TextTools.key(savedKey), sense: saved?.sense)
         finish(String(localized: "“\(savedName)” removed from Words"), before: before)
     }
@@ -752,9 +730,10 @@ extension WordCardView {
 /// buttons that draw their own background.
 struct GlassButtonStyle: ViewModifier {
     var prominent = false
+    var isOff = false
 
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), !isOff {
             if prominent {
                 content.buttonStyle(.glassProminent)
             } else {

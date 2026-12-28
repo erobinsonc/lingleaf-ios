@@ -255,7 +255,7 @@ missing fail "a shard that is not listed" 1 1 "$lost"
 missing fail "a shard listed twice" 1 3 "$one,$one,$lost"
 missing fail "an incomplete job list" 1 120 "$one,$lost"
 missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"' '[{}]')"
-for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try 2)'; do
+for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try '{2,3,4,5}')'; do
   [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
 done
 # Every retry waits for `abandoned` (or for missing-shards.py), and the gates always run.
@@ -263,16 +263,35 @@ retry_if() { # <workflow> <job> <condition>
   awk -v job="  $2:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    if: /{print;exit}' "$root/.github/workflows/$1" | grep -qF "$3" \
     && ok "$1: $2 runs only if $3" || bad "$1: the condition of $2 is not $3"
 }
-for job in core-tests app-build; do
-  retry_if ios.yml "$job-2" "{ !cancelled() && needs.$job.result == 'abandoned' }"
-  retry_if ios.yml "$job-3" "{ !cancelled() && needs.$job-2.result == 'abandoned' }"
+# Between two tries, a pause that starts only if the try was `abandoned`; the next try starts only if the pause ended well.
+tries() { # <workflow> <job>
+  local n before="$2" pause="$2-pause"
+  for n in 2 3 4 5; do
+    retry_if "$1" "$pause" "{ !cancelled() && needs.$before.result == 'abandoned' }"
+    retry_if "$1" "$2-$n" "{ !cancelled() && needs.$pause.result == 'success' }"
+    before="$2-$n"; pause="$2-pause-$n"
+  done
+}
+tries ios.yml core-tests; tries ios.yml app-build; tries security.yml codeql
+before=app-tests; list=missing-shards
+for n in 2 3 4 5; do
+  retry_if ios.yml "$list" "{ !cancelled() && needs.$before.result == 'abandoned' }"
+  retry_if ios.yml "app-tests-$n" "{ !cancelled() && needs.$list.result == 'success' }"
+  grep -qxF "      TRY: \"$((n - 1))\"" "$root/.github/workflows/ios.yml" && ok "ios.yml: try $((n - 1)) lists its shards" || bad "ios.yml: no TRY $((n - 1))"
+  before="app-tests-$n"; list="missing-shards-$n"
 done
-retry_if security.yml codeql-2 "{ !cancelled() && needs.codeql.result == 'abandoned' }"
-retry_if security.yml codeql-3 "{ !cancelled() && needs.codeql-2.result == 'abandoned' }"
-retry_if ios.yml missing-shards "{ !cancelled() && needs.app-tests.result == 'abandoned' }"
-retry_if ios.yml missing-shards-2 "{ !cancelled() && needs.app-tests-2.result == 'abandoned' }"
-retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == 'success' }"
-retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
+# The gates read every try: a try left out of the chain or of `needs` would leave a red check green, or a green one red.
+for job in core-tests app-build app-tests; do
+  grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
+done
+grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
+# What app-build compiled runs only on the kind of machine that compiled it.
+for job in app-build app-tests; do
+  for n in "" -2 -3 -4 -5; do
+    awk -v job="  $job$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: macos-15" \
+      && ok "ios.yml: $job$n runs on macos-15" || bad "ios.yml: $job$n is not on macos-15"
+  done
+done
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 # A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
 awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /^ *filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \

@@ -245,6 +245,11 @@ final class ScreenTour: XCTestCase {
                 row.tap()
                 RunLoop.current.run(until: Date().addingTimeInterval(1))
                 snap("58-grammar-verb-page")
+                let save = app.buttons["verb-save-0"]
+                for _ in 0..<8 where !(save.exists && save.isHittable) { app.swipeUp() }
+                if save.exists { save.tap() }
+                RunLoop.current.run(until: Date().addingTimeInterval(1))
+                snap("60-grammar-verb-saved")
             }
         }
         launch(labels, ["-ui-testing", "-ui-testing-grammar-limit"])

@@ -5,7 +5,7 @@ import XCTest
 extension LingleafUITests {
     /// Every audited screen, in the order the walk opens them.
     static let auditedScreens = [
-        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar pretest", "Grammar rule", "Reader",
+        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar pretest", "Grammar rule", "Verb page", "Reader",
         "Word card (half height)", "Word card", "Reader with a learning word and the Undo message", "Words with a word",
         "Review", "Review with the meaning",
     ]
@@ -48,6 +48,14 @@ extension LingleafUITests {
         app.buttons["grammar-skip-pretest"].tap()
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
         try visit("Grammar rule", true)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.buttons["grammar-irregular-verbs"].tap()
+        let verb = app.descendants(matching: .any)["grammar-verb-row"].firstMatch
+        XCTAssertTrue(verb.waitForExistence(timeout: 10))
+        verb.tap()
+        XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 10))
+        try visit("Verb page", true)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Library"].tap()
         button(startingWith: "The Red Boat").tap()
