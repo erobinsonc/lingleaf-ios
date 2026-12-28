@@ -133,6 +133,19 @@ echo changed > c; git_ add c; git_ commit -qm "workflow-like change"
 want "any difference in tree" "$(FAKE_CASE=good plan pull_request develop fix/sync-again "$(git rev-parse HEAD)" true)" full
 want "garbage sha" "$(plan pull_request develop fix/x 'not-a-sha' true)" full
 want "garbage base" "$(plan pull_request '--upload-pack=x' fix/x "$(git rev-parse HEAD)" true)" full
+# The same decisions in a partial clone, which is what the workflow checks out.
+git_ -C "$o" config uploadpack.allowFilter true; git_ push -q origin HEAD:refs/heads/fix/differs
+differs_sha="$(git rev-parse HEAD)"
+git_ clone -q --filter=blob:none "file://$o" "$t/partial" 2>/dev/null; cd "$t/partial" || exit 1
+[ "$(git config remote.origin.promisor)" = true ] && ok "plan partial clone: file contents were left out" || bad "plan partial clone: not a partial clone"
+want "partial clone, release" "$(plan pull_request main develop "$sync_sha" true)" release
+want "partial clone, identical tree, base tip CI green" "$(FAKE_CASE=good plan pull_request develop fix/sync-again "$sync_sha" true)" same-tree
+want "partial clone, identical tree, base tip CI failed" "$(FAKE_CASE=failed plan pull_request develop fix/sync-again "$sync_sha" true)" full
+want "partial clone, different tree" "$(FAKE_CASE=good plan pull_request develop fix/differs "$differs_sha" true)" full
+# A head that the origin has and the checkout does not: it would pass as a release if git fetched it on demand.
+late_sha="$(git_ -C "$w" commit-tree "$sync_sha^{tree}" -p "$sync_sha" -m late)"
+git_ -C "$w" push -q origin "$late_sha:refs/heads/late"
+want "partial clone, head missing from the checkout" "$(plan pull_request main develop "$late_sha" true)" full
 cd "$t" || exit 1
 
 sha=0123456789abcdef0123456789abcdef01234567
@@ -262,6 +275,6 @@ retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == '
 retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 # A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
-awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \
+awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /^ *filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \
   && ok "ios.yml: the full-history checkouts leave the file contents out" || bad "ios.yml: a full-history checkout downloads every file version"
 exit $fail
