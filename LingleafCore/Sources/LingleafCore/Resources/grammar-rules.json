@@ -16835,12 +16835,12 @@
    "rule": {
     "en": [
      "un- is the most common: unhappy, unusual, unlock.",
-     "in- goes with some words, and changes with the next letter: incorrect, impossible, illegal, irregular.",
+     "in- goes with some words, and changes with the next letter: informal, impossible, illegal, irregular.",
      "dis- is common with verbs, and with some adjectives: disagree, dislike, dishonest."
     ],
     "es": [
      "un- es el más común: unhappy (infeliz), unusual (poco común), unlock (abrir con llave).",
-     "in- va con algunas palabras y cambia según la letra que sigue: incorrect, impossible, illegal, irregular.",
+     "in- va con algunas palabras y cambia según la letra que sigue: informal, impossible, illegal, irregular.",
      "dis- es común con verbos y con algunos adjetivos: disagree (no estar de acuerdo), dislike, dishonest."
     ]
    },
@@ -16873,8 +16873,8 @@
     "es": "Algunas palabras solo parecen contrarios: under, uncle, important y discuss no tienen prefijo."
    },
    "spanish": {
-    "en": "Many match: «imposible», impossible; «ilegal», illegal. But «infeliz» is unhappy, and «incómodo» is uncomfortable.",
-    "es": "Muchas coinciden: «imposible», impossible; «ilegal», illegal. Pero «infeliz» es unhappy e «incómodo» es uncomfortable."
+    "en": "Many match: «imposible», impossible; «ilegal», illegal. But «infeliz» is unhappy, and «injusto» is unfair.",
+    "es": "Muchas coinciden: «imposible», impossible; «ilegal», illegal. Pero «infeliz» es unhappy e «injusto» es unfair."
    },
    "aliases": [
     "un-",
@@ -17365,8 +17365,8 @@
     "es": "-er también puede ser una cosa: a printer (impresora), a hair dryer (secador). Y bigger no es una persona: ese -er compara."
    },
    "spanish": {
-    "en": "Spanish -dor or -or is often -er: «jugador» is player, «escritor» is writer. English has one form for men and women.",
-    "es": "«-dor» u «-or» suele ser -er: «jugador» es player, «escritor» es writer. En inglés hay una sola forma para hombres y mujeres."
+    "en": "Spanish «-dor» is often -er: «nadador» is swimmer, «ganador» is winner. English has one form for men and women.",
+    "es": "«-dor» suele ser -er: «nadador» es swimmer, «ganador» es winner. En inglés hay una sola forma para hombres y mujeres."
    },
    "aliases": [
     "-er",
@@ -17606,12 +17606,12 @@
     }
    },
    "note": {
-    "en": "When a word ends in -y, the y becomes i before -ness: happy, happiness. business and witness are whole words today.",
-    "es": "Si la palabra termina en -y, la y pasa a i antes de -ness: happy, happiness. business y witness hoy son palabras completas."
+    "en": "When a word ends in -y, the y becomes i before -ness: lazy, laziness. business and witness are whole words today.",
+    "es": "Si la palabra termina en -y, la y pasa a i antes de -ness: lazy, laziness. business y witness hoy son palabras completas."
    },
    "spanish": {
-    "en": "-ity is often «-idad»: «popularidad», popularity. -ness has no single match: «felicidad» is happiness, «tristeza» is sadness.",
-    "es": "-ity suele ser «-idad»: «popularidad», popularity. -ness no tiene un solo equivalente: «felicidad» es happiness, «tristeza» es sadness."
+    "en": "-ity is often «-idad»: «popularidad», popularity. -ness has no single match: «soledad» is loneliness, «enfermedad» is illness.",
+    "es": "-ity suele ser «-idad»: «popularidad», popularity. -ness no tiene un solo equivalente: «soledad» es loneliness, «enfermedad» es illness."
    },
    "aliases": [
     "-ness",
@@ -17630,7 +17630,8 @@
     "sufijo",
     "-idad",
     "word parts",
-    "partes de palabras"
+    "partes de palabras",
+    "laziness"
    ],
    "books": {
     "mode": "none"
@@ -17914,25 +17915,25 @@
      "id": "able-ible-2",
      "level": "B1",
      "kind": "gap",
-     "text": "I can't read this. Your writing isn't ___!",
+     "text": "My phone is old, but it is still ___.",
      "options": [
-      "reading",
-      "readable",
-      "reader"
+      "usable",
+      "using",
+      "user"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "Writing doesn't read. You read it: readable.",
-       "es": "La letra no lee. Tú la lees: readable."
+       "en": "You can still use it = usable.",
+       "es": "Todavía se puede usar = usable."
       },
       {
-       "en": "You can read it = readable.",
-       "es": "Se puede leer = readable."
+       "en": "The phone doesn't use. You use it: usable.",
+       "es": "El teléfono no usa. Tú lo usas: usable."
       },
       {
-       "en": "A reader is a person who reads.",
-       "es": "Reader es una persona que lee."
+       "en": "A user is a person who uses something.",
+       "es": "User es una persona que usa algo."
       }
      ]
     },
