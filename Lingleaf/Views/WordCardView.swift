@@ -34,7 +34,7 @@ struct WordCardView: View {
     @State private var configuration: TranslationSession.Configuration?
     /// The reading the learner chose when the sentence doesn't tell (SPEC S3), its dictionary
     /// entry, and each reading's meaning by `ReadingChoice.id`.
-    @State private var chosen: ReadingChoice?
+    @State var chosen: ReadingChoice?
     @State private var choiceEntry: DictionaryEntry?
     /// The chosen reading's look-up has answered: only then can there be "no definition".
     @State private var choiceLoaded = false
@@ -42,6 +42,8 @@ struct WordCardView: View {
     /// What the content and the buttons measure, to tell `onFittedHeight`.
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
+    /// The verb page opened from the card's line of forms (S24).
+    @State var verbPage: IrregularVerb?
 
     /// The sheet's drag indicator and, on iOS 26, the panel's margin: added to the content's height.
     private static let sheetChrome: CGFloat = 40
@@ -92,7 +94,7 @@ struct WordCardView: View {
 
     /// The verb or noun the word is read as, for its meaning (SPEC S3): its sentence's reading,
     /// or a form of the irregular-verb table ("stolen": the verb "steal").
-    private var meaningReading: Reading? {
+    var meaningReading: Reading? {
         guard selection.function == nil, !isUnsure else { return nil }
         // A name ("Aunt Rose") or an ordinary word ("the lights") is no reading: it is looked up
         // and translated as tapped.
@@ -194,6 +196,12 @@ struct WordCardView: View {
         return certainSense
     }
 
+    /// The word this card saves, as Words has it. A verb group and a form with both readings are only themselves.
+    private var savedRecord: VocabWord? {
+        if selection.function != nil || (isUnsure && chosen == nil) { return model.state.word(savedKey, sense: nil) }
+        return model.state.saved(savedKey, sense: savedSense)
+    }
+
     /// How messages name what was saved: "did not go"; without a verb group, the start of the sentence.
     private var savedName: String {
         if let storySense { return storySense.lemma }
@@ -265,6 +273,7 @@ struct WordCardView: View {
         .onChange(of: model.targetLanguage) { _, _ in
             startTranslation()
         }
+        .sheet(item: $verbPage) { VerbPageSheet(verb: $0) }
         // Inside the sheet: an alert from under it would not show.
         .noVoiceAlert(model.speaker)
     }
@@ -357,6 +366,7 @@ struct WordCardView: View {
             if selection.function == nil, TextTools.key(headword) != TextTools.key(selection.word), !storyShowsTheWord {
                 Text("In the text: \(selection.word)").font(.caption).foregroundStyle(Brand.secondaryText)
             }
+            if let link = verbLink { verbLinkButton(link) }
             if let label = selection.function?.kind.label {
                 Text(label).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.secondaryText)
             }
@@ -471,7 +481,7 @@ struct WordCardView: View {
     /// and tapping it removes the word. At accessibility sizes one above the other, full width,
     /// in the same order.
     private var actions: some View {
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         let known = saved?.learned == true
         let learning = saved?.learned == false
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
@@ -587,7 +597,7 @@ struct WordCardView: View {
     /// Tapping a checked button: the word leaves Words (Undo puts it back as it was).
     private func remove() {
         let before = model.state.words
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         model.library.deleteWord(saved?.word ?? TextTools.key(savedKey), sense: saved?.sense)
         finish(String(localized: "“\(savedName)” removed from Words"), before: before)
     }

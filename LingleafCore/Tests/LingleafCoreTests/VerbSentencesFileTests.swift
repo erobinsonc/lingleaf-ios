@@ -38,6 +38,16 @@ final class VerbSentencesFileTests: XCTestCase {
         XCTAssertTrue(try specText().contains("`\(hash)`"), "SPEC.md must name the SHA-256 of irregular-verb-sentences.json: \(hash)")
     }
 
+    /// The feature table has every row, in order (the S4 row was once deleted by accident and nobody noticed).
+    func testTheSpecHasEveryFeatureRow() throws {
+        let rows = try specText().split(separator: "\n").compactMap { line -> Int? in
+            guard line.hasPrefix("| S"), let id = line.dropFirst(3).split(separator: " ").first else { return nil }
+            return Int(id)
+        }
+        XCTAssertGreaterThanOrEqual(rows.count, 25)
+        XCTAssertEqual(rows, Array(1...max(1, rows.count)))
+    }
+
     func testTheFileIsOneLineWithAFinalNewline() throws {
         let bytes = try data()
         XCTAssertEqual(bytes.filter { $0 == 0x0A }.count, 1)

@@ -3409,6 +3409,46 @@
           }
         }
       }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Saved to Words": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardada en Palabras"
+          }
+        }
+      }
+    },
+    "Will save: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardará: %@"
+          }
+        }
+      }
+    },
+    "Opens the verb’s page": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la página del verbo"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

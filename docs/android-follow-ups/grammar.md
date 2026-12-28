@@ -96,3 +96,12 @@ No code, only data: a sixth part of the same file. Copy `grammar-rules.json` byt
 ## Four more Words rules: como, esperar, llevar, tiempo
 
 No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate). Update the tests that count rules (25) and items (170), the list of the `words` category (false-friends, less-ful, ly-adverbs, como-how-like-as, esperar-wait-hope-expect, llevar-take-bring-carry-wear, tiempo-time-times-weather) and the layout test (25 rules is still layout A). The four rules use the existing rule page, Try it, Review and search. Each is one Spanish word that needs several English words, and each has the search aliases atajo, atajos, shortcut, shortcuts, tip, tips, palabras, words.
+
+## Verb sentences, Save word and the card's link (iOS PR feat/verb-sentences, 0.5.1)
+
+- Copy `irregular-verb-sentences.json` byte for byte (176 verbs, 1,767 sentences; the SHA-256 in SPEC.md is the gate) and turn on the completeness test.
+- Verb page (S24): "In sentences" with the position labels, the Spanish line only for a Spanish translation language and a Listen per sentence named by the sentence; the twin's sentences under the twin's heading.
+- "Save word" per sense: `saveVerb`, `savedVerb` and `saveLabel` with the vectors of `VerbSavingTests`. Undo only for what was saved on this visit.
+- Saved lookup (S4): a base whose sentence proves no sense ("I take the bus") finds the word saved with the sense `verb`, unless the spelling is also another word (`namesItsSense`: lie, wind). Saving it again keeps one word.
+- Word card: the line "take · **took** · taken ›" (`irregularForm`, `IrregularVerbLine.pieces`), which opens the verb page over the card.
+- The iOS SPEC.md had lost its S4 row (iOS PR #56); it is back, with the lookup sentence above added at its end.

@@ -55,14 +55,79 @@ final class GrammarVerbsUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars["take"].exists, "still on the page")
     }
 
-    /// 0.5.0 holds back the sentences, Save word and Review (SPEC, Grammar tab): nothing of them shows or stands in their place.
+    /// "In your books" is still held back (SPEC, Grammar tab): nothing of it shows or stands in its place.
     func testTheVerbPageShowsNothingThatIsHeldBackForNow() {
+        openVerbs()
+        verbRow("take, took, taken").tap()
+        XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["In your books"].exists)
+    }
+
+    /// S24: every sentence has its label, its Spanish line and its own Listen; Save word becomes a state with Undo.
+    func testAVerbPageShowsItsSentencesAndSavesTheVerb() {
+        openVerbs()
+        verbRow("take, took, taken").tap()
+        XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 5))
+        for label in ["Every day", "Right now", "In the past", "Before now", "Should"] {
+            XCTAssertTrue(app.staticTexts[label].exists, label)
+        }
+        let listen = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Listen, ' AND label ENDSWITH '.'"))
+        XCTAssertEqual(listen.count, 10, "one Listen for each sentence")
+
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'Will save'")).firstMatch.exists, "take is clear")
+        reveal(app.buttons["verb-save-0"]).tap()
+        let saved = app.descendants(matching: .any)["verb-saved-0"]
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["verb-save-0"].exists)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "en-light-grammar-verb-saved"
+        shot.lifetime = .keepAlways
+        add(shot)
+        reveal(app.buttons["verb-undo-0"]).tap()
+        XCTAssertTrue(app.buttons["verb-save-0"].waitForExistence(timeout: 5), "Undo offers Save word again")
+
+        // Saved again, then opened again: saved, with no Undo that would throw its review progress away.
+        reveal(app.buttons["verb-save-0"]).tap()
+        XCTAssertTrue(saved.waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        verbRow("take, took, taken").tap()
+        XCTAssertTrue(reveal(saved).waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["verb-undo-0"].exists)
+        app.tabBars.buttons["Words"].tap()
+        XCTAssertTrue(app.staticTexts["take"].firstMatch.waitForExistence(timeout: 5), "the verb is in Words")
+    }
+
+    /// The two verbs spelled "lie" are saved apart, and each says which one it saves.
+    func testAVerbWithATwinSavesEachSenseApart() {
         openVerbs()
         verbRow("lie, lay, lain").tap()
         XCTAssertTrue(app.navigationBars["lie"].waitForExistence(timeout: 5))
-        for held in ["In sentences", "Save word", "Add to Review", "In your books"] {
-            XCTAssertFalse(app.staticTexts[held].exists || app.buttons[held].exists, "\(held) comes in 0.5.1")
-        }
+        XCTAssertTrue(app.staticTexts["Will save: to lie (estar acostado, tumbarse)"].exists)
+        XCTAssertTrue(app.staticTexts["Will save: to lie (mentir)"].exists)
+        reveal(app.buttons["verb-save-1"]).tap()
+        XCTAssertTrue(app.descendants(matching: .any)["verb-saved-1"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["verb-save-0"].exists, "the other sense is not saved")
+    }
+
+    /// S24: the card of an irregular form shows the verb's forms, which open its page over the card.
+    func testTheCardOfAnIrregularFormOpensItsVerbPage() {
+        app.tabBars.buttons["Library"].tap()
+        reveal(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A Day at the Market")).firstMatch).tap()
+        let word = app.links["took"].firstMatch
+        XCTAssertTrue(word.waitForExistence(timeout: 10))
+        word.tap()
+        let link = app.buttons["card-verb-link"]
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        XCTAssertEqual(link.label, "take, took, taken")
+        XCTAssertGreaterThanOrEqual(link.frame.height, 44)
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "en-light-card-verb-link"
+        shot.lifetime = .keepAlways
+        add(shot)
+        link.tap()
+        XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 5))
+        app.buttons["verb-page-done"].tap()
+        XCTAssertTrue(link.waitForExistence(timeout: 5), "back on the card")
     }
 
     func testAVerbPageShowsItsLevelAndItsForms() {

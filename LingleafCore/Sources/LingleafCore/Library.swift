@@ -232,8 +232,15 @@ public struct LibraryState: Equatable, Sendable {
 
     /// The record a word saved as `sense` is: that one, else the same spelling saved before senses
     /// existed (it becomes this sense when saved again).
+    /// The other way round, a base whose sentence proves no sense ("I take the bus") is the verb saved from its page or from
+    /// "took": the reader underlines it there too, so the card says it is saved instead of saving it twice.
     public func saved(_ base: String, sense: String?) -> VocabWord? {
-        word(base, sense: sense) ?? sense.flatMap { _ in word(base, sense: nil).flatMap { $0.isUnsure ? nil : $0 } }
+        if let exact = word(base, sense: sense) { return exact }
+        guard sense == nil else { return word(base, sense: nil).flatMap { $0.isUnsure ? nil : $0 } }
+        // Not for a spelling that is also another word ("lie", "wind"): there the sense matters.
+        let key = VocabWord.key(base)
+        guard !IrregularVerbs.shared.namesItsSense(key) else { return nil }
+        return words.first { $0.word == key && $0.sense == Sense.verb }
     }
 
     /// How Words and Review name `word` (SPEC S4): its spelling, or "to wind" / "the wind" when
@@ -496,8 +503,12 @@ public final class Library {
         // Callers ask `canSave(storyKind:)` first: a refusal is not "no previous word" (which Undo would delete).
         if !Self.canSave(storyKind: storyKind) { return nil }
         let key = VocabWord.key(word)
-        let sense = kind == nil ? sense.flatMap { Sense.isValid($0) ? $0 : nil } : nil
-        let existing = kind == nil ? state.saved(key, sense: sense) : state.word(key, sense: nil)
+        let asked = kind == nil ? sense.flatMap { Sense.isValid($0) ? $0 : nil } : nil
+        // The tapped form with both readings, or a helper verb's group, is only itself.
+        let isItself = kind != nil || (asked == nil && meanings != nil)
+        let existing = isItself ? state.word(key, sense: nil) : state.saved(key, sense: asked)
+        // Saved as the verb and now from a sentence that proves no sense: it stays the verb.
+        let sense = asked ?? (isItself ? nil : existing?.sense)
         // The same form saved unsure, now saved as one of its readings: it takes its place.
         let unsure = sense == nil ? nil : form
             .flatMap { state.word(VocabWord.key($0), sense: nil) }

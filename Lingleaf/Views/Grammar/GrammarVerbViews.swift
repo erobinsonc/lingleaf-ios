@@ -105,11 +105,14 @@ struct IrregularVerbResults: View {
 }
 
 /// A verb page (S24): its level and its forms, each with Listen; a verb with a regular twin (lie, hang) shows the twin's
-/// forms under its own heading. The sentences and Save word are held back for 0.5.1 (`GrammarRelease`).
+/// forms under its own heading, each with its sentences and its own Save word.
 struct VerbPageView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var translator = GrammarTranslations()
+    /// The words before and after each sense was saved on this visit, for its Undo.
+    @State private var saves: [Int: (before: [VocabWord], after: [VocabWord])] = [:]
+    @AccessibilityFocusState private var focusedSave: Int?
     let verb: IrregularVerb
 
     var body: some View {
@@ -181,12 +184,69 @@ struct VerbPageView: View {
                             }
                         }
                         Spacer(minLength: 0)
-                        ListenButton(text: sentence.spoken ?? sentence.en, name: sentence.form)
+                        // Named by its sentence: the forms above have their own "Listen, took".
+                        ListenButton(text: sentence.spoken ?? sentence.en, name: sentence.en)
                     }
                     .accessibilityElement(children: .contain)
                 }
+                if list.contains(where: \.context) { saveSection(senseIndex: senseIndex) }
             }
         }
+    }
+
+    /// "Save word" (S24): what it saves when the spelling alone doesn't tell, then the state "Saved to Words". Undo only for
+    /// what was saved on this visit: a word saved before keeps its review progress, and is removed in Words.
+    private func saveSection(senseIndex: Int) -> some View {
+        let isSaved = model.state.savedVerb(verb.base, senseIndex: senseIndex) != nil
+        let label = IrregularVerbs.shared.saveLabel(verb, senseIndex: senseIndex, spanish: model.targetLanguage == "es")
+        return VStack(alignment: .leading, spacing: 8) {
+            if isSaved {
+                Label("Saved to Words", systemImage: "checkmark")
+                    .font(.headline)
+                    .accessibilityFocused($focusedSave, equals: senseIndex)
+                    .accessibilityIdentifier("verb-saved-\(senseIndex)")
+                if let save = saves[senseIndex] {
+                    Button("Undo") {
+                        model.library.undoChange(before: save.before, after: save.after)
+                        saves[senseIndex] = nil
+                        announce(String(localized: "“\(verb.base)” removed from Words"), focus: senseIndex)
+                    }
+                    .modifier(GrammarSessionButton(isProminent: false))
+                    .accessibilityIdentifier("verb-undo-\(senseIndex)")
+                }
+            } else {
+                if let label {
+                    Text(willSave(label)).font(.subheadline).foregroundStyle(Brand.secondaryText)
+                }
+                Button("Save word") {
+                    let before = model.state.words
+                    guard model.library.saveVerb(verb, senseIndex: senseIndex, targetLanguage: model.targetLanguage) else { return }
+                    saves[senseIndex] = (before, model.state.words)
+                    // In another language than Spanish the meaning is translated like any saved word's.
+                    model.translateMissing()
+                    announce(String(localized: "“\(verb.base)” saved to Words"), focus: senseIndex)
+                }
+                .modifier(GrammarSessionButton(isProminent: false))
+                .accessibilityFocused($focusedSave, equals: senseIndex)
+                .accessibilityIdentifier("verb-save-\(senseIndex)")
+            }
+        }
+        .padding(.top, 4)
+    }
+
+    /// "Will save: to lie (mentir)", with the English part marked as English for a screen reader.
+    private func willSave(_ label: String) -> AttributedString {
+        var line = AttributedString(String(localized: "Will save: \(label)"))
+        if let range = line.range(of: "to \(verb.base)") { line[range].languageIdentifier = "en" }
+        return line
+    }
+
+    /// Says what happened and keeps the focus on the control that took the pressed one's place.
+    private func announce(_ text: String, focus senseIndex: Int) {
+        focusedSave = senseIndex
+        var announcement = AttributedString(text)
+        announcement.accessibilitySpeechAnnouncementPriority = .high
+        AccessibilityNotification.Announcement(announcement).post()
     }
 
     /// The sentence with the verb's form in bold (the first whole word that is it).
@@ -256,5 +316,25 @@ extension VerbSlot {
         case .pastperfect: "Before that"
         case .advice: "Should"
         }
+    }
+}
+
+/// A verb page over the word card (S24): the card, and the place in the book, stay under it.
+struct VerbPageSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let verb: IrregularVerb
+
+    var body: some View {
+        NavigationStack {
+            VerbPageView(verb: verb)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("Done") { dismiss() }.accessibilityIdentifier("verb-page-done")
+                    }
+                }
+        }
+        // Inside the sheet: an alert from under it would not show.
+        .noVoiceAlert(model.speaker)
     }
 }
