@@ -140,14 +140,17 @@ final class GrammarVerbsUITests: XCTestCase {
         XCTAssertEqual(link.label, "take, took, taken")
         XCTAssertEqual(link.value as? String, "In the text: took")
         XCTAssertFalse(app.staticTexts["In the text: took"].exists, "the line of forms already marks it")
-        // At half height iOS 26 draws the card slightly smaller: what counts is the size on screen, of every control.
+        // At half height iOS 26 draws the card slightly smaller: what counts is the size on screen.
         XCTAssertGreaterThanOrEqual(link.frame.height, 44)
-        for label in ["Listen", "Listen to the sentence", "I know it", "Save word"] {
+        for label in ["Listen", "Listen to the sentence", "Read from here", "I know it", "Save word"] {
             let control = app.buttons[label].firstMatch
             XCTAssertTrue(control.exists, "\(label) is on the card")
             XCTAssertGreaterThanOrEqual(control.frame.height, 44, label)
             XCTAssertGreaterThanOrEqual(control.frame.width, 44, label)
         }
+        let language = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'Translation language'")).firstMatch
+        XCTAssertTrue(language.exists, "the language menu is on the card")
+        XCTAssertGreaterThanOrEqual(language.frame.height, 44)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "en-light-card-verb-link"
         shot.lifetime = .keepAlways

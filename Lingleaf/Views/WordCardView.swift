@@ -6,8 +6,8 @@ import LingleafCore
 /// language), definition, the sentence in context, and I know it / Save word.
 struct WordCardView: View {
     /// The least width and height of a control on the card. At half height iOS 26 draws the sheet, and all in it, 16 pt narrower
-    /// than the screen: 386/402 on an iPhone 17, 359/375 on the narrowest. 46 pt stay at least 44 on screen.
-    static let minTarget: CGFloat = 46
+    /// than the screen: 386/402 on an iPhone 17, 304/320 on a small one with Display Zoom. 47 pt stay at least 44 on screen.
+    static let minTarget: CGFloat = 47
     let selection: WordSelection
     let source: String
     /// The sheet is at its full height: iOS 26 then draws it opaque, so the card needs no panel of its own.

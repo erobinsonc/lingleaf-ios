@@ -56,6 +56,7 @@ extension LingleafUITests {
         // Back to the category page, then to the list.
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(button(startingWith: "His, her, its").waitForExistence(timeout: 10), "back on the category page")
+        XCTAssertTrue(category.exists, "the row is the category page's, not one in Recent")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(list.waitForExistence(timeout: 10), "back on the Grammar list")
         // At the largest size the list was scrolled to reach the category: its first row exists only at the top.

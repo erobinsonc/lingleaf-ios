@@ -55,16 +55,19 @@ struct ExpandableText: View {
                 }
             if foldable {
                 // LocalizedStringKey on purpose: a ternary of two literals would be a plain String, not localized.
-                Button(expanded ? LocalizedStringKey("Less") : LocalizedStringKey("More")) {
+                Button {
                     expanded.toggle()
                     // VoiceOver reads the whole definition either way: say what changed.
                     AccessibilityNotification.Announcement(
                         String(localized: expanded ? "Full definition shown" : "Definition shortened")
                     ).post()
+                } label: {
+                    // The size is the label's: outside the button it would keep the space, but not take the taps.
+                    Text(expanded ? LocalizedStringKey("Less") : LocalizedStringKey("More"))
+                        .font(.footnote.weight(.semibold))
+                        .frame(minWidth: WordCardView.minTarget, minHeight: WordCardView.minTarget)
+                        .contentShape(Rectangle())
                 }
-                .font(.footnote.weight(.semibold))
-                .frame(minWidth: WordCardView.minTarget, minHeight: WordCardView.minTarget)
-                .contentShape(Rectangle())
                 .accessibilityLabel(expanded ? Text("Show less of the definition") : Text("Show the full definition"))
                 // Voice Control says what is on screen: "tap More" ("tocar Más") must find it (WCAG 2.5.3).
                 .accessibilityInputLabels([expanded ? Text("Less") : Text("More")])
