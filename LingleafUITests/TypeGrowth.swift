@@ -162,7 +162,9 @@ struct TypeMeasure: Equatable {
                                need.growth, need.basis)
             if need.basis != TypeGrowth.unknownBasis { return (grown, need.growth, evidence + ": the first line decides") }
             shortfall = max(shortfall, grown / need.growth)
-        } else if !holdsTexts, floor > 0, let ink = extents.first, let bigInk = large.extents.first, ink.width > 0, ink.height > 0 {
+        } else if !holdsTexts, floor > 0, let ink = Self.box(extents, by: >), let bigInk = Self.box(large.extents, by: <),
+                  ink.width > 0, ink.height > 0 {
+            // The largest at the default size against the smallest at the largest: a fixed copy can't hide behind one that grows.
             // Both ways: a capped text that only wrapped grows taller, never wider and taller.
             let grown = min(bigInk.width / ink.width, bigInk.height / ink.height)
             evidence += String(format: ", all its ink %.1f×%.1f→%.1f×%.1f pt (%.2f×)", ink.width, ink.height, bigInk.width,
@@ -188,6 +190,12 @@ struct TypeMeasure: Equatable {
         let grown = worst.big / worst.small
         return (grown, worst.need.growth, String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@), the weakest of %d copies",
                                                  worst.small, worst.big, grown, worst.need.growth, worst.need.basis, pairs.count))
+    }
+
+    /// The first width and the first height in that order, each on its own. Nil for none.
+    private static func box(_ sizes: [CGSize], by order: (CGFloat, CGFloat) -> Bool) -> CGSize? {
+        guard let width = sizes.map(\.width).min(by: order), let height = sizes.map(\.height).min(by: order) else { return nil }
+        return CGSize(width: width, height: height)
     }
 
     /// The heights in order, those within a point of the one before (rounding to the pixel) left out.
@@ -231,6 +239,8 @@ extension Pixels {
     /// word card's language menu, a capsule). In a plain text of several lines they would take the first letters away, more of
     /// them at the largest size ("Before now" read as "re now", 26 pt of x-height for a line of 35). A narrow run is a
     /// mark in a text only when it is also low, under half the next run's height: a short label above a long sentence is a line.
+    /// Known limits: of an element with several lines only the first is judged, so a fixed line below it goes unseen; and the
+    /// outline of a capsule taller than about two thirds of its width would be read as text (no text in the app has one).
     func firstLineInkHeight(in frame: CGRect, shaped: Bool = true) -> CGFloat? {
         let side = shaped ? Self.lineSideInset : 0, edge = shaped ? Self.lineEdgeInset : 0
         let x0 = max(0, Int(((frame.minX + side - origin.x) * scale).rounded(.up)))

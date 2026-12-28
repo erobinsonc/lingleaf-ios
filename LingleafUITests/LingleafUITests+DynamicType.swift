@@ -140,6 +140,11 @@ extension LingleafUITests {
         XCTAssertFalse(grows(34, 34), "a fixed icon")
         XCTAssertFalse(grows(34, 44), "an icon that stopped growing early")
         XCTAssertFalse(grows(34, 90, width: 36), "taller but no wider: a text that only wrapped")
+        var normal = Self.buttonMeasure("Listen", 47), largest = Self.buttonMeasure("Listen", 68)
+        normal.extents = [CGSize(width: 34, height: 34), CGSize(width: 34, height: 34)]
+        largest.extents = [CGSize(width: 60, height: 60), CGSize(width: 34, height: 34)]
+        let result = normal.growth(to: largest, styles: Self.knownStyles)
+        XCTAssertLessThan(result.growth, result.required, "a fixed copy after one that grows")
     }
 
     /// The system's own styles in this runner: every one grows, the large title least, so the floor is real.
