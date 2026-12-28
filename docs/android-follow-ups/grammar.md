@@ -127,3 +127,7 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 ### C1 rules (iOS PR feat/grammar-wave2-c1, 0.8)
 - No code, only data and tests. Copy `grammar-rules.json` byte for byte: negative-inversion, conditional-inversion, mixed-conditionals, cleft-sentences and the-more-the-more (`sentence`), mandative-subjunctive, reporting-passive and its-time-would-rather (`verbs`).
 - Update the tests that count rules (87) and items (548), and port `testC1AndC2RulesPractiseMeaningMoreThanForm`.
+
+### C2 rules (iOS PR feat/grammar-wave2-c2, 0.8)
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte: long-sentences, fronting-such-so, substitution-ellipsis and whatever-however (`sentence`), be-to and fixed-subjunctive (`verbs`).
+- Update the tests that count rules (93) and items (584).

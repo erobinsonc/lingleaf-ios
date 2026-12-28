@@ -67,7 +67,8 @@ Candidate rules (the content PRs pick the final list and check levels against th
 - **C1:** negative-inversion, conditional-inversion, mixed-conditionals, mandative-subjunctive (suggest that he
   go), cleft-sentences, reporting-passive, its-time-would-rather, the-more-the-more.
 - **C2:** long-sentences, fronting-such-so, were-subjunctive, be-to, substitution-ellipsis, whatever-however,
-  fixed-subjunctive chunks.
+  fixed-subjunctive chunks (were-subjunctive is practised in conditional-inversion, second-conditional and as-if, so it
+  has no rule of its own).
 - Notes, not rules: shall/shan't, "I should like", "dare say", archaic forms.
 
 Wave-1 level fixes: `irregular-past` items are A1 (lower the rule to A1 or keep A2 by the Cambridge list);
