@@ -13,7 +13,7 @@ final class GrammarRulesTests: XCTestCase {
         XCTAssertEqual(grammar.rules(in: "sounds").map(\.id), ["ed-sounds", "s-sounds", "no-e-before-s"])
         let words = ["false-friends", "less-ful", "ly-adverbs", "como-how-like-as", "esperar-wait-hope-expect",
                      "llevar-take-bring-carry-wear", "tiempo-time-times-weather",
-                        "say-tell"]
+                     "say-tell"]
         XCTAssertEqual(grammar.rules(in: "words").map(\.id), words)
         let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it"]
         XCTAssertEqual(grammar.rules(in: "phrasal-verbs").map(\.id), phrasal)

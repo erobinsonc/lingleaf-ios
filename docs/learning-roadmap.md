@@ -53,9 +53,9 @@ How the items change with the level:
 
 Candidate rules (the content PRs pick the final list and check levels against the English Grammar Profile):
 
-- **A2:** past-continuous, used-to, will-going-to, comparatives, possessive-s, modal-base-form / must-have-to,
+- **A2:** past-continuous, will-going-to, comparatives, possessive-s, modal-base-form / must-have-to,
   say-tell, much-many, ing-ed-adjectives, like-doing-want-to.
-- **B1:** passive, past-perfect, relative-clauses, first-conditional, second-conditional, reported-speech,
+- **B1:** used-to, passive, past-perfect, relative-clauses, first-conditional, second-conditional, reported-speech,
   present-perfect-continuous, gerund-infinitive / preposition-ing, for-since-ago, make-let, so-neither,
   must-might-guess, phrasal-verb-object (done as `phrasal-it`, category Phrasal verbs).
 - **B2:** hidden-relatives, modal-perfects, third-conditional, wish-if-only, used-to-be-used-to, causative-have,
