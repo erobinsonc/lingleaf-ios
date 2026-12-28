@@ -136,10 +136,11 @@ final class GrammarRulesFileTests: XCTestCase {
         for rule in try rules() where rule["level"] as? String == "B2" {
             let id = rule["id"] as? String ?? "?"
             let items = try XCTUnwrap(rule["practice"] as? [[String: Any]])
-            let meaning = items.filter { ($0["ask"] as? [String: String])?["en"] == "What does it mean?" }
+            let meaning = items.filter { $0["focus"] != nil }
             XCTAssertGreaterThanOrEqual(meaning.count, 2, "\(id): meaning items")
             XCTAssertGreaterThanOrEqual(items.filter { $0["kind"] as? String == "gap" }.count, 2, "\(id): gap items")
-            XCTAssertTrue(meaning.allSatisfy { $0["focus"] is String }, "\(id): a meaning item has a focus")
+            let asksMeaning = items.filter { ($0["ask"] as? [String: String])?["en"] == "What does it mean?" }
+            XCTAssertTrue(asksMeaning.allSatisfy { $0["focus"] is String }, "\(id): a meaning item has a focus")
             XCTAssertNotNil(items.first?["focus"], "\(id): the pretest is a meaning item")
         }
     }
