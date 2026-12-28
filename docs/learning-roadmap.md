@@ -71,9 +71,7 @@ Wave-1 level fixes: `irregular-past` items are A1 (lower the rule to A1 or keep 
 
 SPEC changes before the wave-2 content PRs:
 
-- Rule levels A1–C2 (labels from S24), sorting A1 to C2.
-- `grammar-rules.json` size cap above 256 KB (about 45 rules need about 380 KB), or one file per wave. Security
-  validators re-run.
+- Done in 0.6: rule levels A1–C2 (labels from S24), sorting A1 to C2; `grammar-rules.json` up to 512 KB.
 - More categories (7 at most), e.g. Nouns and quantity, Modal verbs, Linking ideas, Literary English.
 - Sentence length per level for grammar items and examples (A1 3–10 … C2 8–25 words).
 - S23 patterns: a sentence-start token and a bounded gap, so inversion rules can pass the 95% precision test.

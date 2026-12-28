@@ -5,11 +5,11 @@ import os
 /// examples and practice items bundled in the app. Read once and strictly (SPEC.md, Grammar rules
 /// data): anything unexpected refuses the whole file.
 public struct GrammarRules: Sendable {
-    /// Largest file accepted, in bytes (the file is about 200 KB with 30 rules).
-    static let maxBytes = 256 * 1024
+    /// Largest file accepted, in bytes (the file is about 250 KB with 38 rules).
+    static let maxBytes = 512 * 1024
     static let maxDepth = 8
     static let schemaVersion = 1
-    static let levels: Set<String> = ["A1", "A2", "B1"]
+    static let levels: Set<String> = ["A1", "A2", "B1", "B2", "C1", "C2"]
     /// Longest text of any field, in characters.
     static let maxText = 400
     static let maxAlias = 40

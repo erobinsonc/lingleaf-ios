@@ -42,7 +42,7 @@ final class GrammarRulesFileTests: XCTestCase {
         #else
         XCTAssertTrue(text.contains("SHA-256"))
         #endif
-        XCTAssertLessThanOrEqual(try data().count, 256 * 1024)
+        XCTAssertLessThanOrEqual(try data().count, 512 * 1024)
     }
 
     func testCategoriesAndRuleIdsAreUniqueAndKnown() throws {
@@ -55,7 +55,7 @@ final class GrammarRulesFileTests: XCTestCase {
         XCTAssertEqual(Set(ids).count, ids.count, "duplicate rule id")
         for rule in try rules() {
             XCTAssertTrue(categories.contains(rule["category"] as? String ?? ""), "unknown category in \(rule["id"] ?? "?")")
-            XCTAssertTrue(["A1", "A2", "B1"].contains(rule["level"] as? String ?? ""))
+            XCTAssertTrue(["A1", "A2", "B1", "B2", "C1", "C2"].contains(rule["level"] as? String ?? ""))
         }
     }
 
@@ -119,7 +119,7 @@ final class GrammarRulesFileTests: XCTestCase {
     }
 
     func testNoItemIsHarderThanItsRuleAndFixedOrderIsABoolean() throws {
-        let rank = ["A1": 1, "A2": 2, "B1": 3]
+        let rank = ["A1": 1, "A2": 2, "B1": 3, "B2": 4, "C1": 5, "C2": 6]
         for rule in try rules() {
             let ruleRank = try XCTUnwrap(rank[rule["level"] as? String ?? ""])
             for item in try XCTUnwrap(rule["practice"] as? [[String: Any]]) {

@@ -325,7 +325,7 @@ Grammar rules data (shared logic: the file, search, progress, the day, the optio
 
 - `grammar-rules.json` (identical in both repos, bundled in the core module; a `.gitattributes` rule keeps JSON files byte for byte, no line-ending conversion, on both platforms) is the only source of Grammar
   content. It is read once and strictly: a schema version other than 1; a missing or unknown field at any level;
-  an unknown category, level (A1, A2, B1), `kind` (`gap`, `choose`) or `books` mode (`none`, `patterns`); a duplicate
+  an unknown category, level (A1, A2, B1, B2, C1, C2), `kind` (`gap`, `choose`) or `books` mode (`none`, `patterns`); a duplicate
   category, rule or item id; an id that is not lower-case a–z, digits and hyphens (1–40); an item with fewer than 2 or
   more than 4 options or with a repeated option; an answer index outside the options; a `fixedOrder` or `listen` that is not a boolean; a `listen` on a `gap` item, on a Spanish `text` or on a `text` that is not one English word of a–z (1–20 letters); a `textLang` other than "es" or on a `gap` item; a `feedback` count different
   from the options'; a `gap` item without exactly one "___" or with an `ask`; a `choose` item without `ask` or
@@ -334,7 +334,7 @@ Grammar rules data (shared logic: the file, search, progress, the day, the optio
   points), fewer than 3 or more than 12 items, or a `patterns` list with none or more than 12 patterns (each 1–5 words
   separated by exactly one space, with no leading, trailing or double space; a word is either exactly `*` (any one word) or 1+ alternatives separated by a single `|`, each 1+ of a–z: no empty alternative, no `*` mixed with letters); more than 200 rules or 20 categories; a JSON null anywhere (an optional field is absent, never null) or a `schema` or `answer` written as anything but an integer literal (`1.0` is refused); a raw control character (below 0x20) inside a string; any text that is blank, over 400 code points (a combining
   mark counts), or that holds a control, format (bidirectional, zero-width), line or paragraph separator or private-use
-  character (the same set as the irregular-verb table's texts); a file over 256 KB; or JSON nested deeper than 8
+  character (the same set as the irregular-verb table's texts); a file over 512 KB; or JSON nested deeper than 8
   levels is refused. The tests load the bundled file and compare its SHA-256 with the one below.
 - Shape: `schema`, `categories[] {id, title{en,es}}`, `rules[] {id, category, level, title{en,es}, rule{en[],es[]},
   examples[] {en, es}, contrast {forms[2], gloss{en,es}?}, note{en,es}?, spanish{en,es}?, aliases[], books {mode,

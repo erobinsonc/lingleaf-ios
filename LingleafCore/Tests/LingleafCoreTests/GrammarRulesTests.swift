@@ -133,7 +133,8 @@ final class GrammarRulesTests: XCTestCase {
         refused(try rule { $0["id"] = "Time" }, "id with capitals")
         refused(try rule { $0["id"] = String(repeating: "a", count: 41) }, "id too long")
         refused(try rule { $0["category"] = "grammar" }, "unknown category")
-        refused(try rule { $0["level"] = "C1" }, "unknown level")
+        refused(try rule { $0["level"] = "C3" }, "unknown level")
+        refused(try rule { $0["level"] = "b2" }, "a level in lower case")
         refused(try rule { $0["rule"] = ["en": ["1", "2", "3", "4", "5"], "es": ["1", "2", "3", "4", "5"]] }, "5 rule lines")
         refused(try rule { $0["rule"] = ["en": ["1", "2"], "es": ["1"]] }, "lines differ by language")
         refused(try rule { $0["rule"] = ["en": [String](), "es": [String]()] }, "no rule lines")
@@ -161,7 +162,11 @@ final class GrammarRulesTests: XCTestCase {
         refused(try item { $0["text"] = nil }, "gap item without text")
         refused(try item { $0["kind"] = "choose" }, "choose without ask")
         refused(try item { $0["kind"] = "choose"; $0["ask"] = ["en": "Pick.", "es": "Elige."]; $0["text"] = "" }, "choose with empty text")
-        refused(try item { $0["level"] = "B2" }, "item level")
+        refused(try item { $0["level"] = "C3" }, "item level")
+        for level in ["A1", "A2", "B1", "B2", "C1", "C2"] {
+            XCTAssertNoThrow(try GrammarRules.load(try item { $0["level"] = level }), level)
+            XCTAssertNoThrow(try GrammarRules.load(try rule { $0["level"] = level }), level)
+        }
         refused(try item { $0["id"] = "A B" }, "item id")
     }
 

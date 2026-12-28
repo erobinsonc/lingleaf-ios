@@ -363,11 +363,11 @@ final class GrammarRulesRefusalTests: XCTestCase {
 
     // MARK: Size and depth
 
-    func testTheFileCapIs256KilobytesOfBytes() throws {
+    func testTheFileCapIs512KilobytesOfBytes() throws {
         let valid = Self.bundled
         let padding = GrammarRules.maxBytes - valid.count
         XCTAssertGreaterThan(padding, 0)
-        XCTAssertNoThrow(try GrammarRules.load(valid + Data(repeating: 0x20, count: padding)), "exactly 256 KB")
+        XCTAssertNoThrow(try GrammarRules.load(valid + Data(repeating: 0x20, count: padding)), "exactly 512 KB")
         XCTAssertThrowsError(try GrammarRules.load(valid + Data(repeating: 0x20, count: padding + 1))) {
             XCTAssertEqual($0 as? GrammarRulesError, .tooLarge)
         }
