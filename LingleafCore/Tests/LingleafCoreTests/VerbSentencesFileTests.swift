@@ -38,9 +38,10 @@ final class VerbSentencesFileTests: XCTestCase {
         XCTAssertTrue(try specText().contains("`\(hash)`"), "SPEC.md must name the SHA-256 of irregular-verb-sentences.json: \(hash)")
     }
 
-    func testTheFirstVersionIsTheEmptyFileWithAFinalNewline() throws {
-        XCTAssertEqual(try data(), Data("{\"schema\":1,\"verbs\":[]}\n".utf8))
-        XCTAssertEqual(TestSHA256.hex(try data()), "59f90deccb4e3f06702500c1da4d31ed1b96c4b327b1d3cd009e2cf84390e16e")
+    func testTheFileIsOneLineWithAFinalNewline() throws {
+        let bytes = try data()
+        XCTAssertEqual(bytes.filter { $0 == 0x0A }.count, 1)
+        XCTAssertEqual(bytes.last, 0x0A)
     }
 
     /// `.gitattributes` keeps the bytes (no line-ending conversion): the file is named on its own, and the pattern for
