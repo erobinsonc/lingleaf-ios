@@ -65,7 +65,7 @@ jobs:
           build-mode: manual
       - run: |
           xcodebuild build -project Lingleaf.xcodeproj -scheme Lingleaf -destination "generic/platform=iOS Simulator" CODE_SIGNING_ALLOWED=NO
-      - uses: github/codeql-action/analyze@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3.39.1
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           # The default category names the job; the tries share the first one's, so alerts keep one history.
           category: ".github/workflows/security.yml:codeql"
