@@ -23,3 +23,6 @@ UI behaviour to mirror (Compose, Material 3):
 - Less space above the headword, around the divider and above "Read from here", so that with a sentence of two lines and its
   translation the whole of "Read from here" is in view when the card opens at half height.
 - Android: every control of the card keeps its 48 dp target.
+- The card opens at the height that shows everything down to "Read from here", up to 70% of the reader (`CardHeight` in the
+  core, with its tests): the edge never cuts the button. It settles once, when the sentence's translation shows or fails, and
+  never moves a card that the learner has dragged.

@@ -74,6 +74,8 @@ struct ReaderView: View {
     /// The height that fits a word card whose sentence doesn't tell (its content and buttons); the
     /// card tells it as it measures itself, and its sheet opens at it.
     @State private var fittedHeight: CGFloat = ReaderView.defaultFittedHeight
+    /// The height an ordinary card took once its sentence was complete (`CardHeight`); nil until then: half height.
+    @State private var openingHeight: CGFloat?
     @State private var paragraphs: [String]?
     @State private var words: [[WordRange]] = []
     /// The senses of the story, when the book is a bundled story that has them (SPEC S19).
@@ -147,6 +149,7 @@ struct ReaderView: View {
                 onFittedHeight: { height in
                     if abs(height - fittedHeight) > 1 { fittedHeight = height }
                 },
+                onEssentialsHeight: { openAtItsHeight(selection, essentials: $0) },
                 onAction: { message in undo = message }
             )
             // With accessibility text sizes a half-height card shows almost nothing: full height. A word whose
@@ -155,6 +158,7 @@ struct ReaderView: View {
             // Each card starts from the default: the height measured for the last one may not fit this one.
             .onAppear {
                 fittedHeight = Self.defaultFittedHeight
+                openingHeight = nil
                 cardDetent = openingDetent(selection, fitted: Self.defaultFittedHeight)
             }
             // The card measured itself again (a translation arrived): the sheet follows, unless it was dragged.
@@ -355,7 +359,7 @@ struct ReaderView: View {
         reading?.read(paragraphs, from: start)
     }
 
-    /// The half-height card covers the lower half of the reader: when the tapped word is
+    /// The card covers up to 70 % of the reader (`CardHeight`): when the tapped word is
     /// there, scroll so it sits near the top. Its height in the paragraph is estimated from
     /// its offset. A full-height card (accessibility text sizes) covers it anyway.
     private func reveal(_ selected: WordSelection, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
@@ -363,10 +367,10 @@ struct ReaderView: View {
         guard !dynamicTypeSize.isAccessibilitySize, viewportHeight > 0, length > 0 else { return }
         let fraction = CGFloat(selected.range.start) / CGFloat(length)
         let wordY = frame.minY + frame.height * fraction
-        guard wordY > viewportHeight * 0.4 || wordY < 0 else { return }
+        guard wordY > viewportHeight * 0.25 || wordY < 0 else { return }
         // `scrollTo` lines up the same unit point of the paragraph and of the viewport;
-        // this one puts the word at 20 % of the visible height.
-        let target = viewportHeight * 0.2 - frame.height * fraction
+        // this one puts the word at 15 % of the visible height.
+        let target = viewportHeight * 0.15 - frame.height * fraction
         let difference = viewportHeight - frame.height
         let anchor = abs(difference) < 1 ? UnitPoint.top : UnitPoint(x: 0, y: target / difference)
         withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(selected.paragraph, anchor: anchor) }
@@ -520,7 +524,17 @@ struct ReaderView: View {
 
     private func cardDetents(_ selection: WordSelection) -> Set<PresentationDetent> {
         if dynamicTypeSize.isAccessibilitySize { return [.large] }
-        return isUnsureCard(selection) ? [.height(fittedHeight), .large] : [.medium, .large]
+        if isUnsureCard(selection) { return [.height(fittedHeight), .large] }
+        return openingHeight.map { [.height($0), .large] } ?? [.medium, .large]
+    }
+
+    /// An ordinary card settles once at the height that shows "Read from here" whole (SPEC S3); one that the learner has
+    /// dragged stays where it is.
+    private func openAtItsHeight(_ selection: WordSelection, essentials: CGFloat) {
+        guard openingHeight == nil, cardDetent == .medium, !isUnsureCard(selection),
+              let height = CardHeight.opening(essentials: essentials, reader: viewportHeight) else { return }
+        openingHeight = height
+        cardDetent = .height(height)
     }
 
     static let defaultFittedHeight: CGFloat = 480
