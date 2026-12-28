@@ -47,12 +47,6 @@ enum TypeGrowth {
     /// Every text must reach this share of the smallest growth of any style (the large title's): the floor, and the whole
     /// requirement for a text whose style can't be told (several lines, a row with a cover).
     static let floorShare: CGFloat = 0.95
-    /// A text of several lines whose frame grows this much follows Dynamic Type whatever its first line reads. In a column as
-    /// wide, a text's height grows at most as the square of its font (taller lines, and more of them): 2.2 squared. A body
-    /// text that stopped at AX2 (33 of 17 pt, 1.94) reaches 3.8. Needed for one element drawn as lines of different styles (a
-    /// verb page's sentence: its label, the sentence, its translation), whose first line of ink is not of the same text at
-    /// both sizes: a short label is passed over as a mark at one size and is the first line at the other.
-    static let wrappedGrowth: CGFloat = 2.2 * 2.2
 
     /// The system's text styles, measured in this process with UIKit's own fonts at both sizes.
     static let system: [Style] = {
@@ -122,9 +116,9 @@ struct TypeMeasure: Equatable {
     /// style requires (`LingleafUITests.settle`).
     var texts: [String] = []
 
-    /// For a button: how tall all its ink is, from the first row to the last. Used only when no first line can be read at both
+    /// For a button: how wide and tall all its ink is. Used only when no first line can be read at both
     /// sizes: an icon, whose frame keeps the least size of a target (47 pt) at the default text size while the icon grows.
-    var extents: [CGFloat] = []
+    var extents: [CGSize] = []
 
     /// The first lines of ink to judge by: those read clear of the strip, or else those read in it.
     var readInks: [CGFloat] { inks.isEmpty ? stripInks : inks }
@@ -166,14 +160,14 @@ struct TypeMeasure: Equatable {
             let grown = bigInk / smallInk
             evidence += String(format: ", first line %.1f→%.1f pt (%.2f×, needs %.2f×, %@)", smallInk, bigInk, grown,
                                need.growth, need.basis)
-            if type != .button, grown < need.growth, frame >= TypeGrowth.wrappedGrowth {
-                return (frame, TypeGrowth.wrappedGrowth, evidence + ": its lines grew and wrapped")
-            }
             if need.basis != TypeGrowth.unknownBasis { return (grown, need.growth, evidence + ": the first line decides") }
             shortfall = max(shortfall, grown / need.growth)
-        } else if !holdsTexts, let smallInk = extents.max(), let bigInk = large.extents.min(), smallInk > 0, floor > 0 {
-            evidence += String(format: ", all its ink %.1f→%.1f pt (%.2f×)", smallInk, bigInk, bigInk / smallInk)
-            shortfall = max(shortfall, bigInk / smallInk / floor)
+        } else if !holdsTexts, floor > 0, let ink = extents.first, let bigInk = large.extents.first, ink.width > 0, ink.height > 0 {
+            // Both ways: a capped text that only wrapped grows taller, never wider and taller.
+            let grown = min(bigInk.width / ink.width, bigInk.height / ink.height)
+            evidence += String(format: ", all its ink %.1f×%.1f→%.1f×%.1f pt (%.2f×)", ink.width, ink.height, bigInk.width,
+                               bigInk.height, grown)
+            shortfall = max(shortfall, grown / floor)
         }
         return (shortfall * floor, floor, evidence)
     }
@@ -233,8 +227,10 @@ extension Pixels {
     /// Text sits inside its shape, so leaving the corners out never removes a whole line of it.
     ///
     /// `shaped` is for a button (its text sits inside padding: the fixed insets are left out). A text is measured to the
-    /// edges of its frame, so the first row of its glyphs counts; the corners are left out for both, since a text padded
-    /// to a minimum height can carry a capsule (the word card's language menu).
+    /// edges of its frame, so the first row of its glyphs counts; its corners are left out only when it carries a shape (the
+    /// word card's language menu, a capsule). In a plain text of several lines they would take the first letters away, more of
+    /// them at the largest size ("Before now" read as "re now", 26 pt of x-height for a line of 35). A narrow run is a
+    /// mark in a text only when it is also low, under half the next run's height: a short label above a long sentence is a line.
     func firstLineInkHeight(in frame: CGRect, shaped: Bool = true) -> CGFloat? {
         let side = shaped ? Self.lineSideInset : 0, edge = shaped ? Self.lineEdgeInset : 0
         let x0 = max(0, Int(((frame.minX + side - origin.x) * scale).rounded(.up)))
@@ -251,7 +247,8 @@ extension Pixels {
         // The frame in pixels, and the corner radius of the largest capsule that fits it.
         let fx0 = (frame.minX - origin.x) * scale, fx1 = (frame.maxX - origin.x) * scale
         let fy0 = (frame.minY - origin.y) * scale, fy1 = (frame.maxY - origin.y) * scale
-        let radius = min(fx1 - fx0, fy1 - fy0) / 2, allowance = Self.outlineAllowance * scale
+        let hasCorners = shaped || hasShape(x0..<x1, y0..<y1, fill: fill)
+        let radius = hasCorners ? min(fx1 - fx0, fy1 - fy0) / 2 : 0, allowance = hasCorners ? Self.outlineAllowance * scale : 0
         // The columns of row `y` that lie inside the capsule's curve, within the measured area.
         func inside(_ y: Int) -> Range<Int> {
             let edge = min(CGFloat(y) + 0.5 - fy0, fy1 - CGFloat(y) - 0.5)
@@ -278,13 +275,17 @@ extension Pixels {
             }
         }
         let widest = runs.map(\.span).max() ?? 0
-        let line = runs.first { $0.rows >= shortest && Double($0.span) >= Double(widest) * Self.markShare }
-        return line.map { CGFloat($0.rows) / scale }
+        let line = runs.indices.first { index in
+            guard runs[index].rows >= shortest else { return false }
+            if Double(runs[index].span) >= Double(widest) * Self.markShare { return true }
+            return !shaped && index + 1 < runs.count && runs[index].rows * 2 >= runs[index + 1].rows
+        }
+        return line.map { CGFloat(runs[$0].rows) / scale }
     }
 
-    /// Height in points from the first row of ink inside `frame` to the last, against the frame's own border (its median): how
-    /// tall an icon is drawn, whatever the least size of its button. Nil when there is no ink.
-    func inkExtent(in frame: CGRect) -> CGFloat? {
+    /// The box, in points, that holds all the ink inside `frame`, against the frame's own border (its median): how large an
+    /// icon is drawn, whatever the least size of its button. Nil when there is no ink.
+    func inkExtent(in frame: CGRect) -> CGSize? {
         let x0 = max(0, Int(((frame.minX - origin.x) * scale).rounded(.up)))
         let x1 = min(width, Int(((frame.maxX - origin.x) * scale).rounded(.down)))
         let y0 = max(0, Int(((frame.minY - origin.y) * scale).rounded(.up)))
@@ -294,8 +295,29 @@ extension Pixels {
         for y in y0..<y1 { border += [luminance(x0, y), luminance(x1 - 1, y)] }
         for x in x0..<x1 { border += [luminance(x, y0), luminance(x, y1 - 1)] }
         let background = border.sorted()[border.count / 2]
-        let inked = (y0..<y1).filter { y in (x0..<x1).contains { Self.ratio(luminance($0, y), background) >= Self.inkRatio } }
-        guard let first = inked.first, let last = inked.last else { return nil }
-        return CGFloat(last - first + 1) / scale
+        var left = Int.max, right = Int.min, top = Int.max, bottom = Int.min
+        for y in y0..<y1 {
+            for x in x0..<x1 where Self.ratio(luminance(x, y), background) >= Self.inkRatio {
+                left = min(left, x)
+                right = max(right, x)
+                top = min(top, y)
+                bottom = max(bottom, y)
+            }
+        }
+        guard left <= right else { return nil }
+        return CGSize(width: CGFloat(right - left + 1) / scale, height: CGFloat(bottom - top + 1) / scale)
+    }
+
+    /// Whether a text's frame carries a shape of its own (a filled or outlined capsule), in pixels: a corner is not the fill,
+    /// or its top edge is drawn along the middle. A plain text has neither: there is always a gap above its glyphs.
+    private func hasShape(_ xs: Range<Int>, _ ys: Range<Int>, fill: Double) -> Bool {
+        func isInk(_ x: Int, _ y: Int) -> Bool { Self.ratio(luminance(x, y), fill) >= Self.inkRatio }
+        let right = xs.upperBound - 1, bottom = ys.upperBound - 1
+        if isInk(xs.lowerBound, ys.lowerBound) && isInk(right, ys.lowerBound) && isInk(xs.lowerBound, bottom) && isInk(right, bottom) {
+            return true
+        }
+        let middle = (xs.lowerBound + xs.count / 3)..<(right - xs.count / 3)
+        let top = ys.lowerBound..<min(ys.lowerBound + 3, ys.upperBound)
+        return !middle.isEmpty && top.contains { y in middle.allSatisfy { isInk($0, y) } }
     }
 }

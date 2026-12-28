@@ -273,9 +273,34 @@ final class GlassContrastTests: XCTestCase {
         XCTAssertFalse(Glass.restsInStrip(rect(16, 40, 268, 40), strip: .null, bars: .null))
     }
 
-    func testTheInkOfAnIconIsMeasuredFromItsFirstRowToItsLast() {
+    func testTheInkOfAnIconIsMeasuredWhole() {
         let frame = rect(50, 30, 47, 47)
-        XCTAssertEqual(bitmap([(rect(56, 36, 34, 34), 0x55), (rect(66, 46, 12, 14), 255)]).inkExtent(in: frame), 34)
+        let icon: [Block] = [(rect(56, 36, 34, 34), 0x55), (rect(66, 46, 12, 14), 255)]
+        XCTAssertEqual(bitmap(icon).inkExtent(in: frame), CGSize(width: 34, height: 34))
         XCTAssertNil(bitmap([]).inkExtent(in: frame))
+    }
+
+    /// A sentence row of the verb page: a short label, then longer lines. The label is the first line, whole.
+    func testAShortLabelAboveALongerLineIsTheFirstLine() {
+        let frame = rect(20, 10, 260, 90)
+        let letters: [Block] = [(rect(20, 16, 8, 11), black), (rect(30, 20, 40, 7), black), (rect(20, 36, 230, 16), black)]
+        XCTAssertEqual(bitmap(letters).firstLineInkHeight(in: frame, shaped: false), 11, "with its first, tall letter")
+        // The dot of an i above the line is not a line.
+        let dotted: [Block] = [(rect(40, 14, 5, 5), black), (rect(20, 22, 230, 16), black)]
+        XCTAssertEqual(bitmap(dotted).firstLineInkHeight(in: frame, shaped: false), 16)
+    }
+
+    /// The shape is told by the frame itself: a filled capsule's corners are still left out.
+    func testACapsuleBehindATextIsNotReadAsALine() {
+        let frame = rect(20, 20, 200, 48)
+        let page: UInt8 = 0x80
+        var blocks: [Block] = []
+        for y in 0..<48 {
+            let rise = 24 - min(Double(y) + 0.5, 47.5 - Double(y))
+            let curve = 24 - (576 - rise * rise).squareRoot()
+            blocks.append((rect(20 + Int(curve.rounded()), 20 + y, 200 - 2 * Int(curve.rounded()), 1), 255))
+        }
+        blocks.append((rect(80, 38, 80, 12), black))
+        XCTAssertEqual(bitmap(blocks, background: { _ in page }).firstLineInkHeight(in: frame, shaped: false), 12)
     }
 }

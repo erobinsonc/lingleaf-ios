@@ -127,31 +127,19 @@ extension LingleafUITests {
         XCTAssertFalse(grows([22, 22.3], [66, 22]), "one of two equal copies is fixed")
     }
 
-    /// Lines of different styles in one text: its frame proves the growth only when it grew far more than a capped text can.
-    func testATextOfSeveralLinesIsJudgedByItsFrameOnlyWhenItGrewFarMore() {
-        func grows(_ small: CGFloat, _ large: CGFloat) -> Bool {
-            let normal = TypeMeasure(type: .staticText, label: "Before now. I have put it away.", height: small, ink: 16)
-            let largest = TypeMeasure(type: .staticText, label: normal.label, height: large, ink: 26)
-            let result = normal.growth(to: largest, styles: Self.knownStyles)
-            return result.growth >= result.required
-        }
-        XCTAssertTrue(grows(60, 367))
-        XCTAssertFalse(grows(60, 228), "a body text that stopped at AX2")
-        XCTAssertFalse(grows(60, 60), "a fixed text")
-    }
-
     /// An icon in a button with a least size is judged by how tall it is drawn, not by the button's frame.
     func testAnIconIsJudgedByItsInk() {
-        func grows(_ smallInk: CGFloat, _ largeInk: CGFloat) -> Bool {
+        func grows(_ smallInk: CGFloat, _ largeInk: CGFloat, width: CGFloat? = nil) -> Bool {
             var normal = Self.buttonMeasure("Listen", 47), largest = Self.buttonMeasure("Listen", 68)
-            normal.extents = [smallInk]
-            largest.extents = [largeInk]
+            normal.extents = [CGSize(width: smallInk, height: smallInk)]
+            largest.extents = [CGSize(width: width ?? largeInk, height: largeInk)]
             let result = normal.growth(to: largest, styles: Self.knownStyles)
             return result.growth >= result.required
         }
         XCTAssertTrue(grows(34, 60))
         XCTAssertFalse(grows(34, 34), "a fixed icon")
         XCTAssertFalse(grows(34, 44), "an icon that stopped growing early")
+        XCTAssertFalse(grows(34, 90, width: 36), "taller but no wider: a text that only wrapped")
     }
 
     /// The system's own styles in this runner: every one grows, the large title least, so the floor is real.
