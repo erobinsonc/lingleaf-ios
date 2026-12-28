@@ -96,10 +96,10 @@ cat > "$t/xbin/xcrun" <<'XC'
 out="${!#}"; : > "$out/a.png"; : > "$out/b.png"; printf '%s' "$MANIFEST" > "$out/manifest.json"
 XC
 chmod +x "$t/xbin/xcrun"
-exported() { # <want: file names> <what> <name of a.png> <name of b.png>
+exported() { # <want: file names> <what> <name of a.png> <name of b.png> [test]
   local d; d="$(mktemp -d "$t/exp.XXXX")"
-  (cd "$d" && PATH="$t/xbin:$PATH" MANIFEST="$(printf '[{"attachments":[{"exportedFileName":"a.png","suggestedHumanReadableName":"%s"},{"exportedFileName":"b.png","suggestedHumanReadableName":"%s"}]}]' "$3" "$4")" \
-    python3 -I -B "$here/export-screenshots.py" x.xcresult >/dev/null)
+  (cd "$d" && PATH="$t/xbin:$PATH" MANIFEST="$(printf '[{"testIdentifier":"%s","attachments":[{"exportedFileName":"a.png","suggestedHumanReadableName":"%s"},{"exportedFileName":"b.png","suggestedHumanReadableName":"%s"}]}]' "${5:-GrammarUITests/testX()}" "$3" "$4")" \
+    python3 -I -B "$here/export-screenshots.py" x.xcresult >"$t/exp.log")
   local got; got="$(cd "$d/screenshots" && echo *.png)"
   if [ "$got" = "$1" ]; then echo "ok   export: $2"; else echo "FAIL export: $2 (got '$got')"; fail=1; fi
 }
@@ -108,4 +108,7 @@ exported "en-light-01-library.png" "numbered names only" "en-light-01-library$u"
 exported "*.png" "a shard without tour screenshots exports none" "en-light-grammar-list$u" "grammar-why-and-next-in-view$u"
 exported "a.png b.png" "a changed naming scheme keeps every image" "Tour en-light-01-library (1).png" "en-light-grammar-list$u"
 exported "a.png b.png" "missing names keep every image" "" ""
+exported "a.png b.png" "a tour without one readable name keeps every image" "Screenshot 1.png" "0A1B2C3D.png" "ScreenTour/testTourEnglishLight()"
+exported "en-light-01-library.png" "one unreadable tour name" "en-light-01-library$u" "en-light-25-stories-A1$u" "ScreenTour/testTourEnglishLight()"
+if grep -q "^::warning::.*en-light-25-stories-A1" "$t/exp.log"; then echo "ok   export: an unreadable tour name gives a warning"; else echo "FAIL export: no warning"; fail=1; fi
 exit $fail
