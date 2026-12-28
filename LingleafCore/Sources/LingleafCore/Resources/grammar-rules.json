@@ -9834,7 +9834,7 @@
     "es": [
      "-ed = cómo se siente alguien: I'm bored.",
      "-ing = lo que causa esa sensación: The film is boring.",
-     "Otras parejas: tired / tiring, interested / interesting, excited / exciting, surprised / surprising."
+     "Otros pares: tired / tiring, interested / interesting, excited / exciting, surprised / surprising."
     ]
    },
    "examples": [
@@ -9878,13 +9878,17 @@
     "interesting",
     "excited",
     "exciting",
-    "surprised",
     "adjectives",
     "adjetivos",
     "aburrido",
+    "aburrida",
     "interesado",
+    "interesada",
     "emocionado",
-    "cansado"
+    "emocionada",
+    "cansado",
+    "cansada",
+    "sorprendido"
    ],
    "books": {
     "mode": "none"
@@ -10057,8 +10061,8 @@
    "category": "verbs",
    "level": "A2",
    "title": {
-    "en": "enjoy reading, want to read",
-    "es": "enjoy reading, want to read"
+    "en": "-ing or to: enjoy reading, want to read",
+    "es": "-ing o to: enjoy reading, want to read"
    },
    "rule": {
     "en": [
@@ -10234,8 +10238,8 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "want never goes with that: I want you to come.",
-       "es": "want nunca va con that: I want you to come."
+       "en": "English doesn't say want that you…: I want you to come.",
+       "es": "En inglés no se dice want that you…: I want you to come."
       },
       {
        "en": "want + person + to + verb.",
@@ -10320,8 +10324,8 @@
     }
    },
    "spanish": {
-    "en": "Where Spanish uses «se» or an unnamed «they», English often uses the passive: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen.",
-    "es": "Donde el español usa «se» o un «ellos» sin nombre, el inglés suele usar la pasiva: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen."
+    "en": "Where Spanish uses «se», or a verb like «robaron» with no subject, English often uses the passive: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen.",
+    "es": "Donde el español usa «se», o un verbo como «robaron» sin sujeto, el inglés suele usar la pasiva: «se habla español» = Spanish is spoken; «me robaron la bici» = my bike was stolen."
    },
    "aliases": [
     "passive",
@@ -10440,12 +10444,12 @@
        "es": "by his brother = lo hizo su hermano."
       },
       {
-       "en": "That is: The king saved his brother. Here the king was saved.",
-       "es": "Eso sería al revés: aquí el rey fue el salvado."
+       "en": "It's the other way round: here the king was saved.",
+       "es": "Es al revés: aquí al rey lo salvaron."
       },
       {
        "en": "Only the king was saved. by says who did it.",
-       "es": "Solo el rey fue salvado. by dice quién lo hizo."
+       "es": "Solo salvaron al rey. by dice quién lo hizo."
       }
      ]
     },
@@ -10509,13 +10513,13 @@
    "level": "B1",
    "title": {
     "en": "Earlier in the past: had left",
-    "es": "Antes, en el pasado: had left"
+    "es": "Un pasado anterior: had left"
    },
    "rule": {
     "en": [
      "had + past participle = it happened before another moment in the past: The train had left when we arrived.",
      "had is the same for everyone: I had, she had, they had.",
-     "Not and questions: She hadn't eaten. Had they met before?"
+     "Negatives and questions: She hadn't eaten. Had they met before?"
     ],
     "es": [
      "had + participio = pasó antes de otro momento del pasado: The train had left when we arrived.",
@@ -10548,12 +10552,12 @@
     }
    },
    "note": {
-    "en": "When after or before already shows the order, the past simple is often enough: After he ate, he slept.",
-    "es": "Cuando after o before ya muestran el orden, suele bastar el past simple: After he ate, he slept."
+    "en": "With after or before, the order is already clear, so the past simple is often enough: After he ate, he slept.",
+    "es": "Con after o before el orden ya está claro, así que suele bastar el past simple: After he ate, he slept."
    },
    "spanish": {
-    "en": "«Había», «habías» and «habían» + «comido» are all had eaten.",
-    "es": "«Había», «habías» y «habían» + «comido» son siempre had eaten."
+    "en": "«Había», «habías», «habíamos» and «habían» + «comido» are all had eaten.",
+    "es": "«Había», «habías», «habíamos» y «habían» + «comido» son siempre had eaten."
    },
    "aliases": [
     "past perfect",
@@ -10602,7 +10606,7 @@
      "id": "past-perfect-2",
      "level": "B1",
      "kind": "gap",
-     "text": "She was sad because she ___ her ring.",
+     "text": "The princess cried because she ___ her ring. The next day, she found it.",
      "options": [
       "has lost",
       "had lost",
@@ -10611,12 +10615,12 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "was sad is past, so has becomes had.",
-       "es": "was sad es pasado: has pasa a had."
+       "en": "cried is past, so has becomes had.",
+       "es": "cried es pasado: has pasa a had."
       },
       {
-       "en": "First she lost it, then she was sad: had lost.",
-       "es": "Primero lo perdió y luego estuvo triste: had lost."
+       "en": "First she lost it, then she cried: had lost.",
+       "es": "Primero lo perdió y luego lloró: had lost."
       },
       {
        "en": "The story is in the past: had lost.",
@@ -10684,7 +10688,7 @@
      "id": "past-perfect-5",
      "level": "B1",
      "kind": "gap",
-     "text": "The boy was hungry because he ___ eaten all day.",
+     "text": "That night, the boy was hungry because he ___ eaten all day.",
      "options": [
       "didn't",
       "hadn't",
@@ -10739,17 +10743,17 @@
    "category": "sentence",
    "level": "B1",
    "title": {
-    "en": "The man who…, the book that…",
-    "es": "The man who…, the book that…"
+    "en": "Saying which one: the man who…",
+    "es": "Decir cuál: the man who…"
    },
    "rule": {
     "en": [
-     "who = a person: the man who lives here. which or that = a thing: the book that I read.",
+     "who = a person: the man who lives here. which or that = a thing: the book that I read. that also works for people: the girl that I met.",
      "where = a place: the town where I grew up. whose = owner: the girl whose dog ran away.",
      "Don't add he, she or it: the man who called, not the man who he called."
     ],
     "es": [
-     "who = una persona: the man who lives here. which o that = una cosa: the book that I read.",
+     "who = una persona: the man who lives here. which o that = una cosa: the book that I read. that también sirve para personas: the girl that I met.",
      "where = un lugar: the town where I grew up. whose = el dueño: the girl whose dog ran away.",
      "No agregues he, she o it: the man who called, no the man who he called."
     ]
@@ -10779,8 +10783,8 @@
     }
    },
    "note": {
-    "en": "You can leave out who or that when another person comes next: the book I read. Not here: the key that opens this door.",
-    "es": "Puedes omitir who o that si después viene otra persona: the book I read. Aquí no: the key that opens this door."
+    "en": "You can leave out who, which or that before a new subject: the book I read, the bone the dog ate. Not before a verb: the key that opens this door.",
+    "es": "Puedes omitir who, which o that antes de un sujeto nuevo: the book I read, the bone the dog ate. Antes de un verbo no: the key that opens this door."
    },
    "spanish": {
     "en": "«Que» is who for people and that for things. what is «lo que»: I heard what you said.",
@@ -10795,6 +10799,8 @@
     "relative",
     "relative clause",
     "relativos",
+    "pronombres relativos",
+    "relative pronoun",
     "oraciones de relativo",
     "que",
     "cuyo",
@@ -10957,8 +10963,8 @@
        "es": "Una sola chica: is."
       },
       {
-       "en": "The girl … is from Chile.",
-       "es": "The girl … is from Chile."
+       "en": "The girl = she, so is: The girl is from Chile.",
+       "es": "The girl = she, así que va is: The girl is from Chile."
       }
      ]
     }
@@ -10969,8 +10975,8 @@
    "category": "sentence",
    "level": "B1",
    "title": {
-    "en": "If it rains, we'll stay",
-    "es": "If it rains, we'll stay"
+    "en": "Possible: if it rains, we'll stay",
+    "es": "Posible: if it rains, we'll stay"
    },
    "rule": {
     "en": [
@@ -11009,11 +11015,11 @@
     }
    },
    "note": {
-    "en": "unless = if not: You'll miss the bus unless you run.",
-    "es": "unless = si no, a menos que: You'll miss the bus unless you run."
+    "en": "unless = if not: You'll miss the bus unless you run. When if starts an indirect question, will is fine: I don't know if she will come.",
+    "es": "unless = a menos que: You'll miss the bus unless you run. Cuando if introduce una pregunta indirecta, will sí va: I don't know if she will come."
    },
    "spanish": {
-    "en": "Spanish uses «cuando llegue». English uses the plain present: when I arrive.",
+    "en": "Spanish uses «cuando llegue». English uses the present: when I arrive.",
     "es": "El español usa «cuando llegue». El inglés usa el presente: when I arrive."
    },
    "aliases": [
@@ -11021,7 +11027,9 @@
     "will",
     "first conditional",
     "conditional",
+    "conditionals",
     "condicional",
+    "condicionales",
     "primer condicional",
     "si",
     "when",
@@ -11115,7 +11123,7 @@
      "id": "first-conditional-4",
      "level": "B1",
      "kind": "gap",
-     "text": "If she ___ come, I'll be sad.",
+     "text": "If she ___ come tomorrow, I'll be sad.",
      "options": [
       "doesn't",
       "didn't",
@@ -11200,8 +11208,8 @@
    "category": "sentence",
    "level": "B1",
    "title": {
-    "en": "If I had wings, I would fly",
-    "es": "If I had wings, I would fly"
+    "en": "Imaginary: if I had wings, I would fly",
+    "es": "Imaginario: if I had wings, I would fly"
    },
    "rule": {
     "en": [
@@ -11240,12 +11248,12 @@
     }
    },
    "note": {
-    "en": "With be, many people say If I was; in careful English it is If I were.",
-    "es": "Con be, mucha gente dice If I was; en inglés cuidado es If I were."
+    "en": "With be, many people say If I was; in formal English it is If I were.",
+    "es": "Con be, mucha gente dice If I was; en inglés formal es If I were."
    },
    "spanish": {
-    "en": "«Si tuviera» is if I had, and «compraría» is I would buy. The -ía ending is would.",
-    "es": "«Si tuviera» es if I had, y «compraría» es I would buy. La terminación -ía de «compraría» es would."
+    "en": "«Si tuviera» is if I had, and «compraría» is I would buy. The -ría ending («compraría», «iría») is would.",
+    "es": "«Si tuviera» es if I had, y «compraría» es I would buy. La terminación -ría («compraría», «iría») es would."
    },
    "aliases": [
     "would",
@@ -11253,7 +11261,9 @@
     "if I had",
     "second conditional",
     "conditional",
+    "conditionals",
     "condicional",
+    "condicionales",
     "segundo condicional",
     "si tuviera",
     "si fuera",
@@ -11431,19 +11441,19 @@
    "category": "sentence",
    "level": "B1",
    "title": {
-    "en": "She said that she was tired",
-    "es": "She said that she was tired"
+    "en": "What someone said: she said she was tired",
+    "es": "Lo que alguien dijo: she said she was tired"
    },
    "rule": {
     "en": [
      "To tell what someone said, the verb usually goes one step back: \"I am tired\" → She said that she was tired.",
-     "am / is → was, do → did, will → would, can → could.",
+     "am / is → was, are → were, live → lived, don't → didn't, will → would, can → could.",
      "Questions take the order of a statement: She asked me where I lived.",
      "Orders take to: She told me to wait."
     ],
     "es": [
      "Para contar lo que alguien dijo, el verbo suele ir un paso atrás: \"I am tired\" → She said that she was tired.",
-     "am / is → was, do → did, will → would, can → could.",
+     "am / is → was, are → were, live → lived, don't → didn't, will → would, can → could.",
      "Las preguntas llevan el orden de una afirmación: She asked me where I lived.",
      "Las órdenes llevan to: She told me to wait."
     ]
@@ -11558,12 +11568,12 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "A reported question takes no did.",
-       "es": "Una pregunta indirecta no lleva did."
+       "en": "Inside another sentence there is no did: where I lived.",
+       "es": "Dentro de otra oración no va did: where I lived."
       },
       {
-       "en": "A reported question takes no do.",
-       "es": "Una pregunta indirecta no lleva do."
+       "en": "Inside another sentence there is no do: where I lived.",
+       "es": "Dentro de otra oración no va do: where I lived."
       },
       {
        "en": "The order of a statement, with no do: I lived.",
@@ -11618,8 +11628,8 @@
        "es": "Pregunta de sí o no: asked me if."
       },
       {
-       "en": "do goes away in a reported question: if.",
-       "es": "do desaparece en la pregunta indirecta: if."
+       "en": "Inside another sentence there is no do. Use if: asked me if.",
+       "es": "Dentro de otra oración no va do. Se usa if: asked me if."
       }
      ]
     },
@@ -11641,11 +11651,11 @@
      "feedback": [
       {
        "en": "Eva talks about herself: I becomes she.",
-       "es": "Eva habla de ella misma: I pasa a she."
+       "es": "Eva habla de sí misma: I pasa a she."
       },
       {
-       "en": "can't never takes to. One step back, it is couldn't.",
-       "es": "can't nunca lleva to. Un paso atrás es couldn't."
+       "en": "After can't there is no to. One step back, it is couldn't.",
+       "es": "Después de can't no va to. Un paso atrás es couldn't."
       },
       {
        "en": "I → she, can't → couldn't.",
