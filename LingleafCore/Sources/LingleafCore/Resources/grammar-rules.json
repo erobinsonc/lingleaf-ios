@@ -13286,28 +13286,33 @@
     {
      "id": "false-friends-things-6",
      "level": "B1",
-     "kind": "gap",
-     "text": "There's a fire! Where is the ___?",
+     "kind": "choose",
+     "text": "Mis parientes viven en Perú.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
      "options": [
-      "success",
-      "event",
-      "exit"
+      "My parents live in Peru.",
+      "My familiars live in Peru.",
+      "My relatives live in Peru."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "success = a good result.",
-       "es": "success = éxito."
+       "en": "parents = only your mother and father.",
+       "es": "parents = solo papá y mamá."
       },
       {
-       "en": "event = something that happens.",
-       "es": "event = suceso, algo que pasa."
+       "en": "familiars is not the word for family members.",
+       "es": "familiars no se usa para los familiares."
       },
       {
-       "en": "The way out: exit.",
-       "es": "La salida: exit."
+       "en": "relatives = parientes, all the family.",
+       "es": "relatives = parientes, toda la familia."
       }
-     ]
+     ],
+     "textLang": "es"
     }
    ]
   },
@@ -13345,6 +13350,10 @@
     {
      "en": "Remove your shoes before you come in.",
      "es": "Quítate los zapatos antes de entrar."
+    },
+    {
+     "en": "My family supported me when I lost my job.",
+     "es": "Mi familia me apoyó cuando perdí el trabajo."
     }
    ],
    "contrast": {
@@ -13596,6 +13605,10 @@
     {
      "en": "It was a difficult decision.",
      "es": "Fue una decisión difícil."
+    },
+    {
+     "en": "Electric cars need a lot of electricity.",
+     "es": "Los carros eléctricos necesitan mucha electricidad."
     }
    ],
    "contrast": {
@@ -13632,6 +13645,7 @@
     "university",
     "pronunciation",
     "pronunciación",
+    "sonidos",
     "sounds",
     "atajos",
     "shortcuts",
@@ -13647,8 +13661,8 @@
      "kind": "choose",
      "text": "information",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
       "3: in-for-MA-tion",
@@ -13670,135 +13684,130 @@
        "es": "-tion nunca es la parte fuerte."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     },
     {
      "id": "stress-tion-2",
      "level": "B1",
      "kind": "choose",
-     "text": "fantastic",
+     "text": "romantic",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
-      "1: FAN-tas-tic",
-      "2: fan-TAS-tic",
-      "3: fan-tas-TIC"
+      "1: RO-man-tic",
+      "2: ro-MAN-tic",
+      "3: ro-man-TIC"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "The stress goes just before the ending, not at the start: part 2, TAS.",
-       "es": "El acento va justo antes de la terminación, no al principio: parte 2, TAS."
+       "en": "The stress goes just before the ending, not at the start: part 2, MAN.",
+       "es": "El acento va justo antes de la terminación, no al principio: parte 2, MAN."
       },
       {
-       "en": "With -ic, the stress goes just before the ending: part 2, TAS.",
-       "es": "Con -ic, el acento va justo antes de la terminación: parte 2, TAS."
+       "en": "With -ic, the stress goes just before the ending: part 2, MAN.",
+       "es": "Con -ic, el acento va justo antes de la terminación: parte 2, MAN."
       },
       {
        "en": "The ending isn't the strong part.",
        "es": "La terminación no es la parte fuerte."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     },
     {
      "id": "stress-tion-3",
      "level": "B1",
      "kind": "choose",
-     "text": "university",
+     "text": "activity",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
-      "2: u-NI-ver-si-ty",
-      "5: u-ni-ver-si-TY",
-      "3: u-ni-VER-si-ty"
+      "3: ac-ti-VI-ty",
+      "4: ac-ti-vi-TY",
+      "2: ac-TI-vi-ty"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "With -ity, the stress goes just before the ending: VER.",
-       "es": "Con -ity, el acento va justo antes de la terminación: VER."
+       "en": "VI is already in the ending -ity. The stress is just before: part 2, TI.",
+       "es": "VI ya es parte de la terminación -ity. El acento va justo antes: parte 2, TI."
       },
       {
        "en": "The ending -ity isn't the strong part.",
        "es": "En español la terminación es la fuerte. En inglés no."
       },
       {
-       "en": "-ity is the last two parts here. The stress is just before: part 3, VER.",
-       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 3, VER."
+       "en": "-ity is the last two parts here. The stress is just before: part 2, TI.",
+       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 2, TI."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     },
     {
      "id": "stress-tion-4",
      "level": "B1",
      "kind": "choose",
-     "text": "decision",
+     "text": "permission",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
-      "2: de-CI-sion",
-      "1: DE-ci-sion",
-      "3: de-ci-SION"
+      "2: per-MIS-sion",
+      "1: PER-mis-sion",
+      "3: per-mis-SION"
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Just before -sion: part 2, CI.",
-       "es": "Justo antes de -sion: parte 2, CI."
+       "en": "Just before -sion: part 2, MIS.",
+       "es": "Justo antes de -sion: parte 2, MIS."
       },
       {
-       "en": "With -sion, the stress goes just before the ending: CI.",
-       "es": "Con -sion, el acento va justo antes de la terminación: CI."
+       "en": "With -sion, the stress goes just before the ending: MIS.",
+       "es": "Con -sion, el acento va justo antes de la terminación: MIS."
       },
       {
        "en": "-sion is not the strong part here.",
        "es": "-sion no es la parte fuerte aquí."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     },
     {
      "id": "stress-tion-5",
      "level": "B1",
      "kind": "choose",
-     "text": "electricity",
+     "text": "possibility",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
-      "2: e-LEC-tri-ci-ty",
-      "3: e-lec-TRI-ci-ty",
-      "5: e-lec-tri-ci-TY"
+      "1: POS-si-bi-li-ty",
+      "3: pos-si-BI-li-ty",
+      "5: pos-si-bi-li-TY"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "That is the stress of eLECtric. With -ity it moves: TRI.",
-       "es": "Ese es el acento de eLECtric. Con -ity se mueve: TRI."
+       "en": "That is the stress of POSsible. With -ity it moves: part 3, BI.",
+       "es": "Ese es el acento de POSsible. Con -ity se mueve: parte 3, BI."
       },
       {
-       "en": "-ity is the last two parts here. The stress is just before: part 3, TRI.",
-       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 3, TRI."
+       "en": "-ity is the last two parts here. The stress is just before: part 3, BI.",
+       "es": "Aquí -ity son las dos últimas partes. El acento va justo antes: parte 3, BI."
       },
       {
        "en": "The ending isn't the strong part.",
        "es": "La terminación no es la parte fuerte."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     },
     {
@@ -13807,8 +13816,8 @@
      "kind": "choose",
      "text": "politics",
      "ask": {
-      "en": "Which part is the strongest?",
-      "es": "¿Qué parte suena más fuerte?"
+      "en": "Listen. Which part is the strongest? The number says which part.",
+      "es": "Escucha. ¿Qué parte suena más fuerte? El número indica la parte."
      },
      "options": [
       "2: po-LI-tics",
@@ -13818,8 +13827,8 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "The rule would say LI, but politics is different: PO.",
-       "es": "La regla diría LI, pero politics es distinta: PO."
+       "en": "The rule would say LI, but politics is different: PO. Listen again.",
+       "es": "La regla diría LI, pero politics es distinta: PO. Escúchala otra vez."
       },
       {
        "en": "The ending isn't the strong part.",
@@ -13830,7 +13839,6 @@
        "es": "politics es una de las palabras distintas: parte 1, PO."
       }
      ],
-     "fixedOrder": true,
      "listen": true
     }
    ]
