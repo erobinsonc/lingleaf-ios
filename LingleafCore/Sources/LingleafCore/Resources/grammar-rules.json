@@ -8225,8 +8225,8 @@
     }
    },
    "note": {
-    "en": "For something that happened once, use the past simple: I went to Lima in 2019. You may also see did you used to; in exams, write use to.",
-    "es": "Para algo que pasó una sola vez, usa el past simple: I went to Lima in 2019. También verás did you used to; en exámenes escribe use to."
+    "en": "For something that happened once, use the past simple: I went to Lima in 2019. Some people write “did you used to”. In exams, write “did you use to”.",
+    "es": "Para algo que pasó una sola vez, usa el past simple: I went to Lima in 2019. Hay quien escribe «did you used to». En exámenes escribe «did you use to»."
    },
    "spanish": {
     "en": "«Antes vivía» and «solía vivir» are both used to live. «Suelo correr», in the present, is I usually run.",
@@ -8837,8 +8837,8 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "older compares two. Here there are fifty: the oldest.",
-       "es": "older compara dos. Aquí hay cincuenta: the oldest."
+       "en": "the older one = one of two. Here there are fifty: the oldest.",
+       "es": "the older one = una de dos. Aquí hay cincuenta: the oldest."
       },
       {
        "en": "With fifty houses, use -est: the oldest.",
@@ -9124,13 +9124,13 @@
     "en": [
      "must and have to = it is necessary: I must go. I have to go.",
      "mustn't = it is not allowed. don't have to = it is not necessary, but you can.",
-     "must never changes and has no to after it: she must go. have to changes: she has to go. Does she have to go? She doesn't have to go.",
+     "must never changes and has no to after it: she must go. have to changes: she has to go. Does she have to go?",
      "In the past, both become had to: We had to wait."
     ],
     "es": [
      "must y have to = es necesario: I must go. I have to go.",
      "mustn't = está prohibido. don't have to = no hace falta, pero puedes.",
-     "must no cambia y no lleva to después: she must go. have to sí cambia: she has to go. Does she have to go? She doesn't have to go.",
+     "must no cambia y no lleva to después: she must go. have to sí cambia: she has to go. Does she have to go?",
      "En pasado, los dos son had to: We had to wait."
     ]
    },

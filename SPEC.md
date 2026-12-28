@@ -367,7 +367,7 @@ Grammar rules data (shared logic: the file, search, progress, the day, the optio
 - Speech (`GrammarSpeech`, shared logic, tested with the vectors below): the form of a slot is the table's `spokenAs` for that slot when it has one (index 0 only for a slot with two forms), else the form as written. Vectors: (read, past) "red"; (read, base) "read"; (tear, base) "tare"; (wind, base) "wined"; (wind, past) "wownd"; (sow, base) "so"; (dive, past, 0) "dohv"; (dive, past, 1) "dived"; verbForms(take) "take. took. taken."; verbForms(read) "read. red. red."; verbForms(learn) "learn. learned. learned." (index 0 of a slot with two forms).
 - Examples are original text written for Lingleaf (CC0); the facts come from standard grammar references, not from any
   third-party course.
-- `grammar-rules.json` SHA-256 (wave 1, the shortcuts, Phrasal verbs and the first part of wave 2): `82051c8d66e3355b3c26544af6d1a12b2fb412ed2ce8c8a4d0301d5e80b94bdd`.
+- `grammar-rules.json` SHA-256 (wave 1, the shortcuts, Phrasal verbs and the first part of wave 2): `c47cc951c629666942edd2e4d3af89ee6554893bbcaa40447a3cba4aa8b7aaf7`.
 
 Verb sentences data (shared logic, same file and tests on both platforms):
 
