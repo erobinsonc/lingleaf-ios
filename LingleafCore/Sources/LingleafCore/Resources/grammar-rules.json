@@ -19888,6 +19888,2037 @@
 "textLang": "es"
 }
 ]
+},
+{
+"id": "negative-inversion",
+"category": "sentence",
+"level": "C1",
+"title": {
+"en": "Never had I seen: the verb comes first",
+"es": "Never had I seen: el verbo va antes"
+},
+"rule": {
+"en": [
+"In stories and formal English, a negative expression can open the sentence, to make it stronger: Never had I seen such a storm.",
+"Then the order is that of a question: never + had + I + seen.",
+"Other openings: rarely, seldom, not only, no sooner, hardly, under no circumstances.",
+"With a simple tense, add do, does or did: Rarely does he smile."
+],
+"es": [
+"En relatos y en inglés formal, una expresión negativa puede abrir la oración para darle fuerza: Never had I seen such a storm (nunca había visto una tormenta así).",
+"Entonces el orden es el de una pregunta: never + had + I + seen.",
+"Otras aperturas: rarely, seldom (rara vez), not only, no sooner, hardly, under no circumstances (bajo ninguna circunstancia).",
+"Con un tiempo simple se agrega do, does o did: Rarely does he smile (rara vez sonríe)."
+]
+},
+"examples": [
+{
+"en": "Never had the house been so quiet.",
+"es": "Nunca la casa había estado tan callada."
+},
+{
+"en": "Not only did he lie, but he also stole the money.",
+"es": "No solo mintió, sino que además robó el dinero."
+},
+{
+"en": "Hardly had we sat down when the lights went out.",
+"es": "Apenas nos habíamos sentado cuando se fue la luz."
+}
+],
+"contrast": {
+"forms": [
+"I had never seen the sea.",
+"Never had I seen the sea."
+],
+"gloss": {
+"en": "The meaning is the same; the second is stronger and more literary.",
+"es": "Significan lo mismo; la segunda es más fuerte y más literaria."
+}
+},
+"note": {
+"en": "no sooner … than and hardly … when both mean that one thing happened just after another.",
+"es": "no sooner … than y hardly … when dicen que algo pasó justo después de otra cosa."
+},
+"spanish": {
+"en": "Spanish can also change the order: «Nunca había visto yo algo así». In English you must: Never had I seen, not Never I had seen.",
+"es": "El español también puede cambiar el orden: «Nunca había visto yo algo así». En inglés es obligatorio: Never had I seen, no Never I had seen."
+},
+"aliases": [
+"inversion",
+"inversión",
+"never had",
+"rarely",
+"seldom",
+"not only",
+"no sooner",
+"hardly",
+"scarcely",
+"under no circumstances",
+"nunca",
+"rara vez",
+"apenas",
+"emphasis",
+"énfasis"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "negative-inversion-1",
+"level": "C1",
+"kind": "choose",
+"text": "Seldom did she speak about her childhood.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"She almost never spoke about it.",
+"She often spoke about it.",
+"Did she speak about it? We don't know."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "seldom = almost never. did comes before she, but it isn't a question.",
+"es": "seldom = casi nunca. did va antes de she, pero no es una pregunta."
+},
+{
+"en": "seldom is the opposite of often.",
+"es": "seldom es lo contrario de often."
+},
+{
+"en": "The order is that of a question, but there is no question mark. It tells us a fact.",
+"es": "El orden es el de una pregunta, pero no lleva signo de interrogación. Afirma un hecho."
+}
+],
+"focus": "Seldom did she speak"
+},
+{
+"id": "negative-inversion-2",
+"level": "C1",
+"kind": "choose",
+"text": "No sooner had he closed the door than someone knocked.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"Someone knocked before he closed the door.",
+"He closed the door, and right after that someone knocked.",
+"He didn't close the door, because someone knocked."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "had closed comes first; the knock comes just after.",
+"es": "had closed ocurre primero; el golpe viene justo después."
+},
+{
+"en": "no sooner … than = one thing just after the other.",
+"es": "no sooner … than = una cosa justo después de la otra."
+},
+{
+"en": "no sooner doesn't say that it didn't happen. He did close it.",
+"es": "no sooner no niega la acción. Sí la cerró."
+}
+],
+"focus": "No sooner had he closed"
+},
+{
+"id": "negative-inversion-3",
+"level": "C1",
+"kind": "gap",
+"text": "Not once ___ me during the whole trip.",
+"options": [
+"he thanked",
+"he did thank",
+"did he thank"
+],
+"answer": 2,
+"feedback": [
+{
+"en": "not once opens the sentence, so add did before he.",
+"es": "not once abre la oración: se agrega did antes de he."
+},
+{
+"en": "did goes before he: did he thank.",
+"es": "did va antes de he: did he thank."
+},
+{
+"en": "After not once, the order of a question: did he thank.",
+"es": "Después de not once, el orden de una pregunta: did he thank."
+}
+]
+},
+{
+"id": "negative-inversion-4",
+"level": "C1",
+"kind": "choose",
+"text": "Under no circumstances should you open this letter.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"You must not open it, whatever happens.",
+"You can open it in some situations.",
+"You should open it if you have no time."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "under no circumstances = never, whatever happens.",
+"es": "under no circumstances = nunca, pase lo que pase."
+},
+{
+"en": "no circumstances = not in any situation.",
+"es": "no circumstances = en ninguna situación."
+},
+{
+"en": "It is about not opening it at all.",
+"es": "Se trata de no abrirla nunca."
+}
+],
+"focus": "Under no circumstances should you"
+},
+{
+"id": "negative-inversion-5",
+"level": "C1",
+"kind": "choose",
+"text": "Not until midnight did the rain stop.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"It stopped raining before midnight.",
+"It rained until midnight.",
+"It rained only after midnight."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "not until = not earlier than that.",
+"es": "not until = no antes de ese momento."
+},
+{
+"en": "It stopped at midnight, not earlier.",
+"es": "Paró a medianoche, no antes."
+},
+{
+"en": "At midnight the rain stopped; it didn't start.",
+"es": "A medianoche la lluvia paró; no empezó."
+}
+],
+"focus": "Not until midnight did"
+},
+{
+"id": "negative-inversion-6",
+"level": "C1",
+"kind": "choose",
+"text": "Pocas veces he estado tan cansado.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"Rarely I have been so tired.",
+"Rarely have been I so tired.",
+"Rarely have I been so tired."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "After rarely at the start, have goes before I.",
+"es": "Con rarely al principio, have va antes de I."
+},
+{
+"en": "Only have goes before I. been stays after it.",
+"es": "Solo have va antes de I. been se queda después."
+},
+{
+"en": "rarely + have + I + been.",
+"es": "rarely + have + I + been."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "conditional-inversion",
+"category": "sentence",
+"level": "C1",
+"title": {
+"en": "Had I known: a condition without if",
+"es": "Had I known: una condición sin if"
+},
+"rule": {
+"en": [
+"In formal English and in books, if can disappear. The verb then goes before the subject.",
+"Had I known = If I had known. Were she here = If she were here. Should you need help = If you need help.",
+"The other half of the sentence doesn't change: Had I known, I would have stayed."
+],
+"es": [
+"En inglés formal y en los libros, if puede desaparecer. Entonces el verbo va antes del sujeto.",
+"Had I known = If I had known (si lo hubiera sabido). Were she here = If she were here (si ella estuviera aquí). Should you need help = If you need help (si necesitas ayuda).",
+"La otra mitad de la oración no cambia: Had I known, I would have stayed."
+]
+},
+"examples": [
+{
+"en": "Had he looked back, he would have seen her.",
+"es": "Si hubiera mirado atrás, la habría visto."
+},
+{
+"en": "Were I younger, I would go with you.",
+"es": "Si fuera más joven, iría contigo."
+},
+{
+"en": "Should you change your mind, call me.",
+"es": "Si cambias de opinión, llámame."
+}
+],
+"contrast": {
+"forms": [
+"Had you seen him?",
+"Had you seen him, you would have laughed."
+],
+"gloss": {
+"en": "The first is a question; the second is a condition: if you had seen him.",
+"es": "La primera es una pregunta; la segunda es una condición: si lo hubieras visto."
+}
+},
+"note": {
+"en": "Only had, were and should do this today. In the negative, not stays after the subject: Had I not seen it, …",
+"es": "Hoy solo lo hacen had, were y should. En negativo, not va después del sujeto: Had I not seen it, …"
+},
+"spanish": {
+"en": "Spanish can also drop «si»: «De haberlo sabido, me habría quedado». In English, look for had, were or should at the start, with no question mark.",
+"es": "El español también puede omitir «si»: «De haberlo sabido, me habría quedado». En inglés, busca had, were o should al principio y sin signo de interrogación."
+},
+"aliases": [
+"had i known",
+"were i",
+"should you",
+"inversion",
+"inversión",
+"without if",
+"sin if",
+"conditional",
+"condicional",
+"de haber",
+"if i had",
+"formal"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "conditional-inversion-1",
+"level": "C1",
+"kind": "choose",
+"text": "Had they left earlier, they wouldn't have missed the train.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"They left late and missed the train.",
+"They left early and caught the train.",
+"Did they leave early? We don't know."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "Had they left = If they had left. They didn't, so they missed it.",
+"es": "Had they left = If they had left. No lo hicieron, así que lo perdieron."
+},
+{
+"en": "It imagines a different past. The real one was the opposite.",
+"es": "Imagina un pasado distinto. El real fue lo contrario."
+},
+{
+"en": "No question mark: it is a condition, if they had left.",
+"es": "Sin signo de interrogación: es una condición, if they had left."
+}
+],
+"focus": "Had they left"
+},
+{
+"id": "conditional-inversion-2",
+"level": "C1",
+"kind": "choose",
+"text": "Should it rain, the concert will be inside.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"It is a good idea for it to rain.",
+"If it rains, the concert will be inside.",
+"It is going to rain, so the concert is inside."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "should isn't advice here. Before the subject, it means if.",
+"es": "should no es un consejo aquí. Antes del sujeto significa if."
+},
+{
+"en": "Should it rain = If it rains.",
+"es": "Should it rain = If it rains."
+},
+{
+"en": "It is only possible, not sure.",
+"es": "Solo es posible, no seguro."
+}
+],
+"focus": "Should it rain"
+},
+{
+"id": "conditional-inversion-3",
+"level": "C1",
+"kind": "gap",
+"text": "___ not been so dark, we would have found the path.",
+"options": [
+"If it",
+"It had",
+"Had it"
+],
+"answer": 2,
+"feedback": [
+{
+"en": "With if, you need had too: If it had not been.",
+"es": "Con if también hace falta had: If it had not been."
+},
+{
+"en": "With no if, had goes first: Had it.",
+"es": "Sin if, had va primero: Had it."
+},
+{
+"en": "Had it not been = If it had not been.",
+"es": "Had it not been = If it had not been."
+}
+]
+},
+{
+"id": "conditional-inversion-4",
+"level": "C1",
+"kind": "choose",
+"text": "Were he to ask her, she would say yes.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He hasn't asked her, but if he did, she would say yes.",
+"He asked her, and she said yes.",
+"They were asking her, and she said yes."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "Were he to ask = If he asked. It is only imagined.",
+"es": "Were he to ask = If he asked. Solo se imagina."
+},
+{
+"en": "would say shows that it hasn't happened.",
+"es": "would say muestra que no ha ocurrido."
+},
+{
+"en": "Were isn't a past here. It is a condition: if he asked.",
+"es": "Were no es pasado aquí. Es una condición: if he asked."
+}
+],
+"focus": "Were he to ask"
+},
+{
+"id": "conditional-inversion-5",
+"level": "C1",
+"kind": "choose",
+"text": "Had it not been for the dog, nobody would have woken up.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"Nobody woke up.",
+"The dog woke them up.",
+"There was no dog."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "nobody would have is the imagined past. In the real one, they did wake up.",
+"es": "nobody would have es el pasado imaginado. En el real, sí se despertaron."
+},
+{
+"en": "had it not been for = without. The dog saved them.",
+"es": "had it not been for = de no ser por. El perro los salvó."
+},
+{
+"en": "There was a dog: without it, things would have been different.",
+"es": "Sí había un perro: sin él, todo habría sido distinto."
+}
+],
+"focus": "Had it not been for the dog"
+},
+{
+"id": "conditional-inversion-6",
+"level": "C1",
+"kind": "choose",
+"text": "De haber tenido dinero, habría comprado la casa.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"Had I money had, I would have bought the house.",
+"I had had money, I would have bought the house.",
+"Had I had money, I would have bought the house."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "Only the first had goes before I: Had I had money.",
+"es": "Solo el primer had va antes de I: Had I had money."
+},
+{
+"en": "Without if, had goes before I: Had I had money.",
+"es": "Sin if, had va antes de I: Had I had money."
+},
+{
+"en": "Had I had = If I had had.",
+"es": "Had I had = If I had had."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "mixed-conditionals",
+"category": "sentence",
+"level": "C1",
+"title": {
+"en": "Mixed times: if I had studied, I would be…",
+"es": "Tiempos mezclados: if I had studied, I would be…"
+},
+"rule": {
+"en": [
+"The condition and its result can be in different times.",
+"Past condition, result now: If I had slept, I wouldn't be tired now.",
+"Something that is always true, result in the past: If he weren't so shy, he would have spoken to her."
+],
+"es": [
+"La condición y su resultado pueden estar en tiempos distintos.",
+"Condición en el pasado, resultado ahora: If I had slept, I wouldn't be tired now (si hubiera dormido, ahora no estaría cansado).",
+"Algo que siempre es así, resultado en el pasado: If he weren't so shy, he would have spoken to her (si no fuera tan tímido, le habría hablado)."
+]
+},
+"examples": [
+{
+"en": "If she had taken that job, she would live in Paris now.",
+"es": "Si hubiera aceptado ese trabajo, hoy viviría en París."
+},
+{
+"en": "If I were braver, I would have told him the truth.",
+"es": "Si fuera más valiente, le habría dicho la verdad."
+},
+{
+"en": "If they hadn't sold the farm, we would still have horses.",
+"es": "Si no hubieran vendido la finca, todavía tendríamos caballos."
+}
+],
+"contrast": {
+"forms": [
+"If I had eaten, I wouldn't be hungry.",
+"If I had eaten, I wouldn't have been hungry."
+],
+"gloss": {
+"en": "wouldn't be = now; wouldn't have been = at that past moment.",
+"es": "wouldn't be = ahora; wouldn't have been = en ese momento pasado."
+}
+},
+"note": {
+"en": "Look at each half on its own: had + participle is the past; would + verb is now; would have + participle is the past.",
+"es": "Mira cada mitad por separado: had + participio es pasado; would + verbo es ahora; would have + participio es pasado."
+},
+"spanish": {
+"en": "Spanish mixes them the same way: «Si hubiera estudiado, tendría un mejor trabajo».",
+"es": "El español los mezcla igual: «Si hubiera estudiado, tendría un mejor trabajo»."
+},
+"aliases": [
+"mixed conditional",
+"mixed conditionals",
+"condicionales mixtos",
+"condicional mixto",
+"if i had",
+"would be",
+"would have",
+"si hubiera",
+"if",
+"conditional",
+"condicional"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "mixed-conditionals-1",
+"level": "C1",
+"kind": "choose",
+"text": "If he had listened to the doctor, he would be well today.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He didn't listen, and he is ill now.",
+"He listened, and he is well now.",
+"He didn't listen, but he is well now."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "had listened = the past; would be = now. Neither is true.",
+"es": "had listened = el pasado; would be = ahora. Ninguna es verdad."
+},
+{
+"en": "Both halves imagine something different from the real thing.",
+"es": "Las dos mitades imaginan algo distinto de lo real."
+},
+{
+"en": "would be well = he isn't well now.",
+"es": "would be well = ahora no está bien."
+}
+],
+"focus": "had listened"
+},
+{
+"id": "mixed-conditionals-2",
+"level": "C1",
+"kind": "gap",
+"text": "If you had told me before, I ___ what to do now.",
+"options": [
+"would have known",
+"would know",
+"will know"
+],
+"answer": 1,
+"feedback": [
+{
+"en": "would have known is for the past, and here we have now.",
+"es": "would have known es para el pasado, y aquí dice now."
+},
+{
+"en": "The result is now: would + verb.",
+"es": "El resultado es ahora: would + verbo."
+},
+{
+"en": "It isn't real, so would, not will.",
+"es": "No es real, así que va would, no will."
+}
+]
+},
+{
+"id": "mixed-conditionals-3",
+"level": "C1",
+"kind": "choose",
+"text": "If she weren't afraid of planes, she would have come with us.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"She was afraid that day, but not now.",
+"She isn't afraid, so she came.",
+"She is afraid of planes, so she didn't come."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "For one past day: If she hadn't been afraid.",
+"es": "Para un solo día pasado: If she hadn't been afraid."
+},
+{
+"en": "The real situation is the opposite of both halves.",
+"es": "La situación real es lo contrario de las dos mitades."
+},
+{
+"en": "weren't = it is always like that; would have come = the past.",
+"es": "weren't = siempre es así; would have come = el pasado."
+}
+],
+"focus": "weren't afraid"
+},
+{
+"id": "mixed-conditionals-4",
+"level": "C1",
+"kind": "choose",
+"text": "If we hadn't turned left, we wouldn't be lost.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"We turned left, and we are lost now.",
+"We turned left, but we found the way.",
+"We didn't turn left, and we are lost now."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "hadn't turned = we did turn; wouldn't be = we are lost now.",
+"es": "hadn't turned = sí giramos; wouldn't be = ahora estamos perdidos."
+},
+{
+"en": "wouldn't be lost isn't real: we are lost.",
+"es": "wouldn't be lost no es real: estamos perdidos."
+},
+{
+"en": "hadn't turned isn't real: we did turn.",
+"es": "hadn't turned no es real: sí giramos."
+}
+],
+"focus": "wouldn't be lost"
+},
+{
+"id": "mixed-conditionals-5",
+"level": "C1",
+"kind": "choose",
+"text": "If I spoke Russian, I would have understood the letter.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"I spoke Russian then, so I understood it.",
+"I don't speak Russian, so I didn't understand it.",
+"I don't speak Russian, but I will understand it."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "With if, spoke isn't a past fact. It isn't true.",
+"es": "Con if, spoke no es un hecho pasado. No es verdad."
+},
+{
+"en": "spoke = not true now or ever; would have understood = the past.",
+"es": "spoke = no es verdad ni ahora ni antes; would have understood = el pasado."
+},
+{
+"en": "would have + participle looks back, not forward.",
+"es": "would have + participio mira hacia atrás, no hacia adelante."
+}
+],
+"focus": "would have understood"
+},
+{
+"id": "mixed-conditionals-6",
+"level": "C1",
+"kind": "choose",
+"text": "Si hubiera guardado el dinero, ahora sería rico.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"If I had saved the money, I would have been rich now.",
+"If I saved the money, I would be rich now.",
+"If I had saved the money, I would be rich now."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "would have been is for the past. «Ahora sería» is would be now.",
+"es": "would have been es para el pasado. «Ahora sería» es would be now."
+},
+{
+"en": "«Hubiera guardado» is the past: had saved.",
+"es": "«Hubiera guardado» es el pasado: had saved."
+},
+{
+"en": "Past condition, result now: had saved, would be.",
+"es": "Condición pasada, resultado ahora: had saved, would be."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "mandative-subjunctive",
+"category": "verbs",
+"level": "C1",
+"title": {
+"en": "They insisted that he go: a verb with no -s",
+"es": "They insisted that he go: un verbo sin -s"
+},
+"rule": {
+"en": [
+"After suggest, insist, demand, recommend or ask + that, the next verb can stay in its plain form: They insisted that he go.",
+"It doesn't change for he or she, or for the past. be stays be: She asked that the door be closed.",
+"The negative is not + verb: He recommended that we not stay."
+],
+"es": [
+"Después de suggest, insist, demand (exigir), recommend o ask + that, el verbo que sigue puede ir en su forma simple: They insisted that he go (insistieron en que fuera).",
+"No cambia con he o she, ni en pasado. be queda como be: She asked that the door be closed (pidió que cerraran la puerta).",
+"El negativo es not + verbo: He recommended that we not stay."
+]
+},
+"examples": [
+{
+"en": "The doctor suggested that she rest.",
+"es": "El médico sugirió que descansara."
+},
+{
+"en": "They demanded that he pay at once.",
+"es": "Exigieron que pagara de inmediato."
+},
+{
+"en": "It is important that everyone be here at six.",
+"es": "Es importante que todos estén aquí a las seis."
+}
+],
+"contrast": {
+"forms": [
+"He insisted that she be there.",
+"He insisted that she was there."
+],
+"gloss": {
+"en": "be = he wanted her to go there; was = he said that it was true.",
+"es": "be = quería que ella fuera; was = afirmaba que ella estaba allí."
+}
+},
+"note": {
+"en": "British English often says should instead: They insisted that he should go.",
+"es": "El inglés británico suele decir should: They insisted that he should go."
+},
+"spanish": {
+"en": "Spanish uses the subjunctive too: «insistieron en que fuera». In English it looks like the plain verb: go, be, pay.",
+"es": "El español también usa el subjuntivo: «insistieron en que fuera». En inglés se ve como el verbo simple: go, be, pay."
+},
+"aliases": [
+"subjunctive",
+"subjuntivo",
+"suggest that",
+"insist that",
+"demand that",
+"recommend that",
+"that he go",
+"that it be",
+"important that",
+"sugerir que",
+"insistir en que",
+"exigir que"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "mandative-subjunctive-1",
+"level": "C1",
+"kind": "choose",
+"text": "The captain insisted that the man leave the ship.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He wanted the man to go.",
+"He said that the man had already gone.",
+"He was sure that the man was leaving."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "insisted that + plain verb = he wanted it to happen.",
+"es": "insisted that + verbo simple = quería que ocurriera."
+},
+{
+"en": "For a fact, the verb would say it: insisted that he had left.",
+"es": "Para un hecho lo diría el verbo: insisted that he had left."
+},
+{
+"en": "leave has no -s and no past: it is an order, not a fact.",
+"es": "leave no lleva -s ni pasado: es una orden, no un hecho."
+}
+],
+"focus": "insisted that the man leave"
+},
+{
+"id": "mandative-subjunctive-2",
+"level": "C1",
+"kind": "gap",
+"text": "Her lawyer recommended that she ___ nothing.",
+"options": [
+"says",
+"say",
+"to say"
+],
+"answer": 1,
+"feedback": [
+{
+"en": "Here the verb has no -s: say.",
+"es": "Aquí el verbo no lleva -s: say."
+},
+{
+"en": "recommended that she + plain verb: say.",
+"es": "recommended that she + verbo simple: say."
+},
+{
+"en": "After that she, there is no to: say.",
+"es": "Después de that she no va to: say."
+}
+]
+},
+{
+"id": "mandative-subjunctive-3",
+"level": "C1",
+"kind": "choose",
+"text": "She asked that her name not be used.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"She said that nobody used her name.",
+"She asked for a new name.",
+"She didn't want people to use her name."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "That would be a fact: her name wasn't used.",
+"es": "Eso sería un hecho: her name wasn't used."
+},
+{
+"en": "She asked about how people use it, not for another one.",
+"es": "Pidió algo sobre su uso, no otro nombre."
+},
+{
+"en": "asked that … not be = she didn't want it.",
+"es": "asked that … not be = no lo quería."
+}
+],
+"focus": "not be used"
+},
+{
+"id": "mandative-subjunctive-4",
+"level": "C1",
+"kind": "choose",
+"text": "He insists that his brother is honest.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He says that it is true: his brother is honest.",
+"He wants his brother to become honest.",
+"He tells his brother to be honest."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "is = a fact, for him.",
+"es": "is = un hecho, para él."
+},
+{
+"en": "For that: insists that his brother be honest.",
+"es": "Para eso: insists that his brother be honest."
+},
+{
+"en": "An order needs the plain verb: be, not is.",
+"es": "Una orden necesita el verbo simple: be, no is."
+}
+],
+"focus": "insists that his brother is"
+},
+{
+"id": "mandative-subjunctive-5",
+"level": "C1",
+"kind": "choose",
+"text": "The teacher suggested that Tom be the first to speak.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"She said that Tom was the first to speak.",
+"She thought it was a good idea for Tom to start.",
+"She spoke first, and Tom was the second."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "For a fact: said that Tom was the first.",
+"es": "Para un hecho: said that Tom was the first."
+},
+{
+"en": "suggested that Tom + plain verb = an idea for him.",
+"es": "suggested that Tom + verbo simple = una idea para él."
+},
+{
+"en": "The idea was about Tom, not about her.",
+"es": "La idea era sobre Tom, no sobre ella."
+}
+],
+"focus": "suggested that Tom be"
+},
+{
+"id": "mandative-subjunctive-6",
+"level": "C1",
+"kind": "choose",
+"text": "Pidieron que el testigo dijera la verdad.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"They asked that the witness tells the truth.",
+"They asked that the witness telling the truth.",
+"They asked that the witness tell the truth."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "No -s here: tell.",
+"es": "Aquí sin -s: tell."
+},
+{
+"en": "The plain verb, not -ing: tell.",
+"es": "El verbo simple, no -ing: tell."
+},
+{
+"en": "asked that + plain verb: tell.",
+"es": "asked that + verbo simple: tell."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "cleft-sentences",
+"category": "sentence",
+"level": "C1",
+"title": {
+"en": "It was Ana who called: putting one part in front",
+"es": "It was Ana who called: resaltar una parte"
+},
+"rule": {
+"en": [
+"It is / it was + the important part + who or that: It was Ana who called (Ana, not another person).",
+"What + sentence + is / was + the important part: What I need is a rest.",
+"All + sentence + is / was = the only thing: All he wanted was a glass of milk."
+],
+"es": [
+"It is / it was + la parte importante + who o that: It was Ana who called (fue Ana quien llamó).",
+"What + oración + is / was + la parte importante: What I need is a rest (lo que necesito es un descanso).",
+"All + oración + is / was = lo único: All he wanted was a glass of milk (lo único que quería era un vaso de leche)."
+]
+},
+"examples": [
+{
+"en": "It was the noise that woke me.",
+"es": "Fue el ruido lo que me despertó."
+},
+{
+"en": "What surprised us was his voice.",
+"es": "Lo que nos sorprendió fue su voz."
+},
+{
+"en": "All she said was goodbye.",
+"es": "Lo único que dijo fue adiós."
+}
+],
+"contrast": {
+"forms": [
+"My brother broke it.",
+"It was my brother who broke it."
+],
+"gloss": {
+"en": "The first tells us what happened; the second tells us who did it, and not another person.",
+"es": "La primera cuenta qué pasó; la segunda resalta quién fue, y no otra persona."
+}
+},
+"note": {
+"en": "It was in May that they met: with a time or a place, use that, not when or where.",
+"es": "It was in May that they met: con un tiempo o un lugar va that, no when ni where."
+},
+"spanish": {
+"en": "Spanish says «fue Ana» with no it. English needs it: It was Ana. And «lo que» is what: «lo que necesito», what I need.",
+"es": "El español dice «fue Ana», sin it. El inglés necesita it: It was Ana. Y «lo que» es what: «lo que necesito», what I need."
+},
+"aliases": [
+"cleft",
+"cleft sentence",
+"it was",
+"it is",
+"what i need",
+"all i want",
+"lo que",
+"lo único",
+"fue quien",
+"emphasis",
+"énfasis",
+"resaltar"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "cleft-sentences-1",
+"level": "C1",
+"kind": "choose",
+"text": "It was the gardener who found the key.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"The gardener found it, not another person.",
+"The gardener was the key.",
+"Someone found the gardener."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "it was … who puts the person in front: the gardener, and nobody else.",
+"es": "it was … who resalta a la persona: el jardinero y nadie más."
+},
+{
+"en": "who found the key tells us about the gardener. The key is the thing he found.",
+"es": "who found the key habla del jardinero. La llave es lo que encontró."
+},
+{
+"en": "The gardener is the one who found something.",
+"es": "El jardinero es quien encontró algo."
+}
+],
+"focus": "It was the gardener who"
+},
+{
+"id": "cleft-sentences-2",
+"level": "C1",
+"kind": "choose",
+"text": "What he hated was the silence.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"What did he hate? Nobody knows.",
+"He hated the silence more than other things.",
+"The silence hated him."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "It isn't a question: the thing is the silence.",
+"es": "No es una pregunta: esa cosa es el silencio."
+},
+{
+"en": "What he hated = the thing that he hated.",
+"es": "What he hated = lo que odiaba."
+},
+{
+"en": "he is the one who hated.",
+"es": "he es quien odiaba."
+}
+],
+"focus": "What he hated was"
+},
+{
+"id": "cleft-sentences-3",
+"level": "C1",
+"kind": "gap",
+"text": "It was in this room ___ the king died.",
+"options": [
+"what",
+"which",
+"that"
+],
+"answer": 2,
+"feedback": [
+{
+"en": "what = lo que. Here it is: it was … that.",
+"es": "what = lo que. Aquí es it was … that."
+},
+{
+"en": "which needs in: the room in which he died. With it was, use that.",
+"es": "which necesitaría in: the room in which he died. Con it was va that."
+},
+{
+"en": "it was + place + that.",
+"es": "it was + lugar + that."
+}
+]
+},
+{
+"id": "cleft-sentences-4",
+"level": "C1",
+"kind": "choose",
+"text": "All I did was open the window.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"I only opened the window.",
+"I did everything, and I opened the window.",
+"I opened all the windows."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "all I did was = I did only this.",
+"es": "all I did was = solo hice esto."
+},
+{
+"en": "all isn't everything here. It means the only thing.",
+"es": "all no es «todo» aquí. Significa «lo único»."
+},
+{
+"en": "There is one window. all goes with I did.",
+"es": "Hay una sola ventana. all va con I did."
+}
+],
+"focus": "All I did was"
+},
+{
+"id": "cleft-sentences-5",
+"level": "C1",
+"kind": "choose",
+"text": "It wasn't until June that we heard from him.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He wrote to us before June.",
+"He wrote to us in June, not earlier.",
+"He never wrote to us."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "not until June = not earlier than June.",
+"es": "not until June = no antes de junio."
+},
+{
+"en": "it wasn't until = only then.",
+"es": "it wasn't until = solo entonces."
+},
+{
+"en": "In June we did hear from him.",
+"es": "En junio sí supimos de él."
+}
+],
+"focus": "It wasn't until June that"
+},
+{
+"id": "cleft-sentences-6",
+"level": "C1",
+"kind": "choose",
+"text": "Lo que más me gusta es el final.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"That I like most is the ending.",
+"It what I like most is the ending.",
+"What I like most is the ending."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "«Lo que» is what, not that.",
+"es": "«Lo que» es what, no that."
+},
+{
+"en": "what already means «lo que»: no it before it.",
+"es": "what ya significa «lo que»: no lleva it antes."
+},
+{
+"en": "«Lo que» = what.",
+"es": "«Lo que» = what."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "reporting-passive",
+"category": "verbs",
+"level": "C1",
+"title": {
+"en": "He is said to be rich: what people say",
+"es": "He is said to be rich: lo que se dice"
+},
+"rule": {
+"en": [
+"When we tell what people say or think, we can start with the person: He is said to be rich = People say that he is rich.",
+"subject + is / was + said, thought, believed, known + to + verb.",
+"If it happened before, use to have + participle: She is thought to have left the country.",
+"Also with it: It is said that he is rich."
+],
+"es": [
+"Para contar lo que la gente dice o piensa, se puede empezar por la persona: He is said to be rich = People say that he is rich (se dice que es rico).",
+"sujeto + is / was + said, thought, believed (se cree), known (se sabe) + to + verbo.",
+"Si ocurrió antes, va to have + participio: She is thought to have left the country (se cree que salió del país).",
+"También con it: It is said that he is rich."
+]
+},
+"examples": [
+{
+"en": "The house is said to be haunted.",
+"es": "Se dice que la casa está embrujada."
+},
+{
+"en": "The king was believed to have magic hands.",
+"es": "Se creía que el rey tenía manos mágicas."
+},
+{
+"en": "He is known to have lived here.",
+"es": "Se sabe que vivió aquí."
+}
+],
+"contrast": {
+"forms": [
+"He is said to be ill.",
+"He is said to have been ill."
+],
+"gloss": {
+"en": "to be = people say that he is ill now; to have been = people say that he was ill.",
+"es": "to be = se dice que está enfermo; to have been = se dice que estuvo enfermo."
+}
+},
+"note": {
+"en": "be supposed to can also mean a duty or a plan: You are supposed to be in bed!",
+"es": "be supposed to también puede ser un deber o un plan: You are supposed to be in bed! (deberías estar en la cama)."
+},
+"spanish": {
+"en": "«Se dice que es rico» can start with it (It is said that he is rich) or with the person (He is said to be rich). Not Is said that.",
+"es": "«Se dice que es rico» puede empezar con it (It is said that he is rich) o con la persona (He is said to be rich). No Is said that."
+},
+"aliases": [
+"is said to",
+"was said to",
+"is thought to",
+"is believed to",
+"is known to",
+"it is said",
+"se dice",
+"se cree",
+"se sabe",
+"supposed to",
+"passive",
+"voz pasiva"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "reporting-passive-1",
+"level": "C1",
+"kind": "choose",
+"text": "The old woman was said to talk to animals.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"People said that she talked to animals.",
+"She said that she talked to animals.",
+"Animals talked about her."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "was said to = people said it about her.",
+"es": "was said to = la gente decía eso de ella."
+},
+{
+"en": "She isn't the one who says it. People say it about her.",
+"es": "No lo dice ella. La gente lo dice de ella."
+},
+{
+"en": "She is the one who talks. People tell the story.",
+"es": "Ella es quien habla. La gente cuenta la historia."
+}
+],
+"focus": "was said to talk"
+},
+{
+"id": "reporting-passive-2",
+"level": "C1",
+"kind": "choose",
+"text": "The thief is thought to have escaped through the window.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"The thief thinks that he will escape that way.",
+"People think that he escaped that way.",
+"We are sure that he escaped that way."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "Other people think it, and it is about the past.",
+"es": "Lo piensan otras personas, y se refiere al pasado."
+},
+{
+"en": "is thought = people think now; to have escaped = it happened before.",
+"es": "is thought = se piensa ahora; to have escaped = ocurrió antes."
+},
+{
+"en": "thought isn't sure. For sure: is known to have escaped.",
+"es": "thought no es seguro. Si es seguro: is known to have escaped."
+}
+],
+"focus": "is thought to have escaped"
+},
+{
+"id": "reporting-passive-3",
+"level": "C1",
+"kind": "gap",
+"text": "This lake is believed ___ very deep.",
+"options": [
+"that is",
+"being",
+"to be"
+],
+"answer": 2,
+"feedback": [
+{
+"en": "With that you need it at the start: It is believed that…",
+"es": "Con that hace falta it al principio: It is believed that…"
+},
+{
+"en": "After is believed, use to: to be.",
+"es": "Después de is believed va to: to be."
+},
+{
+"en": "is believed + to + verb.",
+"es": "is believed + to + verbo."
+}
+]
+},
+{
+"id": "reporting-passive-4",
+"level": "C1",
+"kind": "choose",
+"text": "The painting is known to have belonged to a queen.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"It was a queen's, and people are sure of that.",
+"It belongs to a queen today.",
+"A queen knew the painting well."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "is known = people are sure; to have belonged = before.",
+"es": "is known = es seguro; to have belonged = antes."
+},
+{
+"en": "to have belonged is the past. For today: to belong.",
+"es": "to have belonged es pasado. Para hoy: to belong."
+},
+{
+"en": "People know the fact. It isn't about what the queen knew.",
+"es": "La gente sabe el dato. No habla de lo que sabía la reina."
+}
+],
+"focus": "is known to have belonged"
+},
+{
+"id": "reporting-passive-5",
+"level": "C1",
+"kind": "choose",
+"text": "You weren't supposed to see that!",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"People think that you didn't see it.",
+"You saw it, but the plan was that you didn't.",
+"You didn't see it, as we planned."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "With you and a plan, supposed to is a duty, not an opinion.",
+"es": "Con you y un plan, supposed to es un deber, no una opinión."
+},
+{
+"en": "wasn't supposed to = it was against the plan, but it happened.",
+"es": "wasn't supposed to = iba contra el plan, pero ocurrió."
+},
+{
+"en": "We say it because it did happen.",
+"es": "Lo decimos porque sí ocurrió."
+}
+],
+"focus": "weren't supposed to see"
+},
+{
+"id": "reporting-passive-6",
+"level": "C1",
+"kind": "choose",
+"text": "Se dice que el castillo tiene cien habitaciones.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"The castle says to have a hundred rooms.",
+"Is said that the castle has a hundred rooms.",
+"The castle is said to have a hundred rooms."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "The castle doesn't say anything. People say it: is said to.",
+"es": "El castillo no dice nada. Lo dice la gente: is said to."
+},
+{
+"en": "With that, it needs it: It is said that…",
+"es": "Con that necesita it: It is said that…"
+},
+{
+"en": "subject + is said to + verb.",
+"es": "sujeto + is said to + verbo."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "its-time-would-rather",
+"category": "verbs",
+"level": "C1",
+"title": {
+"en": "It's time we left; I'd rather you stayed",
+"es": "It's time we left; I'd rather you stayed"
+},
+"rule": {
+"en": [
+"it's time + subject + past simple = it should happen now, and it hasn't: It's time we left.",
+"would rather + subject + past simple = what I want another person to do: I'd rather you stayed.",
+"The verb looks like the past, but it is about now.",
+"For the same person, use the plain verb: I'd rather stay."
+],
+"es": [
+"it's time + sujeto + past simple = ya debería ocurrir y no ha ocurrido: It's time we left (ya es hora de que nos vayamos).",
+"would rather + sujeto + past simple = lo que prefiero que haga otra persona: I'd rather you stayed (prefiero que te quedes).",
+"El verbo parece pasado, pero habla de ahora.",
+"Para la misma persona va el verbo simple: I'd rather stay (prefiero quedarme)."
+]
+},
+"examples": [
+{
+"en": "It's time you learned to cook.",
+"es": "Ya es hora de que aprendas a cocinar."
+},
+{
+"en": "I'd rather you didn't smoke here.",
+"es": "Prefiero que no fumes aquí."
+},
+{
+"en": "She would rather walk than wait for the bus.",
+"es": "Prefiere caminar a esperar el bus."
+}
+],
+"contrast": {
+"forms": [
+"I'd rather go.",
+"I'd rather you went."
+],
+"gloss": {
+"en": "go = I am the one who goes; you went = you are the one, and it is about now.",
+"es": "go = voy yo; you went = vas tú, y habla de ahora."
+}
+},
+"note": {
+"en": "it's high time is stronger: It's high time he grew up. it's time to + verb is neutral: It's time to eat.",
+"es": "it's high time es más fuerte: It's high time he grew up (ya va siendo hora de que madure). it's time to + verbo es neutro: It's time to eat."
+},
+"spanish": {
+"en": "Spanish uses the present subjunctive: «prefiero que te quedes». English uses the past form: I'd rather you stayed, not that you stay.",
+"es": "El español usa el presente de subjuntivo: «prefiero que te quedes». El inglés usa la forma del pasado: I'd rather you stayed."
+},
+"aliases": [
+"it's time",
+"it is time",
+"high time",
+"would rather",
+"i'd rather",
+"'d rather",
+"prefiero que",
+"es hora de que",
+"ya es hora",
+"prefer",
+"preferir",
+"unreal past"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "its-time-would-rather-1",
+"level": "C1",
+"kind": "choose",
+"text": "It's time he told her the truth.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He should tell her now. He hasn't done it yet.",
+"He told her the truth at the right time.",
+"He told her what time it was."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "it's time + past form = it should happen now.",
+"es": "it's time + forma del pasado = debería ocurrir ya."
+},
+{
+"en": "told isn't a past fact here. He hasn't told her.",
+"es": "told no es un hecho pasado aquí. No se lo ha dicho."
+},
+{
+"en": "it's time isn't the clock here.",
+"es": "it's time no es la hora del reloj aquí."
+}
+],
+"focus": "It's time he told"
+},
+{
+"id": "its-time-would-rather-2",
+"level": "C1",
+"kind": "choose",
+"text": "I'd rather you didn't tell anyone.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"I'm happy that you told nobody.",
+"Please don't tell anyone.",
+"I would like to tell someone."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "It is about now and later, not the past.",
+"es": "Habla de ahora y después, no del pasado."
+},
+{
+"en": "I'd rather you + past form = what I want you to do now.",
+"es": "I'd rather you + forma del pasado = lo que quiero que hagas ahora."
+},
+{
+"en": "The one who tells is you, not I.",
+"es": "Quien contaría es you, no I."
+}
+],
+"focus": "I'd rather you didn't"
+},
+{
+"id": "its-time-would-rather-3",
+"level": "C1",
+"kind": "gap",
+"text": "Look at the clock! It's time the children ___ in bed.",
+"options": [
+"are",
+"be",
+"were"
+],
+"answer": 2,
+"feedback": [
+{
+"en": "After it's time the children, use the past form: were.",
+"es": "Después de it's time the children va la forma del pasado: were."
+},
+{
+"en": "The plain verb needs to: time for the children to be in bed.",
+"es": "El verbo simple necesita to: time for the children to be in bed."
+},
+{
+"en": "it's time + subject + past form: were.",
+"es": "it's time + sujeto + forma del pasado: were."
+}
+]
+},
+{
+"id": "its-time-would-rather-4",
+"level": "C1",
+"kind": "choose",
+"text": "He would rather die than say sorry.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He doesn't want to say sorry at all.",
+"He is ill, and he is sorry.",
+"He said sorry before he died."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "would rather A than B = he prefers A to B.",
+"es": "would rather A than B = prefiere A a B."
+},
+{
+"en": "die shows how strong his choice is. He isn't ill.",
+"es": "die muestra lo fuerte de su preferencia. No está enfermo."
+},
+{
+"en": "than isn't then. He doesn't say sorry.",
+"es": "than no es then. No pide perdón."
+}
+],
+"focus": "would rather die than say"
+},
+{
+"id": "its-time-would-rather-5",
+"level": "C1",
+"kind": "choose",
+"text": "It's high time somebody fixed that roof.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"Somebody fixed the roof some time ago.",
+"The roof is broken, and it should be fixed now.",
+"The roof is too high to fix."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "fixed isn't a past fact here. It is still broken.",
+"es": "fixed no es un hecho pasado aquí. Sigue dañado."
+},
+{
+"en": "it's high time = it should have happened already.",
+"es": "it's high time = ya debería haber ocurrido."
+},
+{
+"en": "high goes with time, not with the roof.",
+"es": "high va con time, no con el techo."
+}
+],
+"focus": "It's high time somebody fixed"
+},
+{
+"id": "its-time-would-rather-6",
+"level": "C1",
+"kind": "choose",
+"text": "Preferiría que vinieras mañana.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"I'd rather you to come tomorrow.",
+"I'd rather to come tomorrow.",
+"I'd rather you came tomorrow."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "After I'd rather you, there is no to: you came.",
+"es": "Después de I'd rather you no va to: you came."
+},
+{
+"en": "That has no you, and would rather has no to.",
+"es": "Ahí falta you, y would rather no lleva to."
+},
+{
+"en": "I'd rather + you + past form: came.",
+"es": "I'd rather + you + forma del pasado: came."
+}
+],
+"textLang": "es"
+}
+]
+},
+{
+"id": "the-more-the-more",
+"category": "sentence",
+"level": "C1",
+"title": {
+"en": "The more, the better: two things change together",
+"es": "The more, the better: dos cosas cambian a la vez"
+},
+"rule": {
+"en": [
+"The + comparative …, the + comparative …: when one thing changes, the other changes too.",
+"Keep the subject and the verb after each part: The older he gets, the kinder he is.",
+"With a noun, put it right after more or less: The more books you have, the more space you need."
+],
+"es": [
+"The + comparativo …, the + comparativo …: cuando algo cambia, lo otro cambia también.",
+"El sujeto y el verbo van después de cada parte: The older he gets, the kinder he is (cuanto más viejo se pone, más amable es).",
+"Si hay un sustantivo, va justo después de more o less: The more books you have, the more space you need."
+]
+},
+"examples": [
+{
+"en": "The higher we climbed, the colder it was.",
+"es": "Cuanto más subíamos, más frío hacía."
+},
+{
+"en": "The less you know, the better.",
+"es": "Cuanto menos sepas, mejor."
+},
+{
+"en": "The more he talked, the less I believed him.",
+"es": "Cuanto más hablaba, menos le creía."
+}
+],
+"contrast": {
+"forms": [
+"He is older and kinder.",
+"The older he gets, the kinder he is."
+],
+"gloss": {
+"en": "The first gives two facts; the second says that one goes with the other.",
+"es": "La primera da dos datos; la segunda dice que una cosa va con la otra."
+}
+},
+"note": {
+"en": "Short forms are common: the sooner, the better; the more, the merrier.",
+"es": "Las formas cortas son comunes: the sooner, the better (cuanto antes, mejor); the more, the merrier (cuantos más, mejor)."
+},
+"spanish": {
+"en": "«Cuanto más …, más …» (or «mientras más …, más …») is the more …, the more … Use the in both halves, and no than.",
+"es": "«Cuanto más …, más …» (o «mientras más …, más …») es the more …, the more … Va the en las dos mitades, sin than."
+},
+"aliases": [
+"the more",
+"the less",
+"the better",
+"the sooner",
+"cuanto más",
+"cuanto menos",
+"mientras más",
+"cuanto antes",
+"comparative",
+"comparativo",
+"double comparative"
+],
+"books": {
+"mode": "none"
+},
+"practice": [
+{
+"id": "the-more-the-more-1",
+"level": "C1",
+"kind": "choose",
+"text": "The longer she waited, the angrier she became.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"Her anger grew while she waited.",
+"She waited a long time because she was angry.",
+"She was less angry after a long wait."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "the longer, the angrier = more time, more anger.",
+"es": "the longer, the angrier = más tiempo, más rabia."
+},
+{
+"en": "The wait is what makes her angry, not the other way round.",
+"es": "La espera la enoja, no al revés."
+},
+{
+"en": "angrier = more angry, not less.",
+"es": "angrier = más enojada, no menos."
+}
+],
+"focus": "The longer"
+},
+{
+"id": "the-more-the-more-2",
+"level": "C1",
+"kind": "gap",
+"text": "The faster you drive, the ___ it is.",
+"options": [
+"most dangerous",
+"more dangerous",
+"dangerous"
+],
+"answer": 1,
+"feedback": [
+{
+"en": "most is for one out of all. Here one thing grows with the other: more.",
+"es": "most es para uno entre todos. Aquí una cosa crece con la otra: more."
+},
+{
+"en": "Both halves take a comparative: more dangerous.",
+"es": "Las dos mitades llevan comparativo: more dangerous."
+},
+{
+"en": "The second half needs a comparative too: more dangerous.",
+"es": "La segunda mitad también necesita comparativo: more dangerous."
+}
+]
+},
+{
+"id": "the-more-the-more-3",
+"level": "C1",
+"kind": "choose",
+"text": "The less he worked, the more money he seemed to have.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"He had less money because he worked less.",
+"He worked more to have more money.",
+"He worked little by little less, but he looked richer."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "The second half says more money, not less.",
+"es": "La segunda mitad dice more money, no less."
+},
+{
+"en": "The first half says less work, not more.",
+"es": "La primera mitad dice less work, no more."
+},
+{
+"en": "less work goes with more money.",
+"es": "menos trabajo va con más dinero."
+}
+],
+"focus": "The less he worked"
+},
+{
+"id": "the-more-the-more-4",
+"level": "C1",
+"kind": "choose",
+"text": "The nearer the end came, the slower I read.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"I read more slowly close to the end.",
+"I read quickly to reach the end.",
+"The end was slow and boring."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "Nearer the end, slower reading: maybe I didn't want it to finish.",
+"es": "Más cerca del final, lectura más lenta: quizá no quería que terminara."
+},
+{
+"en": "slower is the opposite of quickly.",
+"es": "slower es lo contrario de quickly."
+},
+{
+"en": "slower tells us how I read, not what the end was like.",
+"es": "slower dice cómo leía yo, no cómo era el final."
+}
+],
+"focus": "the slower I read"
+},
+{
+"id": "the-more-the-more-5",
+"level": "C1",
+"kind": "choose",
+"text": "The fewer people know, the safer we are.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"A few people know that we are safe.",
+"It is safer if only a few people know.",
+"Few people are as safe as we are."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "the fewer compares: when the number goes down.",
+"es": "the fewer compara: cuando el número baja."
+},
+{
+"en": "fewer people, more safety.",
+"es": "menos gente, más seguridad."
+},
+{
+"en": "It doesn't compare us with other people.",
+"es": "No nos compara con otras personas."
+}
+],
+"focus": "The fewer people know"
+},
+{
+"id": "the-more-the-more-6",
+"level": "C1",
+"kind": "choose",
+"text": "Cuanto más leo, más aprendo.",
+"ask": {
+"en": "Choose the English sentence.",
+"es": "Elige la frase en inglés."
+},
+"options": [
+"More I read, more I learn.",
+"How much more I read, more I learn.",
+"The more I read, the more I learn."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "the is missing in both halves.",
+"es": "Falta the en las dos mitades."
+},
+{
+"en": "«Cuanto» isn't how much here: the more.",
+"es": "«Cuanto» no es how much aquí: the more."
+},
+{
+"en": "the in both halves: the more, the more.",
+"es": "the en las dos mitades: the more, the more."
+}
+],
+"textLang": "es"
+}
+]
 }
 ]
 }

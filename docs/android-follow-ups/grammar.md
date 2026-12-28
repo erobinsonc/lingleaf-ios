@@ -123,3 +123,7 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 - No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): un-in-dis, re-mis-over, er-or-ist, ness-ity-ment, able-ible, y-ous, make-do-take and spelling-ph-th (`words`), ship-sheep, magic-e and silent-letters (`sounds`, items with `listen`), phrasal-up-out-off (`phrasal-verbs`).
 - The file has no indentation from here on (one value per line), which keeps it under the 512 KB cap.
 - Update the tests that count rules (79) and items (500), and the lists of the `words`, `sounds` and `phrasal-verbs` categories.
+
+### C1 rules (iOS PR feat/grammar-wave2-c1, 0.8)
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte: negative-inversion, conditional-inversion, mixed-conditionals, cleft-sentences and the-more-the-more (`sentence`), mandative-subjunctive, reporting-passive and its-time-would-rather (`verbs`).
+- Update the tests that count rules (87) and items (548), and port `testC1AndC2RulesPractiseMeaningMoreThanForm`.

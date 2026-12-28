@@ -145,6 +145,17 @@ final class GrammarRulesFileTests: XCTestCase {
         }
     }
 
+    func testC1AndC2RulesPractiseMeaningMoreThanForm() throws {
+        for rule in try rules() where ["C1", "C2"].contains(rule["level"] as? String) {
+            let id = rule["id"] as? String ?? "?"
+            let items = try XCTUnwrap(rule["practice"] as? [[String: Any]])
+            let meaning = items.filter { $0["focus"] != nil }
+            XCTAssertGreaterThanOrEqual(meaning.count, 4, "\(id): meaning items")
+            XCTAssertLessThanOrEqual(items.filter { $0["kind"] as? String == "gap" }.count, 2, "\(id): gap items")
+            XCTAssertNotNil(items.first?["focus"], "\(id): the pretest is a meaning item")
+        }
+    }
+
     /// The reference of SPEC.md, "Option order": the same function and vectors are in lingleaf-android.
     private func optionOrder(_ id: String, seen: Int, count: Int) -> [Int] {
         var hash: UInt64 = 0xcbf29ce484222325
