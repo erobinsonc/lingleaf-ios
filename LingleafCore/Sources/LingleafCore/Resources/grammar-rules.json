@@ -17070,6 +17070,36 @@
 }
 ],
 "textLang": "es"
+},
+{
+"id": "un-in-dis-7",
+"level": "B1",
+"kind": "choose",
+"text": "The noise increased in the night.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"There was more noise.",
+"There was less noise.",
+"There was no noise."
+],
+"answer": 0,
+"feedback": [
+{
+"en": "increase = become more. This in- doesn't mean not.",
+"es": "increase = aumentar. Este in- no significa «no»."
+},
+{
+"en": "Less is decrease. This in- doesn't make an opposite.",
+"es": "Menos sería decrease. Este in- no forma un contrario."
+},
+{
+"en": "This in- doesn't mean not: there was more noise.",
+"es": "Este in- no significa «no»: hubo más ruido."
+}
+]
 }
 ]
 },
@@ -17319,6 +17349,36 @@
 }
 ],
 "textLang": "es"
+},
+{
+"id": "re-mis-over-7",
+"level": "B1",
+"kind": "choose",
+"text": "She refused the money.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"She used the money again.",
+"She said no to the money.",
+"She used the money badly."
+],
+"answer": 1,
+"feedback": [
+{
+"en": "That is reused. refuse is a whole word: say no.",
+"es": "Eso sería reused. refuse es una palabra completa: rechazar."
+},
+{
+"en": "refuse = say no. This re- doesn't mean again.",
+"es": "refuse = rechazar. Este re- no es «otra vez»."
+},
+{
+"en": "That is misused. refuse = say no.",
+"es": "Eso sería misused. refuse = rechazar."
+}
+]
 }
 ]
 },
@@ -17485,29 +17545,29 @@
 "id": "er-or-ist-4",
 "level": "A2",
 "kind": "choose",
-"text": "We need a new painter.",
+"text": "Is there a heater in this room?",
 "ask": {
 "en": "What does it mean?",
 "es": "¿Qué significa?"
 },
 "options": [
-"We need a person who paints.",
-"We need new paint.",
-"We need a new picture."
+"Is there a machine that makes it warm?",
+"Is there a person who makes fires?",
+"Is it hotter than the other rooms?"
 ],
 "answer": 0,
 "feedback": [
 {
-"en": "paint + -er = a person who paints.",
-"es": "paint + -er = una persona que pinta."
+"en": "heat + -er = here, a thing that heats.",
+"es": "heat + -er = aquí, una cosa que calienta."
 },
 {
-"en": "paint is the thing. painter is the person.",
-"es": "paint es la cosa. painter es la persona."
+"en": "-er can also be a thing: a heater.",
+"es": "-er también puede ser una cosa: a heater (calentador)."
 },
 {
-"en": "The picture is a painting. The person is a painter.",
-"es": "El cuadro es a painting. La persona es a painter."
+"en": "That is hotter. This -er doesn't compare.",
+"es": "Eso sería hotter. Este -er no compara."
 }
 ]
 },
@@ -18460,7 +18520,7 @@
 "id": "ship-sheep-3",
 "level": "A2",
 "kind": "choose",
-"text": "fish",
+"text": "gym",
 "ask": {
 "en": "Listen. Choose the vowel sound.",
 "es": "Escucha. Elige el sonido de la vocal."
@@ -18473,16 +18533,16 @@
 "answer": 0,
 "feedback": [
 {
-"en": "Short and relaxed: /ɪ/, as in ship.",
-"es": "Corta y relajada: /ɪ/, como en ship."
+"en": "Short and relaxed: /ɪ/, as in ship. Here it is written y.",
+"es": "Corta y relajada: /ɪ/, como en ship. Aquí se escribe con y."
 },
 {
-"en": "fish sounds like ship: /ɪ/.",
-"es": "fish suena como ship: /ɪ/."
+"en": "Listen again: gym sounds like ship, /ɪ/.",
+"es": "Escucha otra vez: gym suena como ship, /ɪ/."
 },
 {
-"en": "fish sounds like ship: /ɪ/.",
-"es": "fish suena como ship: /ɪ/."
+"en": "Listen again: gym sounds like ship, /ɪ/.",
+"es": "Escucha otra vez: gym suena como ship, /ɪ/."
 }
 ],
 "fixedOrder": true,
@@ -18492,7 +18552,7 @@
 "id": "ship-sheep-4",
 "level": "A2",
 "kind": "choose",
-"text": "dream",
+"text": "key",
 "ask": {
 "en": "Listen. Choose the vowel sound.",
 "es": "Escucha. Elige el sonido de la vocal."
@@ -18505,16 +18565,16 @@
 "answer": 1,
 "feedback": [
 {
-"en": "dream sounds like sheep: /iː/.",
-"es": "dream suena como sheep: /iː/."
+"en": "Listen again: key sounds like sheep, /iː/.",
+"es": "Escucha otra vez: key suena como sheep, /iː/."
 },
 {
-"en": "Long, with the lips wide: /iː/, as in sheep.",
-"es": "Larga, como al sonreír: /iː/, como en sheep."
+"en": "Long, with the lips wide: /iː/, as in sheep. Here it is written ey.",
+"es": "Larga, con los labios estirados: /iː/, como en sheep. Aquí se escribe ey."
 },
 {
-"en": "dream sounds like sheep: /iː/.",
-"es": "dream suena como sheep: /iː/."
+"en": "Listen again: key sounds like sheep, /iː/.",
+"es": "Escucha otra vez: key suena como sheep, /iː/."
 }
 ],
 "fixedOrder": true,
@@ -18524,7 +18584,7 @@
 "id": "ship-sheep-5",
 "level": "A2",
 "kind": "choose",
-"text": "smile",
+"text": "drive",
 "ask": {
 "en": "Listen. Choose the vowel sound.",
 "es": "Escucha. Elige el sonido de la vocal."
@@ -18537,12 +18597,12 @@
 "answer": 2,
 "feedback": [
 {
-"en": "smile sounds like time: /aɪ/.",
-"es": "smile suena como time: /aɪ/."
+"en": "drive sounds like time: /aɪ/.",
+"es": "drive suena como time: /aɪ/."
 },
 {
-"en": "smile sounds like time: /aɪ/.",
-"es": "smile suena como time: /aɪ/."
+"en": "drive sounds like time: /aɪ/.",
+"es": "drive suena como time: /aɪ/."
 },
 {
 "en": "Two sounds together: /aɪ/, as in time.",
@@ -18588,7 +18648,7 @@
 "id": "ship-sheep-7",
 "level": "A2",
 "kind": "choose",
-"text": "three",
+"text": "field",
 "ask": {
 "en": "Listen. Choose the vowel sound.",
 "es": "Escucha. Elige el sonido de la vocal."
@@ -18601,16 +18661,16 @@
 "answer": 1,
 "feedback": [
 {
-"en": "three sounds like sheep: /iː/.",
-"es": "three suena como sheep: /iː/."
+"en": "Listen again: field sounds like sheep, /iː/.",
+"es": "Escucha otra vez: field suena como sheep, /iː/."
 },
 {
-"en": "Long, with the lips wide: /iː/, as in sheep.",
-"es": "Larga, como al sonreír: /iː/, como en sheep."
+"en": "Long, with the lips wide: /iː/, as in sheep. Here it is written ie.",
+"es": "Larga, con los labios estirados: /iː/, como en sheep. Aquí se escribe ie."
 },
 {
-"en": "three sounds like sheep: /iː/.",
-"es": "three suena como sheep: /iː/."
+"en": "Listen again: field sounds like sheep, /iː/.",
+"es": "Escucha otra vez: field suena como sheep, /iː/."
 }
 ],
 "fixedOrder": true,
@@ -19556,25 +19616,25 @@
 "id": "spelling-ph-th-4",
 "level": "A2",
 "kind": "gap",
-"text": "I bought the medicine at the ___.",
+"text": "The weather is ___ for a walk.",
 "options": [
-"pharmacy",
-"farmacy",
-"pharmacie"
+"perfect",
+"perphect",
+"perfecto"
 ],
 "answer": 0,
 "feedback": [
 {
-"en": "The f sound is written ph here: pharmacy.",
-"es": "«Farmacia», con ph: pharmacy."
+"en": "Most words keep the f: perfect.",
+"es": "La mayoría conserva la f: perfect."
 },
 {
-"en": "Not f: this word has ph, pharmacy.",
-"es": "Aquí el sonido f se escribe ph: pharmacy."
+"en": "Not every f is ph: perfect.",
+"es": "No toda «f» es ph: perfect."
 },
 {
-"en": "It ends in -y: pharmacy.",
-"es": "Termina en -y: pharmacy."
+"en": "That is the Spanish word. English: perfect.",
+"es": "Esa es la palabra en español. En inglés: perfect."
 }
 ]
 },
@@ -19886,6 +19946,36 @@
 }
 ],
 "textLang": "es"
+},
+{
+"id": "phrasal-up-out-off-7",
+"level": "B1",
+"kind": "choose",
+"text": "They made up the whole story.",
+"ask": {
+"en": "What does it mean?",
+"es": "¿Qué significa?"
+},
+"options": [
+"They told the story to the end.",
+"They put the story up on a wall.",
+"They invented it. It wasn't true."
+],
+"answer": 2,
+"feedback": [
+{
+"en": "up doesn't mean completely here. make up = invent.",
+"es": "Aquí up no es «por completo». make up = inventar."
+},
+{
+"en": "up isn't a place here. make up = invent.",
+"es": "Aquí up no es un lugar. make up = inventar."
+},
+{
+"en": "make up = invent. Learn it whole: up doesn't help here.",
+"es": "make up = inventar. Apréndelo completo: aquí up no ayuda."
+}
+]
 }
 ]
 }

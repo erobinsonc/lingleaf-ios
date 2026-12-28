@@ -122,4 +122,4 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 ### Word parts and more shortcuts (iOS PR feat/more-shortcuts, 0.7)
 - No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): un-in-dis, re-mis-over, er-or-ist, ness-ity-ment, able-ible, y-ous, make-do-take and spelling-ph-th (`words`), ship-sheep, magic-e and silent-letters (`sounds`, items with `listen`), phrasal-up-out-off (`phrasal-verbs`).
 - The file has no indentation from here on (one value per line), which keeps it under the 512 KB cap.
-- Update the tests that count rules (79) and items (500), and the lists of the `words`, `sounds` and `phrasal-verbs` categories.
+- Update the tests that count rules (79) and items (503), and the lists of the `words`, `sounds` and `phrasal-verbs` categories.
