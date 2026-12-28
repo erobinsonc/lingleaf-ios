@@ -18320,12 +18320,12 @@
 "level": "A2",
 "title": {
 "en": "ship or sheep: two i sounds",
-"es": "ship o sheep: dos sonidos de i"
+"es": "ship o sheep: dos sonidos de la i"
 },
 "rule": {
 "en": [
 "ship has a short sound, with a relaxed mouth: /ɪ/. Also fill, live, hill.",
-"sheep has a longer sound, with the lips wide, as in a smile: /iː/. Also feel, leave, heel.",
+"sheep has a longer sound, with the lips wide, as when you smile: /iː/. Also feel, leave, heel.",
 "ee and ea are usually /iː/: see, tea. One i between consonants is usually /ɪ/: big, milk."
 ],
 "es": [
@@ -18354,7 +18354,7 @@
 "I leave here."
 ],
 "gloss": {
-"en": "live /ɪ/ = vivir; leave /iː/ = irse. Only the vowel and its length change.",
+"en": "live /ɪ/ = have your home here; leave /iː/ = go away. Only the vowel and its length change.",
 "es": "live /ɪ/ = vivir; leave /iː/ = irse. Solo cambian la vocal y su duración."
 }
 },
@@ -18363,8 +18363,8 @@
 "es": "Algunas palabras son distintas: bread y head llevan /e/; machine y people llevan /iː/."
 },
 "spanish": {
-"en": "Spanish «i» is between the two. For ship, relax your mouth, almost towards «e». For sheep, make your «i» longer.",
-"es": "La «i» del español está entre las dos. Para ship, relaja la boca, casi hacia la «e». Para sheep, alarga la «i»."
+"en": "Spanish «i» is close to the vowel of sheep, but shorter. For ship, relax your mouth, almost towards «e». For sheep, make your «i» longer.",
+"es": "La «i» del español se parece a la de sheep, pero es más corta. Para ship, relaja la boca, casi hacia la «e». Para sheep, alarga la «i»."
 },
 "aliases": [
 "ship",
@@ -18445,7 +18445,7 @@
 "es": "green suena como sheep: /iː/."
 },
 {
-"en": "Long, as in a smile: /iː/, as in sheep.",
+"en": "Long, with the lips wide: /iː/, as in sheep.",
 "es": "Larga, como al sonreír: /iː/, como en sheep."
 },
 {
@@ -18509,7 +18509,7 @@
 "es": "dream suena como sheep: /iː/."
 },
 {
-"en": "Long, as in a smile: /iː/, as in sheep.",
+"en": "Long, with the lips wide: /iː/, as in sheep.",
 "es": "Larga, como al sonreír: /iː/, como en sheep."
 },
 {
@@ -18605,7 +18605,7 @@
 "es": "three suena como sheep: /iː/."
 },
 {
-"en": "Long, as in a smile: /iː/, as in sheep.",
+"en": "Long, with the lips wide: /iː/, as in sheep.",
 "es": "Larga, como al sonreír: /iː/, como en sheep."
 },
 {
@@ -18629,12 +18629,12 @@
 "rule": {
 "en": [
 "Many words end in vowel + consonant + e. That e is silent, but it changes the vowel before it.",
-"The vowel says its name, as in the alphabet: hat, hate; bit, bite; hop, hope; cut, cute.",
+"The vowel says its name, as in the alphabet: hat, hate; bit, bite; hop, hope; cut, cute. After r, l or j, u is just /uː/: rule, June.",
 "Without the e, the vowel is short: hat, bit, hop, cut."
 ],
 "es": [
 "Muchas palabras terminan en vocal + consonante + e. Esa e es muda, pero cambia la vocal anterior.",
-"La vocal suena como su nombre en el alfabeto inglés: hat, hate; bit, bite; hop, hope; cut, cute.",
+"La vocal suena como su nombre en el alfabeto inglés: hat, hate; bit, bite; hop, hope; cut, cute. Después de r, l o j, la u es solo /uː/: rule, June.",
 "Sin la e, la vocal es corta: hat, bit, hop, cut."
 ]
 },
@@ -18654,12 +18654,12 @@
 ],
 "contrast": {
 "forms": [
-"a cut dog",
-"a cute dog"
+"They hop.",
+"They hope."
 ],
 "gloss": {
-"en": "cut = with a cut; cute = lovely to look at. The e changes the vowel.",
-"es": "cut = con una cortada; cute = lindo, tierno. La e cambia la vocal."
+"en": "hop = jump on one foot; hope = want something to happen. The e changes the vowel.",
+"es": "hop = saltar en un pie; hope = tener esperanza. La e cambia la vocal."
 }
 },
 "note": {
@@ -18894,10 +18894,10 @@
 },
 "rule": {
 "en": [
-"kn- at the start: no k. know, knife, knee.",
-"wr- at the start: no w. write, wrong, wrap.",
-"-mb at the end: no b. climb, thumb, comb.",
-"gh before t, and in high: no sound. night, daughter, eight."
+"kn- at the start: the k is silent. know, knife, knee.",
+"wr- at the start: the w is silent. write, wrong, wrap.",
+"-mb at the end: the b is silent. climb, thumb, comb.",
+"gh before t, and in high: it is silent. night, daughter, eight."
 ],
 "es": [
 "kn- al principio: la k no suena. know, knife, knee.",
@@ -18926,12 +18926,12 @@
 "No."
 ],
 "gloss": {
-"en": "know and no sound the same: the k isn't said.",
-"es": "know y no suenan igual: la k no se dice."
+"en": "The two words sound the same: the k in know is silent.",
+"es": "Las dos palabras suenan igual: la k de know es muda."
 }
 },
 "note": {
-"en": "Other common ones: no t in castle, no l in half, no w in two. But gh can be /f/: laugh, enough.",
+"en": "Other common ones: the t in castle, the l in half and the w in two. But gh can be /f/: laugh, enough.",
 "es": "Otras comunes: la t de castle, la l de half y la w de two. Pero gh puede sonar /f/: laugh, enough."
 },
 "spanish": {
@@ -18985,7 +18985,7 @@
 "es": "La r sí suena en wrist. La muda es la w."
 },
 {
-"en": "wr- at the start: no w.",
+"en": "wr- at the start: the w is silent.",
 "es": "wr- al principio: la w no suena."
 },
 {
@@ -19012,7 +19012,7 @@
 "answer": 0,
 "feedback": [
 {
-"en": "kn- at the start: no k.",
+"en": "kn- at the start: the k is silent.",
 "es": "kn- al principio: la k no suena."
 },
 {
@@ -19051,7 +19051,7 @@
 "es": "La m sí suena en lamb. La muda es la b."
 },
 {
-"en": "-mb at the end: no b.",
+"en": "-mb at the end: the b is silent.",
 "es": "-mb al final: la b no suena."
 }
 ],
@@ -19074,7 +19074,7 @@
 "answer": 0,
 "feedback": [
 {
-"en": "gh before t: no sound.",
+"en": "gh before t: it is silent.",
 "es": "gh antes de t: no suena."
 },
 {
@@ -19109,7 +19109,7 @@
 "es": "La s sí suena en whistle. La muda es la t."
 },
 {
-"en": "Like castle: no t.",
+"en": "Like castle: the t is silent.",
 "es": "Como castle: la t no suena."
 },
 {
@@ -19144,7 +19144,7 @@
 "es": "La t sí suena en knight. La muda es la k."
 },
 {
-"en": "kn- at the start: no k. The gh is silent too: knight sounds like night.",
+"en": "kn- at the start: the k is silent. The gh is silent too: knight sounds like night.",
 "es": "kn- al principio: la k no suena. La gh tampoco: knight suena como night."
 }
 ],
@@ -19401,21 +19401,21 @@
 "category": "words",
 "level": "A2",
 "title": {
-"en": "Same word, other letters: ph, th, y",
-"es": "La misma palabra con otras letras: ph, th, y"
+"en": "Spanish and English spelling: telephone, system",
+"es": "Del español al inglés: telephone, system"
 },
 "rule": {
 "en": [
 "Spanish «f» is ph in some words: teléfono, telephone; foto, photo.",
 "Spanish «t» is th in some words: teatro, theatre; tema, theme.",
 "Spanish «i» is y in some words: sistema, system; estilo, style.",
-"Many words have two letters where Spanish has one: possible, office, professor."
+"Many words have a double letter where Spanish has one: possible, office, professor."
 ],
 "es": [
 "La «f» es ph en algunas palabras: teléfono, telephone; foto, photo.",
 "La «t» es th en algunas palabras: teatro, theatre; tema, theme.",
 "La «i» es y en algunas palabras: sistema, system; estilo, style.",
-"Muchas palabras llevan dos letras donde el español lleva una: possible, office, professor."
+"Muchas palabras llevan letra doble donde el español lleva una sola: possible, office, professor."
 ]
 },
 "examples": [
@@ -19443,8 +19443,8 @@
 }
 },
 "note": {
-"en": "Most words with f keep it: family, fruit, difference. Check the spelling of a new word.",
-"es": "La mayoría de las palabras con f la conservan: family, fruit, difference. Revisa cómo se escribe una palabra nueva."
+"en": "Most words with f keep it: family, fruit, difference. Check the spelling of a new word. In American English, theatre is theater.",
+"es": "La mayoría de las palabras con f la conservan: family, fruit, difference. Revisa cómo se escribe una palabra nueva. En inglés estadounidense, theatre es theater."
 },
 "spanish": {
 "en": "ph sounds like f. But th isn't a «t»: in theatre, put your tongue between your teeth.",
@@ -19485,11 +19485,11 @@
 "answer": 0,
 "feedback": [
 {
-"en": "Spanish «elefante», with ph: elephant.",
+"en": "The f sound is written ph here: elephant.",
 "es": "«Elefante», con ph: elephant."
 },
 {
-"en": "Here the f sound is ph: elephant.",
+"en": "Not f: this word has ph, elephant.",
 "es": "Aquí el sonido f se escribe ph: elephant."
 },
 {
@@ -19511,7 +19511,7 @@
 "answer": 1,
 "feedback": [
 {
-"en": "The first i is a y: mystery.",
+"en": "The first vowel is written y: mystery.",
 "es": "La primera i es una y: mystery."
 },
 {
@@ -19528,7 +19528,7 @@
 "id": "spelling-ph-th-3",
 "level": "A2",
 "kind": "gap",
-"text": "She found a new ___ to cook rice.",
+"text": "She found a new ___ for cooking rice.",
 "options": [
 "metod",
 "methode",
@@ -19537,7 +19537,7 @@
 "answer": 2,
 "feedback": [
 {
-"en": "Here «t» is th: method.",
+"en": "It is written with th: method.",
 "es": "Aquí la «t» es th: method."
 },
 {
@@ -19545,7 +19545,7 @@
 "es": "En inglés no lleva e al final: method."
 },
 {
-"en": "Spanish «método», with th: method.",
+"en": "This word has th, not t: method.",
 "es": "«Método», con th: method."
 }
 ]
@@ -19563,11 +19563,11 @@
 "answer": 0,
 "feedback": [
 {
-"en": "Spanish «farmacia», with ph: pharmacy.",
+"en": "The f sound is written ph here: pharmacy.",
 "es": "«Farmacia», con ph: pharmacy."
 },
 {
-"en": "Here the f sound is ph: pharmacy.",
+"en": "Not f: this word has ph, pharmacy.",
 "es": "Aquí el sonido f se escribe ph: pharmacy."
 },
 {
@@ -19645,8 +19645,8 @@
 "category": "phrasal-verbs",
 "level": "B1",
 "title": {
-"en": "What up, out and off can add",
-"es": "Lo que pueden añadir up, out y off"
+"en": "up, out, off: what they often mean",
+"es": "up, out, off: lo que suelen significar"
 },
 "rule": {
 "en": [
@@ -19685,8 +19685,8 @@
 }
 },
 "note": {
-"en": "It is only a help. Many phrasal verbs don't show it: give up, look after, turn out.",
-"es": "Es solo una ayuda. En muchos phrasal verbs no se nota: give up, look after, turn out."
+"en": "It is only a help. Many phrasal verbs don't show it: give up, show off, turn out.",
+"es": "Es solo una ayuda. En muchos phrasal verbs no se nota: give up, show off, turn out."
 },
 "spanish": {
 "en": "Spanish often uses «se» or another verb: ate up, «se comió todo»; switch off, «apagar».",
@@ -19842,7 +19842,7 @@
 "feedback": [
 {
 "en": "turn out is for a light. For a computer: turn off.",
-"es": "turn out es para una luz. Para un computador: turn off."
+"es": "turn out es para una luz. Para una computadora: turn off."
 },
 {
 "en": "Not working any more: turn off.",
@@ -19858,29 +19858,29 @@
 "id": "phrasal-up-out-off-6",
 "level": "B1",
 "kind": "choose",
-"text": "Se nos acabó el pan.",
+"text": "Apagó la vela de un soplo.",
 "ask": {
 "en": "Choose the English sentence.",
 "es": "Elige la frase en inglés."
 },
 "options": [
-"We ran off bread.",
-"We ran up bread.",
-"We ran out of bread."
+"She blew off the candle.",
+"She blew up the candle.",
+"She blew out the candle."
 ],
 "answer": 2,
 "feedback": [
 {
-"en": "run off = leave quickly.",
-"es": "run off = irse corriendo."
+"en": "off = away from something. Here there is no more fire: blew out.",
+"es": "off = separado de algo. Aquí ya no hay fuego: blew out."
 },
 {
-"en": "run up isn't for this: run out of.",
-"es": "run up no es para esto: run out of."
+"en": "blow up = explode!",
+"es": "blow up = ¡hacer explotar!"
 },
 {
-"en": "run out of = have no more.",
-"es": "run out of = quedarse sin algo."
+"en": "out = until there is no more fire: blew out.",
+"es": "out = hasta que ya no hay fuego: blew out."
 }
 ],
 "textLang": "es"
