@@ -9888,7 +9888,8 @@
     "emocionada",
     "cansado",
     "cansada",
-    "sorprendido"
+    "sorprendido",
+    "surprised"
    ],
    "books": {
     "mode": "none"
@@ -11568,12 +11569,12 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "Inside another sentence there is no did: where I lived.",
-       "es": "Dentro de otra oración no va did: where I lived."
+       "en": "A question inside another sentence has no did: where I lived.",
+       "es": "Una pregunta dentro de otra oración no lleva did: where I lived."
       },
       {
-       "en": "Inside another sentence there is no do: where I lived.",
-       "es": "Dentro de otra oración no va do: where I lived."
+       "en": "A question inside another sentence has no do: where I lived.",
+       "es": "Una pregunta dentro de otra oración no lleva do: where I lived."
       },
       {
        "en": "The order of a statement, with no do: I lived.",
@@ -11628,8 +11629,8 @@
        "es": "Pregunta de sí o no: asked me if."
       },
       {
-       "en": "Inside another sentence there is no do. Use if: asked me if.",
-       "es": "Dentro de otra oración no va do. Se usa if: asked me if."
+       "en": "A question inside another sentence has no do. Use if: asked me if.",
+       "es": "Una pregunta dentro de otra oración no lleva do. Se usa if: asked me if."
       }
      ]
     },
@@ -11660,6 +11661,1398 @@
       {
        "en": "I → she, can't → couldn't.",
        "es": "I → she, can't → couldn't."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "present-perfect-continuous",
+   "category": "verbs",
+   "level": "B1",
+   "title": {
+    "en": "Started and still going: have been waiting",
+    "es": "Empezó y sigue: have been waiting"
+   },
+   "rule": {
+    "en": [
+     "have / has + been + -ing = an action that started before and is still going: I have been waiting for an hour.",
+     "It answers How long?: How long have you been learning English?",
+     "know, be, have and like take the present perfect without -ing: I have known her for years."
+    ],
+    "es": [
+     "have / has + been + -ing = una acción que empezó antes y sigue: I have been waiting for an hour.",
+     "Responde a How long?: How long have you been learning English?",
+     "know, be, have y like van en present perfect sin -ing: I have known her for years."
+    ]
+   },
+   "examples": [
+    {
+     "en": "It has been snowing since Monday.",
+     "es": "Está nevando desde el lunes."
+    },
+    {
+     "en": "We have been walking for three hours.",
+     "es": "Llevamos tres horas caminando."
+    },
+    {
+     "en": "How long has she been singing?",
+     "es": "¿Cuánto tiempo lleva cantando?"
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I have been reading this book.",
+     "I have read this book."
+    ],
+    "gloss": {
+     "en": "have been reading = I'm not finished; have read = I finished it.",
+     "es": "have been reading = todavía no lo termino; have read = ya lo terminé."
+    }
+   },
+   "note": {
+    "en": "It is also for something that has just stopped and you can see the result: You're wet! Have you been swimming?",
+    "es": "También sirve para algo que acaba de parar y cuyo resultado se ve: You're wet! Have you been swimming?"
+   },
+   "spanish": {
+    "en": "«Llevo dos horas esperando» is I have been waiting for two hours. «Trabajo aquí desde 2020» is not in the present in English: I have been working here since 2020.",
+    "es": "«Llevo dos horas esperando» es I have been waiting for two hours. «Trabajo aquí desde 2020» no va en presente en inglés: I have been working here since 2020."
+   },
+   "aliases": [
+    "have been",
+    "has been",
+    "have been doing",
+    "present perfect continuous",
+    "present perfect progressive",
+    "how long",
+    "llevo",
+    "llevar",
+    "cuánto tiempo",
+    "desde",
+    "sigue",
+    "all day"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "present-perfect-continuous-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I'm very tired. I ___ since six o'clock this morning.",
+     "options": [
+      "have been working",
+      "am working",
+      "work"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "It started at six and goes on until now: have been working.",
+       "es": "Empezó a las seis y llega hasta ahora: have been working."
+      },
+      {
+       "en": "With since, the present isn't enough: have been working.",
+       "es": "Con since no basta el presente: have been working."
+      },
+      {
+       "en": "With since, use have been working.",
+       "es": "Con since va have been working."
+      }
+     ]
+    },
+    {
+     "id": "present-perfect-continuous-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "It ___ raining for three days, and it isn't going to stop.",
+     "options": [
+      "is",
+      "has been",
+      "have been"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "With for three days until now, use has been.",
+       "es": "Con for three days hasta ahora va has been."
+      },
+      {
+       "en": "It started three days ago and goes on: has been.",
+       "es": "Empezó hace tres días y sigue: has been."
+      },
+      {
+       "en": "With it, use has.",
+       "es": "Con it se usa has."
+      }
+     ]
+    },
+    {
+     "id": "present-perfect-continuous-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "How long ___ you been waiting?",
+     "options": [
+      "are",
+      "do",
+      "have"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "been goes with have: How long have you been…?",
+       "es": "been va con have: How long have you been…?"
+      },
+      {
+       "en": "do goes with the plain verb. been goes with have.",
+       "es": "do va con el verbo sin cambios. been va con have."
+      },
+      {
+       "en": "have + you + been + -ing?",
+       "es": "have + you + been + -ing?"
+      }
+     ]
+    },
+    {
+     "id": "present-perfect-continuous-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "She has been living here for ten years.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She still lives here.",
+      "She lived here, but she left.",
+      "She is going to live here for ten years."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "has been living = it isn't finished.",
+       "es": "has been living = no ha terminado."
+      },
+      {
+       "en": "That is the past simple: She lived here for ten years.",
+       "es": "Eso va en past simple: She lived here for ten years."
+      },
+      {
+       "en": "That is a plan. has been living started ten years ago.",
+       "es": "Eso es un plan. has been living empezó hace diez años."
+      }
+     ]
+    },
+    {
+     "id": "present-perfect-continuous-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Look at the children! They have been ___ in the mud.",
+     "options": [
+      "played",
+      "playing",
+      "play"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "been played is passive. The children do it: playing.",
+       "es": "been played es pasiva. Los niños lo hacen: playing."
+      },
+      {
+       "en": "have been + -ing: playing.",
+       "es": "have been + -ing: playing."
+      },
+      {
+       "en": "After been, use -ing: playing.",
+       "es": "Después de been va -ing: playing."
+      }
+     ]
+    },
+    {
+     "id": "present-perfect-continuous-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I have ___ him for years.",
+     "options": [
+      "been knowing",
+      "know",
+      "known"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "know doesn't take -ing: have known.",
+       "es": "know no lleva -ing: have known."
+      },
+      {
+       "en": "After have, use the participle: known.",
+       "es": "Después de have va el participio: known."
+      },
+      {
+       "en": "know doesn't take -ing here: have known.",
+       "es": "know no lleva -ing aquí: have known."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "for-since-ago",
+   "category": "prepositions",
+   "level": "B1",
+   "title": {
+    "en": "How long, since when: for, since, ago",
+    "es": "Cuánto, desde cuándo: for, since, ago"
+   },
+   "rule": {
+    "en": [
+     "for + how long it lasts: for two hours, for ten years.",
+     "since + when it started: since Monday, since 2015, since I was a child.",
+     "ago = back from now. It goes after the time, with the past simple: I saw her two days ago."
+    ],
+    "es": [
+     "for + cuánto dura: for two hours, for ten years.",
+     "since + cuándo empezó: since Monday, since 2015, since I was a child.",
+     "ago = contando hacia atrás desde ahora. Va después del tiempo, con past simple: I saw her two days ago."
+    ]
+   },
+   "examples": [
+    {
+     "en": "They have been friends for twenty years.",
+     "es": "Son amigos desde hace veinte años."
+    },
+    {
+     "en": "I haven't slept since Sunday.",
+     "es": "No duermo desde el domingo."
+    },
+    {
+     "en": "A long time ago, a king lived here.",
+     "es": "Hace mucho tiempo, un rey vivió aquí."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I have lived here for two years.",
+     "I moved here two years ago."
+    ],
+    "gloss": {
+     "en": "for two years = it lasted until now; two years ago = the moment when it happened.",
+     "es": "for two years = dura hasta hoy; two years ago = el momento en que pasó."
+    }
+   },
+   "note": {
+    "en": "With since, the main verb is usually the present perfect: I have worked here since May.",
+    "es": "Con since, el verbo principal suele ir en present perfect: I have worked here since May."
+   },
+   "spanish": {
+    "en": "«Hace dos años» is two years ago for one moment (I arrived two years ago), and for two years when it lasts until now (I have lived here for two years).",
+    "es": "«Hace dos años» es two years ago para un momento (I arrived two years ago), y for two years cuando dura hasta hoy (I have lived here for two years)."
+   },
+   "aliases": [
+    "for",
+    "since",
+    "ago",
+    "how long",
+    "desde",
+    "desde hace",
+    "hace",
+    "durante",
+    "hace dos años",
+    "hace mucho",
+    "since when"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "for-since-ago-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We have lived here ___ ten years.",
+     "options": [
+      "for",
+      "since",
+      "ago"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "ten years = how long: for.",
+       "es": "ten years = cuánto dura: for."
+      },
+      {
+       "en": "since takes the start: since 2015.",
+       "es": "since va con el inicio: since 2015."
+      },
+      {
+       "en": "ago goes after the time, with the past simple.",
+       "es": "ago va después del tiempo, con past simple."
+      }
+     ]
+    },
+    {
+     "id": "for-since-ago-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I have known her ___ 2015.",
+     "options": [
+      "for",
+      "since",
+      "ago"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "for takes how long: for ten years.",
+       "es": "for va con la duración: for ten years."
+      },
+      {
+       "en": "2015 = when it started: since.",
+       "es": "2015 = cuándo empezó: since."
+      },
+      {
+       "en": "ago needs a length before it: ten years ago.",
+       "es": "ago necesita una duración antes: ten years ago."
+      }
+     ]
+    },
+    {
+     "id": "for-since-ago-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The film started ten minutes ___.",
+     "options": [
+      "since",
+      "for",
+      "ago"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "since goes before the start: since ten o'clock.",
+       "es": "since va antes del inicio: since ten o'clock."
+      },
+      {
+       "en": "for goes before the time and says how long.",
+       "es": "for va antes del tiempo y dice cuánto dura."
+      },
+      {
+       "en": "Ten minutes back from now: ago.",
+       "es": "Diez minutos antes de ahora: ago."
+      }
+     ]
+    },
+    {
+     "id": "for-since-ago-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "She hasn't eaten ___ this morning.",
+     "options": [
+      "since",
+      "for",
+      "ago"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "this morning = the start of the time: since.",
+       "es": "this morning = el inicio de ese tiempo: since."
+      },
+      {
+       "en": "for takes how long: for six hours.",
+       "es": "for va con la duración: for six hours."
+      },
+      {
+       "en": "ago needs a length before it: six hours ago.",
+       "es": "ago necesita una duración antes: six hours ago."
+      }
+     ]
+    },
+    {
+     "id": "for-since-ago-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I ___ him two days ago.",
+     "options": [
+      "have seen",
+      "saw",
+      "see"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "ago never goes with have seen. Use saw.",
+       "es": "ago nunca va con have seen. Va saw."
+      },
+      {
+       "en": "ago takes the past simple: saw.",
+       "es": "ago va con past simple: saw."
+      },
+      {
+       "en": "two days ago is past: saw.",
+       "es": "two days ago es pasado: saw."
+      }
+     ]
+    },
+    {
+     "id": "for-since-ago-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Llegué hace dos años.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I arrived since two years.",
+      "I arrived ago two years.",
+      "I arrived two years ago."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "since takes the start, not a length: since 2023.",
+       "es": "since va con el inicio, no con una duración: since 2023."
+      },
+      {
+       "en": "ago goes after the time: two years ago.",
+       "es": "ago va después del tiempo: two years ago."
+      },
+      {
+       "en": "One moment in the past: two years ago.",
+       "es": "Un momento del pasado: two years ago."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "make-let",
+   "category": "verbs",
+   "level": "B1",
+   "title": {
+    "en": "Allow and oblige: let me go, make me go",
+    "es": "Permitir y obligar: let me go, make me go"
+   },
+   "rule": {
+    "en": [
+     "let + person + plain verb = allow: She let me go.",
+     "make + person + plain verb = oblige, or cause: He made me wait. The film made me cry.",
+     "No to after them: let me go, not let me to go. The past of let is also let."
+    ],
+    "es": [
+     "let + persona + verbo sin cambios = permitir: She let me go.",
+     "make + persona + verbo sin cambios = obligar o causar: He made me wait. The film made me cry.",
+     "Después no va to: let me go, no let me to go. El pasado de let también es let."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Let me help you.",
+     "es": "Déjame ayudarte."
+    },
+    {
+     "en": "Her jokes always make us laugh.",
+     "es": "Sus chistes siempre nos hacen reír."
+    },
+    {
+     "en": "The king let the prisoners go.",
+     "es": "El rey dejó ir a los prisioneros."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Mum let me cook dinner.",
+     "Mum made me cook dinner."
+    ],
+    "gloss": {
+     "en": "let = I wanted to, and she said yes; made = I had to.",
+     "es": "let = yo quería y me dijo que sí; made = me obligó."
+    }
+   },
+   "note": {
+    "en": "allow means let, but it takes to: They allowed me to go. help takes both: She helped me cook. She helped me to cook.",
+    "es": "allow significa let, pero lleva to: They allowed me to go. help acepta los dos: She helped me cook. She helped me to cook."
+   },
+   "spanish": {
+    "en": "«Dejar» is let for permission (let me see) and leave for a thing or a place (leave it here). «Me hizo llorar» is it made me cry.",
+    "es": "«Dejar» es let para un permiso (let me see) y leave para una cosa o un lugar (leave it here). «Me hizo llorar» es it made me cry."
+   },
+   "aliases": [
+    "let",
+    "make",
+    "made me",
+    "let me",
+    "allow",
+    "dejar",
+    "permitir",
+    "obligar",
+    "hacer que",
+    "me hizo",
+    "déjame",
+    "leave"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "make-let-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My parents let me ___ to the party.",
+     "options": [
+      "go",
+      "to go",
+      "going"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "let + person + plain verb.",
+       "es": "let + persona + verbo sin cambios."
+      },
+      {
+       "en": "After let me there is no to.",
+       "es": "Después de let me no va to."
+      },
+      {
+       "en": "After let me, the verb has no -ing.",
+       "es": "Después de let me el verbo no lleva -ing."
+      }
+     ]
+    },
+    {
+     "id": "make-let-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "That song always makes her ___.",
+     "options": [
+      "to cry",
+      "cry",
+      "cries"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After make her there is no to.",
+       "es": "Después de make her no va to."
+      },
+      {
+       "en": "make + person + plain verb.",
+       "es": "make + persona + verbo sin cambios."
+      },
+      {
+       "en": "After make her the verb has no -s.",
+       "es": "Después de make her el verbo no lleva -s."
+      }
+     ]
+    },
+    {
+     "id": "make-let-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We had no tickets, but the guard ___ us go in.",
+     "options": [
+      "left",
+      "allowed",
+      "let"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "left is the past of leave. For permission, use let.",
+       "es": "left es el pasado de leave. Para un permiso va let."
+      },
+      {
+       "en": "allowed needs to: allowed us to go in.",
+       "es": "allowed necesita to: allowed us to go in."
+      },
+      {
+       "en": "He gave permission, and there is no to: let.",
+       "es": "Dio permiso, y no hay to: let."
+      }
+     ]
+    },
+    {
+     "id": "make-let-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The teacher made him read it again.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "He had to read it again.",
+      "He could read it again if he wanted.",
+      "The teacher read it to him again."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "made = he had no choice.",
+       "es": "made = no tuvo opción."
+      },
+      {
+       "en": "That is: The teacher let him read it again.",
+       "es": "Eso sería: The teacher let him read it again."
+      },
+      {
+       "en": "He read it. The teacher obliged him.",
+       "es": "Lo leyó él. El maestro lo obligó."
+      }
+     ]
+    },
+    {
+     "id": "make-let-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Don't ___ the dog eat my shoes!",
+     "options": [
+      "leave",
+      "let",
+      "allow"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "leave is for a thing or a place: leave it here.",
+       "es": "leave es para una cosa o un lugar: leave it here."
+      },
+      {
+       "en": "Don't permit it: don't let.",
+       "es": "No lo permitas: don't let."
+      },
+      {
+       "en": "allow needs to: Don't allow the dog to eat them.",
+       "es": "allow necesita to: Don't allow the dog to eat them."
+      }
+     ]
+    },
+    {
+     "id": "make-let-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "His father made ___ wash the car.",
+     "options": [
+      "he",
+      "to him",
+      "him"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After a verb, use him, not he.",
+       "es": "Después de un verbo va him, no he."
+      },
+      {
+       "en": "make goes directly with the person: made him.",
+       "es": "make va directo con la persona: made him."
+      },
+      {
+       "en": "make + him, her, them…",
+       "es": "make + him, her, them…"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "so-neither",
+   "category": "sentence",
+   "level": "B1",
+   "title": {
+    "en": "Me too, me neither: So do I, Neither do I",
+    "es": "Yo también, yo tampoco: So do I, Neither do I"
+   },
+   "rule": {
+    "en": [
+     "To agree with a positive sentence: So + do / am / can… + person. \"I like tea.\" \"So do I.\"",
+     "To agree with a negative sentence: Neither + do / am / can… + person. \"I don't smoke.\" \"Neither do I.\"",
+     "Repeat the helper verb of the first sentence. With no helper, use do, does or did."
+    ],
+    "es": [
+     "Para coincidir con una frase afirmativa: So + do / am / can… + persona. \"I like tea.\" \"So do I.\"",
+     "Para coincidir con una frase negativa: Neither + do / am / can… + persona. \"I don't smoke.\" \"Neither do I.\"",
+     "Repite el verbo auxiliar de la primera frase. Si no hay, usa do, does o did."
+    ]
+   },
+   "examples": [
+    {
+     "en": "\"I'm cold.\" \"So am I.\"",
+     "es": "—Tengo frío. —Yo también."
+    },
+    {
+     "en": "\"I can't see anything.\" \"Neither can I.\"",
+     "es": "—No veo nada. —Yo tampoco."
+    },
+    {
+     "en": "Ana lives in Quito, and so does her sister.",
+     "es": "Ana vive en Quito, y su hermana también."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "\"I like it.\" \"So do I.\"",
+     "\"I don't like it.\" \"Neither do I.\""
+    ],
+    "gloss": {
+     "en": "So = I do too; Neither = I don't like it, just like you.",
+     "es": "So = a mí también me gusta; Neither = a mí tampoco me gusta."
+    }
+   },
+   "note": {
+    "en": "Among friends, Me too and Me neither are common and correct in conversation.",
+    "es": "Entre amigos, Me too y Me neither son comunes y correctos al conversar."
+   },
+   "spanish": {
+    "en": "«Yo también» never changes. So… does: So am I, So do I, So can I. It follows the verb of the other person.",
+    "es": "«Yo también» nunca cambia. So… sí: So am I, So do I, So can I. Sigue al verbo de la otra persona."
+   },
+   "aliases": [
+    "so do i",
+    "so am i",
+    "neither do i",
+    "me too",
+    "me neither",
+    "neither",
+    "yo también",
+    "yo tampoco",
+    "también",
+    "tampoco",
+    "agree",
+    "either"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "so-neither-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I'm tired.\" \"So ___ I.\"",
+     "options": [
+      "am",
+      "do",
+      "have"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "I'm = I am: So am I.",
+       "es": "I'm = I am: So am I."
+      },
+      {
+       "en": "The first sentence has am, not do.",
+       "es": "La primera frase tiene am, no do."
+      },
+      {
+       "en": "The first sentence has am, not have.",
+       "es": "La primera frase tiene am, no have."
+      }
+     ]
+    },
+    {
+     "id": "so-neither-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I like this song.\" \"So ___ I.\"",
+     "options": [
+      "am",
+      "do",
+      "like"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "am goes with I'm. Here the verb is like: do.",
+       "es": "am va con I'm. Aquí el verbo es like: do."
+      },
+      {
+       "en": "like has no helper verb: use do.",
+       "es": "like no tiene auxiliar: se usa do."
+      },
+      {
+       "en": "Don't repeat like. Use do.",
+       "es": "No se repite like. Va do."
+      }
+     ]
+    },
+    {
+     "id": "so-neither-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I don't eat meat.\" \"___ do I.\"",
+     "options": [
+      "So",
+      "Either",
+      "Neither"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "So is for positive sentences.",
+       "es": "So es para frases afirmativas."
+      },
+      {
+       "en": "either goes at the end: I don't either.",
+       "es": "either va al final: I don't either."
+      },
+      {
+       "en": "don't is negative: Neither.",
+       "es": "don't es negativo: Neither."
+      }
+     ]
+    },
+    {
+     "id": "so-neither-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I can't swim.\" \"Neither ___ I.\"",
+     "options": [
+      "can",
+      "can't",
+      "do"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Neither is already negative: can.",
+       "es": "Neither ya es negativo: can."
+      },
+      {
+       "en": "Neither is already negative, so no can't.",
+       "es": "Neither ya es negativo: no va can't."
+      },
+      {
+       "en": "The first sentence has can't, so use can.",
+       "es": "La primera frase tiene can't: va can."
+      }
+     ]
+    },
+    {
+     "id": "so-neither-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "\"I went home early.\" \"So ___ we.\"",
+     "options": [
+      "do",
+      "did",
+      "went"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "went is past, so do becomes did.",
+       "es": "went es pasado: do pasa a did."
+      },
+      {
+       "en": "went is past: did.",
+       "es": "went es pasado: did."
+      },
+      {
+       "en": "Don't repeat went. Use did.",
+       "es": "No se repite went. Va did."
+      }
+     ]
+    },
+    {
+     "id": "so-neither-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "\"I'm hungry.\" \"So is Ana.\"",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Ana isn't hungry.",
+      "Ana is very hungry.",
+      "Ana is hungry too."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After a positive sentence, So means the same, not the opposite.",
+       "es": "Después de una frase afirmativa, So indica lo mismo, no lo contrario."
+      },
+      {
+       "en": "Here so doesn't mean very. It means also.",
+       "es": "Aquí so no significa «muy». Significa «también»."
+      },
+      {
+       "en": "So is Ana = the same is true for Ana.",
+       "es": "So is Ana = a Ana le pasa lo mismo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "must-might-guess",
+   "category": "verbs",
+   "level": "B1",
+   "title": {
+    "en": "Making a guess: must be, might be, can't be",
+    "es": "Suponer: must be, might be, can't be"
+   },
+   "rule": {
+    "en": [
+     "must + verb = I'm almost sure: You must be hungry.",
+     "might or could + verb = maybe: It might rain. It could be Ana.",
+     "can't + verb = I'm almost sure that it isn't true: That can't be right.",
+     "After them, the plain verb: she might know, not she mights know."
+    ],
+    "es": [
+     "must + verbo = estoy casi seguro: You must be hungry.",
+     "might o could + verbo = tal vez: It might rain. It could be Ana.",
+     "can't + verbo = estoy casi seguro de que no: That can't be right.",
+     "Después va el verbo sin cambios: she might know, no she mights know."
+    ]
+   },
+   "examples": [
+    {
+     "en": "You walked all day! You must be tired.",
+     "es": "¡Caminaste todo el día! Debes de estar cansado."
+    },
+    {
+     "en": "Don't touch the box. It might be dangerous.",
+     "es": "No toques la caja. Puede ser peligrosa."
+    },
+    {
+     "en": "It can't be midnight. The sun is shining!",
+     "es": "No puede ser medianoche. ¡Hay sol!"
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He must be at home.",
+     "He might be at home."
+    ],
+    "gloss": {
+     "en": "must = I'm almost sure, because his lights are on; might = I have no idea, it is possible.",
+     "es": "must = casi seguro, porque tiene la luz encendida; might = es posible, pero no lo sé."
+    }
+   },
+   "note": {
+    "en": "The opposite of this must is can't, not mustn't: She can't be ill. mustn't = it is not allowed.",
+    "es": "Lo contrario de este must es can't, no mustn't: She can't be ill. mustn't = está prohibido."
+   },
+   "spanish": {
+    "en": "«Debe de estar cansado» is he must be tired. «Puede que llueva» and «tal vez llueva» are both it might rain.",
+    "es": "«Debe de estar cansado» es he must be tired. «Puede que llueva» y «tal vez llueva» son it might rain."
+   },
+   "aliases": [
+    "must be",
+    "might",
+    "could be",
+    "can't be",
+    "may",
+    "maybe",
+    "perhaps",
+    "guess",
+    "deduction",
+    "debe de",
+    "puede que",
+    "tal vez",
+    "quizás",
+    "a lo mejor",
+    "suposición"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "must-might-guess-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "She travelled for twenty hours. She ___ be tired!",
+     "options": [
+      "must",
+      "can't",
+      "mustn't"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "I'm almost sure: must.",
+       "es": "Es casi seguro: must."
+      },
+      {
+       "en": "can't = I'm sure she isn't. After twenty hours?",
+       "es": "can't = seguro que no. ¿Después de veinte horas?"
+      },
+      {
+       "en": "mustn't = it is not allowed. It isn't for a guess.",
+       "es": "mustn't = está prohibido. No sirve para suponer."
+      }
+     ]
+    },
+    {
+     "id": "must-might-guess-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "That ___ be Tom. Tom is in Peru this week!",
+     "options": [
+      "must",
+      "can't",
+      "mustn't"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "must = I'm almost sure it is Tom, but he is in Peru.",
+       "es": "must = casi seguro que es Tom, pero está en Perú."
+      },
+      {
+       "en": "It is impossible: can't.",
+       "es": "Es imposible: can't."
+      },
+      {
+       "en": "The opposite of this must is can't.",
+       "es": "Lo contrario de este must es can't."
+      }
+     ]
+    },
+    {
+     "id": "must-might-guess-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Take an umbrella. It ___ rain later, but I'm not sure.",
+     "options": [
+      "must",
+      "can't",
+      "might"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "must = almost sure. Here you aren't sure.",
+       "es": "must = casi seguro. Aquí no estás seguro."
+      },
+      {
+       "en": "can't = it won't happen. Then why take an umbrella?",
+       "es": "can't = no va a pasar. ¿Para qué el paraguas?"
+      },
+      {
+       "en": "Maybe: might.",
+       "es": "Tal vez: might."
+      }
+     ]
+    },
+    {
+     "id": "must-might-guess-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "He might be at home.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Maybe he is at home.",
+      "I'm sure that he is at home.",
+      "He isn't at home."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "might = maybe.",
+       "es": "might = tal vez."
+      },
+      {
+       "en": "For almost sure, use must: He must be at home.",
+       "es": "Para casi seguro va must: He must be at home."
+      },
+      {
+       "en": "For that, use can't: He can't be at home.",
+       "es": "Para eso va can't: He can't be at home."
+      }
+     ]
+    },
+    {
+     "id": "must-might-guess-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The lights are on, so they must ___ at home.",
+     "options": [
+      "are",
+      "be",
+      "to be"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After must, are becomes be.",
+       "es": "Después de must, are pasa a be."
+      },
+      {
+       "en": "must + the plain verb: be.",
+       "es": "must + el verbo sin cambios: be."
+      },
+      {
+       "en": "After must there is no to.",
+       "es": "Después de must no va to."
+      }
+     ]
+    },
+    {
+     "id": "must-might-guess-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Ask Ana. She ___ the answer.",
+     "options": [
+      "might knows",
+      "might to know",
+      "might know"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After might the verb has no -s.",
+       "es": "Después de might el verbo no lleva -s."
+      },
+      {
+       "en": "After might there is no to.",
+       "es": "Después de might no va to."
+      },
+      {
+       "en": "might + the plain verb.",
+       "es": "might + el verbo sin cambios."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "preposition-ing",
+   "category": "prepositions",
+   "level": "B1",
+   "title": {
+    "en": "After a preposition: without saying",
+    "es": "Después de una preposición: without saying"
+   },
+   "rule": {
+    "en": [
+     "After a preposition, the verb takes -ing: without saying goodbye, before eating.",
+     "Also in set phrases: good at, tired of, interested in, thank you for: She is good at singing.",
+     "In look forward to, to is a preposition: I look forward to seeing you."
+    ],
+    "es": [
+     "Después de una preposición, el verbo lleva -ing: without saying goodbye, before eating.",
+     "También en frases hechas: good at, tired of, interested in, thank you for: She is good at singing.",
+     "En look forward to, to es una preposición: I look forward to seeing you."
+    ]
+   },
+   "examples": [
+    {
+     "en": "He left without paying.",
+     "es": "Se fue sin pagar."
+    },
+    {
+     "en": "Thank you for coming.",
+     "es": "Gracias por venir."
+    },
+    {
+     "en": "I'm tired of waiting.",
+     "es": "Estoy cansado de esperar."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I want to see you.",
+     "I look forward to seeing you."
+    ],
+    "gloss": {
+     "en": "want to + plain verb; look forward to + -ing.",
+     "es": "want to + verbo sin cambios; look forward to + -ing."
+    }
+   },
+   "spanish": {
+    "en": "Spanish uses the infinitive: «sin decir», «antes de comer». English uses -ing: without saying, before eating.",
+    "es": "El español usa el infinitivo: «sin decir», «antes de comer». El inglés usa -ing: without saying, before eating."
+   },
+   "aliases": [
+    "preposition",
+    "preposición",
+    "without",
+    "before",
+    "after",
+    "good at",
+    "tired of",
+    "thank you for",
+    "look forward to",
+    "instead of",
+    "gerundio",
+    "gerund",
+    "sin",
+    "antes de",
+    "después de"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "preposition-ing-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Thank you for ___ me.",
+     "options": [
+      "helping",
+      "help",
+      "to help"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "for is a preposition: helping.",
+       "es": "for es una preposición: helping."
+      },
+      {
+       "en": "After for, the verb takes -ing.",
+       "es": "Después de for el verbo lleva -ing."
+      },
+      {
+       "en": "After for, use -ing, not to.",
+       "es": "Después de for va -ing, no to."
+      }
+     ]
+    },
+    {
+     "id": "preposition-ing-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "She left without ___ goodbye.",
+     "options": [
+      "say",
+      "saying",
+      "to say"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After without, the verb takes -ing.",
+       "es": "Después de without el verbo lleva -ing."
+      },
+      {
+       "en": "without + -ing.",
+       "es": "without + -ing."
+      },
+      {
+       "en": "After without, use -ing, not to.",
+       "es": "Después de without va -ing, no to."
+      }
+     ]
+    },
+    {
+     "id": "preposition-ing-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My uncle is good at ___ stories.",
+     "options": [
+      "tell",
+      "to tell",
+      "telling"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After at, the verb takes -ing.",
+       "es": "Después de at el verbo lleva -ing."
+      },
+      {
+       "en": "After at, use -ing, not to.",
+       "es": "Después de at va -ing, no to."
+      },
+      {
+       "en": "good at + -ing.",
+       "es": "good at + -ing."
+      }
+     ]
+    },
+    {
+     "id": "preposition-ing-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Wash your hands before ___ the bread.",
+     "options": [
+      "touching",
+      "touch",
+      "to touch"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "before + -ing.",
+       "es": "before + -ing."
+      },
+      {
+       "en": "After before, use -ing, or a person: before you touch.",
+       "es": "Después de before va -ing, o una persona: before you touch."
+      },
+      {
+       "en": "After before, use -ing, not to.",
+       "es": "Después de before va -ing, no to."
+      }
+     ]
+    },
+    {
+     "id": "preposition-ing-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I'm looking forward to ___ you.",
+     "options": [
+      "see",
+      "seeing",
+      "have seen"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "look forward to takes -ing, not the plain verb.",
+       "es": "look forward to lleva -ing, no el verbo sin cambios."
+      },
+      {
+       "en": "Here to is a preposition: seeing.",
+       "es": "Aquí to es una preposición: seeing."
+      },
+      {
+       "en": "look forward to takes -ing: seeing.",
+       "es": "look forward to lleva -ing: seeing."
+      }
+     ]
+    },
+    {
+     "id": "preposition-ing-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Instead of ___ the bus, we walked.",
+     "options": [
+      "take",
+      "took",
+      "taking"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After of, the verb takes -ing.",
+       "es": "Después de of el verbo lleva -ing."
+      },
+      {
+       "en": "After of there is no past form: taking.",
+       "es": "Después de of no va el pasado: taking."
+      },
+      {
+       "en": "of is a preposition: taking.",
+       "es": "of es una preposición: taking."
       }
      ]
     }
