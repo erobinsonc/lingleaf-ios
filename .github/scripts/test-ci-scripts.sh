@@ -263,13 +263,15 @@ retry_if() { # <workflow> <job> <condition>
   awk -v job="  $2:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    if: /{print;exit}' "$root/.github/workflows/$1" | grep -qF "$3" \
     && ok "$1: $2 runs only if $3" || bad "$1: the condition of $2 is not $3"
 }
-# Between two tries, a pause that starts only if the try was `abandoned`; the next try starts only if the pause ended well.
+# An even try (Intel, another pool) starts as soon as the odd one was `abandoned`. Before going back to the first pool, a pause that
+# starts only if the even try was `abandoned`; the odd try starts only if the pause ended well.
 tries() { # <workflow> <job>
-  local n before="$2" pause="$2-pause"
-  for n in 2 3 4 5; do
-    retry_if "$1" "$pause" "{ !cancelled() && needs.$before.result == 'abandoned' }"
-    retry_if "$1" "$2-$n" "{ !cancelled() && needs.$pause.result == 'success' }"
-    before="$2-$n"; pause="$2-pause-$n"
+  local odd even odds=("$2" "$2-3" "$2-5")
+  for n in 2 4; do
+    odd="${odds[$((n / 2 - 1))]}"; even="$2-$n"
+    retry_if "$1" "$even" "{ !cancelled() && needs.$odd.result == 'abandoned' }"
+    retry_if "$1" "$2-pause-$n" "{ !cancelled() && needs.$even.result == 'abandoned' }"
+    retry_if "$1" "$2-$((n + 1))" "{ !cancelled() && needs.$2-pause-$n.result == 'success' }"
   done
 }
 tries ios.yml core-tests; tries ios.yml app-build; tries security.yml codeql
@@ -285,21 +287,34 @@ for job in core-tests app-build app-tests; do
   grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
 done
 grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
-# Intel only on the even tries of the jobs that stand alone.
-for pair in ios.yml:core-tests security.yml:codeql; do
+# Intel only on the even tries, and never for the shards.
+for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
   for n in "" -2 -3 -4 -5; do
     case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
     awk -v job="  ${pair#*:}$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/${pair%%:*}" | grep -qxF "    runs-on: $want" \
       && ok "${pair%%:*}: ${pair#*:}$n runs on $want" || bad "${pair%%:*}: ${pair#*:}$n is not on $want"
   done
 done
-# What app-build compiled runs only on the kind of machine that compiled it.
-for job in app-build app-tests; do
-  for n in "" -2 -3 -4 -5; do
-    awk -v job="  $job$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: macos-15" \
-      && ok "ios.yml: $job$n runs on macos-15" || bad "ios.yml: $job$n is not on macos-15"
-  done
+for n in "" -2 -3 -4 -5; do
+  awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: macos-15" \
+    && ok "ios.yml: app-tests$n runs on macos-15" || bad "ios.yml: app-tests$n is not on macos-15"
 done
+# check-universal-build.sh, with stand-ins for lipo and codesign (macOS only).
+uni="$(mktemp -d)"; mkdir -p "$uni/bin" "$uni/p/Lingleaf.app" "$uni/p/UITests-Runner.app/PlugIns/UITests.xctest"
+printf '#!/bin/sh\n[ "$1" = -archs ] && cat "$2"\n' > "$uni/bin/lipo"; printf '#!/bin/sh\n[ ! -e "$(eval echo \\${$#}).unsigned" ]\n' > "$uni/bin/codesign"; chmod +x "$uni/bin/"*
+app="$uni/p/Lingleaf.app/Lingleaf"; xct="$uni/p/UITests-Runner.app/PlugIns/UITests.xctest/UITests"; run="$uni/p/UITests-Runner.app/UITests-Runner"
+universal() { # <pass|fail> <name>
+  if PATH="$uni/bin:$PATH" bash "$here/check-universal-build.sh" "$uni/p" >/dev/null 2>&1; then r=pass; else r=fail; fi
+  [ "$r" = "$1" ] && ok "check-universal-build.sh: $2" || bad "check-universal-build.sh: $2 ($r)"
+}
+both() { for f in "$app" "$xct" "$run"; do echo "x86_64 arm64" > "$f"; done; rm -f "$app.unsigned"; }
+both; universal pass "both architectures, signed"
+echo "x86_64" > "$xct"; universal fail "a test bundle for Intel only"
+both; echo "arm64" > "$app"; universal fail "an app for Apple Silicon only"
+both; touch "$app.unsigned"; universal fail "an app without a signature"
+both; rm "$app"; universal fail "an app without its program"
+rm -rf "$uni/p"/*; universal fail "no app at all"
+rm -rf "$uni"
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 # A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
 awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /^ *filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \

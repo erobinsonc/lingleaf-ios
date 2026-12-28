@@ -44,7 +44,7 @@ jobs:
         with:
           fail-on-severity: high
 
-  # Tries 2 to 5 run, an hour apart, only when GitHub never gave the one before a macOS runner (`abandoned`; see ios.yml).
+  # Tries 2 to 5 run (2 and 4 at once, on Intel; 3 and 5 after an hour) only when GitHub never gave the one before a macOS runner (`abandoned`; see ios.yml).
   codeql:
     name: CodeQL analysis (macOS)
     # Code scanning is free for public repositories.
@@ -76,20 +76,10 @@ jobs:
           # The default category names the job; the tries share the first one's, so alerts keep one history.
           category: ".github/workflows/security.yml:codeql"
 
-  codeql-pause:
-    name: CodeQL analysis (pause after try 1)
-    needs: codeql
-    if: ${{ !cancelled() && needs.codeql.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   codeql-2:
     name: CodeQL analysis (macOS, try 2)
-    needs: codeql-pause
-    if: ${{ !cancelled() && needs.codeql-pause.result == 'success' }}
+    needs: codeql
+    if: ${{ !cancelled() && needs.codeql.result == 'abandoned' }}
     runs-on: macos-15-intel
     timeout-minutes: 90
     permissions:
@@ -118,20 +108,10 @@ jobs:
       contents: read
     steps: *codeql-steps
 
-  codeql-pause-3:
-    name: CodeQL analysis (pause after try 3)
-    needs: codeql-3
-    if: ${{ !cancelled() && needs.codeql-3.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   codeql-4:
     name: CodeQL analysis (macOS, try 4)
-    needs: codeql-pause-3
-    if: ${{ !cancelled() && needs.codeql-pause-3.result == 'success' }}
+    needs: codeql-3
+    if: ${{ !cancelled() && needs.codeql-3.result == 'abandoned' }}
     runs-on: macos-15-intel
     timeout-minutes: 90
     permissions:

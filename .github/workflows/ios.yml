@@ -32,9 +32,10 @@ concurrency:
 # never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
 # 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
 # and must pass whole.
-# The shortage comes and goes over hours (three tries in a row were spent in 45 minutes on 2026-12-28), so an hour passes before each
-# next try. Even tries of the core tests and CodeQL use the Intel runners, another pool. The UI test shards cannot: they run what
-# app-build compiled, and they must run it with the same Xcode and simulator runtime on the same kind of machine.
+# Even tries of the core tests, the build and CodeQL use the Intel runners, another pool, so they start at once. The shortage comes
+# and goes over hours (three tries in a row were spent in 45 minutes on 2026-12-28), so an hour passes before going back to the
+# first pool. The build is universal (arm64 and x86_64), so the shards run it whichever pool compiled it. The shards stay on
+# macos-15, and each one checks that it has the Xcode and the simulator runtime of the build.
 
 jobs:
   scripts:
@@ -127,20 +128,10 @@ jobs:
           sys.exit(0 if percent >= 90 else f"Coverage {percent:.1f}% is below 90%")
           PY
 
-  core-tests-pause:
-    name: Core tests (pause after try 1)
-    needs: core-tests
-    if: ${{ !cancelled() && needs.core-tests.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   core-tests-2:
     name: Core tests (macOS, try 2)
-    needs: core-tests-pause
-    if: ${{ !cancelled() && needs.core-tests-pause.result == 'success' }}
+    needs: core-tests
+    if: ${{ !cancelled() && needs.core-tests.result == 'abandoned' }}
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps: *core-tests-steps
@@ -163,20 +154,10 @@ jobs:
     timeout-minutes: 30
     steps: *core-tests-steps
 
-  core-tests-pause-3:
-    name: Core tests (pause after try 3)
-    needs: core-tests-3
-    if: ${{ !cancelled() && needs.core-tests-3.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   core-tests-4:
     name: Core tests (macOS, try 4)
-    needs: core-tests-pause-3
-    if: ${{ !cancelled() && needs.core-tests-pause-3.result == 'success' }}
+    needs: core-tests-3
+    if: ${{ !cancelled() && needs.core-tests-3.result == 'abandoned' }}
     runs-on: macos-15-intel
     timeout-minutes: 30
     steps: *core-tests-steps
@@ -229,6 +210,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/use-xcode-26
       - name: Install tools
+        env:
+          HOMEBREW_NO_INSTALL_UPGRADE: "1" # the Intel image already has SwiftLint
         run: brew install xcodegen swiftlint
       - name: SwiftLint
         run: swiftlint lint --reporter github-actions-logging
@@ -250,7 +233,11 @@ jobs:
             -scheme Lingleaf \
             -destination "id=$UDID" \
             -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO
+      # The shards may run on another kind of machine than this one. Apple Silicon runs only signed code: the linker signs it.
+      - name: The build runs on both kinds of machine
+        run: bash .github/scripts/check-universal-build.sh build/Build/Products
       # A tar keeps the executable bits that an artifact zip would drop.
       - name: Pack the build products
         run: tar -cf build-products.tar -C build Build/Products
@@ -261,21 +248,11 @@ jobs:
           retention-days: 1
           if-no-files-found: error
 
-  app-build-pause:
-    name: Lint and build (pause after try 1)
-    needs: app-build
-    if: ${{ !cancelled() && needs.app-build.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   app-build-2:
     name: Lint and build for testing (macOS, try 2)
-    needs: app-build-pause
-    if: ${{ !cancelled() && needs.app-build-pause.result == 'success' }}
-    runs-on: macos-15
+    needs: app-build
+    if: ${{ !cancelled() && needs.app-build.result == 'abandoned' }}
+    runs-on: macos-15-intel
     timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
@@ -303,21 +280,11 @@ jobs:
       runtime: ${{ steps.toolchain.outputs.runtime }}
     steps: *app-build-steps
 
-  app-build-pause-3:
-    name: Lint and build (pause after try 3)
-    needs: app-build-3
-    if: ${{ !cancelled() && needs.app-build-3.result == 'abandoned' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 65
-    permissions: {}
-    steps:
-      - run: sleep 3600
-
   app-build-4:
     name: Lint and build for testing (macOS, try 4)
-    needs: app-build-pause-3
-    if: ${{ !cancelled() && needs.app-build-pause-3.result == 'success' }}
-    runs-on: macos-15
+    needs: app-build-3
+    if: ${{ !cancelled() && needs.app-build-3.result == 'abandoned' }}
+    runs-on: macos-15-intel
     timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
