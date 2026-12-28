@@ -21,7 +21,7 @@ final class GrammarRulesTests: XCTestCase {
         let phrasal = ["phrasal-routine", "phrasal-movement", "phrasal-look", "phrasal-story", "phrasal-it",
                        "phrasal-up-out-off"]
         XCTAssertEqual(grammar.rules(in: "phrasal-verbs").map(\.id), phrasal)
-        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 584, "every item of every rule")
+        XCTAssertEqual(grammar.rules.reduce(0) { $0 + $1.practice.count }, 590, "every item of every rule")
         let prepositions = ["time-prepositions", "place-prepositions", "for-since-ago", "preposition-ing"]
         XCTAssertEqual(grammar.rules(in: "prepositions").map(\.id), prepositions)
         XCTAssertNil(grammar.rule(id: "nope"))
