@@ -932,29 +932,29 @@
      "id": "subject-it-there-7",
      "level": "A1",
      "kind": "choose",
-     "text": "Hay un gato en el jardín.",
+     "text": "Hay un problema con el carro.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "There is a cat in the garden.",
-      "Has a cat in the garden.",
-      "It is a cat in the garden."
+      "There is a problem with the car.",
+      "Has a problem with the car.",
+      "It is a problem with the car."
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "hay = there is: There is a cat.",
-       "es": "hay = there is: There is a cat."
+       "en": "hay = there is: There is a problem.",
+       "es": "hay = there is: There is a problem."
       },
       {
        "en": "For hay, use there is, not has.",
        "es": "Para «hay» se usa there is, no has."
       },
       {
-       "en": "it is points to a cat we know; for hay use there is.",
-       "es": "it is señala un gato ya conocido; para «hay», there is."
+       "en": "it is points to something we already know; for hay use there is.",
+       "es": "it is señala algo ya conocido; para «hay», there is."
       }
      ],
      "textLang": "es"
@@ -1060,7 +1060,7 @@
      "id": "the-a-nothing-2",
      "level": "A1",
      "kind": "gap",
-     "text": "What is her job? She is ___ teacher.",
+     "text": "What is her job? She is ___ nurse.",
      "options": [
       "a",
       "the",
@@ -1069,12 +1069,12 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "A job takes a or an: a teacher.",
-       "es": "Una profesión lleva a o an: a teacher."
+       "en": "A job takes a or an: a nurse.",
+       "es": "Una profesión lleva a o an: a nurse."
       },
       {
-       "en": "the would mean one specific teacher we already know.",
-       "es": "the sería una profesora concreta y conocida."
+       "en": "the would mean one specific nurse we already know.",
+       "es": "the sería una enfermera concreta y conocida."
       },
       {
        "en": "Jobs need a or an.",
@@ -1194,29 +1194,29 @@
      "id": "the-a-nothing-7",
      "level": "A1",
      "kind": "choose",
-     "text": "Es profesora.",
+     "text": "Es abogada.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "She is a teacher.",
-      "She is teacher.",
-      "She is the teacher."
+      "She is a lawyer.",
+      "She is lawyer.",
+      "She is the lawyer."
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Jobs take a: a teacher.",
-       "es": "Las profesiones llevan a: a teacher."
+       "en": "Jobs take a: a lawyer.",
+       "es": "Las profesiones llevan a: a lawyer."
       },
       {
        "en": "Jobs need a or an.",
        "es": "Las profesiones necesitan a o an."
       },
       {
-       "en": "the means one specific teacher, not her job.",
-       "es": "the es una profesora concreta, no su profesión."
+       "en": "the means one specific lawyer, not her job.",
+       "es": "the es una abogada concreta, no su profesión."
       }
      ],
      "textLang": "es"
@@ -1348,7 +1348,7 @@
      "id": "there-then-than-3",
      "level": "A1",
      "kind": "gap",
-     "text": "She is taller ___ her sister.",
+     "text": "My room is colder ___ yours.",
      "options": [
       "then",
       "that",
@@ -1357,7 +1357,7 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "then = luego, en ese momento. To compare, use than.",
+       "en": "then = next, or at that time. To compare, use than.",
        "es": "then = luego, en ese momento. Para comparar, usa than."
       },
       {
@@ -1365,8 +1365,8 @@
        "es": "Para comparar, el inglés usa than, no that."
       },
       {
-       "en": "than is for comparing: taller than.",
-       "es": "than sirve para comparar: taller than."
+       "en": "than is for comparing: colder than.",
+       "es": "than sirve para comparar: colder than."
       }
      ]
     },
@@ -1550,29 +1550,29 @@
      "id": "question-order-2",
      "level": "A1",
      "kind": "choose",
-     "text": "You want to know who opened the door.",
+     "text": "You want to know who broke the window.",
      "ask": {
       "en": "Choose the question.",
       "es": "Elige la pregunta."
      },
      "options": [
-      "Who did opened the door?",
-      "Who opened the door?",
-      "Who the door opened?"
+      "Who did broke the window?",
+      "Who broke the window?",
+      "Who the window broke?"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "who is the subject: no did, and the verb stays in the past: opened.",
-       "es": "who es el sujeto: sin did, y el verbo queda en pasado: opened."
+       "en": "who is the subject: no did, and the verb stays in the past: broke.",
+       "es": "who es el sujeto: sin did, y el verbo queda en pasado: broke."
       },
       {
-       "en": "who is the subject, so the verb follows it: Who opened?",
-       "es": "who es el sujeto, así que el verbo va después: Who opened?"
+       "en": "who is the subject, so the verb follows it: Who broke?",
+       "es": "who es el sujeto, así que el verbo va después: Who broke?"
       },
       {
-       "en": "The order is subject + verb + object: who opened the door.",
-       "es": "Sujeto + verbo + objeto: who opened the door."
+       "en": "The order is subject + verb + object: who broke the window.",
+       "es": "Sujeto + verbo + objeto: who broke the window."
       }
      ]
     },
@@ -2812,7 +2812,7 @@
      "id": "single-negative-4",
      "level": "A2",
      "kind": "gap",
-     "text": "There was ___ in the room.",
+     "text": "I knocked on the door, but ___ answered.",
      "options": [
       "nobody",
       "anybody",
@@ -2821,8 +2821,8 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "Without not, use nobody: There was nobody.",
-       "es": "Sin not se usa nobody: There was nobody."
+       "en": "Without not, use nobody: nobody answered.",
+       "es": "Sin not se usa nobody: nobody answered."
       },
       {
        "en": "Without not, anybody doesn't make it negative: nobody.",
@@ -2864,15 +2864,15 @@
      "id": "single-negative-6",
      "level": "A2",
      "kind": "choose",
-     "text": "No vino nadie.",
+     "text": "No llamó nadie.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Nobody didn't come.",
-      "Anybody came.",
-      "Nobody came."
+      "Nobody didn't call.",
+      "Anybody called.",
+      "Nobody called."
      ],
      "answer": 2,
      "feedback": [
@@ -2885,8 +2885,8 @@
        "es": "anybody no niega la frase."
       },
       {
-       "en": "One negative is enough: Nobody came.",
-       "es": "Basta una negación: Nobody came."
+       "en": "One negative is enough: Nobody called.",
+       "es": "Basta una negación: Nobody called."
       }
      ],
      "textLang": "es"
@@ -2986,11 +2986,11 @@
      "id": "indirect-questions-2",
      "level": "B1",
      "kind": "gap",
-     "text": "Do you know where ___?",
+     "text": "Can you tell me what time ___?",
      "options": [
-      "does he live",
-      "he lives",
-      "lives he"
+      "does the bus leave",
+      "the bus leaves",
+      "leaves the bus"
      ],
      "answer": 1,
      "feedback": [
@@ -2999,8 +2999,8 @@
        "es": "Sin does dentro de una oración."
       },
       {
-       "en": "Normal order, no does inside: where he lives.",
-       "es": "Orden normal, sin does dentro: where he lives."
+       "en": "Normal order, no does inside: what time the bus leaves.",
+       "es": "Orden normal, sin does dentro: what time the bus leaves."
       },
       {
        "en": "The subject comes before the verb.",
@@ -3068,25 +3068,25 @@
      "id": "indirect-questions-5",
      "level": "B1",
      "kind": "gap",
-     "text": "I wonder why ___ left.",
+     "text": "Nobody knows how ___ escaped.",
      "options": [
-      "did she",
-      "she",
-      "does she"
+      "did he",
+      "he",
+      "does he"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "No did inside: why she left.",
-       "es": "Sin did dentro: why she left."
+       "en": "No did inside: how he escaped.",
+       "es": "Sin did dentro: how he escaped."
       },
       {
-       "en": "Normal order: why she left.",
-       "es": "Orden normal: why she left."
+       "en": "Normal order: how he escaped.",
+       "es": "Orden normal: how he escaped."
       },
       {
-       "en": "No does inside: why she left.",
-       "es": "Sin does dentro: why she left."
+       "en": "No does inside: how he escaped.",
+       "es": "Sin does dentro: how he escaped."
       }
      ]
     },
@@ -3094,15 +3094,15 @@
      "id": "indirect-questions-6",
      "level": "B1",
      "kind": "choose",
-     "text": "No sé dónde está Ana.",
+     "text": "¿Sabes dónde están mis llaves?",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I don't know where is Ana.",
-      "I don't know where does Ana is.",
-      "I don't know where Ana is."
+      "Do you know where are my keys?",
+      "Do you know where do my keys are?",
+      "Do you know where my keys are?"
      ],
      "answer": 2,
      "feedback": [
@@ -3111,12 +3111,12 @@
        "es": "Dentro de una oración el sujeto va antes de be."
       },
       {
-       "en": "No does inside a sentence.",
-       "es": "Sin does dentro de una oración."
+       "en": "No do inside a sentence.",
+       "es": "Sin do dentro de una oración."
       },
       {
-       "en": "Normal order after where: Ana is.",
-       "es": "Orden normal después de where: Ana is."
+       "en": "Normal order after where: my keys are.",
+       "es": "Orden normal después de where: my keys are."
       }
      ],
      "textLang": "es"
@@ -3574,7 +3574,7 @@
      "id": "age-and-feelings-2",
      "level": "A1",
      "kind": "gap",
-     "text": "She ___ hungry. Let's eat.",
+     "text": "She ___ thirsty. Give her some water.",
      "options": [
       "has",
       "is",
@@ -3583,12 +3583,12 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "Feelings take be, not have: she is hungry.",
-       "es": "Los estados llevan be, no have: she is hungry."
+       "en": "Feelings take be, not have: she is thirsty.",
+       "es": "Los estados llevan be, no have: she is thirsty."
       },
       {
-       "en": "be + adjective: She is hungry.",
-       "es": "be + adjetivo: She is hungry."
+       "en": "be + adjective: She is thirsty.",
+       "es": "be + adjetivo: She is thirsty."
       },
       {
        "en": "does doesn't describe a feeling; use is.",
@@ -3600,29 +3600,29 @@
      "id": "age-and-feelings-3",
      "level": "A1",
      "kind": "choose",
-     "text": "Tengo frío.",
+     "text": "Tienen sueño.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I have cold.",
-      "I do cold.",
-      "I am cold."
+      "They have sleep.",
+      "They do sleepy.",
+      "They are sleepy."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "Feelings take be: I am cold.",
-       "es": "Los estados llevan be: I am cold."
+       "en": "Feelings take be: They are sleepy.",
+       "es": "Los estados llevan be: They are sleepy."
       },
       {
-       "en": "do doesn't carry a feeling; use am.",
-       "es": "do no lleva un estado; usa am."
+       "en": "do doesn't carry a feeling; use are.",
+       "es": "do no lleva un estado; usa are."
       },
       {
-       "en": "be + adjective: I am cold.",
-       "es": "be + adjetivo: I am cold."
+       "en": "be + adjective: They are sleepy.",
+       "es": "be + adjetivo: They are sleepy."
       }
      ],
      "textLang": "es"
@@ -3631,7 +3631,7 @@
      "id": "age-and-feelings-4",
      "level": "A1",
      "kind": "gap",
-     "text": "How ___ are you?",
+     "text": "How ___ is this house?",
      "options": [
       "years",
       "old",
@@ -3644,12 +3644,12 @@
        "es": "La pregunta es How old, no How years."
       },
       {
-       "en": "How old are you? asks the age.",
-       "es": "How old are you? pregunta la edad."
+       "en": "How old asks the age, also of things.",
+       "es": "How old pregunta la edad, también de las cosas."
       },
       {
-       "en": "The word is old: How old are you?",
-       "es": "La palabra es old: How old are you?"
+       "en": "The word is old: How old is it?",
+       "es": "La palabra es old: How old is it?"
       }
      ]
     },
@@ -3766,25 +3766,25 @@
      "id": "age-and-feelings-9",
      "level": "A1",
      "kind": "choose",
-     "text": "Estoy resfriado.",
+     "text": "Mi hermano está resfriado.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I am cold.",
-      "I have a cold.",
-      "I have cold."
+      "My brother is cold.",
+      "My brother has a cold.",
+      "My brother has cold."
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "I am cold means you feel cold, not that you are ill.",
-       "es": "I am cold es tener frío, no estar enfermo."
+       "en": "is cold means he feels cold, not that he is ill.",
+       "es": "is cold es tener frío, no estar enfermo."
       },
       {
-       "en": "Being ill needs a: I have a cold.",
-       "es": "Estar resfriado necesita a: I have a cold."
+       "en": "Being ill needs a: he has a cold.",
+       "es": "Estar resfriado necesita a: he has a cold."
       },
       {
        "en": "An illness needs a: a cold.",
@@ -3935,7 +3935,7 @@
      "id": "false-friends-3",
      "level": "A2",
      "kind": "gap",
-     "text": "I borrow books from the ___ for free.",
+     "text": "The ___ is quiet. People read there and take books home for free.",
      "options": [
       "library",
       "bookstore",
@@ -3944,7 +3944,7 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "library = biblioteca: you borrow books there.",
+       "en": "library = a place where you borrow books.",
        "es": "library = biblioteca: ahí se piden libros prestados."
       },
       {
@@ -3987,15 +3987,15 @@
      "id": "false-friends-5",
      "level": "A2",
      "kind": "choose",
-     "text": "Actualmente vivo en Cali.",
+     "text": "Actualmente trabajo en un hotel.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I currently live in Cali.",
-      "I actually live in Cali.",
-      "I actual live in Cali."
+      "I currently work in a hotel.",
+      "I actually work in a hotel.",
+      "I actual work in a hotel."
      ],
      "answer": 0,
      "feedback": [
@@ -5391,7 +5391,7 @@
      "id": "ly-adverbs-3",
      "level": "A2",
      "kind": "gap",
-     "text": "They finished the test ___.",
+     "text": "She opened the old box ___.",
      "options": [
       "easily",
       "easy",
@@ -5404,8 +5404,8 @@
        "es": "easily = de manera fácil: -y se vuelve -ily."
       },
       {
-       "en": "easy is an adjective; after finished we need the adverb.",
-       "es": "easy es un adjetivo; después de finished va el adverbio."
+       "en": "easy is an adjective; after opened we need the adverb.",
+       "es": "easy es un adjetivo; después de opened va el adverbio."
       },
       {
        "en": "ease is a noun, not a way of doing something.",
@@ -5610,7 +5610,7 @@
      "id": "como-2",
      "level": "A2",
      "kind": "gap",
-     "text": "You talk ___ your dad.",
+     "text": "She sings ___ a bird.",
      "options": [
       "like",
       "as",
@@ -5619,12 +5619,12 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "like = similar to: you sound like him.",
-       "es": "like = parecido a: hablas como él."
+       "en": "like = similar to: it sounds like a bird.",
+       "es": "like = parecido a: suena como un pájaro."
       },
       {
-       "en": "as with a person would mean you are your dad.",
-       "es": "as con una persona diría que eres tu papá."
+       "en": "as would mean that she is a bird.",
+       "es": "as diría que ella es un pájaro."
       },
       {
        "en": "how asks about the way; here we compare.",
@@ -5662,7 +5662,7 @@
      "id": "como-4",
      "level": "B1",
      "kind": "gap",
-     "text": "I like fruits ___ apples, grapes and pears.",
+     "text": "We need things ___ rope, water and a map.",
      "options": [
       "such as",
       "how",
@@ -5766,25 +5766,25 @@
      "id": "como-8",
      "level": "A2",
      "kind": "choose",
-     "text": "Trabajo como profesor.",
+     "text": "Trabaja como cocinera en un hotel.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I work as a teacher.",
-      "I work like a teacher.",
-      "I work how a teacher."
+      "She works as a cook in a hotel.",
+      "She works like a cook in a hotel.",
+      "She works how a cook in a hotel."
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "Your job: as, not like.",
-       "es": "Tu trabajo: as, no like."
+       "en": "Her job: as, not like.",
+       "es": "Su trabajo: as, no like."
       },
       {
-       "en": "like a teacher = similar to one, not your job.",
-       "es": "like a teacher = parecido a uno, no tu trabajo."
+       "en": "like a cook = similar to one, not her job.",
+       "es": "like a cook = parecido a una, no su trabajo."
       },
       {
        "en": "how asks about the way; it does not fit here.",
@@ -5938,7 +5938,7 @@
      "id": "esperar-2",
      "level": "A2",
      "kind": "gap",
-     "text": "I ___ you feel better soon.",
+     "text": "I ___ you find your dog soon.",
      "options": [
       "hope",
       "wait",
@@ -6016,7 +6016,7 @@
      "id": "esperar-5",
      "level": "B1",
      "kind": "gap",
-     "text": "They are ___ a baby in May.",
+     "text": "We are ___ ten people for dinner tonight.",
      "options": [
       "expecting",
       "waiting",
@@ -6025,16 +6025,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "expecting a baby = esperando un bebé.",
-       "es": "expecting a baby = esperando un bebé."
+       "en": "expect = think that they will come: expecting ten people.",
+       "es": "expect = creer que van a venir: expecting ten people."
       },
       {
-       "en": "waiting a baby is not said in English; use expecting.",
-       "es": "waiting a baby no se dice en inglés; usa expecting."
+       "en": "waiting needs for: waiting for ten people.",
+       "es": "waiting pide for: waiting for ten people."
       },
       {
-       "en": "hoping for a baby means they want one; a baby on the way is expecting.",
-       "es": "hoping for a baby es desear uno; si ya viene en camino, se dice expecting."
+       "en": "hoping means that you want it, and it needs for or a sentence: I hope they come.",
+       "es": "hoping quiere decir que lo deseas, y pide for o una frase: I hope they come."
       }
      ]
     },
@@ -6042,15 +6042,15 @@
      "id": "esperar-6",
      "level": "A2",
      "kind": "choose",
-     "text": "Espero que llueva.",
+     "text": "Espero que ganes.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I hope it rains.",
-      "I wait that it rains.",
-      "I expect that rains."
+      "I hope you win.",
+      "I wait that you win.",
+      "I expect that win."
      ],
      "answer": 0,
      "feedback": [
@@ -6063,8 +6063,8 @@
        "es": "wait no lleva that; usa hope."
       },
       {
-       "en": "expect that needs a real sentence: I expect that it will rain. Here you wish it, so hope fits.",
-       "es": "expect that pide una frase completa: I expect that it will rain. Aquí lo deseas, así que hope."
+       "en": "expect that needs a real sentence: I expect that you will win. Here you wish it, so hope fits.",
+       "es": "expect that pide una frase completa: I expect that you will win. Aquí lo deseas, así que hope."
       }
      ],
      "textLang": "es"
@@ -6212,7 +6212,7 @@
      "id": "llevar-2",
      "level": "A2",
      "kind": "gap",
-     "text": "Please ___ me a glass of water.",
+     "text": "I'm in the kitchen. Please ___ me the big pot.",
      "options": [
       "bring",
       "take",
@@ -6264,7 +6264,7 @@
      "id": "llevar-4",
      "level": "A2",
      "kind": "gap",
-     "text": "She ___ her books in a heavy bag.",
+     "text": "She ___ her baby brother up the stairs.",
      "options": [
       "carries",
       "wears",
@@ -6273,16 +6273,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "carries = lleva: in her hands or in a bag.",
-       "es": "carries = lleva: en las manos o en una bolsa."
+       "en": "carries = lleva: in her arms.",
+       "es": "carries = lleva: en brazos."
       },
       {
        "en": "wears is for clothes on the body.",
        "es": "wears es para ropa en el cuerpo."
       },
       {
-       "en": "dresses means puts on clothes.",
-       "es": "dresses significa vestirse."
+       "en": "dresses = puts clothes on someone. Here she moves him: carries.",
+       "es": "dresses = viste a alguien. Aquí lo lleva de un lugar a otro: carries."
       }
      ]
     },
@@ -6321,15 +6321,15 @@
      "id": "llevar-6",
      "level": "A2",
      "kind": "choose",
-     "text": "Él lleva una camisa azul.",
+     "text": "Ella lleva un sombrero negro.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "He is wearing a blue shirt.",
-      "He is taking a blue shirt.",
-      "He is bringing a blue shirt."
+      "She is wearing a black hat.",
+      "She is taking a black hat.",
+      "She is bringing a black hat."
      ],
      "answer": 0,
      "feedback": [
@@ -6338,12 +6338,12 @@
        "es": "llevar para ropa = wear."
       },
       {
-       "en": "taking a shirt means he grabs it and goes.",
-       "es": "taking a shirt significa que la agarra y se va."
+       "en": "taking a hat means she picks it up and goes.",
+       "es": "taking a hat significa que lo agarra y se va."
       },
       {
-       "en": "bringing a shirt means he brings it to where we are.",
-       "es": "bringing a shirt significa que la trae hasta donde estamos."
+       "en": "bringing a hat means she brings it to where we are.",
+       "es": "bringing a hat significa que lo trae hasta donde estamos."
       }
      ],
      "textLang": "es"
@@ -6487,7 +6487,7 @@
      "id": "tiempo-3",
      "level": "A1",
      "kind": "gap",
-     "text": "What ___ is it? I think I am late.",
+     "text": "We have a lot of ___ before the film starts.",
      "options": [
       "time",
       "weather",
@@ -6496,16 +6496,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "What time is it? = ¿Qué hora es?",
-       "es": "What time is it? = ¿Qué hora es?"
+       "en": "time = tiempo, in minutes and hours.",
+       "es": "time = tiempo, en minutos y horas."
       },
       {
-       "en": "What weather is it? is not said; ask What is the weather like?",
-       "es": "What weather is it? no se dice; pregunta What is the weather like?"
+       "en": "weather = rain, sun, wind.",
+       "es": "weather = la lluvia, el sol, el viento."
       },
       {
-       "en": "times does not fit this question.",
-       "es": "times no encaja en esta pregunta."
+       "en": "times = veces.",
+       "es": "times = veces."
       }
      ]
     },
@@ -6513,7 +6513,7 @@
      "id": "tiempo-4",
      "level": "A1",
      "kind": "gap",
-     "text": "The ___ is very nice today. Let us go to the park.",
+     "text": "The ___ was terrible, so we stayed at home.",
      "options": [
       "weather",
       "time",
@@ -6570,15 +6570,15 @@
      "id": "tiempo-6",
      "level": "A1",
      "kind": "choose",
-     "text": "Hoy hace buen tiempo.",
+     "text": "Ayer hizo mal tiempo.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "The weather is nice today.",
-      "Today makes good time.",
-      "Today is good time."
+      "The weather was bad yesterday.",
+      "Yesterday made bad time.",
+      "Yesterday was bad time."
      ],
      "answer": 0,
      "feedback": [
@@ -6587,8 +6587,8 @@
        "es": "el tiempo = the weather."
       },
       {
-       "en": "hace is not make here; say the weather is nice.",
-       "es": "hace no es make aquí; di the weather is nice."
+       "en": "hizo is not made here; say the weather was bad.",
+       "es": "hizo no es made aquí; di the weather was bad."
       },
       {
        "en": "time is the clock, not the weather.",
@@ -6711,7 +6711,7 @@
      "id": "phrasal-routine-2",
      "level": "A2",
      "kind": "gap",
-     "text": "It's cold outside. ___ your coat before you leave.",
+     "text": "It's raining. ___ your boots before you go out.",
      "options": [
       "Put on",
       "Take off",
@@ -6720,12 +6720,12 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "Put on = start to wear it.",
-       "es": "Put on = ponte el abrigo."
+       "en": "Put on = start to wear them.",
+       "es": "Put on = ponte las botas."
       },
       {
-       "en": "Take off = remove it. You need it outside!",
-       "es": "Take off = quítate el abrigo. ¡Afuera lo necesitas!"
+       "en": "Take off = remove them. You need them outside!",
+       "es": "Take off = quítate las botas. ¡Afuera las necesitas!"
       },
       {
        "en": "Get up = leave the bed.",
@@ -6815,15 +6815,15 @@
      "id": "phrasal-routine-6",
      "level": "A2",
      "kind": "choose",
-     "text": "Me levanto a las siete.",
+     "text": "Mi papá se levanta muy temprano.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I get up at seven.",
-      "I wake up at seven.",
-      "I go out at seven."
+      "My dad gets up very early.",
+      "My dad wakes up very early.",
+      "My dad goes out very early."
      ],
      "answer": 0,
      "feedback": [
@@ -6846,7 +6846,7 @@
      "id": "phrasal-routine-7",
      "level": "A2",
      "kind": "gap",
-     "text": "The plane ___ at nine and landed at noon.",
+     "text": "The city got smaller and smaller as the plane ___.",
      "options": [
       "took off",
       "got up",
@@ -7085,25 +7085,25 @@
      "id": "phrasal-movement-6",
      "level": "A2",
      "kind": "choose",
-     "text": "Pasa y siéntate.",
+     "text": "Vuelve y siéntate.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Come in and sit down.",
       "Come back and sit down.",
-      "Come in and stand up."
+      "Come in and sit down.",
+      "Come back and stand up."
      ],
      "answer": 0,
      "feedback": [
       {
-       "en": "come in = pasar; sit down = sentarse.",
-       "es": "come in = pasar; sit down = sentarse."
+       "en": "come back = volver; sit down = sentarse.",
+       "es": "come back = volver; sit down = sentarse."
       },
       {
-       "en": "come back = volver.",
-       "es": "come back = volver."
+       "en": "come in = pasar, entrar.",
+       "es": "come in = pasar, entrar."
       },
       {
        "en": "stand up = ponerse de pie.",
@@ -7274,7 +7274,7 @@
      "id": "phrasal-look-3",
      "level": "B1",
      "kind": "gap",
-     "text": "I didn't know what it meant, so I ___ the word in a dictionary.",
+     "text": "We didn't know the way, so I ___ the address on my phone.",
      "options": [
       "looked up",
       "looked after",
@@ -7352,15 +7352,15 @@
      "id": "phrasal-look-6",
      "level": "B1",
      "kind": "choose",
-     "text": "Estoy buscando mis llaves.",
+     "text": "Están buscando al perro.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I'm looking for my keys.",
-      "I'm looking after my keys.",
-      "I'm looking up my keys."
+      "They're looking for the dog.",
+      "They're looking after the dog.",
+      "They're looking up the dog."
      ],
      "answer": 0,
      "feedback": [
@@ -7383,7 +7383,7 @@
      "id": "phrasal-look-7",
      "level": "B1",
      "kind": "gap",
-     "text": "I'm looking ___ to seeing you next week.",
+     "text": "The children are looking ___ to the holidays.",
      "options": [
       "forward",
       "after",
@@ -7545,7 +7545,7 @@
      "id": "phrasal-story-3",
      "level": "B1",
      "kind": "gap",
-     "text": "We took the wrong bus and ___ at the beach.",
+     "text": "The ball flew over the wall and ___ in the neighbour's garden.",
      "options": [
       "ended up",
       "turned out",
@@ -7554,16 +7554,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "ended up = arrived there with no plan.",
-       "es": "ended up = terminamos allí sin planearlo."
+       "en": "ended up = finished there, with no plan.",
+       "es": "ended up = terminó allí sin que nadie lo planeara."
       },
       {
        "en": "turned out is for a surprise, not a place: he turned out to be a king.",
        "es": "turned out es para una sorpresa, no para un lugar: he turned out to be a king."
       },
       {
-       "en": "went on = continued. The beach is where the trip finished.",
-       "es": "went on = siguió. La playa es donde terminó el viaje."
+       "en": "went on = continued. The garden is where the ball stopped.",
+       "es": "went on = siguió. El jardín es donde se detuvo la pelota."
       }
      ]
     },
@@ -7571,7 +7571,7 @@
      "id": "phrasal-story-4",
      "level": "B1",
      "kind": "gap",
-     "text": "Everyone thought he was poor, but he ___ to be very rich.",
+     "text": "The strange noise ___ to be a cat.",
      "options": [
       "turned out",
       "gave up",
@@ -7588,8 +7588,8 @@
        "es": "gave up = se rindió."
       },
       {
-       "en": "ended up takes -ing, not to be: he ended up being rich.",
-       "es": "ended up va con -ing, no con to be: he ended up being rich."
+       "en": "ended up takes -ing, not to be: it ended up being a cat.",
+       "es": "ended up va con -ing, no con to be: it ended up being a cat."
       }
      ]
     },
@@ -7623,15 +7623,15 @@
      "id": "phrasal-story-6",
      "level": "B1",
      "kind": "choose",
-     "text": "No te rindas.",
+     "text": "¿Por qué te rendiste?",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "Don't give up.",
-      "Don't go on.",
-      "Don't end up."
+      "Why did you give up?",
+      "Why did you go on?",
+      "Why did you end up?"
      ],
      "answer": 0,
      "feedback": [
@@ -8074,21 +8074,21 @@
      "id": "past-continuous-3",
      "level": "A2",
      "kind": "gap",
-     "text": "She was reading when, suddenly, all the lights ___ out.",
+     "text": "We were eating when, suddenly, the window ___.",
      "options": [
-      "go",
-      "were going",
-      "went"
+      "breaks",
+      "was breaking",
+      "broke"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "The story is in the past: went.",
-       "es": "La historia está en pasado: went."
+       "en": "The story is in the past: broke.",
+       "es": "La historia está en pasado: broke."
       },
       {
-       "en": "The lights went out in one moment: past simple.",
-       "es": "Las luces se apagaron en un momento: past simple."
+       "en": "The window broke in one moment: past simple.",
+       "es": "La ventana se rompió en un momento: past simple."
       },
       {
        "en": "The short action that interrupts: past simple.",
@@ -8100,7 +8100,7 @@
      "id": "past-continuous-4",
      "level": "A2",
      "kind": "gap",
-     "text": "What ___ doing when I called?",
+     "text": "Where ___ going when I saw you?",
      "options": [
       "were you",
       "you were",
@@ -8117,8 +8117,8 @@
        "es": "Ese es el orden de una afirmación. En la pregunta: were you."
       },
       {
-       "en": "With doing, the question uses were, not did.",
-       "es": "Con doing, la pregunta usa were, no did."
+       "en": "With going, the question uses were, not did.",
+       "es": "Con going, la pregunta usa were, no did."
       }
      ]
     },
@@ -8306,7 +8306,7 @@
      "id": "used-to-3",
      "level": "A2",
      "kind": "gap",
-     "text": "Did you ___ have long hair?",
+     "text": "Did your family ___ live near here?",
      "options": [
       "used",
       "using to",
@@ -9295,7 +9295,7 @@
      "id": "must-have-to-5",
      "level": "A2",
      "kind": "gap",
-     "text": "Yesterday we ___ wait for two hours.",
+     "text": "Last week I ___ take my sister to the doctor.",
      "options": [
       "must",
       "had to",
@@ -9312,8 +9312,8 @@
        "es": "El pasado de must y have to es had to."
       },
       {
-       "en": "Yesterday needs the past: had to.",
-       "es": "Yesterday pide pasado: had to."
+       "en": "Last week needs the past: had to.",
+       "es": "Last week pide pasado: had to."
       }
      ]
     },
@@ -9452,7 +9452,7 @@
      "id": "say-tell-2",
      "level": "A2",
      "kind": "gap",
-     "text": "He ___ that the shop was closed.",
+     "text": "The doctor ___ that I needed more sleep.",
      "options": [
       "told",
       "said",
@@ -9461,8 +9461,8 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "told needs a person: he told me that…",
-       "es": "told necesita una persona: he told me that…"
+       "en": "told needs a person: she told me that…",
+       "es": "told necesita una persona: she told me that…"
       },
       {
        "en": "No person after the verb: said.",
@@ -9504,7 +9504,7 @@
      "id": "say-tell-4",
      "level": "A2",
      "kind": "gap",
-     "text": "What did you ___ to her?",
+     "text": "I want to ___ goodbye to your parents.",
      "options": [
       "say",
       "tell",
@@ -9513,16 +9513,16 @@
      "answer": 0,
      "feedback": [
       {
-       "en": "to her: say something to someone.",
-       "es": "to her: say something to someone."
+       "en": "to your parents: say something to someone.",
+       "es": "to your parents: say something to someone."
       },
       {
-       "en": "After tell, the person goes with no to: What did you tell her?",
-       "es": "Después de tell, la persona va sin to: What did you tell her?"
+       "en": "After tell, the person goes with no to: tell your parents.",
+       "es": "Después de tell, la persona va sin to: tell your parents."
       },
       {
-       "en": "After did, use the plain verb: say.",
-       "es": "Después de did va el verbo sin cambios: say."
+       "en": "After want to, use the plain verb: say.",
+       "es": "Después de want to va el verbo sin cambios: say."
       }
      ]
     },
@@ -10633,25 +10633,25 @@
      "id": "past-perfect-3",
      "level": "B1",
      "kind": "gap",
-     "text": "I had never ___ the sea before that day.",
+     "text": "She had never ___ to a stranger before.",
      "options": [
-      "saw",
-      "see",
-      "seen"
+      "wrote",
+      "write",
+      "written"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "saw is the past simple. After had, use seen.",
-       "es": "saw es el past simple. Después de had va seen."
+       "en": "wrote is the past simple. After had, use written.",
+       "es": "wrote es el past simple. Después de had va written."
       },
       {
-       "en": "After had, use the participle: seen.",
-       "es": "Después de had va el participio: seen."
+       "en": "After had, use the participle: written.",
+       "es": "Después de had va el participio: written."
       },
       {
-       "en": "had + past participle: seen.",
-       "es": "had + participio: seen."
+       "en": "had + past participle: written.",
+       "es": "had + participio: written."
       }
      ]
     },
@@ -10715,7 +10715,7 @@
      "id": "past-perfect-6",
      "level": "B1",
      "kind": "gap",
-     "text": "___ they met before the party?",
+     "text": "___ you finished dinner when he called?",
      "options": [
       "Did",
       "Was",
@@ -10724,12 +10724,12 @@
      "answer": 2,
      "feedback": [
       {
-       "en": "Did goes with the plain verb: Did they meet?",
-       "es": "Did va con el verbo sin cambios: Did they meet?"
+       "en": "Did goes with the plain verb: Did you finish?",
+       "es": "Did va con el verbo sin cambios: Did you finish?"
       },
       {
-       "en": "they never goes with was, and this question needs had.",
-       "es": "they nunca va con was, y esta pregunta necesita had."
+       "en": "you never goes with was, and this question needs had.",
+       "es": "you nunca va con was, y esta pregunta necesita had."
       },
       {
        "en": "Had + person + participle?",
@@ -11560,25 +11560,25 @@
      "id": "reported-speech-3",
      "level": "B1",
      "kind": "gap",
-     "text": "\"Where do you live?\" → She asked me where I ___.",
+     "text": "\"Where do you work?\" → She asked me where I ___.",
      "options": [
-      "did live",
-      "do live",
-      "lived"
+      "did work",
+      "do work",
+      "worked"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "A question inside another sentence has no did: where I lived.",
-       "es": "Una pregunta dentro de otra oración no lleva did: where I lived."
+       "en": "A question inside another sentence has no did: where I worked.",
+       "es": "Una pregunta dentro de otra oración no lleva did: where I worked."
       },
       {
-       "en": "A question inside another sentence has no do: where I lived.",
-       "es": "Una pregunta dentro de otra oración no lleva do: where I lived."
+       "en": "A question inside another sentence has no do: where I worked.",
+       "es": "Una pregunta dentro de otra oración no lleva do: where I worked."
       },
       {
-       "en": "The order of a statement, with no do: I lived.",
-       "es": "Orden de afirmación, sin do: I lived."
+       "en": "The order of a statement, with no do: I worked.",
+       "es": "Orden de afirmación, sin do: I worked."
       }
      ]
     },
@@ -11586,11 +11586,11 @@
      "id": "reported-speech-4",
      "level": "B1",
      "kind": "gap",
-     "text": "\"Wait here.\" → She told me ___ there.",
+     "text": "\"Sit down.\" → She told me ___ down.",
      "options": [
-      "to wait",
-      "wait",
-      "that wait"
+      "to sit",
+      "sit",
+      "that sit"
      ],
      "answer": 0,
      "feedback": [
@@ -11599,8 +11599,8 @@
        "es": "Una orden: told me + to + verbo."
       },
       {
-       "en": "to is missing: told me to wait.",
-       "es": "Falta to: told me to wait."
+       "en": "to is missing: told me to sit.",
+       "es": "Falta to: told me to sit."
       },
       {
        "en": "An order takes to, not that.",
@@ -12076,25 +12076,25 @@
      "id": "for-since-ago-5",
      "level": "B1",
      "kind": "gap",
-     "text": "I ___ him two days ago.",
+     "text": "I ___ my wallet three days ago.",
      "options": [
-      "have seen",
-      "saw",
-      "see"
+      "have lost",
+      "lost",
+      "lose"
      ],
      "answer": 1,
      "feedback": [
       {
-       "en": "ago never goes with have seen. Use saw.",
-       "es": "ago nunca va con have seen. Va saw."
+       "en": "ago never goes with have lost. Use lost.",
+       "es": "ago nunca va con have lost. Va lost."
       },
       {
-       "en": "ago takes the past simple: saw.",
-       "es": "ago va con past simple: saw."
+       "en": "ago takes the past simple: lost.",
+       "es": "ago va con past simple: lost."
       },
       {
-       "en": "two days ago is past: saw.",
-       "es": "two days ago es pasado: saw."
+       "en": "three days ago is past: lost.",
+       "es": "three days ago es pasado: lost."
       }
      ]
     },
@@ -12102,29 +12102,29 @@
      "id": "for-since-ago-6",
      "level": "B1",
      "kind": "choose",
-     "text": "Llegué hace dos años.",
+     "text": "Compramos la casa hace un mes.",
      "ask": {
       "en": "Choose the English sentence.",
       "es": "Elige la frase en inglés."
      },
      "options": [
-      "I arrived since two years.",
-      "I arrived ago two years.",
-      "I arrived two years ago."
+      "We bought the house since a month.",
+      "We bought the house ago a month.",
+      "We bought the house a month ago."
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "since takes the start, not a length: since 2023.",
-       "es": "since va con el inicio, no con una duración: since 2023."
+       "en": "since takes the start, not a length: since May.",
+       "es": "since va con el inicio, no con una duración: since May."
       },
       {
-       "en": "ago goes after the time: two years ago.",
-       "es": "ago va después del tiempo: two years ago."
+       "en": "ago goes after the time: a month ago.",
+       "es": "ago va después del tiempo: a month ago."
       },
       {
-       "en": "One moment in the past: two years ago.",
-       "es": "Un momento del pasado: two years ago."
+       "en": "One moment in the past: a month ago.",
+       "es": "Un momento del pasado: a month ago."
       }
      ],
      "textLang": "es"
@@ -12758,15 +12758,15 @@
      "id": "must-might-guess-4",
      "level": "B1",
      "kind": "choose",
-     "text": "He might be at home.",
+     "text": "The shop might be closed.",
      "ask": {
       "en": "What does it mean?",
       "es": "¿Qué significa?"
      },
      "options": [
-      "Maybe he is at home.",
-      "I'm sure that he is at home.",
-      "He isn't at home."
+      "Maybe the shop is closed.",
+      "I'm sure that the shop is closed.",
+      "The shop isn't closed."
      ],
      "answer": 0,
      "feedback": [
@@ -12775,12 +12775,12 @@
        "es": "might = tal vez."
       },
       {
-       "en": "For almost sure, use must: He must be at home.",
-       "es": "Para casi seguro va must: He must be at home."
+       "en": "For almost sure, use must: It must be closed.",
+       "es": "Para casi seguro va must: It must be closed."
       },
       {
-       "en": "For that, use can't: He can't be at home.",
-       "es": "Para eso va can't: He can't be at home."
+       "en": "For that, use can't: It can't be closed.",
+       "es": "Para eso va can't: It can't be closed."
       }
      ]
     },
@@ -12788,7 +12788,7 @@
      "id": "must-might-guess-5",
      "level": "B1",
      "kind": "gap",
-     "text": "The lights are on, so they must ___ at home.",
+     "text": "They live in a castle. They must ___ very rich.",
      "options": [
       "are",
       "be",
@@ -12814,17 +12814,17 @@
      "id": "must-might-guess-6",
      "level": "B1",
      "kind": "gap",
-     "text": "Ask Ana. She ___ the answer.",
+     "text": "I'm not sure, but they ___ a key.",
      "options": [
-      "might knows",
-      "might to know",
-      "might know"
+      "might has",
+      "might to have",
+      "might have"
      ],
      "answer": 2,
      "feedback": [
       {
-       "en": "After might the verb has no -s.",
-       "es": "Después de might el verbo no lleva -s."
+       "en": "After might, use the plain verb: have.",
+       "es": "Después de might va el verbo sin cambios: have."
       },
       {
        "en": "After might there is no to.",
@@ -12937,11 +12937,11 @@
      "id": "preposition-ing-2",
      "level": "B1",
      "kind": "gap",
-     "text": "She left without ___ goodbye.",
+     "text": "Don't go out without ___ the door.",
      "options": [
-      "say",
-      "saying",
-      "to say"
+      "close",
+      "closing",
+      "to close"
      ],
      "answer": 1,
      "feedback": [
@@ -13015,11 +13015,11 @@
      "id": "preposition-ing-5",
      "level": "B1",
      "kind": "gap",
-     "text": "I'm looking forward to ___ you.",
+     "text": "They're looking forward to ___ in their new house.",
      "options": [
-      "see",
-      "seeing",
-      "have seen"
+      "live",
+      "living",
+      "have lived"
      ],
      "answer": 1,
      "feedback": [
@@ -13028,12 +13028,12 @@
        "es": "look forward to lleva -ing, no el verbo sin cambios."
       },
       {
-       "en": "Here to is a preposition: seeing.",
-       "es": "Aquí to es una preposición: seeing."
+       "en": "Here to is a preposition: living.",
+       "es": "Aquí to es una preposición: living."
       },
       {
-       "en": "look forward to takes -ing: seeing.",
-       "es": "look forward to lleva -ing: seeing."
+       "en": "look forward to takes -ing: living.",
+       "es": "look forward to lleva -ing: living."
       }
      ]
     },
@@ -16818,6 +16818,1478 @@
       {
        "en": "«Iba a» + verb = was going to.",
        "es": "«Iba a» + verbo = was going to."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "un-in-dis",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "The opposite: unhappy, impossible, dishonest",
+    "es": "Lo contrario: unhappy, impossible, dishonest"
+   },
+   "rule": {
+    "en": [
+     "un- is the most common: unhappy, unusual, unlock.",
+     "in- goes with some words, and changes with the next letter: incorrect, impossible, illegal, irregular.",
+     "dis- is common with verbs, and with some adjectives: disagree, dislike, dishonest."
+    ],
+    "es": [
+     "un- es el más común: unhappy (infeliz), unusual (poco común), unlock (abrir con llave).",
+     "in- va con algunas palabras y cambia según la letra que sigue: incorrect, impossible, illegal, irregular.",
+     "dis- es común con verbos y con algunos adjetivos: disagree (no estar de acuerdo), dislike, dishonest."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The box was so heavy that it was impossible to lift.",
+     "es": "La caja pesaba tanto que era imposible levantarla."
+    },
+    {
+     "en": "She unlocked the door and went in.",
+     "es": "Abrió la puerta con la llave y entró."
+    },
+    {
+     "en": "My parents disagree about money.",
+     "es": "Mis papás no están de acuerdo sobre el dinero."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He is unhappy.",
+     "He is not very happy."
+    ],
+    "gloss": {
+     "en": "unhappy is stronger: he is sad. not very happy can be only a little.",
+     "es": "unhappy es más fuerte: está triste. not very happy puede ser solo un poco."
+    }
+   },
+   "note": {
+    "en": "Some words only look like opposites: under, uncle, important and discuss have no prefix.",
+    "es": "Algunas palabras solo parecen contrarios: under, uncle, important y discuss no tienen prefijo."
+   },
+   "spanish": {
+    "en": "Many match: «imposible», impossible; «ilegal», illegal. But «infeliz» is unhappy, and «incómodo» is uncomfortable.",
+    "es": "Muchas coinciden: «imposible», impossible; «ilegal», illegal. Pero «infeliz» es unhappy e «incómodo» es uncomfortable."
+   },
+   "aliases": [
+    "un-",
+    "in-",
+    "im-",
+    "il-",
+    "ir-",
+    "dis-",
+    "opposite",
+    "contrario",
+    "contrarios",
+    "prefix",
+    "prefijo",
+    "negative prefix",
+    "unhappy",
+    "impossible",
+    "disagree",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "un-in-dis-1",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The path is unsafe.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "The path is dangerous.",
+      "The path is very safe.",
+      "The path is under the ground."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "un- + safe = not safe.",
+       "es": "un- + safe = no es seguro."
+      },
+      {
+       "en": "un- makes the opposite of safe.",
+       "es": "un- forma lo contrario de safe."
+      },
+      {
+       "en": "un- isn't under. It means not.",
+       "es": "un- no es under. Significa «no»."
+      }
+     ]
+    },
+    {
+     "id": "un-in-dis-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I'm too ___ to wait. I want it now!",
+     "options": [
+      "unpatient",
+      "impatient",
+      "dispatient"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "patient doesn't take un-: impatient.",
+       "es": "patient no lleva un-: impatient."
+      },
+      {
+       "en": "Before p, in- becomes im-: impatient.",
+       "es": "Antes de p, in- se vuelve im-: impatient."
+      },
+      {
+       "en": "patient doesn't take dis-: impatient.",
+       "es": "patient no lleva dis-: impatient."
+      }
+     ]
+    },
+    {
+     "id": "un-in-dis-3",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The magician made the coin disappear.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Everyone could see the coin.",
+      "The magician found the coin again.",
+      "Nobody could see the coin any more."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "That is appear, with no dis-.",
+       "es": "Eso sería appear, sin dis-."
+      },
+      {
+       "en": "dis- isn't again. It makes the opposite.",
+       "es": "dis- no es otra vez. Forma lo contrario."
+      },
+      {
+       "en": "dis- + appear = stop being there to see.",
+       "es": "dis- + appear = dejar de verse."
+      }
+     ]
+    },
+    {
+     "id": "un-in-dis-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "It's ___ to laugh at people. Say sorry!",
+     "options": [
+      "unkind",
+      "inkind",
+      "diskind"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "kind takes un-: unkind.",
+       "es": "kind lleva un-: unkind."
+      },
+      {
+       "en": "kind doesn't take in-: unkind.",
+       "es": "kind no lleva in-: unkind."
+      },
+      {
+       "en": "kind doesn't take dis-: unkind.",
+       "es": "kind no lleva dis-: unkind."
+      }
+     ]
+    },
+    {
+     "id": "un-in-dis-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Your answer is ___. Two and two are four, not five.",
+     "options": [
+      "uncorrect",
+      "incorrect",
+      "discorrect"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "correct doesn't take un-: incorrect.",
+       "es": "correct no lleva un-: incorrect."
+      },
+      {
+       "en": "correct takes in-: incorrect.",
+       "es": "correct lleva in-: incorrect."
+      },
+      {
+       "en": "correct doesn't take dis-: incorrect.",
+       "es": "correct no lleva dis-: incorrect."
+      }
+     ]
+    },
+    {
+     "id": "un-in-dis-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Esta silla es incómoda.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "This chair is incomfortable.",
+      "This chair is discomfortable.",
+      "This chair is uncomfortable."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Spanish has in-, but English says uncomfortable.",
+       "es": "El español lleva «in-», pero el inglés dice uncomfortable."
+      },
+      {
+       "en": "comfortable doesn't take dis-: uncomfortable.",
+       "es": "comfortable no lleva dis-: uncomfortable."
+      },
+      {
+       "en": "comfortable takes un-: uncomfortable.",
+       "es": "comfortable lleva un-: uncomfortable."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "re-mis-over",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Again, wrong, too much: rewrite, misread, overeat",
+    "es": "Otra vez, mal, demasiado: rewrite, misread, overeat"
+   },
+   "rule": {
+    "en": [
+     "re- = again: rewrite, reopen, refill.",
+     "mis- = in a wrong way: misread, misspell, misunderstand.",
+     "over- = too much: overeat, oversleep, overpay."
+    ],
+    "es": [
+     "re- = otra vez: rewrite (reescribir), reopen (reabrir), refill (volver a llenar).",
+     "mis- = mal, de manera equivocada: misread (leer mal), misspell (escribir con errores), misunderstand (entender mal).",
+     "over- = demasiado: overeat (comer demasiado), oversleep (quedarse dormido), overpay (pagar de más)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The museum will reopen in May.",
+     "es": "El museo volverá a abrir en mayo."
+    },
+    {
+     "en": "I misread the sign and took the wrong street.",
+     "es": "Leí mal el letrero y tomé la calle equivocada."
+    },
+    {
+     "en": "She overslept and missed the bus.",
+     "es": "Se quedó dormida y perdió el bus."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He overpaid.",
+     "He repaid me."
+    ],
+    "gloss": {
+     "en": "overpaid = he paid too much; repaid = he gave me the money back.",
+     "es": "overpaid = pagó de más; repaid = me devolvió el dinero."
+    }
+   },
+   "note": {
+    "en": "Not every re- means again: remember, receive and return are whole words. over- can also be a place: overhead.",
+    "es": "No todo re- es «otra vez»: remember, receive y return son palabras completas. over- también puede ser un lugar: overhead."
+   },
+   "spanish": {
+    "en": "«Volver a» + verb is often re- or again: «volver a escribir» is rewrite or write again.",
+    "es": "«Volver a» + verbo suele ser re- o again: «volver a escribir» es rewrite o write again."
+   },
+   "aliases": [
+    "re-",
+    "mis-",
+    "over-",
+    "again",
+    "otra vez",
+    "volver a",
+    "wrong",
+    "demasiado",
+    "too much",
+    "prefix",
+    "prefijo",
+    "rewrite",
+    "misunderstand",
+    "oversleep",
+    "overeat",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "re-mis-over-1",
+     "level": "B1",
+     "kind": "choose",
+     "text": "They are going to rebuild the bridge.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "They are going to build it again.",
+      "They are going to build it badly.",
+      "They are going to look at it from behind."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "re- + build = build again.",
+       "es": "re- + build = construir otra vez."
+      },
+      {
+       "en": "For something wrong, mis-. re- is again.",
+       "es": "Para algo mal hecho, mis-. re- es otra vez."
+      },
+      {
+       "en": "re- isn't a place here. It means again.",
+       "es": "re- no indica un lugar aquí. Significa otra vez."
+      }
+     ]
+    },
+    {
+     "id": "re-mis-over-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "You ___ my name. It's Anna, not Hanna.",
+     "options": [
+      "respelled",
+      "misspelled",
+      "overspelled"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "re- = again. The problem is that it is wrong.",
+       "es": "re- = otra vez. El problema es que está mal."
+      },
+      {
+       "en": "In a wrong way: misspelled.",
+       "es": "De manera equivocada: misspelled."
+      },
+      {
+       "en": "over- = too much. A name isn't spelled too much.",
+       "es": "over- = demasiado. Un nombre no se deletrea demasiado."
+      }
+     ]
+    },
+    {
+     "id": "re-mis-over-3",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The soup is overcooked.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "It was cooked again.",
+      "It needs more time on the fire.",
+      "It was on the fire too long."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Again is re-. over- is too much.",
+       "es": "Otra vez es re-. over- es demasiado."
+      },
+      {
+       "en": "That is undercooked: not enough.",
+       "es": "Eso sería undercooked: le falta."
+      },
+      {
+       "en": "over- = too much: cooked for too long.",
+       "es": "over- = demasiado: se cocinó de más."
+      }
+     ]
+    },
+    {
+     "id": "re-mis-over-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Don't ___ the baby. She only needs a little milk.",
+     "options": [
+      "overfeed",
+      "refeed",
+      "misfeed"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Too much: overfeed.",
+       "es": "Demasiado: overfeed."
+      },
+      {
+       "en": "re- = again. Here the problem is too much.",
+       "es": "re- = otra vez. Aquí el problema es la cantidad."
+      },
+      {
+       "en": "mis- = in a wrong way. Here the problem is too much.",
+       "es": "mis- = mal. Aquí el problema es la cantidad."
+      }
+     ]
+    },
+    {
+     "id": "re-mis-over-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I didn't like the film the first time, but when I ___ it, I loved it.",
+     "options": [
+      "miswatched",
+      "rewatched",
+      "overwatched"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "mis- = in a wrong way. Here it is again.",
+       "es": "mis- = mal. Aquí es otra vez."
+      },
+      {
+       "en": "A second time: rewatched.",
+       "es": "Una segunda vez: rewatched."
+      },
+      {
+       "en": "over- = too much. Here it is only a second time.",
+       "es": "over- = demasiado. Aquí es solo una segunda vez."
+      }
+     ]
+    },
+    {
+     "id": "re-mis-over-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Creo que me entendiste mal.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I think you reunderstood me.",
+      "I think you overunderstood me.",
+      "I think you misunderstood me."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "re- = again, not wrong.",
+       "es": "re- = otra vez, no «mal»."
+      },
+      {
+       "en": "over- = too much, not wrong.",
+       "es": "over- = demasiado, no «mal»."
+      },
+      {
+       "en": "«entender mal» = misunderstand.",
+       "es": "«entender mal» = misunderstand."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "er-or-ist",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "People and their work: teacher, actor, artist",
+    "es": "Personas y su oficio: teacher, actor, artist"
+   },
+   "rule": {
+    "en": [
+     "verb + -er = the person who does it: teach, teacher; drive, driver.",
+     "Some words take -or: actor, visitor, sailor.",
+     "-ist is for an art, a science or an instrument: artist, scientist, guitarist."
+    ],
+    "es": [
+     "verbo + -er = la persona que lo hace: teach, teacher; drive, driver.",
+     "Algunas palabras llevan -or: actor, visitor (visitante), sailor (marinero).",
+     "-ist es para un arte, una ciencia o un instrumento: artist, scientist (científico), guitarist."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The driver stopped the bus.",
+     "es": "El conductor paró el bus."
+    },
+    {
+     "en": "A visitor is waiting at the door.",
+     "es": "Un visitante espera en la puerta."
+    },
+    {
+     "en": "Her uncle is a famous scientist.",
+     "es": "Su tío es un científico famoso."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He cooks well. He is a good cook.",
+     "The cooker is hot."
+    ],
+    "gloss": {
+     "en": "cook = the person; cooker = the machine, in British English.",
+     "es": "cook = la persona; cooker = la estufa, en inglés británico."
+    }
+   },
+   "note": {
+    "en": "-er can also be a thing: a printer, a hair dryer. And bigger isn't a person: that -er compares.",
+    "es": "-er también puede ser una cosa: a printer (impresora), a hair dryer (secador). Y bigger no es una persona: ese -er compara."
+   },
+   "spanish": {
+    "en": "Spanish -dor or -or is often -er: «jugador» is player, «escritor» is writer. English has one form for men and women.",
+    "es": "«-dor» u «-or» suele ser -er: «jugador» es player, «escritor» es writer. En inglés hay una sola forma para hombres y mujeres."
+   },
+   "aliases": [
+    "-er",
+    "-or",
+    "-ist",
+    "jobs",
+    "profesiones",
+    "oficios",
+    "people",
+    "personas",
+    "teacher",
+    "driver",
+    "actor",
+    "artist",
+    "suffix",
+    "sufijo",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "er-or-ist-1",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Maria is a singer.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She sings.",
+      "She is a song.",
+      "She likes songs more than you."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "sing + -er = a person who sings.",
+       "es": "sing + -er = una persona que canta."
+      },
+      {
+       "en": "-er is the person, not the thing: a song.",
+       "es": "-er es la persona, no la cosa: a song."
+      },
+      {
+       "en": "This -er doesn't compare. It is a person.",
+       "es": "Este -er no compara. Es una persona."
+      }
+     ]
+    },
+    {
+     "id": "er-or-ist-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My brother plays football every day. He is a good ___.",
+     "options": [
+      "playist",
+      "player",
+      "play"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "play takes -er, not -ist.",
+       "es": "play lleva -er, no -ist."
+      },
+      {
+       "en": "play + -er: player.",
+       "es": "play + -er: player."
+      },
+      {
+       "en": "play is the verb. The person is a player.",
+       "es": "play es el verbo. La persona es player."
+      }
+     ]
+    },
+    {
+     "id": "er-or-ist-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She plays the piano. She is a ___.",
+     "options": [
+      "pianor",
+      "pianoer",
+      "pianist"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "Instruments don't take -or: pianist.",
+       "es": "Los instrumentos no llevan -or: pianist."
+      },
+      {
+       "en": "piano is a thing, not a verb: pianist.",
+       "es": "piano es una cosa, no un verbo: pianist."
+      },
+      {
+       "en": "An instrument: -ist, pianist.",
+       "es": "Un instrumento: -ist, pianist."
+      }
+     ]
+    },
+    {
+     "id": "er-or-ist-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "We need a new painter.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "We need a person who paints.",
+      "We need new paint.",
+      "We need a new picture."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "paint + -er = a person who paints.",
+       "es": "paint + -er = una persona que pinta."
+      },
+      {
+       "en": "paint is the thing. painter is the person.",
+       "es": "paint es la cosa. painter es la persona."
+      },
+      {
+       "en": "The picture is a painting. The person is a painter.",
+       "es": "El cuadro es a painting. La persona es a painter."
+      }
+     ]
+    },
+    {
+     "id": "er-or-ist-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He writes books. He is a ___.",
+     "options": [
+      "writor",
+      "writer",
+      "writist"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "write takes -er, not -or.",
+       "es": "write lleva -er, no -or."
+      },
+      {
+       "en": "write + -er: writer.",
+       "es": "write + -er: writer."
+      },
+      {
+       "en": "write takes -er, not -ist.",
+       "es": "write lleva -er, no -ist."
+      }
+     ]
+    },
+    {
+     "id": "er-or-ist-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Mi mamá es bailarina.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "My mother is a dancist.",
+      "My mother is a dance.",
+      "My mother is a dancer."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "dance takes -er, not -ist.",
+       "es": "dance lleva -er, no -ist."
+      },
+      {
+       "en": "dance is the activity: el baile.",
+       "es": "dance es la actividad: el baile."
+      },
+      {
+       "en": "dance + -er = dancer.",
+       "es": "dance + -er = dancer."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "ness-ity-ment",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "From word to idea: kindness, ability, payment",
+    "es": "De la palabra a la idea: kindness, ability, payment"
+   },
+   "rule": {
+    "en": [
+     "adjective + -ness = the quality: kind, kindness; dark, darkness.",
+     "Some adjectives take -ity: able, ability; popular, popularity.",
+     "verb + -ment = the action or its result: pay, payment; agree, agreement."
+    ],
+    "es": [
+     "adjetivo + -ness = la cualidad: kind, kindness (amabilidad); dark, darkness (oscuridad).",
+     "Algunos adjetivos llevan -ity: able, ability (capacidad); popular, popularity.",
+     "verbo + -ment = la acción o su resultado: pay, payment (pago); agree, agreement (acuerdo)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Thank you for your kindness.",
+     "es": "Gracias por tu amabilidad."
+    },
+    {
+     "en": "We couldn't see anything in the darkness.",
+     "es": "No veíamos nada en la oscuridad."
+    },
+    {
+     "en": "They signed an agreement.",
+     "es": "Firmaron un acuerdo."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "He is ill.",
+     "His illness is serious."
+    ],
+    "gloss": {
+     "en": "ill tells us how he is; illness is the thing he has.",
+     "es": "ill dice cómo está; illness es la cosa que tiene."
+    }
+   },
+   "note": {
+    "en": "When a word ends in -y, the y becomes i before -ness: happy, happiness. business and witness are whole words today.",
+    "es": "Si la palabra termina en -y, la y pasa a i antes de -ness: happy, happiness. business y witness hoy son palabras completas."
+   },
+   "spanish": {
+    "en": "-ity is often «-idad»: «popularidad», popularity. -ness has no single match: «felicidad» is happiness, «tristeza» is sadness.",
+    "es": "-ity suele ser «-idad»: «popularidad», popularity. -ness no tiene un solo equivalente: «felicidad» es happiness, «tristeza» es sadness."
+   },
+   "aliases": [
+    "-ness",
+    "-ity",
+    "-ment",
+    "nouns",
+    "sustantivos",
+    "quality",
+    "cualidad",
+    "kindness",
+    "happiness",
+    "ability",
+    "payment",
+    "agreement",
+    "suffix",
+    "sufijo",
+    "-idad",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ness-ity-ment-1",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Her sadness surprised everyone.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She was sad, and people didn't expect it.",
+      "She was happy, and people were sad.",
+      "She made everyone sad."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "sad + -ness = the fact that she was sad.",
+       "es": "sad + -ness = el hecho de que estaba triste."
+      },
+      {
+       "en": "sadness is hers. The people were surprised.",
+       "es": "sadness es de ella. La gente se sorprendió."
+      },
+      {
+       "en": "They were surprised, not sad.",
+       "es": "Se sorprendieron, no se pusieron tristes."
+      }
+     ]
+    },
+    {
+     "id": "ness-ity-ment-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "He has a serious ___. His legs don't move well.",
+     "options": [
+      "weakment",
+      "weakness",
+      "weakity"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "-ment goes with verbs, and weak is an adjective.",
+       "es": "-ment va con verbos, y weak es un adjetivo."
+      },
+      {
+       "en": "weak is an adjective: + -ness.",
+       "es": "weak es un adjetivo: + -ness."
+      },
+      {
+       "en": "weak takes -ness, not -ity.",
+       "es": "weak lleva -ness, no -ity."
+      }
+     ]
+    },
+    {
+     "id": "ness-ity-ment-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "There was great ___ when the team won.",
+     "options": [
+      "excitness",
+      "excitity",
+      "excitement"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "-ness goes with adjectives, and excite is a verb.",
+       "es": "-ness va con adjetivos, y excite es un verbo."
+      },
+      {
+       "en": "excite takes -ment, not -ity.",
+       "es": "excite lleva -ment, no -ity."
+      },
+      {
+       "en": "excite is a verb: + -ment.",
+       "es": "excite es un verbo: + -ment."
+      }
+     ]
+    },
+    {
+     "id": "ness-ity-ment-4",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Safety is important here.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "It is important that people are safe.",
+      "It is important to be rich.",
+      "This place is important and old."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "safe, safety = the idea of being safe.",
+       "es": "safe, safety = la idea de estar a salvo."
+      },
+      {
+       "en": "safety comes from safe: with no danger.",
+       "es": "safety viene de safe: sin peligro."
+      },
+      {
+       "en": "important tells us about safety, not about the place.",
+       "es": "important habla de la seguridad, no del lugar."
+      }
+     ]
+    },
+    {
+     "id": "ness-ity-ment-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Thanks to the new medicine, there is a big ___ in her health.",
+     "options": [
+      "improveness",
+      "improvement",
+      "improve"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "-ness goes with adjectives, and improve is a verb.",
+       "es": "-ness va con adjetivos, y improve es un verbo."
+      },
+      {
+       "en": "improve is a verb: + -ment.",
+       "es": "improve es un verbo: + -ment."
+      },
+      {
+       "en": "After a big we need the noun: improvement.",
+       "es": "Después de a big va el sustantivo: improvement."
+      }
+     ]
+    },
+    {
+     "id": "ness-ity-ment-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "El dinero no compra la felicidad.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "Money can't buy happy.",
+      "Money can't buy happiment.",
+      "Money can't buy happiness."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "happy tells us how someone is. The idea is happiness.",
+       "es": "happy dice cómo está alguien. La idea es happiness."
+      },
+      {
+       "en": "happy is an adjective: + -ness.",
+       "es": "happy es un adjetivo: + -ness."
+      },
+      {
+       "en": "happy + -ness = happiness, with i.",
+       "es": "happy + -ness = happiness, con i."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "able-ible",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "You can do it: washable, readable, visible",
+    "es": "Se puede: washable, readable, visible"
+   },
+   "rule": {
+    "en": [
+     "verb + -able = you can do it, or it can be done: washable = you can wash it.",
+     "Some words take -ible: visible, possible, edible (you can eat it).",
+     "With un- or in- it is the opposite: unforgettable, invisible."
+    ],
+    "es": [
+     "verbo + -able = se puede hacer: washable = se puede lavar.",
+     "Algunas palabras llevan -ible: visible, possible, edible (se puede comer).",
+     "Con un- o in- es lo contrario: unforgettable (inolvidable), invisible."
+    ]
+   },
+   "examples": [
+    {
+     "en": "These gloves are washable.",
+     "es": "Estos guantes se pueden lavar."
+    },
+    {
+     "en": "The stars are visible tonight.",
+     "es": "Las estrellas se ven esta noche."
+    },
+    {
+     "en": "It was an unforgettable night.",
+     "es": "Fue una noche inolvidable."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "The water is drinkable.",
+     "The water is drunk."
+    ],
+    "gloss": {
+     "en": "drinkable = you can drink it; drunk = someone has drunk it.",
+     "es": "drinkable = se puede beber; drunk = alguien se la bebió."
+    }
+   },
+   "note": {
+    "en": "Some have their own meaning: comfortable, reasonable, valuable (worth a lot of money).",
+    "es": "Algunas tienen su propio significado: comfortable, reasonable, valuable (que vale mucho)."
+   },
+   "spanish": {
+    "en": "Usually it is «-able» or «-ible» in Spanish too, but not always: «legible» is readable, «confiable» is reliable.",
+    "es": "En español casi siempre es «-able» o «-ible», pero no siempre con la misma raíz: «legible» es readable, «confiable» es reliable."
+   },
+   "aliases": [
+    "-able",
+    "-ible",
+    "can be done",
+    "se puede",
+    "washable",
+    "readable",
+    "visible",
+    "edible",
+    "drinkable",
+    "suffix",
+    "sufijo",
+    "unforgettable",
+    "invisible",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "able-ible-1",
+     "level": "B1",
+     "kind": "choose",
+     "text": "This box is reusable.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "You can use it again.",
+      "You used it again.",
+      "You can't use it now."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "re- + use + -able = you can use it again.",
+       "es": "re- + use + -able = se puede usar otra vez."
+      },
+      {
+       "en": "-able is about what you can do, not what you did.",
+       "es": "-able habla de lo que se puede hacer, no de lo que hiciste."
+      },
+      {
+       "en": "The opposite takes un-: unusable.",
+       "es": "Lo contrario lleva un-: unusable."
+      }
+     ]
+    },
+    {
+     "id": "able-ible-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I can't read this. Your writing isn't ___!",
+     "options": [
+      "reading",
+      "readable",
+      "reader"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "Writing doesn't read. You read it: readable.",
+       "es": "La letra no lee. Tú la lees: readable."
+      },
+      {
+       "en": "You can read it = readable.",
+       "es": "Se puede leer = readable."
+      },
+      {
+       "en": "A reader is a person who reads.",
+       "es": "Reader es una persona que lee."
+      }
+     ]
+    },
+    {
+     "id": "able-ible-3",
+     "level": "B1",
+     "kind": "choose",
+     "text": "The price is unbelievable.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Everyone believes it.",
+      "It is a normal price.",
+      "It is hard to believe."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "un- makes the opposite.",
+       "es": "un- forma lo contrario."
+      },
+      {
+       "en": "unbelievable is for something surprising.",
+       "es": "unbelievable es para algo que sorprende."
+      },
+      {
+       "en": "un- + believe + -able = you can't believe it.",
+       "es": "un- + believe + -able = no se puede creer."
+      }
+     ]
+    },
+    {
+     "id": "able-ible-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Don't worry, the damage is ___. We can fix it.",
+     "options": [
+      "repairable",
+      "repairness",
+      "repairment"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "We can repair it: repairable.",
+       "es": "Se puede reparar: repairable."
+      },
+      {
+       "en": "-ness makes a noun, from an adjective.",
+       "es": "-ness forma un sustantivo, a partir de un adjetivo."
+      },
+      {
+       "en": "-ment makes a noun. Here we say how the damage is: repairable.",
+       "es": "-ment forma un sustantivo. Aquí decimos cómo es el daño: repairable."
+      }
+     ]
+    },
+    {
+     "id": "able-ible-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Careful! Glass is ___.",
+     "options": [
+      "breaker",
+      "breakable",
+      "breakness"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "-er is the person or thing that breaks something.",
+       "es": "-er es la persona o cosa que rompe algo."
+      },
+      {
+       "en": "It can break: breakable.",
+       "es": "Se puede romper: breakable."
+      },
+      {
+       "en": "-ness makes a noun. Here we say how glass is: breakable.",
+       "es": "-ness forma un sustantivo. Aquí decimos cómo es el vidrio: breakable."
+      }
+     ]
+    },
+    {
+     "id": "able-ible-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Este problema tiene solución: se puede resolver.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "This problem is solver.",
+      "This problem is unsolvable.",
+      "This problem is solvable."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "-er is a person who solves problems.",
+       "es": "-er es quien resuelve problemas."
+      },
+      {
+       "en": "unsolvable = it can't be solved.",
+       "es": "unsolvable = no se puede resolver."
+      },
+      {
+       "en": "solve + -able = it can be solved.",
+       "es": "solve + -able = se puede resolver."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "y-ous",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "What it is like: rainy, noisy, dangerous",
+    "es": "Cómo es: rainy, noisy, dangerous"
+   },
+   "rule": {
+    "en": [
+     "noun + -y = with a lot of it, or like it: rain, rainy; noise, noisy.",
+     "Some nouns take -ous: danger, dangerous; fame, famous.",
+     "With one vowel and one consonant, the consonant doubles: sun, sunny; fog, foggy."
+    ],
+    "es": [
+     "sustantivo + -y = que tiene mucho de eso o se le parece: rain, rainy (lluvioso); noise, noisy (ruidoso).",
+     "Algunos sustantivos llevan -ous: danger, dangerous (peligroso); fame, famous.",
+     "Con una vocal y una consonante, la consonante se dobla: sun, sunny (soleado); fog, foggy (con niebla)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "It was a rainy afternoon.",
+     "es": "Era una tarde lluviosa."
+    },
+    {
+     "en": "Our neighbours are very noisy.",
+     "es": "Nuestros vecinos son muy ruidosos."
+    },
+    {
+     "en": "Swimming here is dangerous.",
+     "es": "Nadar aquí es peligroso."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "There is a lot of sun.",
+     "It is sunny."
+    ],
+    "gloss": {
+     "en": "sun is the thing; sunny says what the day is like.",
+     "es": "sun es la cosa; sunny dice cómo está el día."
+    }
+   },
+   "note": {
+    "en": "Not every -y is an adjective: city, party and baby are nouns.",
+    "es": "No todo -y es un adjetivo: city, party y baby son sustantivos."
+   },
+   "spanish": {
+    "en": "Spanish «-oso» is often -ous or -y: «peligroso», dangerous; «ruidoso», noisy. But «cariñoso» is loving or affectionate.",
+    "es": "«-oso» suele ser -ous o -y: «peligroso», dangerous; «ruidoso», noisy. Pero «cariñoso» es loving o affectionate."
+   },
+   "aliases": [
+    "-y",
+    "-ous",
+    "adjectives",
+    "adjetivos",
+    "-oso",
+    "weather",
+    "clima",
+    "rainy",
+    "sunny",
+    "noisy",
+    "dangerous",
+    "famous",
+    "suffix",
+    "sufijo",
+    "word parts",
+    "partes de palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "y-ous-1",
+     "level": "A2",
+     "kind": "choose",
+     "text": "The road was dusty.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "There was a lot of dust on it.",
+      "It was clean.",
+      "It was made of dust."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "dust + -y = with a lot of dust.",
+       "es": "dust + -y = con mucho polvo."
+      },
+      {
+       "en": "dusty is the opposite of clean.",
+       "es": "dusty es lo contrario de limpio."
+      },
+      {
+       "en": "-y tells us that there was dust on it, not what it was made of.",
+       "es": "-y dice que había polvo, no de qué estaba hecha."
+      }
+     ]
+    },
+    {
+     "id": "y-ous-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Take a coat. It's very ___ today.",
+     "options": [
+      "windous",
+      "windy",
+      "wind"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "wind takes -y, not -ous.",
+       "es": "wind lleva -y, no -ous."
+      },
+      {
+       "en": "wind + -y: windy.",
+       "es": "wind + -y: windy."
+      },
+      {
+       "en": "wind is the thing. To say what the day is like: windy.",
+       "es": "wind es la cosa. Para decir cómo está el día: windy."
+      }
+     ]
+    },
+    {
+     "id": "y-ous-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Some of these plants are ___. Don't eat them!",
+     "options": [
+      "poisony",
+      "poison",
+      "poisonous"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "poison takes -ous, not -y.",
+       "es": "poison lleva -ous, no -y."
+      },
+      {
+       "en": "poison is the thing. To say what the plants are like: poisonous.",
+       "es": "poison es la cosa. Para decir cómo son las plantas: poisonous."
+      },
+      {
+       "en": "poison + -ous: poisonous.",
+       "es": "poison + -ous: poisonous."
+      }
+     ]
+    },
+    {
+     "id": "y-ous-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "He gave me a salty soup.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "The soup had a lot of salt.",
+      "The soup had no salt.",
+      "He gave me soup and salt."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "salt + -y = with a lot of salt.",
+       "es": "salt + -y = con mucha sal."
+      },
+      {
+       "en": "With no salt: without salt, unsalted.",
+       "es": "Sin sal: without salt, unsalted."
+      },
+      {
+       "en": "salty tells us about the soup. It isn't another thing.",
+       "es": "salty dice cómo es la sopa. No es otra cosa."
+      }
+     ]
+    },
+    {
+     "id": "y-ous-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "My shoes are ___ because I walked in the garden after the rain.",
+     "options": [
+      "mudy",
+      "muddy",
+      "mudous"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "The d doubles: muddy.",
+       "es": "La d se dobla: muddy."
+      },
+      {
+       "en": "mud + -y, with double d: muddy.",
+       "es": "mud + -y, con doble d: muddy."
+      },
+      {
+       "en": "mud takes -y, not -ous.",
+       "es": "mud lleva -y, no -ous."
+      }
+     ]
+    },
+    {
+     "id": "y-ous-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Está nublado.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "It's cloudous.",
+      "It's cloud.",
+      "It's cloudy."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "cloud takes -y, not -ous.",
+       "es": "cloud lleva -y, no -ous."
+      },
+      {
+       "en": "cloud is the thing: la nube.",
+       "es": "cloud es la cosa: la nube."
+      },
+      {
+       "en": "cloud + -y = with clouds.",
+       "es": "cloud + -y = con nubes."
       }
      ],
      "textLang": "es"
