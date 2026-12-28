@@ -51,6 +51,12 @@ How the items change with the level:
 - Optional item field `focus`: a substring of `text` shown in bold (required on B2+ meaning items).
 - Practice never repeats a sentence, or the solved word or phrase, that the rule page already shows: the right answer
   would come from memory, not from the rule.
+  Exception: a chunk taught whole (`fixed-subjunctive`) is practised itself, always in a new sentence and with a
+  paraphrase the page doesn't show.
+- A rule about an affix, a spelling or a particle has one item where the rule doesn't apply (`increased`, `refused`,
+  `make up`), so that practice doesn't reward applying it everywhere.
+- A listening item uses a word whose spelling doesn't give the sound away (`gym`, `key`), unless the rule is about
+  spelling. Better still, and not built yet: hide the word until the learner answers.
 - `focus` marks the form, never the analysis: on `hidden-relatives` only the two subjects side by side, on `be used to`
   the verb be as well.
 - B2+ rules carry `patterns` for "In your books" (except `hidden-relatives` and `long-sentences`, 8 items each).
