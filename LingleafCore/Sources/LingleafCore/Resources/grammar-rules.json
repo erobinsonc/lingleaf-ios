@@ -3574,7 +3574,7 @@
      "id": "age-and-feelings-2",
      "level": "A1",
      "kind": "gap",
-     "text": "She ___ thirsty. Give her some water.",
+     "text": "She ___ lucky. She won a new bike!",
      "options": [
       "has",
       "is",
@@ -3583,16 +3583,16 @@
      "answer": 1,
      "feedback": [
       {
-       "en": "Feelings take be, not have: she is thirsty.",
-       "es": "Los estados llevan be, no have: she is thirsty."
+       "en": "Here English uses be, not have: she is lucky.",
+       "es": "«Tener suerte» lleva be, no have: she is lucky."
       },
       {
-       "en": "be + adjective: She is thirsty.",
-       "es": "be + adjetivo: She is thirsty."
+       "en": "be + adjective: She is lucky.",
+       "es": "be + adjetivo: She is lucky."
       },
       {
-       "en": "does doesn't describe a feeling; use is.",
-       "es": "does no describe un estado; usa is."
+       "en": "does doesn't go with an adjective; use is.",
+       "es": "does no va con un adjetivo; usa is."
       }
      ]
     },
