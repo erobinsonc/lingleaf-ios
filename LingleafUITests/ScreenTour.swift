@@ -257,6 +257,7 @@ final class ScreenTour: XCTestCase {
         _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         // The first rule of Prepositions, on its category page; its title starts the same in English and Spanish.
         let limited = app.grammarRuleRow("In, on, at")
+        XCTAssertTrue(limited.exists, "the rule of the daily-limit screenshot is on its category page")
         if limited.exists {
             limited.tap()
             if app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 5) { app.buttons["grammar-skip-pretest"].tap() }

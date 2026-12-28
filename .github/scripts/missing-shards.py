@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """The UI test shards that never got a macOS runner, as the matrix of the next try.
 
-Usage: SHARDS='<matrix JSON of the try>' TRY=<1|2> missing-shards.py <jobs.json>
+Usage: SHARDS='<matrix JSON of the try>' TRY=<1 to 4> missing-shards.py <jobs.json>
   SHARDS    : the matrix that try ran ({"include":[{name, args, count}]})
   jobs.json : GET /repos/{repo}/actions/runs/{id}/jobs?filter=latest&per_page=100
 Prints {"include":[...]} with the shards whose job was cancelled before its first step. It fails, so nothing is retried and the App
