@@ -19,6 +19,7 @@ subprocess.run(
 )
 manifest = json.loads((raw / "manifest.json").read_text())
 count = 0
+unrecognised = False  # a tour screenshot whose name no longer has the expected shape
 for test in manifest:
     for attachment in test.get("attachments", []):
         name = attachment.get("suggestedHumanReadableName", "")
@@ -26,9 +27,12 @@ for test in manifest:
         if match:
             shutil.copy(raw / attachment["exportedFileName"], out / f"{match.group(1)}.png")
             count += 1
+        elif not name or re.search(r"[a-z]{2}-(?:light|dark)(?:-ax5)?-\d\d", name):
+            unrecognised = True
 print(f"Exported {count} screenshots")
-if count == 0:
-    # Naming changed in this Xcode version: keep every image so nothing is lost.
+if count == 0 and unrecognised:
+    # Naming changed in this Xcode version: keep every image so nothing is lost. A shard that takes no tour screenshots
+    # (ui-grammar) has only unnumbered ones and exports none.
     for test in manifest:
         for attachment in test.get("attachments", []):
             if attachment["exportedFileName"].endswith(".png"):

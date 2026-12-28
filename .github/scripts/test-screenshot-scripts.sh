@@ -89,4 +89,23 @@ printf '#!/bin/sh\nexit 0\n' > "$t/bin/git"; chmod +x "$t/bin/git"
 expect 1 "publish: refuses symlink to /proc/self/environ" \
   env -C "$t" PATH="$t/bin:$PATH" GH_TOKEN=secret GITHUB_REPOSITORY=o/r GITHUB_SERVER_URL=https://x GITHUB_RUN_ID=1 \
   sh -c 'mkdir -p w && cd w && rm -rf screenshots && cp -a "$0/pub" screenshots && "$1/publish-screenshots.sh" ios br abcdef0' "$t" "$here"
+# --- export: names from a fake xcresulttool ---
+mkdir -p "$t/xbin"
+cat > "$t/xbin/xcrun" <<'XC'
+#!/usr/bin/env bash
+out="${!#}"; : > "$out/a.png"; : > "$out/b.png"; printf '%s' "$MANIFEST" > "$out/manifest.json"
+XC
+chmod +x "$t/xbin/xcrun"
+exported() { # <want: file names> <what> <name of a.png> <name of b.png>
+  local d; d="$(mktemp -d "$t/exp.XXXX")"
+  (cd "$d" && PATH="$t/xbin:$PATH" MANIFEST="$(printf '[{"attachments":[{"exportedFileName":"a.png","suggestedHumanReadableName":"%s"},{"exportedFileName":"b.png","suggestedHumanReadableName":"%s"}]}]' "$3" "$4")" \
+    python3 -I -B "$here/export-screenshots.py" x.xcresult >/dev/null)
+  local got; got="$(cd "$d/screenshots" && echo *.png)"
+  if [ "$got" = "$1" ]; then echo "ok   export: $2"; else echo "FAIL export: $2 (got '$got')"; fail=1; fi
+}
+u=_0_0A1B2C3D-0000-4000-8000-0123456789AB.png
+exported "en-light-01-library.png" "numbered names only" "en-light-01-library$u" "en-light-grammar-list$u"
+exported "*.png" "a shard without tour screenshots exports none" "en-light-grammar-list$u" "grammar-why-and-next-in-view$u"
+exported "a.png b.png" "a changed naming scheme keeps every image" "Tour en-light-01-library (1).png" "en-light-grammar-list$u"
+exported "a.png b.png" "missing names keep every image" "" ""
 exit $fail
