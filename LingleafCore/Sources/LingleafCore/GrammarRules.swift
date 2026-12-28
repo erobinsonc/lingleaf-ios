@@ -152,6 +152,7 @@ public struct GrammarRules: Sendable {
         // Listen says the stimulus, so the stimulus is one English word of a–z on a choose item.
         let listenOK = !item.listen || (item.kind == .choose && item.textLang == nil && item.text.map(isListenWord) == true)
         try check(listenOK, "\(item.id): listen is on a choose item with one English word as its text")
+        try check(item.focus.map { isFocus($0, of: item) } ?? true, "\(item.id): focus is once in an English choose text, as whole words")
         switch item.kind {
         case .gap:
             try check(item.ask == nil, "\(item.id): a gap item has no ask")
@@ -160,6 +161,14 @@ public struct GrammarRules: Sendable {
             try check(item.ask != nil, "\(item.id): choose needs ask")
             try check(item.text.map(isText) ?? false, "\(item.id): a choose item needs a visible stimulus")
         }
+    }
+
+    private static func isFocus(_ focus: String, of item: PracticeItem) -> Bool {
+        guard item.kind == .choose, item.textLang == nil, !item.listen, isText(focus), focus.first?.isLetter == true,
+              let text = item.text else { return false }
+        let parts = text.components(separatedBy: focus)
+        guard parts.count == 2 else { return false }
+        return parts[0].last?.isLetter != true && parts[1].first?.isLetter != true && focus.last?.isLetter == true
     }
 
     /// An absent pair is fine; a present one needs both texts.
@@ -309,6 +318,8 @@ public struct PracticeItem: Equatable, Sendable {
     public let textLang: String?
     /// True: the item shows a Listen button that says its `text`, one English word (the sound items of -ed and -s).
     public let listen: Bool
+    /// The part of `text` a meaning item asks about, shown in bold ("must have gone"). It is in `text` exactly once, as whole words.
+    public let focus: String?
 
     public var correct: String { options[answer] }
 
@@ -440,7 +451,7 @@ extension PracticeItem.Kind: Decodable {}
 extension PracticeItem: Decodable {
     public init(from decoder: Decoder) throws {
         let c = try decoder.strictObject(
-            ["id", "level", "kind", "options", "answer", "feedback"], optional: ["text", "ask", "fixedOrder", "textLang", "listen"]
+            ["id", "level", "kind", "options", "answer", "feedback"], optional: ["text", "ask", "fixedOrder", "textLang", "listen", "focus"]
         )
         id = try c.value("id")
         level = try c.value("level")
@@ -453,6 +464,7 @@ extension PracticeItem: Decodable {
         fixedOrder = try c.optional("fixedOrder") ?? false
         textLang = try c.optional("textLang")
         listen = try c.optional("listen") ?? false
+        focus = try c.optional("focus")
     }
 }
 

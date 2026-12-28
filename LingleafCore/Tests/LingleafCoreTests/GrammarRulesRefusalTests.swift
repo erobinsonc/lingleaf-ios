@@ -338,6 +338,27 @@ final class GrammarRulesRefusalTests: XCTestCase {
         }
     }
 
+    func testFocusIsOnceInAnEnglishChooseTextAsWholeWords() throws {
+        func focused(_ text: String, _ focus: Any, _ more: (inout [String: Any]) -> Void = { _ in }) throws -> [String: Any] {
+            try item("question-order") { $0["text"] = text; $0["focus"] = focus; more(&$0) }
+        }
+        let read = try GrammarRules.load(data(focused("They must have gone out.", "must have gone")))
+        XCTAssertEqual(read.rule(id: "question-order")?.practice[0].focus, "must have gone")
+        XCTAssertNil(try GrammarRules.load(data(item("question-order") { _ in })).rule(id: "question-order")?.practice[0].focus)
+        try loads(try focused("If I'd known, I'd have cooked.", "I'd known"), "focus with an apostrophe")
+        try loads(try focused("However, it was clean.", "However"), "focus at the start")
+        for bad in ["", " ", "had gone", "ust have", "must hav", "must ", " must", "out."] {
+            try refused(try focused("They must have gone out.", bad), "focus \(bad.debugDescription)")
+        }
+        try refused(try focused("I had what I had.", "had"), "focus twice")
+        try refused(try focused("walked", "walked") { $0["listen"] = true }, "focus on a sound item")
+        try refused(try focused("Debiste llamar.", "Debiste") { $0["textLang"] = "es" }, "focus on Spanish")
+        try refused(try item("his-her-its") { $0["focus"] = "the" }, "focus on a gap item")
+        for bad in [1, true, NSNull(), ["must"]] as [Any] {
+            try refused(try focused("They must go.", bad), "focus \(bad) of the wrong type")
+        }
+    }
+
     func testTextLangIsEsOnAChooseItemOnly() throws {
         try loads(try item("question-order") { $0["textLang"] = "es" }, "es on a choose item")
         try loads(try item("question-order") { $0["textLang"] = nil }, "absent on a choose item")

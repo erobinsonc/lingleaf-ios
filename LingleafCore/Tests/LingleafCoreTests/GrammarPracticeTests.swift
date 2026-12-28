@@ -72,7 +72,7 @@ final class GrammarPracticeTests: XCTestCase {
         PracticeItem(
             id: id, level: level, kind: .choose, text: "text", ask: GrammarText(en: "ask", es: "ask"), options: ["a", "b"], answer: 0,
             feedback: [GrammarText(en: "f", es: "f"), GrammarText(en: "f", es: "f")], fixedOrder: false, textLang: textLang,
-            listen: false
+            listen: false, focus: nil
         )
     }
 

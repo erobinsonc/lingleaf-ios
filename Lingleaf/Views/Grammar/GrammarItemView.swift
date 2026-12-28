@@ -71,7 +71,7 @@ struct GrammarItemView: View {
             if let text = item.text {
                 // A sound item (-ed, -s): the word and Listen, before the learner answers (SPEC S22).
                 HStack(spacing: 4) {
-                    LangText(text, language: item.textLang ?? "en").font(.title3)
+                    Text(LangText.attributed(text, language: item.textLang ?? "en", focus: item.focus)).font(.title3)
                     if item.listen { ListenButton(text: text, name: text) }
                 }
             }

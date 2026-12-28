@@ -130,6 +130,20 @@ final class GrammarRulesFileTests: XCTestCase {
         }
     }
 
+    /// Roadmap, wave 2: a B2 rule starts with a meaning item and has at least 2 of them and 2 gaps;
+    /// every meaning item says what it asks about.
+    func testB2RulesPractiseMeaningAndForm() throws {
+        for rule in try rules() where rule["level"] as? String == "B2" {
+            let id = rule["id"] as? String ?? "?"
+            let items = try XCTUnwrap(rule["practice"] as? [[String: Any]])
+            let meaning = items.filter { ($0["ask"] as? [String: String])?["en"] == "What does it mean?" }
+            XCTAssertGreaterThanOrEqual(meaning.count, 2, "\(id): meaning items")
+            XCTAssertGreaterThanOrEqual(items.filter { $0["kind"] as? String == "gap" }.count, 2, "\(id): gap items")
+            XCTAssertTrue(meaning.allSatisfy { $0["focus"] is String }, "\(id): a meaning item has a focus")
+            XCTAssertNotNil(items.first?["focus"], "\(id): the pretest is a meaning item")
+        }
+    }
+
     /// The reference of SPEC.md, "Option order": the same function and vectors are in lingleaf-android.
     private func optionOrder(_ id: String, seen: Int, count: Int) -> [Int] {
         var hash: UInt64 = 0xcbf29ce484222325

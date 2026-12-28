@@ -35,6 +35,13 @@ struct LangText: View {
         result.languageIdentifier = language
         return result
     }
+
+    /// `text` with one part in bold: what a meaning item asks about (SPEC S22, `focus`).
+    static func attributed(_ text: String, language: String, focus: String?) -> AttributedString {
+        var result = attributed(text, language: language)
+        if let focus, let range = result.range(of: focus) { result[range].inlinePresentationIntent = .stronglyEmphasized }
+        return result
+    }
 }
 
 /// The words of Grammar that depend on a level or a state, in the language of the interface.

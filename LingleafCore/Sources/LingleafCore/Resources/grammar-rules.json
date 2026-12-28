@@ -13842,6 +13842,1499 @@
      "listen": true
     }
    ]
+  },
+  {
+   "id": "modal-perfects",
+   "category": "verbs",
+   "level": "B2",
+   "title": {
+    "en": "Looking back: should have, must have",
+    "es": "Mirar atrás: should have, must have"
+   },
+   "rule": {
+    "en": [
+     "should have + participle = it was a good idea, but it didn't happen: You should have called.",
+     "could have = it was possible, but it didn't happen: We could have won.",
+     "must have = I'm almost sure it happened: She must have left. The opposite is can't have.",
+     "might have = maybe it happened: He might have forgotten."
+    ],
+    "es": [
+     "should have + participio = era buena idea, pero no pasó: You should have called (debiste llamar).",
+     "could have = era posible, pero no pasó: We could have won (pudimos haber ganado).",
+     "must have = casi seguro que pasó: She must have left (debe haberse ido). Lo contrario es can't have.",
+     "might have = quizás pasó: He might have forgotten (quizás se le olvidó)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "The ground is wet. It must have rained last night.",
+     "es": "El suelo está mojado. Debe haber llovido anoche."
+    },
+    {
+     "en": "I should have listened to my mother.",
+     "es": "Debí hacerle caso a mi mamá."
+    },
+    {
+     "en": "They can't have finished already. It takes a whole day.",
+     "es": "No pueden haber terminado ya. Eso toma un día entero."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She must have seen the letter.",
+     "She should have seen the letter."
+    ],
+    "gloss": {
+     "en": "must have = I'm almost sure she saw it; should have = she didn't see it, and that was bad.",
+     "es": "must have = casi seguro que la vio; should have = no la vio, y eso estuvo mal."
+    }
+   },
+   "note": {
+    "en": "After these words, have never changes: she must have gone, not she must has gone.",
+    "es": "Después de estas palabras, have nunca cambia: she must have gone, no she must has gone."
+   },
+   "spanish": {
+    "en": "«Debió llover» is a guess: It must have rained. «Debiste llamar» is criticism: You should have called.",
+    "es": "«Debió llover» es una suposición: It must have rained. «Debiste llamar» es un reproche: You should have called."
+   },
+   "aliases": [
+    "should have",
+    "could have",
+    "must have",
+    "might have",
+    "can't have",
+    "shouldn't have",
+    "should've",
+    "could've",
+    "must've",
+    "modal perfect",
+    "modales perfectos",
+    "debí",
+    "debió",
+    "debiste",
+    "pude haber",
+    "podría haber",
+    "hubiera debido"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "modal-perfects-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "You should have told me the truth.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "You didn't tell me, and that was wrong.",
+      "You told me, and that was good.",
+      "You must tell me tomorrow."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "should have = it didn't happen, but it was the right thing to do.",
+       "es": "should have = no pasó, pero era lo correcto."
+      },
+      {
+       "en": "With should have, the thing didn't happen.",
+       "es": "Con should have, la cosa no pasó."
+      },
+      {
+       "en": "should have looks back at the past, not at tomorrow.",
+       "es": "should have mira al pasado, no a mañana."
+      }
+     ],
+     "focus": "should have told"
+    },
+    {
+     "id": "modal-perfects-2",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Nobody answers. They must have gone out.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "They had to go out.",
+      "I'm almost sure they went out.",
+      "It was a good idea to go out, but they didn't."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "For something necessary in the past, say They had to go out.",
+       "es": "Para algo obligatorio en el pasado, di They had to go out."
+      },
+      {
+       "en": "must have = I'm almost sure it happened.",
+       "es": "must have = casi seguro que pasó."
+      },
+      {
+       "en": "That is should have: They should have gone out.",
+       "es": "Eso es should have: They should have gone out."
+      }
+     ],
+     "focus": "must have gone"
+    },
+    {
+     "id": "modal-perfects-3",
+     "level": "B2",
+     "kind": "gap",
+     "text": "The key isn't here. I ___ it at the office, but I'm not sure.",
+     "options": [
+      "should have left",
+      "can't have left",
+      "might have left"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "should have = it didn't happen, but it was a good idea.",
+       "es": "should have = no pasó, pero era buena idea."
+      },
+      {
+       "en": "can't have = I'm almost sure it didn't happen.",
+       "es": "can't have = casi seguro que no pasó."
+      },
+      {
+       "en": "I'm not sure = maybe: might have left.",
+       "es": "I'm not sure = quizás: might have left."
+      }
+     ]
+    },
+    {
+     "id": "modal-perfects-4",
+     "level": "B2",
+     "kind": "choose",
+     "text": "We could have taken the train.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "It was possible, but we didn't do it.",
+      "We took the train.",
+      "We weren't able to take the train."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "could have = it was possible, but it didn't happen.",
+       "es": "could have = era posible, pero no pasó."
+      },
+      {
+       "en": "With could have, we didn't take it.",
+       "es": "Con could have, no lo tomamos."
+      },
+      {
+       "en": "That is: We couldn't take the train.",
+       "es": "Eso es: We couldn't take the train."
+      }
+     ],
+     "focus": "could have taken"
+    },
+    {
+     "id": "modal-perfects-5",
+     "level": "B2",
+     "kind": "gap",
+     "text": "He was in Lima all week, so you ___ him here yesterday.",
+     "options": [
+      "must have seen",
+      "can't have seen",
+      "should have seen"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "must have = almost sure that it happened. He wasn't here.",
+       "es": "must have = casi seguro que pasó. Él no estaba aquí."
+      },
+      {
+       "en": "It's impossible, he was far away: can't have seen.",
+       "es": "Es imposible, estaba lejos: can't have seen."
+      },
+      {
+       "en": "should have = it was a good idea. He wasn't here to see.",
+       "es": "should have = era buena idea. Él no estaba aquí."
+      }
+     ]
+    },
+    {
+     "id": "modal-perfects-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Debiste llamarme antes.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "You must have called me earlier.",
+      "You should call me earlier.",
+      "You should have called me earlier."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "must have = I'm almost sure you called.",
+       "es": "must have = casi seguro que llamaste."
+      },
+      {
+       "en": "should call = advice for now or later.",
+       "es": "should call = un consejo para ahora o después."
+      },
+      {
+       "en": "A complaint about the past: should have called.",
+       "es": "Un reproche sobre el pasado: should have called."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "third-conditional",
+   "category": "sentence",
+   "level": "B2",
+   "title": {
+    "en": "Too late to change: if I had known…",
+    "es": "Ya no se puede cambiar: if I had known…"
+   },
+   "rule": {
+    "en": [
+     "For a past that didn't happen: if + had + participle, would have + participle.",
+     "If I had known, I would have helped = I didn't know, so I didn't help.",
+     "Never put would have in the part with if."
+    ],
+    "es": [
+     "Para un pasado que no ocurrió: if + had + participio, would have + participio.",
+     "If I had known, I would have helped = no lo sabía, así que no ayudé.",
+     "En la parte con if nunca va would have."
+    ]
+   },
+   "examples": [
+    {
+     "en": "If she had taken the bus, she would have arrived on time.",
+     "es": "Si hubiera tomado el bus, habría llegado a tiempo."
+    },
+    {
+     "en": "If they had locked the door, the thief wouldn't have got in.",
+     "es": "Si hubieran cerrado con llave, el ladrón no habría entrado."
+    },
+    {
+     "en": "We would have won if you had played.",
+     "es": "Habríamos ganado si hubieras jugado."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "If I had time, I would help.",
+     "If I had had time, I would have helped."
+    ],
+    "gloss": {
+     "en": "If I had time = now; If I had had time = in the past.",
+     "es": "If I had time = ahora; If I had had time = en el pasado."
+    }
+   },
+   "note": {
+    "en": "The short form 'd is two words: If I'd known (had), I'd have helped (would).",
+    "es": "La forma corta 'd son dos palabras: If I'd known (had), I'd have helped (would)."
+   },
+   "spanish": {
+    "en": "«Si hubiera sabido, hubiera ayudado» repeats «hubiera». English changes: had known, would have helped.",
+    "es": "«Si hubiera sabido, hubiera ayudado» repite «hubiera». El inglés cambia: had known, would have helped."
+   },
+   "aliases": [
+    "third conditional",
+    "tercer condicional",
+    "if I had",
+    "would have",
+    "hubiera",
+    "habría",
+    "si hubiera",
+    "would've",
+    "if I'd known",
+    "conditional",
+    "condicional",
+    "imaginary past"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "third-conditional-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "If I had seen the sign, I would have stopped.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "I didn't see the sign, and I didn't stop.",
+      "I saw the sign, and I stopped.",
+      "I will stop if I see the sign."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "had seen + would have stopped = neither thing happened.",
+       "es": "had seen + would have stopped = ninguna de las dos cosas pasó."
+      },
+      {
+       "en": "The sentence imagines a different past. The real one was the opposite.",
+       "es": "La frase imagina un pasado distinto. El real fue lo contrario."
+      },
+      {
+       "en": "For the future: If I see the sign, I will stop.",
+       "es": "Para el futuro: If I see the sign, I will stop."
+      }
+     ],
+     "focus": "had seen"
+    },
+    {
+     "id": "third-conditional-2",
+     "level": "B2",
+     "kind": "gap",
+     "text": "If you ___ me, I would have come to the hospital.",
+     "options": [
+      "would have called",
+      "had called",
+      "have called"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "would have goes in the other part, not after if.",
+       "es": "would have va en la otra parte, no después de if."
+      },
+      {
+       "en": "After if: had + participle.",
+       "es": "Después de if: had + participio."
+      },
+      {
+       "en": "The past that didn't happen takes had, not have.",
+       "es": "El pasado que no ocurrió lleva had, no have."
+      }
+     ]
+    },
+    {
+     "id": "third-conditional-3",
+     "level": "B2",
+     "kind": "choose",
+     "text": "She wouldn't have fallen if she had worn good shoes.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She didn't fall.",
+      "She may fall.",
+      "She fell."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "wouldn't have fallen is the imagined past. In fact, she fell.",
+       "es": "wouldn't have fallen es el pasado imaginado. En realidad, se cayó."
+      },
+      {
+       "en": "The sentence is about the past, not the future.",
+       "es": "La frase habla del pasado, no del futuro."
+      },
+      {
+       "en": "The real past is the opposite: she fell, and her shoes were bad.",
+       "es": "El pasado real es lo contrario: se cayó, y sus zapatos no eran buenos."
+      }
+     ],
+     "focus": "wouldn't have fallen"
+    },
+    {
+     "id": "third-conditional-4",
+     "level": "B2",
+     "kind": "gap",
+     "text": "If it hadn't rained yesterday, we ___ to the beach.",
+     "options": [
+      "would have gone",
+      "had gone",
+      "will go"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "The result in an imagined past: would have + participle.",
+       "es": "El resultado en un pasado imaginado: would have + participio."
+      },
+      {
+       "en": "had gone goes after if. Here we need the result.",
+       "es": "had gone va después de if. Aquí falta el resultado."
+      },
+      {
+       "en": "yesterday is over: would have gone.",
+       "es": "yesterday ya pasó: would have gone."
+      }
+     ]
+    },
+    {
+     "id": "third-conditional-5",
+     "level": "B2",
+     "kind": "choose",
+     "text": "If I'd known, I'd have cooked more.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "I would known",
+      "I had known",
+      "I did know"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After if we don't use would here, and would never goes before known.",
+       "es": "Después de if aquí no va would, y would nunca va delante de known."
+      },
+      {
+       "en": "After if, 'd is had: If I had known.",
+       "es": "Después de if, 'd es had: If I had known."
+      },
+      {
+       "en": "'d isn't did here: a participle (known) follows had.",
+       "es": "'d aquí no es did: antes de un participio (known) va had."
+      }
+     ],
+     "focus": "I'd known"
+    },
+    {
+     "id": "third-conditional-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Si hubiera estudiado, habría pasado el examen.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "If I would have studied, I would have passed the exam.",
+      "If I studied, I would pass the exam.",
+      "If I had studied, I would have passed the exam."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After if: had studied, not would have studied.",
+       "es": "Después de if: had studied, no would have studied."
+      },
+      {
+       "en": "That is «si estudiara, pasaría»: now, not the past.",
+       "es": "Eso es «si estudiara, pasaría»: ahora, no el pasado."
+      },
+      {
+       "en": "had studied + would have passed.",
+       "es": "had studied + would have passed."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "wish-if-only",
+   "category": "sentence",
+   "level": "B2",
+   "title": {
+    "en": "I wish I knew: wanting things to be different",
+    "es": "I wish I knew: querer que algo fuera distinto"
+   },
+   "rule": {
+    "en": [
+     "wish + past simple = I want the present to be different: I wish I had a garden.",
+     "wish + had + participle = I'm sorry about the past: I wish I had studied more.",
+     "wish + would = I want someone to change what they do: I wish you would listen.",
+     "if only means the same, but it's stronger: If only I knew!"
+    ],
+    "es": [
+     "wish + past simple = quiero que el presente sea distinto: I wish I had a garden (ojalá tuviera un jardín).",
+     "wish + had + participio = lamento algo del pasado: I wish I had studied more (ojalá hubiera estudiado más).",
+     "wish + would = quiero que alguien cambie lo que hace: I wish you would listen (ojalá me hicieras caso).",
+     "if only significa lo mismo, pero es más fuerte: If only I knew! (¡si lo supiera!)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I wish my brother lived nearer.",
+     "es": "Ojalá mi hermano viviera más cerca."
+    },
+    {
+     "en": "She wishes she hadn't sold the house.",
+     "es": "Ella lamenta haber vendido la casa."
+    },
+    {
+     "en": "If only we had more time!",
+     "es": "¡Si tuviéramos más tiempo!"
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I wish I had a dog.",
+     "I hope I get a dog."
+    ],
+    "gloss": {
+     "en": "wish = I don't have one; hope = it's possible, and I want it.",
+     "es": "wish = no tengo; hope = es posible y lo quiero."
+    }
+   },
+   "note": {
+    "en": "With be, both are used: I wish I were taller (more formal), I wish I was taller.",
+    "es": "Con be se usan las dos: I wish I were taller (más formal), I wish I was taller."
+   },
+   "spanish": {
+    "en": "«Ojalá» has two translations. For something still possible: I hope it doesn't rain. For something different from reality: I wish it weren't raining.",
+    "es": "«Ojalá» tiene dos traducciones. Si todavía es posible: I hope it doesn't rain. Si es distinto de la realidad: I wish it weren't raining."
+   },
+   "aliases": [
+    "wish",
+    "if only",
+    "ojalá",
+    "hope",
+    "I wish I were",
+    "I wish I was",
+    "regret",
+    "lamentar",
+    "deseo",
+    "quisiera",
+    "si tuviera",
+    "arrepentirse"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "wish-if-only-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "I wish I lived near the sea.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "I don't live near the sea, but I'd like to.",
+      "I lived near the sea before.",
+      "I'm going to live near the sea."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wish + past simple = it isn't true now, and I'd like it to be.",
+       "es": "wish + past simple = ahora no es verdad, y me gustaría."
+      },
+      {
+       "en": "lived isn't about the past here. After wish it's about now.",
+       "es": "lived no habla del pasado aquí. Después de wish habla de ahora."
+      },
+      {
+       "en": "wish isn't a plan. It's something that isn't true.",
+       "es": "wish no es un plan. Es algo que no es verdad."
+      }
+     ],
+     "focus": "wish I lived"
+    },
+    {
+     "id": "wish-if-only-2",
+     "level": "B2",
+     "kind": "gap",
+     "text": "My flat is so small! I wish I ___ a bigger one.",
+     "options": [
+      "have",
+      "had",
+      "will have"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "After wish the verb goes one step back: had.",
+       "es": "Después de wish el verbo da un paso atrás: had."
+      },
+      {
+       "en": "The present, but different: wish + past simple.",
+       "es": "El presente, pero distinto: wish + past simple."
+      },
+      {
+       "en": "After wish, will doesn't work here: had.",
+       "es": "Después de wish, will no funciona aquí: had."
+      }
+     ]
+    },
+    {
+     "id": "wish-if-only-3",
+     "level": "B2",
+     "kind": "choose",
+     "text": "He wishes he had said goodbye.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "He said goodbye, and he's happy.",
+      "He wants to say goodbye now.",
+      "He didn't say goodbye, and he's sorry."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "After wish, the real past is the opposite.",
+       "es": "Después de wish, el pasado real es lo contrario."
+      },
+      {
+       "en": "That is: He wants to say goodbye.",
+       "es": "Eso es: He wants to say goodbye."
+      },
+      {
+       "en": "wish + had + participle = sorry about the past.",
+       "es": "wish + had + participio = lamenta algo del pasado."
+      }
+     ],
+     "focus": "had said"
+    },
+    {
+     "id": "wish-if-only-4",
+     "level": "B2",
+     "kind": "gap",
+     "text": "I feel sick. I wish I ___ all that cake last night.",
+     "options": [
+      "hadn't eaten",
+      "didn't eat",
+      "haven't eaten"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "last night is the past: wish + had + participle.",
+       "es": "last night es el pasado: wish + had + participio."
+      },
+      {
+       "en": "didn't eat after wish is about now or every day.",
+       "es": "didn't eat después de wish habla de ahora o de siempre."
+      },
+      {
+       "en": "After wish, for the past: had, not have.",
+       "es": "Después de wish, para el pasado: had, no have."
+      }
+     ]
+    },
+    {
+     "id": "wish-if-only-5",
+     "level": "B2",
+     "kind": "choose",
+     "text": "I wish they would turn the music down.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "They turned the music down.",
+      "The music is loud, and it annoys me.",
+      "They are happy to turn the music down."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "If they had done it, there would be nothing to wish for.",
+       "es": "Si ya lo hubieran hecho, no habría nada que desear."
+      },
+      {
+       "en": "wish + would = I want them to change what they do.",
+       "es": "wish + would = quiero que cambien lo que hacen."
+      },
+      {
+       "en": "They aren't doing it. That is why I complain.",
+       "es": "No lo hacen. Por eso me quejo."
+      }
+     ],
+     "focus": "would turn"
+    },
+    {
+     "id": "wish-if-only-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Ojalá no llueva mañana.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I wish it didn't rain tomorrow.",
+      "I wish it hadn't rained tomorrow.",
+      "I hope it doesn't rain tomorrow."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "wish is for something that isn't true. Tomorrow is still open: hope.",
+       "es": "wish es para algo que no es verdad. Mañana todavía no se sabe: hope."
+      },
+      {
+       "en": "hadn't rained is about the past, not tomorrow.",
+       "es": "hadn't rained habla del pasado, no de mañana."
+      },
+      {
+       "en": "Still possible: hope.",
+       "es": "Todavía es posible: hope."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "used-to-be-used-to",
+   "category": "verbs",
+   "level": "B2",
+   "title": {
+    "en": "I used to drive or I'm used to driving?",
+    "es": "¿I used to drive o I'm used to driving?"
+   },
+   "rule": {
+    "en": [
+     "used to + verb = a past habit that is over: I used to drive to work.",
+     "be used to + -ing or a noun = it isn't strange or new for me: I'm used to driving at night.",
+     "get used to + -ing or a noun = it becomes normal, little by little: You'll get used to the noise."
+    ],
+    "es": [
+     "used to + verbo = una costumbre pasada que terminó: I used to drive to work (antes manejaba).",
+     "be used to + -ing o un sustantivo = no me resulta raro ni nuevo: I'm used to driving at night (estoy acostumbrado a manejar de noche).",
+     "get used to + -ing o un sustantivo = se vuelve normal, poco a poco: You'll get used to the noise (te acostumbrarás al ruido)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Nurses are used to working at night.",
+     "es": "Las enfermeras están acostumbradas a trabajar de noche."
+    },
+    {
+     "en": "It was hard at first, but I got used to the cold.",
+     "es": "Al principio fue difícil, pero me acostumbré al frío."
+    },
+    {
+     "en": "My grandfather used to work in a mine.",
+     "es": "Mi abuelo trabajaba antes en una mina."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I used to live alone.",
+     "I'm used to living alone."
+    ],
+    "gloss": {
+     "en": "used to live = before, not now; I'm used to living = now, and it's normal for me.",
+     "es": "used to live = antes, ahora no; I'm used to living = ahora, y me parece normal."
+    }
+   },
+   "note": {
+    "en": "In be used to, to is a preposition, so -ing follows it, as in look forward to seeing you.",
+    "es": "En be used to, to es una preposición y por eso sigue -ing, como en look forward to seeing you."
+   },
+   "spanish": {
+    "en": "«Acostumbro» or «suelo» is usually, not used to: I usually get up early.",
+    "es": "«Acostumbro» o «suelo» es usually, no used to: I usually get up early."
+   },
+   "aliases": [
+    "be used to",
+    "get used to",
+    "used to",
+    "accustomed",
+    "acostumbrado",
+    "acostumbrarse",
+    "acostumbrada",
+    "soler",
+    "suelo",
+    "antes",
+    "get used to doing",
+    "usually"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "used-to-be-used-to-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "I'm used to getting up at five.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Getting up at five is normal for me.",
+      "I got up at five before, but not now.",
+      "I have to get up at five."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "be used to + -ing = it's normal for me.",
+       "es": "be used to + -ing = es normal para mí."
+      },
+      {
+       "en": "That is: I used to get up at five.",
+       "es": "Eso es: I used to get up at five."
+      },
+      {
+       "en": "That is: I have to get up at five.",
+       "es": "Eso es: I have to get up at five."
+      }
+     ],
+     "focus": "used to getting up"
+    },
+    {
+     "id": "used-to-be-used-to-2",
+     "level": "B2",
+     "kind": "gap",
+     "text": "She grew up on a farm, so she's used to ___ with animals.",
+     "options": [
+      "work",
+      "working",
+      "worked"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "With she's (she is), to is a preposition: used to working.",
+       "es": "Con she's (she is), to es una preposición: used to working."
+      },
+      {
+       "en": "be used to + -ing.",
+       "es": "be used to + -ing."
+      },
+      {
+       "en": "After to we never use the past.",
+       "es": "Después de to nunca va el pasado."
+      }
+     ]
+    },
+    {
+     "id": "used-to-be-used-to-3",
+     "level": "B2",
+     "kind": "choose",
+     "text": "There used to be a cinema on this street.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "There is a cinema, and people like it.",
+      "There will be a cinema soon.",
+      "There was a cinema before, but not now."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "used to is about the past. The cinema isn't there now.",
+       "es": "used to habla del pasado. El cine ya no está."
+      },
+      {
+       "en": "used to never talks about the future.",
+       "es": "used to nunca habla del futuro."
+      },
+      {
+       "en": "used to + verb = true in the past, not now.",
+       "es": "used to + verbo = cierto en el pasado, ahora no."
+      }
+     ],
+     "focus": "used to be"
+    },
+    {
+     "id": "used-to-be-used-to-4",
+     "level": "B2",
+     "kind": "gap",
+     "text": "Driving on the left was strange, but I soon ___ it.",
+     "options": [
+      "got used to",
+      "used to",
+      "use to"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "It became normal: got used to it.",
+       "es": "Se volvió normal: got used to it."
+      },
+      {
+       "en": "used to needs a verb after it. To become normal: get used to.",
+       "es": "used to necesita un verbo después. Para volverse normal: get used to."
+      },
+      {
+       "en": "To become normal: get used to, here in the past.",
+       "es": "Para volverse normal: get used to, aquí en pasado."
+      }
+     ]
+    },
+    {
+     "id": "used-to-be-used-to-5",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Tom is getting used to his new school.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "He went to that school before.",
+      "Little by little, it feels normal to him.",
+      "He doesn't want to go to school."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "The school is new, and used to here goes with getting.",
+       "es": "La escuela es nueva, y used to aquí va con getting."
+      },
+      {
+       "en": "get used to = become normal, little by little.",
+       "es": "get used to = volverse normal, poco a poco."
+      },
+      {
+       "en": "The sentence says it is getting easier for him.",
+       "es": "La frase dice que cada vez le resulta más fácil."
+      }
+     ],
+     "focus": "getting used to"
+    },
+    {
+     "id": "used-to-be-used-to-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "No estoy acostumbrado a hablar en público.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I didn't use to speak in public.",
+      "I'm not used to speak in public.",
+      "I'm not used to speaking in public."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "didn't use to = before I didn't do it.",
+       "es": "didn't use to = antes no lo hacía."
+      },
+      {
+       "en": "After be used to: speaking, not speak.",
+       "es": "Después de be used to: speaking, no speak."
+      },
+      {
+       "en": "be used to + -ing: I'm not used to speaking.",
+       "es": "be used to + -ing: I'm not used to speaking."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "causative-have",
+   "category": "verbs",
+   "level": "B2",
+   "title": {
+    "en": "I had my hair cut: someone does it for you",
+    "es": "I had my hair cut: alguien lo hace por ti"
+   },
+   "rule": {
+    "en": [
+     "have + thing + participle = you ask or pay someone to do it: I had my car repaired.",
+     "The thing goes before the participle: had my car repaired, not had repaired my car.",
+     "get is the same, but more informal: I got my car repaired."
+    ],
+    "es": [
+     "have + cosa + participio = le pides o le pagas a alguien para que lo haga: I had my car repaired (mandé arreglar el carro).",
+     "La cosa va antes del participio: had my car repaired, no had repaired my car.",
+     "get es lo mismo, pero más informal: I got my car repaired."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She has her hair cut every month.",
+     "es": "Se corta el pelo cada mes (en la peluquería)."
+    },
+    {
+     "en": "We're having the kitchen painted this week.",
+     "es": "Nos están pintando la cocina esta semana."
+    },
+    {
+     "en": "You should get your eyes tested.",
+     "es": "Deberías hacerte un examen de la vista."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I cut my hair.",
+     "I had my hair cut."
+    ],
+    "gloss": {
+     "en": "I cut my hair = I did it myself; I had my hair cut = another person did it.",
+     "es": "I cut my hair = lo hice yo; I had my hair cut = lo hizo otra persona."
+    }
+   },
+   "note": {
+    "en": "It is also used for something bad that happened to you: He had his bike stolen.",
+    "es": "También se usa para algo malo que te pasó: He had his bike stolen (le robaron la bici)."
+   },
+   "spanish": {
+    "en": "«Me corté el pelo» can be either one. In English, if someone else did it, say I had my hair cut.",
+    "es": "«Me corté el pelo» sirve para los dos casos. En inglés, si lo hizo otra persona, di I had my hair cut."
+   },
+   "aliases": [
+    "causative",
+    "causativo",
+    "have something done",
+    "get something done",
+    "had my hair cut",
+    "mandar a hacer",
+    "mandar arreglar",
+    "hacerse",
+    "have it done",
+    "get it done",
+    "cortarse el pelo"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "causative-have-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Mr. Brown had his roof repaired.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "Someone repaired it for him.",
+      "He repaired it himself.",
+      "He had already repaired it."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "had + thing + participle = another person did it for him.",
+       "es": "had + cosa + participio = otra persona lo hizo por él."
+      },
+      {
+       "en": "That is: He repaired his roof.",
+       "es": "Eso es: He repaired his roof."
+      },
+      {
+       "en": "That is: He had repaired his roof. The order changes the meaning.",
+       "es": "Eso es: He had repaired his roof. El orden cambia el significado."
+      }
+     ],
+     "focus": "had his roof repaired"
+    },
+    {
+     "id": "causative-have-2",
+     "level": "B2",
+     "kind": "gap",
+     "text": "My watch has stopped. I need to have it ___.",
+     "options": [
+      "repair",
+      "repaired",
+      "repairing"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "The watch doesn't repair anything. Someone repairs it: repaired.",
+       "es": "El reloj no repara nada. Alguien lo repara: repaired."
+      },
+      {
+       "en": "have + thing + participle: have it repaired.",
+       "es": "have + cosa + participio: have it repaired."
+      },
+      {
+       "en": "Here we need the participle: repaired.",
+       "es": "Aquí va el participio: repaired."
+      }
+     ]
+    },
+    {
+     "id": "causative-have-3",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Ana is having a dress made for the wedding.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "She is making a dress.",
+      "She is buying an old dress.",
+      "Someone is making a dress for her."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "That is: Ana is making a dress.",
+       "es": "Eso es: Ana is making a dress."
+      },
+      {
+       "en": "made tells us that the dress is new and someone is making it.",
+       "es": "made dice que el vestido es nuevo y que alguien lo está haciendo."
+      },
+      {
+       "en": "have + thing + participle = someone makes it for her.",
+       "es": "have + cosa + participio = alguien se lo hace."
+      }
+     ],
+     "focus": "having a dress made"
+    },
+    {
+     "id": "causative-have-4",
+     "level": "B2",
+     "kind": "gap",
+     "text": "I can't cut my own hair. I ___ at the shop on the corner.",
+     "options": [
+      "have it cut",
+      "have cut it",
+      "cut it"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "have + it + cut: another person does it.",
+       "es": "have + it + cut: lo hace otra persona."
+      },
+      {
+       "en": "have cut it = I did it, in the present perfect.",
+       "es": "have cut it = lo hice yo, en present perfect."
+      },
+      {
+       "en": "cut it = I do it myself, and I can't.",
+       "es": "cut it = lo hago yo, y no puedo."
+      }
+     ]
+    },
+    {
+     "id": "causative-have-5",
+     "level": "B2",
+     "kind": "choose",
+     "text": "They had their car stolen on holiday.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "They stole a car.",
+      "Someone stole their car.",
+      "They paid someone to steal their car."
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "They are the ones who lost the car.",
+       "es": "Ellos son los que perdieron el carro."
+      },
+      {
+       "en": "With something bad, have + thing + participle = it happened to you.",
+       "es": "Con algo malo, have + cosa + participio = te pasó a ti."
+      },
+      {
+       "en": "For something bad, nobody asked for it. It just happened to them.",
+       "es": "Si es algo malo, nadie lo pidió. Les pasó."
+      }
+     ],
+     "focus": "had their car stolen"
+    },
+    {
+     "id": "causative-have-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Mandé a pintar la casa.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I had painted the house.",
+      "I painted the house.",
+      "I had the house painted."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "had painted = I did it, before another past moment.",
+       "es": "had painted = lo hice yo, antes de otro momento pasado."
+      },
+      {
+       "en": "painted = I did it myself.",
+       "es": "painted = lo hice yo."
+      },
+      {
+       "en": "Another person painted it: had the house painted.",
+       "es": "La pintó otra persona: had the house painted."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "although-despite",
+   "category": "sentence",
+   "level": "B2",
+   "title": {
+    "en": "Although, despite, however",
+    "es": "Aunque: although, despite, however"
+   },
+   "rule": {
+    "en": [
+     "although / even though + subject + verb: Although it was raining, we went out.",
+     "despite / in spite of + noun or -ing: Despite the rain, we went out.",
+     "however joins two sentences and has a comma after it: It was raining. However, we went out."
+    ],
+    "es": [
+     "although / even though + sujeto + verbo: Although it was raining, we went out (aunque llovía).",
+     "despite / in spite of + sustantivo o -ing: Despite the rain, we went out (a pesar de la lluvia).",
+     "however une dos oraciones y lleva coma después: It was raining. However, we went out (sin embargo)."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Although he was tired, he kept walking.",
+     "es": "Aunque estaba cansado, siguió caminando."
+    },
+    {
+     "en": "Despite being rich, she lived in a small house.",
+     "es": "A pesar de ser rica, vivía en una casa pequeña."
+    },
+    {
+     "en": "In spite of the danger, they crossed the river.",
+     "es": "A pesar del peligro, cruzaron el río."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Although he was ill, he worked.",
+     "Despite his illness, he worked."
+    ],
+    "gloss": {
+     "en": "The meaning is the same: although + he was ill; despite + his illness.",
+     "es": "El significado es el mismo: although + he was ill; despite + his illness."
+    }
+   },
+   "note": {
+    "en": "In conversation, though is common, also at the end: It was cold. I liked it, though.",
+    "es": "Al conversar, though es común, también al final: It was cold. I liked it, though."
+   },
+   "spanish": {
+    "en": "Don't use but with although: Although it was late, we stayed. And it's despite, without of: despite the rain.",
+    "es": "No uses but con although: Although it was late, we stayed. Y es despite, sin of: despite the rain."
+   },
+   "aliases": [
+    "although",
+    "though",
+    "even though",
+    "despite",
+    "in spite of",
+    "however",
+    "aunque",
+    "a pesar de",
+    "sin embargo",
+    "contrast",
+    "contraste",
+    "conectores",
+    "linking words",
+    "connectors"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "although-despite-1",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Despite the noise, the baby slept.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "There was noise, but the baby slept.",
+      "The baby slept because it was quiet.",
+      "The baby didn't sleep because of the noise."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "despite = there was noise, and it didn't stop the baby.",
+       "es": "despite = había ruido, y eso no se lo impidió."
+      },
+      {
+       "en": "despite the noise tells us that there was noise.",
+       "es": "despite the noise dice que sí había ruido."
+      },
+      {
+       "en": "The sentence says that the baby slept.",
+       "es": "La frase dice que el bebé durmió."
+      }
+     ],
+     "focus": "Despite the noise"
+    },
+    {
+     "id": "although-despite-2",
+     "level": "B2",
+     "kind": "gap",
+     "text": "___ the food was cold, everyone ate it.",
+     "options": [
+      "Despite",
+      "Although",
+      "However"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "despite + noun or -ing: Despite the cold food.",
+       "es": "despite + sustantivo o -ing: Despite the cold food."
+      },
+      {
+       "en": "the food was is subject + verb: although.",
+       "es": "the food was es sujeto + verbo: although."
+      },
+      {
+       "en": "however doesn't join two parts of one sentence like this.",
+       "es": "however no une así dos partes de una misma oración."
+      }
+     ]
+    },
+    {
+     "id": "although-despite-3",
+     "level": "B2",
+     "kind": "gap",
+     "text": "We enjoyed the trip ___ the bad weather.",
+     "options": [
+      "although",
+      "even though",
+      "in spite of"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "although needs a verb: although the weather was bad.",
+       "es": "although necesita un verbo: although the weather was bad."
+      },
+      {
+       "en": "even though needs a verb: even though the weather was bad.",
+       "es": "even though necesita un verbo: even though the weather was bad."
+      },
+      {
+       "en": "the bad weather is a noun, with no verb: in spite of.",
+       "es": "the bad weather es un sustantivo, sin verbo: in spite of."
+      }
+     ]
+    },
+    {
+     "id": "although-despite-4",
+     "level": "B2",
+     "kind": "choose",
+     "text": "The hotel was cheap. However, it was very clean.",
+     "ask": {
+      "en": "What does it mean?",
+      "es": "¿Qué significa?"
+     },
+     "options": [
+      "but",
+      "because",
+      "so"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "however = but, with a full stop before it and a comma after it.",
+       "es": "however = pero, con punto antes y coma después."
+      },
+      {
+       "en": "Being cheap isn't the reason for being clean.",
+       "es": "Que sea barato no es la razón de que esté limpio."
+      },
+      {
+       "en": "Clean isn't the result of cheap. It is a surprise.",
+       "es": "Que esté limpio no es el resultado de que sea barato. Es una sorpresa."
+      }
+     ],
+     "focus": "However"
+    },
+    {
+     "id": "although-despite-5",
+     "level": "B2",
+     "kind": "gap",
+     "text": "Despite ___ hard, he didn't pass the exam.",
+     "options": [
+      "he studied",
+      "studying",
+      "studied"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "With he studied, use although: Although he studied hard.",
+       "es": "Con he studied va although: Although he studied hard."
+      },
+      {
+       "en": "despite + -ing: despite studying.",
+       "es": "despite + -ing: despite studying."
+      },
+      {
+       "en": "After despite: a noun or -ing.",
+       "es": "Después de despite: un sustantivo o -ing."
+      }
+     ]
+    },
+    {
+     "id": "although-despite-6",
+     "level": "B2",
+     "kind": "choose",
+     "text": "Aunque era tarde, no estaba cansada.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "Although it was late, but she wasn't tired.",
+      "Despite it was late, she wasn't tired.",
+      "Although it was late, she wasn't tired."
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "One is enough: although or but, not both.",
+       "es": "Con una basta: although o but, no las dos."
+      },
+      {
+       "en": "despite can't go before it was. Use although.",
+       "es": "despite no puede ir antes de it was. Usa although."
+      },
+      {
+       "en": "although + subject + verb, and no but.",
+       "es": "although + sujeto + verbo, y sin but."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
   }
  ]
 }
