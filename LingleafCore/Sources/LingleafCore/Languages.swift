@@ -10,7 +10,7 @@ public enum TranslationLanguages {
     /// A language code of a settings or words file, or nil when it can't be one: it is copied to every word saved, so a
     /// huge one would make the words file too big to read back.
     static func bounded(_ code: String) -> String? {
-        let isCode = (2...35).contains(code.utf8.count) && code.utf8.allSatisfy {
+        let isCode = (2...20).contains(code.utf8.count) && code.utf8.allSatisfy {
             (0x30...0x39).contains($0) || (0x41...0x5A).contains($0) || (0x61...0x7A).contains($0) || $0 == 0x2D || $0 == 0x5F
         }
         return isCode ? code : nil

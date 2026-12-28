@@ -102,11 +102,11 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 - Copy `irregular-verb-sentences.json` byte for byte (176 verbs, 1,767 sentences; the SHA-256 in SPEC.md is the gate) and turn on the completeness test.
 - Verb page (S24): "In sentences" with the position labels, the Spanish line for a Spanish translation language, a translation made on the device for another one, and a Listen per sentence named by the sentence; the twin's sentences under the twin's heading.
 - "Save word" per sense: `saveVerb`, `savedVerb` and `saveLabel` with the vectors of `VerbSavingTests`. It comes before the forms, in the card's style; the twin's before its sentences. Undo only for what was saved on this visit and only while the word has no progress since (`hasSameProgress`). A known verb shows "Marked as known" with Save word.
-- Opened from the card, the page saves the learner's own sentence for the sense read there (`VerbOrigin`).
+- Opened from the card, the page saves the learner's own sentence for the sense read there (`VerbOrigin`); from "lied" or "hanged" it opens at the twin's heading.
 - Strings: "Will save: %@", "Done", "Marked as known", "Opens the verb’s page", the position labels of the SPEC table, and the announcements on saving and undoing.
 - Review says the saved sentence with the verb's sound (`spokenContext`: tear, wind, sow).
-- Language codes read from settings and words are bounded (`TranslationLanguages.bounded`).
+- Language codes read from settings and words are bounded (`TranslationLanguages.bounded`: 2 to 20 ASCII letters, digits, `-` or `_`; anything else reads as none).
 - UI tests to port: sentences and Save word with Undo, the twin's two saves, the card's line to the page and back, the sentences translated for another language.
-- Saved lookup (S4): a base whose sentence proves no sense ("I take the bus") finds the word saved with the sense `verb`, unless the spelling is also another word (`namesItsSense`: lie, wind) or the sentence makes it a noun (`mayBeVerb`: "a break", "a long drink"). Saving it again changes only its state. A verb group, or a form saved with both readings, is only itself.
+- Saved lookup (S4): a base whose sentence proves no sense ("I take the bus") finds the word saved with the sense `verb`, unless the spelling is also another word (`namesItsSense`: lie, wind) or the sentence doesn't show it is the verb (`mayBeVerb`, SPEC "Base as a verb": port its lists, its order and the vectors of `testASentenceLetsABaseBeTheVerbOrNot`). Saving it again changes only its state. A verb group, or a form saved with both readings, is only itself.
 - Word card: the line "take · **took** · taken ›" (`irregularForm`, `IrregularVerbLine.pieces`), which opens the verb page over the card.
 - The iOS SPEC.md had lost its S4 row (iOS PR #56); it is back, with the lookup sentence above added at its end.

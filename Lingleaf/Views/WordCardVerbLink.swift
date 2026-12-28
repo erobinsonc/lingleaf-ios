@@ -10,6 +10,13 @@ extension WordCardView {
         return meaningReading.flatMap { IrregularVerbs.shared.irregularForm(selection.word, base: $0.base, kind: $0.kind) }
     }
 
+    /// "In the text: took", the word marked as English.
+    private var inTheText: AttributedString {
+        var line = AttributedString(String(localized: "In the text: \(selection.word)"))
+        if let range = line.range(of: selection.word, options: .backwards) { line[range].languageIdentifier = "en" }
+        return line
+    }
+
     /// The learner's own sentence, which Save word on the verb page keeps for the sense read in it.
     var verbOrigin: VerbOrigin? {
         guard let link = verbLink, let range = selection.rangeInSentence else { return nil }
@@ -43,7 +50,7 @@ extension WordCardView {
         .buttonStyle(.plain)
         .accessibilityLabel(Text(LangText.attributed(spoken, language: "en")))
         // The bold form, for a learner who doesn't see it.
-        .accessibilityValue(Text("In the text: \(selection.word)"))
+        .accessibilityValue(Text(inTheText))
         .accessibilityHint(Text("Opens the verb’s page"))
         .accessibilityIdentifier("card-verb-link")
     }

@@ -54,7 +54,7 @@ public struct SavedMeaning: Codable, Hashable, Sendable {
         // Made from the sense and base, never taken from the file.
         meaning.label = sense == Sense.noun ? "the \(base)" : "to \(base)"
         meaning.text = TextTools.truncated(TextTools.cleanLabel(text), Self.maxText)
-        meaning.language = language.flatMap { $0.count <= 20 ? $0 : nil }
+        meaning.language = language.flatMap(TranslationLanguages.bounded)
         return meaning
     }
 }

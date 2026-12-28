@@ -78,7 +78,12 @@ extension Library {
     ) -> Bool {
         let sense = LibraryState.verbSense(senseIndex)
         // Marked as known: only its state changes, its sentence and its book stay.
-        if let known = state.word(verb.base, sense: sense), known.learned {
+        if var known = state.savedVerb(verb.base, senseIndex: senseIndex), known.learned {
+            // Known since before its sense was: it becomes this sense.
+            if known.sense != sense {
+                state.words.removeAll { $0.id == known.id }
+                known.sense = sense
+            }
             setLearned(known, false)
             return true
         }
@@ -105,35 +110,6 @@ extension Library {
 }
 
 extension IrregularVerbs {
-    /// Words right before a base that make it the verb.
-    private static let beforeVerb: Set<String> = [
-        "i", "you", "he", "she", "we", "they", "who", "to", "not", "will", "would", "can", "could", "may", "might", "must", "shall",
-        "should", "do", "does", "did", "don't", "doesn't", "didn't", "won't", "can't", "couldn't", "wouldn't", "shouldn't",
-        "please", "let's",
-    ]
-    /// Determiners: a noun follows, at once or after one word ("a break", "a long drink").
-    private static let determiners: Set<String> = [
-        "a", "an", "the", "my", "your", "his", "her", "its", "our", "their", "this", "that", "these", "those", "another", "each", "every",
-        "either", "neither", "some", "any", "no",
-    ]
-    private static let prepositions: Set<String> = ["of", "for", "in", "on", "at", "by", "with", "from", "without", "into"]
-
-    /// Whether the sentence lets the base at `range` be the verb: "I take the bus", "Take it", not "a break", "a long drink" or
-    /// "for sale". Only for a base whose reading proves nothing (S3). When in doubt it is not the verb: two entries lose
-    /// nothing, one wrong entry loses a meaning.
-    public func mayBeVerb(in text: String, at range: WordRange) -> Bool {
-        let words = Words(text as NSString)
-        return words.index(of: range).map { mayBeVerb(words, $0) } ?? false
-    }
-
-    func mayBeVerb(_ words: Words, _ i: Int) -> Bool {
-        guard i > 0 else { return true }
-        let previous = words.token(i - 1)
-        if Self.beforeVerb.contains(previous) { return true }
-        if Self.determiners.contains(previous) || Self.prepositions.contains(previous) { return false }
-        return i < 2 || !Self.determiners.contains(words.token(i - 2))
-    }
-
     /// The sentence of a saved verb as the voice should say it: the base respelled where the voice would say the other word
     /// ("Tear the paper" as "Tare the paper"), else as written.
     public func spokenContext(_ word: VocabWord) -> String {

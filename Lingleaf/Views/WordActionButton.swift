@@ -8,18 +8,22 @@ struct WordActionButton: View {
     let title: LocalizedStringKey
     let checked: Bool
     let primary: Bool
+    /// In a page that scrolls: no glass, which iOS 26 keeps for controls over the content.
+    let scrolls: Bool
     let action: () -> Void
 
-    init(_ title: LocalizedStringKey, checked: Bool, primary: Bool, action: @escaping () -> Void) {
+    init(_ title: LocalizedStringKey, checked: Bool, primary: Bool, scrolls: Bool = false, action: @escaping () -> Void) {
         self.title = title
         self.checked = checked
         self.primary = primary
+        self.scrolls = scrolls
         self.action = action
     }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 12)
-        let background = WordCardView.hasGlass ? Color.clear : primary ? Brand.marker : Color(uiColor: .secondarySystemFill)
+        let hasGlass = WordCardView.hasGlass && !scrolls
+        let background = hasGlass ? Color.clear : primary ? Brand.marker : Color(uiColor: .secondarySystemFill)
         return Button(action: action) {
             HStack(spacing: 6) {
                 if checked {
@@ -37,7 +41,7 @@ struct WordActionButton: View {
             .background(background, in: shape)
             .contentShape(shape)
         }
-        .modifier(GlassButtonStyle(prominent: primary))
+        .modifier(GlassButtonStyle(prominent: primary, isOff: scrolls))
         .tint(primary ? Brand.marker : nil)
         .buttonBorderShape(.roundedRectangle(radius: 12))
         .accessibilityAddTraits(checked ? .isSelected : [])

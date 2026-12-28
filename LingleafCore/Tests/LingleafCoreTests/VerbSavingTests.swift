@@ -64,21 +64,58 @@ final class VerbSavingTests: XCTestCase {
         TextTools.wordRanges(sentence).first { TextTools.normalize((sentence as NSString).substring(with: $0.nsRange)) == word }
     }
 
+    /// The vectors of SPEC.md, "Base as a verb".
     func testASentenceLetsABaseBeTheVerbOrNot() throws {
-        let verbs = [("take", "I take the bus."), ("take", "Take the bus."), ("run", "They want to run."), ("take", "I don’t take it."),
-                     ("drink", "Please drink it."),
-                     ("break", "Glasses break easily."), ("take", "The seat that I take is here.")]
-        let others = [("break", "She needs a break from work."), ("drink", "He took a long drink."), 
-                      ("run", "After his run he slept."),
-                      ("cut", "The cut was deep."), ("drive", "It was a short drive."), ("fall", "They met in fall."),
-                      ("break", "On break now.")]
+        let verbs: [(String, [String])] = [
+            ("take", ["I take the bus.", "The seat that I take is here.", "The children take turns.", "A quick take."]),
+            ("run", ["They want to run.", "Run!", "The dogs run fast.", "She had run a shop.", "We both run."]),
+            ("drink", ["Please drink it.", "They sit and drink tea.", "I never drink coffee.", "He gave it to her. Drink it."]),
+            ("break", ["Glasses break easily.", "Those mustn't break.", "These cannot break.", "How often did the lamps break?",
+                       "Would it break again?", "Did the boy break it?", "Things that break are sad.", "I don’t break things."]),
+            ("cut", ["The grass was cut today.", "He took the box and cut it.", "Liza cut out the leaves.", "The boy cut the rope."]),
+            ("leave", ["Let the water leave slowly.", "They made her leave early.", "He let his feet leave the ground."]),
+            ("feel", ["The day made her feel tired."]),
+            ("fight", ["My brothers fight about everything."]), ("fall", ["It might simply fall."]),
+        ]
+        let others: [(String, [String])] = [
+            ("break", ["She needs a break from work.", "On break now.", "Coffee break ideas.", "They need more break time.",
+                       "We took a well earned break.", "There was a line break."]),
+            ("drink", ["He took a long drink.", "A nice cold drink helps.", "Tom's drink is here.",
+                       "One drink is enough."]),
+            ("run", ["After his run he slept.", "It was a very long run."]), ("fall", ["They met in fall.", "It was a cool, steady fall."]),
+            ("cut", ["The cut was deep."]), ("drive", ["It was a short drive.", "An hour's drive away.", "It is on the shared drive."]),
+            ("mistake", ["That was my mistake."]), ("sleep", ["He needs sleep."]), ("deal", ["He had a great deal of time."]),
+        ]
         for (cases, expected) in [(verbs, true), (others, false)] {
-            for (word, sentence) in cases {
-                let range = try XCTUnwrap(range(of: word, in: sentence))
-                XCTAssertEqual(table.mayBeVerb(in: sentence, at: range), expected, sentence)
+            for (word, texts) in cases {
+                for text in texts {
+                    XCTAssertEqual(table.mayBeVerb(in: text, at: try XCTUnwrap(range(of: word, in: text), text)), expected, text)
+                }
             }
         }
         XCTAssertFalse(table.mayBeVerb(in: "Take it.", at: WordRange(1, 3)), "not a word of the text")
+    }
+
+    /// Our own sentences use each base as the verb: the rule may miss a few (then the word is saved apart), never many.
+    func testTheRuleReadsTheVerbSentences() throws {
+        var missed: [String] = []
+        for entry in table.verbs.compactMap({ VerbSentences.shared.entry(base: $0.base) }) {
+            for sentence in entry.sentences where sentence.form == entry.base {
+                guard let range = VerbSentenceText.boldRange(of: sentence.form, in: sentence.en) else { continue }
+                let place = NSRange(range, in: sentence.en)
+                let isVerb = table.mayBeVerb(in: sentence.en, at: WordRange(place.location, place.location + place.length))
+                if !isVerb { missed.append(sentence.en) }
+            }
+        }
+        XCTAssertLessThanOrEqual(missed.count, 12, missed.joined(separator: "\n"))
+    }
+
+    func testTheReaderAndTheCardAgree() throws {
+        let library = library()
+        library.saveVerb(try verb("drink"), senseIndex: 0, targetLanguage: "es")
+        let saved = try XCTUnwrap(library.state.savedVerb("drink", senseIndex: 0))
+        let paragraph = "I gave the glass to her. Drink it. She took a long drink."
+        XCTAssertEqual(TextTools.occurrences(of: saved, in: paragraph).count, 1, "the card has the sentence, the reader its paragraph")
     }
 
     /// "I take the bus" proves no sense: it is the verb saved from its page, and saving it again keeps its meaning.
@@ -180,6 +217,14 @@ final class VerbSavingTests: XCTestCase {
         let saved = try XCTUnwrap(library.state.savedVerb("take", senseIndex: 0))
         XCTAssertFalse(saved.learned)
         XCTAssertEqual([saved.context, saved.source], [sentence, "A book"])
+        // Known from a sentence that proves no sense: the same, and it becomes the verb.
+        let other = self.library()
+        save("take", in: "I take the bus.", translation: "tomar", learned: true, to: other)
+        other.saveVerb(try verb("take"), senseIndex: 0, targetLanguage: "es")
+        XCTAssertEqual(other.state.words.map(\.id), ["take#verb"])
+        let kept = try XCTUnwrap(other.state.words.first)
+        XCTAssertFalse(kept.learned)
+        XCTAssertEqual([kept.context, kept.source], ["I take the bus.", "A book"])
     }
 
     /// A huge language in an edited settings or words file is dropped, not copied to every word.

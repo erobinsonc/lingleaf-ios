@@ -96,6 +96,7 @@ final class GrammarVerbsUITests: XCTestCase {
         shot.name = "en-light-grammar-verb-saved"
         shot.lifetime = .keepAlways
         add(shot)
+        XCTAssertGreaterThanOrEqual(app.buttons["verb-undo-0"].frame.height, 44)
         app.buttons["verb-undo-0"].tap()
         XCTAssertTrue(app.buttons["verb-save-0"].waitForExistence(timeout: 5), "Undo offers Save word again")
 
@@ -155,6 +156,49 @@ final class GrammarVerbsUITests: XCTestCase {
         app.buttons["verb-page-done"].tap()
         XCTAssertTrue(link.waitForExistence(timeout: 5), "back on the card")
         XCTAssertTrue(app.buttons["Saved"].waitForExistence(timeout: 5), "the card knows the verb is saved")
+    }
+
+    private func relaunchWithVerbs(tab: String) {
+        app.terminate()
+        app.launchArguments.append("-ui-testing-verbs")
+        app.launch()
+        app.tabBars.buttons[tab].tap()
+    }
+
+    /// S24: from "lied" the page opens at "mentir" and its own Save word, not at the other verb.
+    func testTheCardOfTheTwinOpensThePageAtTheTwin() {
+        relaunchWithVerbs(tab: "Library")
+        reveal(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Two Friends")).firstMatch).tap()
+        let word = app.links["lied"].firstMatch
+        XCTAssertTrue(word.waitForExistence(timeout: 10))
+        word.tap()
+        let link = app.buttons["card-verb-link"]
+        XCTAssertTrue(link.waitForExistence(timeout: 10))
+        link.tap()
+        let save = app.buttons["verb-save-1"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5))
+        let inView = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: save)
+        XCTAssertEqual(XCTWaiter.wait(for: [inView], timeout: 5), .completed, "the twin's Save word is in view without scrolling")
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "en-light-card-verb-page-twin"
+        shot.lifetime = .keepAlways
+        add(shot)
+        save.tap()
+        XCTAssertTrue(app.descendants(matching: .any)["verb-saved-1"].waitForExistence(timeout: 5))
+    }
+
+    /// S24: a verb marked as known says so; Save word puts it in review and Undo makes it known again.
+    func testAKnownVerbCanBeSavedForReviewAndUndone() {
+        relaunchWithVerbs(tab: "Grammar")
+        openVerbs()
+        verbRow("take, took, taken").tap()
+        let known = app.staticTexts["Marked as known"]
+        XCTAssertTrue(known.waitForExistence(timeout: 5))
+        app.buttons["verb-save-0"].tap()
+        XCTAssertTrue(app.descendants(matching: .any)["verb-saved-0"].waitForExistence(timeout: 5))
+        XCTAssertFalse(known.exists)
+        app.buttons["verb-undo-0"].tap()
+        XCTAssertTrue(known.waitForExistence(timeout: 5), "known again")
     }
 
     func testAVerbPageShowsItsLevelAndItsForms() {

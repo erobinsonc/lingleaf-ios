@@ -120,11 +120,33 @@ struct VerbPageView: View {
     /// What each sense saved on this visit, for its Undo.
     @State private var saves: [Int: VerbSave] = [:]
     @AccessibilityFocusState private var focusedSave: VerbSaveFocus?
+    @AccessibilityFocusState private var focusedTwin: Bool
+    @State private var hasOpened = false
+    private static let twinID = "verb-twin"
     let verb: IrregularVerb
     /// The sentence of the word card the page was opened from.
     var origin: VerbOrigin?
 
     var body: some View {
+        ScrollViewReader { proxy in
+            page.onAppear { openAtTheTwin(proxy) }
+        }
+        .navigationTitle(verb.base)
+        .navigationBarTitleDisplayMode(.inline)
+        .grammarTranslations(translator, texts: ["to " + verb.base] + untranslated, model: model)
+    }
+
+    /// Opened from "lied": at the twin ("lied — mentir") and its own Save word, not at the other verb.
+    private func openAtTheTwin(_ proxy: ScrollViewProxy) {
+        guard origin?.senseIndex == 1, !hasOpened else { return }
+        hasOpened = true
+        DispatchQueue.main.async {
+            proxy.scrollTo(Self.twinID, anchor: .top)
+            focusedTwin = true
+        }
+    }
+
+    private var page: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 20) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -137,6 +159,7 @@ struct VerbPageView: View {
                     if let meanings {
                         LangText(meanings, language: model.targetLanguage ?? "es").font(.subheadline).foregroundStyle(Brand.secondaryText)
                     }
+                    GrammarDownloadLine(translator: translator)
                     // The base is also a noun (cost: "costo"): said in Spanish only for a Spanish translation language.
                     if model.targetLanguage == "es", let noun = verb.nounEs { nounNote(noun.joined(separator: ", ")) }
                 }
@@ -160,9 +183,6 @@ struct VerbPageView: View {
             .frame(maxWidth: 640, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
-        .navigationTitle(verb.base)
-        .navigationBarTitleDisplayMode(.inline)
-        .grammarTranslations(translator, texts: ["to " + verb.base] + untranslated, model: model)
     }
 
     /// The table's Spanish meanings for a Spanish translation language, else the translation of "to take" when it is there.
@@ -192,7 +212,6 @@ struct VerbPageView: View {
         if !list.isEmpty {
             VStack(alignment: .leading, spacing: 14) {
                 heading("In sentences", level: senseIndex == 0 ? .h2 : .h3)
-                if senseIndex == 0 { GrammarDownloadLine(translator: translator) }
                 ForEach(Array(list.enumerated()), id: \.offset) { _, sentence in sentenceRow(sentence) }
             }
         }
@@ -244,7 +263,9 @@ struct VerbPageView: View {
                         Text(marked(label, in: String(localized: "Will save: \(label)")))
                             .font(.subheadline).foregroundStyle(Brand.secondaryText)
                     }
-                    WordActionButton("Save word", checked: false, primary: true) { save(senseIndex: senseIndex, label: label) }
+                    WordActionButton("Save word", checked: false, primary: true, scrolls: true) {
+                        save(senseIndex: senseIndex, label: label)
+                    }
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityLabel(Text(named(String(localized: "Save word"), label)))
                         .accessibilityFocused($focusedSave, equals: .save(senseIndex))
@@ -268,12 +289,12 @@ struct VerbPageView: View {
                 .accessibilityIdentifier("verb-saved-\(senseIndex)")
             if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
             if let save = saves[senseIndex], saved.hasSameProgress(as: save.word) {
-                Button("Undo") { undo(save, label: label, senseIndex: senseIndex) }
-                    .buttonStyle(.borderless)
-                    .frame(minWidth: 44, minHeight: 44)
-                    .contentShape(Rectangle())
-                    .accessibilityLabel(Text(named(String(localized: "Undo"), label)))
-                    .accessibilityIdentifier("verb-undo-\(senseIndex)")
+                Button { undo(save, label: label, senseIndex: senseIndex) } label: {
+                    Text("Undo").frame(minWidth: 44, minHeight: 44).contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(named(String(localized: "Undo"), label)))
+                .accessibilityIdentifier("verb-undo-\(senseIndex)")
             }
         }
         .frame(minHeight: 50)
@@ -286,7 +307,8 @@ struct VerbPageView: View {
         saves[senseIndex] = VerbSave(before: before, after: model.state.words, word: word)
         // In another language than Spanish the meaning is translated like any saved word's.
         model.translateMissing()
-        announce(String(localized: "“\(label ?? verb.base)” saved to Words"), focus: .saved(senseIndex))
+        let name = label ?? verb.base
+        announce(marked(name, in: String(localized: "“\(name)” saved to Words")), focus: .saved(senseIndex))
     }
 
     private func undo(_ save: VerbSave, label: String?, senseIndex: Int) {
@@ -294,8 +316,8 @@ struct VerbPageView: View {
         saves[senseIndex] = nil
         let name = label ?? verb.base
         let isKnown = model.state.savedVerb(verb.base, senseIndex: senseIndex)?.learned == true
-        announce(isKnown ? String(localized: "“\(name)” marked as known") : String(localized: "“\(name)” removed from Words"),
-                 focus: .save(senseIndex))
+        let text = isKnown ? String(localized: "“\(name)” marked as known") : String(localized: "“\(name)” removed from Words")
+        announce(marked(name, in: text), focus: .save(senseIndex))
     }
 
     /// `text`, which holds the sense's `label` ("to lie (mentir)"), with "to lie" marked as English and a Spanish meaning as
@@ -303,7 +325,7 @@ struct VerbPageView: View {
     private func marked(_ label: String, in text: String) -> AttributedString {
         var line = AttributedString(text)
         guard let whole = line.range(of: label) else { return line }
-        line[whole].languageIdentifier = model.targetLanguage == "es" ? "es" : "en"
+        line[whole].languageIdentifier = model.targetLanguage == "es" && label != verb.base ? "es" : "en"
         if let base = line[whole].range(of: "to \(verb.base)") { line[base].languageIdentifier = "en" }
         return line
     }
@@ -314,9 +336,9 @@ struct VerbPageView: View {
     }
 
     /// Says what happened and moves the focus to what took the pressed control's place, once it is there.
-    private func announce(_ text: String, focus: VerbSaveFocus) {
+    private func announce(_ text: AttributedString, focus: VerbSaveFocus) {
         DispatchQueue.main.async { focusedSave = focus }
-        var announcement = AttributedString(text)
+        var announcement = text
         announcement.accessibilitySpeechAnnouncementPriority = .high
         AccessibilityNotification.Announcement(announcement).post()
     }
@@ -368,6 +390,8 @@ struct VerbPageView: View {
     private func homonym(_ twin: IrregularVerb.Homonym) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(twinTitle(twin)).font(.title3.bold()).accessibilityAddTraits(.isHeader).accessibilityHeading(.h2)
+                .accessibilityFocused($focusedTwin)
+                .id(Self.twinID)
             LangText(([verb.base] + twin.past + twin.participle + [twin.ing, twin.s]).joined(separator: " · "), language: "en")
         }
     }

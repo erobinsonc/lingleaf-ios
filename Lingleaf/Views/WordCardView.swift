@@ -730,9 +730,10 @@ extension WordCardView {
 /// buttons that draw their own background.
 struct GlassButtonStyle: ViewModifier {
     var prominent = false
+    var isOff = false
 
     func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
+        if #available(iOS 26, *), !isOff {
             if prominent {
                 content.buttonStyle(.glassProminent)
             } else {
