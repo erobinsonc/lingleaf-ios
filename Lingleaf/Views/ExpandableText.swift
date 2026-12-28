@@ -63,7 +63,7 @@ struct ExpandableText: View {
                     ).post()
                 }
                 .font(.footnote.weight(.semibold))
-                .frame(minWidth: 44, minHeight: 44)
+                .frame(minWidth: WordCardView.minTarget, minHeight: WordCardView.minTarget)
                 .contentShape(Rectangle())
                 .accessibilityLabel(expanded ? Text("Show less of the definition") : Text("Show the full definition"))
                 // Voice Control says what is on screen: "tap More" ("tocar Más") must find it (WCAG 2.5.3).

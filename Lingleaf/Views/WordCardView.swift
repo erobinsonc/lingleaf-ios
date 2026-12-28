@@ -5,6 +5,9 @@ import LingleafCore
 /// The card shown when a word is tapped: pronunciation, translation (with its
 /// language), definition, the sentence in context, and I know it / Save word.
 struct WordCardView: View {
+    /// The least width and height of a control on the card. At half height iOS 26 draws the sheet, and all in it, 16 pt narrower
+    /// than the screen: 386/402 on an iPhone 17, 359/375 on the narrowest. 46 pt stay at least 44 on screen.
+    static let minTarget: CGFloat = 46
     let selection: WordSelection
     let source: String
     /// The sheet is at its full height: iOS 26 then draws it opaque, so the card needs no panel of its own.
@@ -354,6 +357,8 @@ struct WordCardView: View {
                     Label("Listen", systemImage: "speaker.wave.2.circle.fill")
                         .labelStyle(.iconOnly)
                         .font(.largeTitle)
+                        .frame(minWidth: Self.minTarget, minHeight: Self.minTarget)
+                        .contentShape(Rectangle())
                 }
                 Text(headword).font(.largeTitle.weight(.semibold))
                     .accessibilityLabel(Text(spokenHeadword))
@@ -433,7 +438,7 @@ struct WordCardView: View {
             } label: {
                 Label("Listen to the sentence", systemImage: "speaker.wave.1")
                     .labelStyle(.iconOnly)
-                    .frame(minWidth: 44, minHeight: 44)
+                    .frame(minWidth: Self.minTarget, minHeight: Self.minTarget)
                     .contentShape(Rectangle())
             }
         }
@@ -450,7 +455,7 @@ struct WordCardView: View {
             } label: {
                 Label("Read from here", systemImage: "play.fill")
                     .font(.callout.weight(.semibold))
-                    .frame(minHeight: 44)
+                    .frame(minHeight: Self.minTarget)
                     .contentShape(Rectangle())
             }
             .tint(.primary)

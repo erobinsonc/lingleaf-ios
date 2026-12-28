@@ -44,7 +44,7 @@ extension WordCardView {
                 Image(systemName: "chevron.forward").font(.footnote.weight(.semibold))
             }
             .font(.callout)
-            .frame(minHeight: 44)
+            .frame(minHeight: Self.minTarget)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
