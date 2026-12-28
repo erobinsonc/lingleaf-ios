@@ -35,6 +35,13 @@
     "en": "Words and word parts",
     "es": "Palabras y partes de palabras"
    }
+  },
+  {
+   "id": "phrasal-verbs",
+   "title": {
+    "en": "Phrasal verbs",
+    "es": "Phrasal verbs"
+   }
   }
  ],
  "rules": [
@@ -6587,6 +6594,1343 @@
       }
      ],
      "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "phrasal-routine",
+   "category": "phrasal-verbs",
+   "level": "A2",
+   "title": {
+    "en": "Every day: wake up, get up, put on",
+    "es": "Cada día: wake up, get up, put on"
+   },
+   "rule": {
+    "en": [
+     "A phrasal verb is a verb + a small word (up, on, off, out). Together they have their own meaning.",
+     "wake up = stop sleeping. get up = leave the bed.",
+     "put on = start to wear. take off = remove clothes.",
+     "go out = leave the house, often to have fun."
+    ],
+    "es": [
+     "Un phrasal verb es un verbo + una palabra corta (up, on, off, out). Juntos tienen su propio significado.",
+     "wake up = despertarse. get up = levantarse de la cama.",
+     "put on = ponerse ropa. take off = quitarse ropa.",
+     "go out = salir de casa, a menudo a divertirse."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I wake up at six, but I get up at seven.",
+     "es": "Me despierto a las seis, pero me levanto a las siete."
+    },
+    {
+     "en": "Put on your coat. It's cold.",
+     "es": "Ponte el abrigo. Hace frío."
+    },
+    {
+     "en": "He took off his shoes at the door.",
+     "es": "Se quitó los zapatos en la puerta."
+    },
+    {
+     "en": "We go out on Fridays.",
+     "es": "Salimos los viernes."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I woke up at six.",
+     "I got up at seven."
+    ],
+    "gloss": {
+     "en": "woke up = my eyes opened; got up = I left the bed.",
+     "es": "woke up = abrí los ojos; got up = salí de la cama."
+    }
+   },
+   "note": {
+    "en": "Planes take off too: The plane took off at nine.",
+    "es": "Los aviones también «take off» (despegan): The plane took off at nine."
+   },
+   "spanish": {
+    "en": "Spanish says «me levanto», with «me». English needs up, and no me: I get up.",
+    "es": "En español dices «me levanto», con «me». En inglés va up, y sin me: I get up."
+   },
+   "aliases": [
+    "wake up",
+    "woke up",
+    "get up",
+    "got up",
+    "put on",
+    "take off",
+    "took off",
+    "go out",
+    "despertarse",
+    "levantarse",
+    "ponerse",
+    "quitarse",
+    "salir",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-routine-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The baby slept all night and ___ at six.",
+     "options": [
+      "woke up",
+      "took off",
+      "put on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "woke up = stopped sleeping.",
+       "es": "woke up = se despertó."
+      },
+      {
+       "en": "took off is for clothes or planes.",
+       "es": "took off es para la ropa o los aviones."
+      },
+      {
+       "en": "put on is for clothes: put on a coat.",
+       "es": "put on es para la ropa: put on a coat."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "It's cold outside. ___ your coat before you leave.",
+     "options": [
+      "Put on",
+      "Take off",
+      "Get up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Put on = start to wear it.",
+       "es": "Put on = ponte."
+      },
+      {
+       "en": "Take off = remove it. You need it outside!",
+       "es": "Take off = quítate. ¡Afuera lo necesitas!"
+      },
+      {
+       "en": "Get up = leave the bed.",
+       "es": "Get up = levántate de la cama."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Please ___ your wet shoes. The floor is clean.",
+     "options": [
+      "take off",
+      "put on",
+      "wake up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "take off = remove them.",
+       "es": "take off = quitarse."
+      },
+      {
+       "en": "put on = start to wear them. They are wet!",
+       "es": "put on = ponerse. ¡Están mojados!"
+      },
+      {
+       "en": "wake up = stop sleeping.",
+       "es": "wake up = despertarse."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She was awake at seven, but she stayed in bed. At nine she ___.",
+     "options": [
+      "got up",
+      "woke up",
+      "took off"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "got up = left the bed.",
+       "es": "got up = se levantó de la cama."
+      },
+      {
+       "en": "She was already awake at seven.",
+       "es": "Ya estaba despierta a las siete."
+      },
+      {
+       "en": "took off is for clothes or planes.",
+       "es": "took off es para la ropa o los aviones."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "On Friday we stayed at home, but on Saturday we ___ with friends.",
+     "options": [
+      "went out",
+      "put on",
+      "woke up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "went out = left the house to have fun.",
+       "es": "went out = salimos a divertirnos."
+      },
+      {
+       "en": "put on is for clothes.",
+       "es": "put on es para la ropa."
+      },
+      {
+       "en": "woke up = stopped sleeping.",
+       "es": "woke up = nos despertamos."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Me levanto a las siete.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la oración en inglés."
+     },
+     "options": [
+      "I get up at seven.",
+      "I wake up at seven.",
+      "I go out at seven."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "get up = levantarse.",
+       "es": "get up = levantarse."
+      },
+      {
+       "en": "wake up = despertarse.",
+       "es": "wake up = despertarse."
+      },
+      {
+       "en": "go out = salir.",
+       "es": "go out = salir."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-routine-7",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The plane ___ at nine and landed at noon.",
+     "options": [
+      "took off",
+      "got up",
+      "put on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "took off = left the ground.",
+       "es": "took off = despegó."
+      },
+      {
+       "en": "got up is for people: they leave the bed.",
+       "es": "got up es para personas: se levantan de la cama."
+      },
+      {
+       "en": "put on is for clothes.",
+       "es": "put on es para la ropa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-movement",
+   "category": "phrasal-verbs",
+   "level": "A2",
+   "title": {
+    "en": "Moving: come in, sit down, go back",
+    "es": "Moverse: come in, sit down, go back"
+   },
+   "rule": {
+    "en": [
+     "The small word shows the direction: in = inside, away = far from here, back = to the same place again.",
+     "come back = return here. go back = return there.",
+     "sit down = take a seat. stand up = get on your feet."
+    ],
+    "es": [
+     "La palabra corta muestra la dirección: in = adentro, away = lejos de aquí, back = de vuelta al mismo lugar.",
+     "come back = volver aquí. go back = volver allá.",
+     "sit down = sentarse. stand up = ponerse de pie."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Come in and sit down.",
+     "es": "Pasa y siéntate."
+    },
+    {
+     "en": "I'll come back tomorrow.",
+     "es": "Vuelvo mañana."
+    },
+    {
+     "en": "She forgot her keys and went back to the house.",
+     "es": "Olvidó las llaves y volvió a la casa."
+    },
+    {
+     "en": "The cat ran away.",
+     "es": "El gato se escapó."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Come back soon.",
+     "Go back to your seat."
+    ],
+    "gloss": {
+     "en": "come back = to where I am; go back = to another place.",
+     "es": "come back = a donde estoy yo; go back = a otro lugar."
+    }
+   },
+   "note": {
+    "en": "back can also mean to return something: give back = return a thing, call back = return a call.",
+    "es": "back también es devolver: give back = devolver una cosa, call back = devolver una llamada."
+   },
+   "spanish": {
+    "en": "Spanish has one verb for each idea: entrar, volver, sentarse. Everyday English often uses a short verb + a small word: Come in!",
+    "es": "El español tiene un verbo para cada idea: entrar, volver, sentarse. El inglés de cada día usa a menudo un verbo corto + una palabra corta: Come in!"
+   },
+   "aliases": [
+    "come in",
+    "come back",
+    "go back",
+    "went back",
+    "go away",
+    "run away",
+    "sit down",
+    "stand up",
+    "entrar",
+    "pasar",
+    "volver",
+    "regresar",
+    "sentarse",
+    "pararse",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-movement-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Don't wait outside in the rain. ___ and get warm.",
+     "options": [
+      "Come in",
+      "Stand up",
+      "Go away"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Come in = enter, to where I am.",
+       "es": "Come in = entra, a donde estoy."
+      },
+      {
+       "en": "Stand up = get on your feet.",
+       "es": "Stand up = ponte de pie."
+      },
+      {
+       "en": "Go away = leave this place.",
+       "es": "Go away = vete."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I left my phone at school, so I ___ to get it.",
+     "options": [
+      "went back",
+      "came in",
+      "sat down"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "went back = returned there.",
+       "es": "went back = volví allá."
+      },
+      {
+       "en": "came in = entered this place.",
+       "es": "came in = entré aquí."
+      },
+      {
+       "en": "sat down = took a seat.",
+       "es": "sat down = me senté."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You look tired, and here is a chair. Please ___.",
+     "options": [
+      "sit down",
+      "stand up",
+      "go back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "sit down = take the chair.",
+       "es": "sit down = siéntate en la silla."
+      },
+      {
+       "en": "stand up is the opposite: on your feet.",
+       "es": "stand up es lo contrario: ponerse de pie."
+      },
+      {
+       "en": "go back = return to another place.",
+       "es": "go back = volver a otro lugar."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Everyone was sitting, but I ___ to see better.",
+     "options": [
+      "stood up",
+      "sat down",
+      "came back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "stood up = got on my feet.",
+       "es": "stood up = me puse de pie."
+      },
+      {
+       "en": "sat down = took a seat: I would see less.",
+       "es": "sat down = me senté: vería menos."
+      },
+      {
+       "en": "came back = returned here.",
+       "es": "came back = volví aquí."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I'm going to the shop. Wait here. I'll ___ in ten minutes.",
+     "options": [
+      "come back",
+      "go away",
+      "stand up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "come back = return here, to you.",
+       "es": "come back = volver aquí, contigo."
+      },
+      {
+       "en": "go away = leave. You wait, so I will return.",
+       "es": "go away = irse. Tú esperas, así que voy a volver."
+      },
+      {
+       "en": "stand up = get on my feet.",
+       "es": "stand up = ponerme de pie."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Pasa y siéntate.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la oración en inglés."
+     },
+     "options": [
+      "Come in and sit down.",
+      "Come back and sit down.",
+      "Come in and stand up."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "come in = pasar; sit down = sentarse.",
+       "es": "come in = pasar; sit down = sentarse."
+      },
+      {
+       "en": "come back = volver.",
+       "es": "come back = volver."
+      },
+      {
+       "en": "stand up = ponerse de pie.",
+       "es": "stand up = ponerse de pie."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-movement-7",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The dog barked at the birds, and they flew ___.",
+     "options": [
+      "away",
+      "in",
+      "back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "away = far from here.",
+       "es": "away = lejos de aquí."
+      },
+      {
+       "en": "in = inside a place.",
+       "es": "in = adentro de un lugar."
+      },
+      {
+       "en": "back = to this place again.",
+       "es": "back = de vuelta a este lugar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-look",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "Look for, look after, look up, find out",
+    "es": "Look for, look after, look up, find out"
+   },
+   "rule": {
+    "en": [
+     "look for = try to find. look after = take care of.",
+     "look up = find a word or a fact in a book or online.",
+     "find out = get information you did not have."
+    ],
+    "es": [
+     "look for = buscar. look after = cuidar.",
+     "look up = buscar una palabra o un dato en un libro o en internet.",
+     "find out = averiguar, enterarse."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I'm looking for my keys.",
+     "es": "Estoy buscando mis llaves."
+    },
+    {
+     "en": "My sister looks after the children.",
+     "es": "Mi hermana cuida a los niños."
+    },
+    {
+     "en": "I looked up the word in a dictionary.",
+     "es": "Busqué la palabra en un diccionario."
+    },
+    {
+     "en": "We found out the truth.",
+     "es": "Nos enteramos de la verdad."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I'm looking for my dog.",
+     "I'm looking after my dog."
+    ],
+    "gloss": {
+     "en": "looking for = I can't find it; looking after = I take care of it.",
+     "es": "looking for = no lo encuentro; looking after = lo cuido."
+    }
+   },
+   "note": {
+    "en": "look forward to = wait for something with pleasure. Use a noun or -ing after it: I look forward to seeing you.",
+    "es": "look forward to = esperar algo con ilusión. Después va un sustantivo o -ing: I look forward to seeing you."
+   },
+   "spanish": {
+    "en": "«Buscar» is look for when you want to find a thing, and look up when you want a fact. Spanish needs no small word, so for is easy to forget.",
+    "es": "«Buscar» es look for si quieres encontrar una cosa y look up si quieres un dato. En español no hace falta otra palabra, por eso es fácil olvidar for."
+   },
+   "aliases": [
+    "look for",
+    "looking for",
+    "look after",
+    "look up",
+    "look forward to",
+    "find out",
+    "found out",
+    "buscar",
+    "cuidar",
+    "averiguar",
+    "enterarse",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-look-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I can't find my glasses. Can you help me ___ them?",
+     "options": [
+      "look for",
+      "look after",
+      "find out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for = try to find.",
+       "es": "look for = buscar."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "find out is for information, not things.",
+       "es": "find out es para información, no para cosas."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We are going out tonight. Who will ___ the baby?",
+     "options": [
+      "look after",
+      "look up",
+      "find out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      },
+      {
+       "en": "find out = get information.",
+       "es": "find out = averiguar."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I didn't know the word, so I ___ in the dictionary.",
+     "options": [
+      "looked it up",
+      "looked after it",
+      "found out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "find out needs a fact: I found out what it means.",
+       "es": "find out necesita un dato: I found out what it means."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "It was a secret. How did you ___ about the party?",
+     "options": [
+      "find out",
+      "look after",
+      "look for"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "find out = get information you did not have.",
+       "es": "find out = enterarse."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look for = try to find a thing or a person.",
+       "es": "look for = buscar una cosa o a una persona."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "He is a nurse. He ___ sick people.",
+     "options": [
+      "looks after",
+      "looks up",
+      "finds out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "looks after = takes care of.",
+       "es": "looks after = cuida."
+      },
+      {
+       "en": "looks up = finds a word or a fact.",
+       "es": "looks up = busca una palabra o un dato."
+      },
+      {
+       "en": "finds out = gets information.",
+       "es": "finds out = averigua."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Estoy buscando mis llaves.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la oración en inglés."
+     },
+     "options": [
+      "I'm looking for my keys.",
+      "I'm looking after my keys.",
+      "I'm looking up my keys."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for = try to find.",
+       "es": "look for = buscar algo que no encuentras."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up is for words and facts.",
+       "es": "look up es para palabras y datos."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-look-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Your visit is next week! I look ___ to seeing you.",
+     "options": [
+      "forward",
+      "after",
+      "up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look forward to = wait with pleasure.",
+       "es": "look forward to = esperar con ilusión."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-story",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "In stories: go on, give up, end up, turn out",
+    "es": "En los cuentos: go on, give up, end up, turn out"
+   },
+   "rule": {
+    "en": [
+     "go on = continue, or happen. give up = stop trying.",
+     "end up = finish in a place or situation you did not plan.",
+     "turn out = be true in the end, often a surprise. work out = have a good result."
+    ],
+    "es": [
+     "go on = seguir, o pasar (ocurrir). give up = rendirse.",
+     "end up = terminar en un lugar o una situación sin planearlo.",
+     "turn out = resultar, a menudo una sorpresa. work out = salir bien."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Go on, I'm listening.",
+     "es": "Sigue, te escucho."
+    },
+    {
+     "en": "Don't give up. You're almost there.",
+     "es": "No te rindas. Ya casi llegas."
+    },
+    {
+     "en": "We got lost and ended up in a small village.",
+     "es": "Nos perdimos y terminamos en un pueblo pequeño."
+    },
+    {
+     "en": "The old man turned out to be a king.",
+     "es": "El anciano resultó ser un rey."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She went on.",
+     "She gave up."
+    ],
+    "gloss": {
+     "en": "went on = she continued; gave up = she stopped trying.",
+     "es": "went on = siguió; gave up = se rindió."
+    }
+   },
+   "note": {
+    "en": "give up + -ing = stop a habit: He gave up smoking.",
+    "es": "give up + -ing = dejar un hábito: He gave up smoking."
+   },
+   "spanish": {
+    "en": "«Terminamos en la playa», without a plan, is We ended up at the beach. finish is for a task: I finished my homework.",
+    "es": "«Terminamos en la playa», sin planearlo, es We ended up at the beach. finish es para una tarea: I finished my homework."
+   },
+   "aliases": [
+    "go on",
+    "went on",
+    "going on",
+    "give up",
+    "gave up",
+    "end up",
+    "ended up",
+    "turn out",
+    "turned out",
+    "work out",
+    "seguir",
+    "rendirse",
+    "terminar",
+    "resultar",
+    "salir bien",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-story-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The puzzle was hard, but she didn't ___. She finished it at midnight.",
+     "options": [
+      "give up",
+      "go on",
+      "turn out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = rendirse."
+      },
+      {
+       "en": "go on = continue. She did continue!",
+       "es": "go on = seguir. ¡Ella sí siguió!"
+      },
+      {
+       "en": "turn out = be true in the end.",
+       "es": "turn out = resultar."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I can hear shouting in the street. What's ___?",
+     "options": [
+      "going on",
+      "giving up",
+      "ending up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "going on = happening.",
+       "es": "going on = pasando."
+      },
+      {
+       "en": "giving up = stopping trying.",
+       "es": "giving up = rendirse."
+      },
+      {
+       "en": "ending up needs a place or situation.",
+       "es": "ending up necesita un lugar o una situación."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We took the wrong bus and ___ at the beach.",
+     "options": [
+      "ended up",
+      "turned out",
+      "worked out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "ended up = arrived there with no plan.",
+       "es": "ended up = terminamos allí sin planearlo."
+      },
+      {
+       "en": "turned out needs to be: it turned out to be late.",
+       "es": "turned out va con to be: it turned out to be late."
+      },
+      {
+       "en": "worked out = had a good result.",
+       "es": "worked out = salió bien."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Everyone thought he was poor, but he ___ to be very rich.",
+     "options": [
+      "turned out",
+      "gave up",
+      "went on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "turned out to be = resulted, a surprise.",
+       "es": "turned out to be = resultó ser, una sorpresa."
+      },
+      {
+       "en": "gave up = stopped trying.",
+       "es": "gave up = se rindió."
+      },
+      {
+       "en": "went on = continued.",
+       "es": "went on = siguió."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I was worried about the plan, but everything ___ in the end.",
+     "options": [
+      "worked out",
+      "gave up",
+      "ended up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "worked out = had a good result.",
+       "es": "worked out = salió bien."
+      },
+      {
+       "en": "gave up is for people: they stop trying.",
+       "es": "gave up es para personas: se rinden."
+      },
+      {
+       "en": "ended up needs a place or situation after it.",
+       "es": "ended up necesita después un lugar o una situación."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "No te rindas.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la oración en inglés."
+     },
+     "options": [
+      "Don't give up.",
+      "Don't go on.",
+      "Don't end up."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = rendirse."
+      },
+      {
+       "en": "go on = continue: the opposite.",
+       "es": "go on = seguir: lo contrario."
+      },
+      {
+       "en": "end up = finish somewhere with no plan.",
+       "es": "end up = terminar en algún lugar sin planearlo."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-story-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Please ___. I want to hear the end of the story.",
+     "options": [
+      "go on",
+      "give up",
+      "end up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "go on = continue.",
+       "es": "go on = sigue."
+      },
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = ríndete."
+      },
+      {
+       "en": "end up = finish somewhere with no plan.",
+       "es": "end up = terminar en algún lugar sin planearlo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-it",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "Pick it up: where it goes",
+    "es": "Pick it up: dónde va it"
+   },
+   "rule": {
+    "en": [
+     "With many phrasal verbs, a noun can go at the end or in the middle: Pick up the book. Pick the book up.",
+     "it, him, her, us, them go in the middle: Pick it up.",
+     "Some phrasal verbs never separate: look for it, look after him."
+    ],
+    "es": [
+     "En muchos phrasal verbs, el sustantivo va al final o en el medio: Pick up the book. Pick the book up.",
+     "it, him, her, us, them van en el medio: Pick it up.",
+     "Algunos phrasal verbs nunca se separan: look for it, look after him."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Turn off the light.",
+     "es": "Apaga la luz."
+    },
+    {
+     "en": "The TV is too loud. Turn it off.",
+     "es": "El televisor está muy alto. Apágalo."
+    },
+    {
+     "en": "My shoes are here. I'll put them on.",
+     "es": "Mis zapatos están aquí. Me los pongo."
+    },
+    {
+     "en": "Where is my book? I'm looking for it.",
+     "es": "¿Dónde está mi libro? Lo estoy buscando."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Pick it up.",
+     "Look for it."
+    ],
+    "gloss": {
+     "en": "pick up separates; look for does not.",
+     "es": "pick up se separa; look for no."
+    }
+   },
+   "note": {
+    "en": "pick up = take from the floor. It is also to collect a person: I'll pick you up at six.",
+    "es": "pick up = recoger del suelo. También es pasar por una persona: I'll pick you up at six."
+   },
+   "spanish": {
+    "en": "Spanish joins it to the verb: «apágalo». English puts it between the verb and the small word: Turn it off.",
+    "es": "En español se une al verbo: «apágalo». En inglés it va entre el verbo y la palabra corta: Turn it off."
+   },
+   "aliases": [
+    "pick up",
+    "pick it up",
+    "turn on",
+    "turn off",
+    "turn it off",
+    "put it on",
+    "take it off",
+    "separable",
+    "recoger",
+    "apagar",
+    "encender",
+    "prender",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-it-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Your coat is on the floor. Please ___.",
+     "options": [
+      "pick it up",
+      "pick up it",
+      "pick up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: pick it up.",
+       "es": "it no puede ir al final: pick it up."
+      },
+      {
+       "en": "Say what: pick it up.",
+       "es": "Falta decir qué: pick it up."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Nobody is watching the TV. Can you ___?",
+     "options": [
+      "turn it off",
+      "turn off it",
+      "turn it"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: turn it off.",
+       "es": "it no puede ir al final: turn it off."
+      },
+      {
+       "en": "The small word is missing: off.",
+       "es": "Falta la palabra corta: off."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I love these shoes. I ___ this morning.",
+     "options": [
+      "put them on",
+      "put on them",
+      "put them"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "them goes in the middle.",
+       "es": "them va en el medio."
+      },
+      {
+       "en": "them can't go at the end: put them on.",
+       "es": "them no puede ir al final: put them on."
+      },
+      {
+       "en": "The small word is missing: on.",
+       "es": "Falta la palabra corta: on."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I lost my keys. I'm ___.",
+     "options": [
+      "looking for them",
+      "looking them for",
+      "looking them"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for never separates.",
+       "es": "look for nunca se separa."
+      },
+      {
+       "en": "look for never separates: looking for them.",
+       "es": "look for nunca se separa: looking for them."
+      },
+      {
+       "en": "The small word is missing: for.",
+       "es": "Falta la palabra corta: for."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Our train arrives at six. Dad will ___.",
+     "options": [
+      "pick us up",
+      "pick up us",
+      "pick us"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "us goes in the middle.",
+       "es": "us va en el medio."
+      },
+      {
+       "en": "us can't go at the end: pick us up.",
+       "es": "us no puede ir al final: pick us up."
+      },
+      {
+       "en": "The small word is missing: up.",
+       "es": "Falta la palabra corta: up."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "La luz está encendida. Apágala.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la oración en inglés."
+     },
+     "options": [
+      "The light is on. Turn it off.",
+      "The light is on. Turn off it.",
+      "The light is on. Turn it on."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: turn it off.",
+       "es": "it no puede ir al final: turn it off."
+      },
+      {
+       "en": "on = encender; off = apagar.",
+       "es": "on = encender; off = apagar."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-it-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My grandmother is ill, so I'm ___.",
+     "options": [
+      "looking after her",
+      "looking her after",
+      "looking her"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look after never separates.",
+       "es": "look after nunca se separa."
+      },
+      {
+       "en": "look after never separates: looking after her.",
+       "es": "look after nunca se separa: looking after her."
+      },
+      {
+       "en": "The small word is missing: after.",
+       "es": "Falta la palabra corta: after."
+      }
+     ]
     }
    ]
   }

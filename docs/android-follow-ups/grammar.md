@@ -106,3 +106,7 @@ No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-2
 - Screen reader: one element, "Words and word parts, 7 rules, 2 practiced" / "Palabras y partes de palabras, 7 reglas, 2 practicadas" (the spoken separator is ", ", not " · ").
 - "See other rules" on the finished-today card goes back one screen: the category page when the rule was opened from it, the list when it was opened from Recent or a search.
 - Tests: the layout vectors, the practiced count vectors above, and a UI test that "Sentence building" is on the first screen for a Spanish learner with no scrolling.
+
+### Phrasal verbs category (iOS PR feat/phrasal-verbs)
+- No code, only data and tests. Copy `grammar-rules.json` byte for byte (the SHA-256 in SPEC.md is the gate): new category `phrasal-verbs` ("Phrasal verbs" in both languages), last in the file and never moved to the front for a Spanish speaker, with 5 rules of 7 items: phrasal-routine and phrasal-movement (A2), phrasal-look, phrasal-story and phrasal-it (B1). `books` is `none` until S23.
+- Update the tests that count rules (30), items (205) and categories (6), and the two category orders of `testSoundsAndWordsComeFirstOnlyForASpanishSpeaker`.

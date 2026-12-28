@@ -14,7 +14,7 @@ final class GrammarListTests: XCTestCase {
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 13), .b)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 25), .b)
         XCTAssertEqual(GrammarListLayout.layout(ruleCount: 200), .b)
-        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .b, "25 rules: one row per category")
+        XCTAssertEqual(GrammarListLayout.layout(ruleCount: grammar.rules.count), .b, "the bundled rules: one row per category")
     }
 
     func testAPracticedRuleStaysCountedWhenItIsAddedToReviewAndAnUnpracticedOneIsNeverCounted() {
@@ -36,9 +36,11 @@ final class GrammarListTests: XCTestCase {
     }
 
     func testSoundsAndWordsComeFirstOnlyForASpanishSpeaker() {
-        XCTAssertEqual(GrammarListLayout.sections(in: grammar).map(\.category.id).suffix(2), ["sounds", "words"], "file order, last")
+        let fileOrder = GrammarListLayout.sections(in: grammar).map(\.category.id)
+        XCTAssertEqual(fileOrder.suffix(3), ["sounds", "words", "phrasal-verbs"], "file order, last")
         let first = GrammarListLayout.sections(in: grammar, spanishFirst: true).map(\.category.id)
-        XCTAssertEqual(first, ["sounds", "words", "sentence", "verbs", "prepositions"], "first, the others keep their order")
+        let expected = ["sounds", "words", "sentence", "verbs", "prepositions", "phrasal-verbs"]
+        XCTAssertEqual(first, expected, "first, the others keep their order")
         let kept: Set<String> = ["sentence", "verbs", "prepositions"]
         let withoutShortcuts = GrammarRules(categories: grammar.categories, rules: grammar.rules.filter { kept.contains($0.category) })
         XCTAssertEqual(

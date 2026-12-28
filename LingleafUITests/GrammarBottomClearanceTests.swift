@@ -46,7 +46,7 @@ final class GrammarBottomClearanceTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
     }
 
-    /// With 25 rules the list is one row per category (SPEC S20), which fits the screen at the default size: an accessibility size
+    /// From 13 rules the list is one row per category (SPEC S20), which fits the screen at the default size: an accessibility size
     /// makes it taller than the screen on every device, so there is always something to scroll to the bar.
     func testTheListEndsClearOfTheBar() throws {
         launch(size: "UICTContentSizeCategoryAccessibilityM")
