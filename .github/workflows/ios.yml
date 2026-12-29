@@ -32,10 +32,10 @@ concurrency:
 # never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
 # 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
 # and must pass whole.
-# Even tries of the core tests, the build and CodeQL use the Intel runners, another pool, so they start at once. The shortage comes
+# Even tries of every macOS job use the Intel runners, another pool, so they start at once. The shortage comes
 # and goes over hours (three tries in a row were spent in 45 minutes on 2026-12-28), so an hour passes before going back to the
-# first pool. The build is universal (arm64 and x86_64), so the shards run it whichever pool compiled it. The shards stay on
-# macos-15, and each one checks that it has the Xcode and the simulator runtime of the build.
+# first pool. The build is universal (arm64 and x86_64), so the shards run it whichever pool compiled it, on either
+# pool, and each one checks that it has the Xcode and the simulator runtime of the build.
 
 jobs:
   scripts:
@@ -413,14 +413,16 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/jobs.json"
           shards="$(python3 -I -B .github/scripts/missing-shards.py "$RUNNER_TEMP/jobs.json")"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
-      - name: Wait an hour before the next try
+      # The next try after an odd one is on the Intel pool: it starts at once.
+      - name: Wait an hour before going back to the first pool
+        if: env.TRY == '2' || env.TRY == '4'
         run: sleep 3600
 
   app-tests-2:
     name: Tests ${{ matrix.name }} (macOS, try 2)
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards]
     if: ${{ !cancelled() && needs.missing-shards.result == 'success' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 120
     strategy:
       fail-fast: false
@@ -474,7 +476,7 @@ jobs:
     name: Tests ${{ matrix.name }} (macOS, try 4)
     needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-3]
     if: ${{ !cancelled() && needs.missing-shards-3.result == 'success' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 120
     strategy:
       fail-fast: false

@@ -287,7 +287,7 @@ for job in core-tests app-build app-tests; do
   grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
 done
 grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
-# Intel only on the even tries, and never for the shards.
+# Intel on the even tries, and only there.
 for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
   for n in "" -2 -3 -4 -5; do
     case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
@@ -296,9 +296,13 @@ for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
   done
 done
 for n in "" -2 -3 -4 -5; do
-  awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: macos-15" \
-    && ok "ios.yml: app-tests$n runs on macos-15" || bad "ios.yml: app-tests$n is not on macos-15"
+  case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
+  awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: $want" \
+    && ok "ios.yml: app-tests$n runs on $want" || bad "ios.yml: app-tests$n is not on $want"
 done
+# The hour's wait stands before a try on the first pool only (after tries 2 and 4).
+grep -A1 -F "name: Wait an hour before going back to the first pool" "$root/.github/workflows/ios.yml" | grep -qxF "        if: env.TRY == '2' || env.TRY == '4'" \
+  && ok "ios.yml: a try on the Intel pool starts at once" || bad "ios.yml: the wait between tries of the shards changed"
 # check-universal-build.sh, with stand-ins for lipo and codesign (macOS only).
 uni="$(mktemp -d)"; mkdir -p "$uni/bin" "$uni/p/Lingleaf.app" "$uni/p/UITests-Runner.app/PlugIns/UITests.xctest"
 printf '#!/bin/sh\n[ "$1" = -archs ] && cat "$2"\n' > "$uni/bin/lipo"; printf '#!/bin/sh\n[ ! -e "$(eval echo \\${$#}).unsigned" ]\n' > "$uni/bin/codesign"; chmod +x "$uni/bin/"*
