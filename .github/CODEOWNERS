@@ -6,3 +6,4 @@
 # The verb sentences and the tests that gate them.
 /LingleafCore/Sources/LingleafCore/Resources/irregular-verb-sentences.json @erobinsonc
 /LingleafCore/Tests/LingleafCoreTests/VerbSentences*.swift @erobinsonc
+/.gitleaksignore @erobinsonc
