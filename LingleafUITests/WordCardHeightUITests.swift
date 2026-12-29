@@ -34,7 +34,7 @@ final class WordCardHeightUITests: XCTestCase {
     }
 
     /// The largest text that still opens at part height: what must show can be more than the card may cover. Then the edge
-    /// falls above the button, which is whole after a short scroll; it never falls through it.
+    /// falls above the button, which one drag up shows whole; it never falls through it.
     func testTheEdgeNeverCutsReadFromHereInLargeText() {
         app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"]
         open("took", in: "A Day at the Market")
@@ -64,7 +64,7 @@ final class WordCardHeightUITests: XCTestCase {
         after.lifetime = .keepAlways
         add(after)
         print("CARDHEIGHT xxxl after the drag: Read from here \(button.frame), Save word \(save.frame)")
-        XCTAssertLessThanOrEqual(button.frame.maxY, save.frame.minY, "a short scroll shows it whole")
+        XCTAssertLessThanOrEqual(button.frame.maxY, save.frame.minY, "a drag up shows it whole")
     }
 
     /// A word whose sentence doesn't tell: its card shows both readings whole, and the reader brings the word above it.
