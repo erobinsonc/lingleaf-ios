@@ -51,7 +51,7 @@ struct ReadingChoicesView: View {
                 Spacer(minLength: 0)
             }
             .padding(12)
-            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: WordCardView.minTarget, alignment: .leading)
             .background(isChosen ? Color.accentColor.opacity(0.15) : Color(uiColor: .tertiarySystemFill), in: shape)
             .contentShape(shape)
         }

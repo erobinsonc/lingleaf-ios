@@ -106,6 +106,8 @@ final class AppModel {
             // Read the irregular-verb table now, off the main thread, not on the first word shown
             // (nor here: the corrections need it loaded).
             await Task.detached(priority: .utility) { _ = IrregularVerbs.shared }.value
+            // The verb sentences too, for the first verb page; nothing waits for them.
+            Task.detached(priority: .utility) { _ = VerbSentences.shared }
             // After updating: saved words read again against their sentences (SPEC S18), a run per
             // launch, off the main thread; the result is applied to the words as they are by then.
             guard let run = library.beginCorrections() else { return }

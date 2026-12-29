@@ -53,6 +53,31 @@ enum Glass {
         return ratio >= minimumContrast
     }
 
+    /// True for an element that reaches into the strip and ends before the bar.
+    static func restsInStrip(_ frame: CGRect, strip: CGRect, bars: CGRect) -> Bool {
+        guard !strip.isNull, !frame.intersects(bars) else { return false }
+        let inside = frame.intersection(strip)
+        return !inside.isNull && inside.height >= minimumOverlapInStrip
+    }
+
+    /// For a row that ends in a chevron and keeps its state on the title's line (`GrammarRuleRow`): a state between the title and
+    /// the level would join their lines into one block, and the grey level would hide behind the black title.
+    /// The weakest text of a list row (its title, its level, "Practiced"), against the row's own background. Left out: the
+    /// system's disclosure chevron at the trailing edge (decorative, not text; iOS draws it light grey on every list) and the
+    /// separators and the round corners at the row's edges (the page shows there). Nil when there is nothing to measure.
+    static func rowContrast(_ frame: CGRect, window: CGRect, pixels: Pixels?) -> Double? {
+        let minX = max(frame.minX, window.minX + textColumn), maxX = min(frame.maxX, window.maxX - chevronColumn)
+        guard let pixels, maxX > minX, frame.height > 2 * edgeInset else { return nil }
+        let text = CGRect(x: minX, y: frame.minY + edgeInset, width: maxX - minX, height: frame.height - 2 * edgeInset)
+        return pixels.textContrast(in: text, strict: false)
+    }
+
+    /// The chevron of an inset list row starts 42 pt from the screen's edge (iPhone 17: 360 of 402 pt, on the published tour).
+    static let chevronColumn: CGFloat = 46
+    /// A row's text starts 32 pt from the screen's edge (same picture), 17 pt below the row's top; the corner's curve ends before.
+    static let textColumn: CGFloat = 30
+    private static let edgeInset: CGFloat = 4
+
     /// Whether a finding on an element that touches the tab bar may be set aside. Only what lies under the blur is
     /// exempt: the part above the strip is measured like any text, and an element with weak ink there is reported.
     /// No part above the strip, or no ink in it (text only under the blur), keeps the exemption.

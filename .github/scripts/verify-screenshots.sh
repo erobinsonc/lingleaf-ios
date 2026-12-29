@@ -7,7 +7,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dir="${1:?directory}"
 out="${GITHUB_OUTPUT:-/dev/null}"
-max_files=200
+# The tours of 0.5.1 make about 200 files: room for a few screens more, no further.
+max_files=240
 max_bytes=$((5 * 1024 * 1024))
 max_total=$((50 * 1024 * 1024))
 total=0
@@ -20,6 +21,8 @@ fi
 
 count=0
 while IFS= read -r -d '' entry; do
+  count=$((count + 1))
+  [ "$count" -le "$max_files" ] || { echo "::error::Too many files: over $max_files"; exit 1; }
   name="${entry##*/}"
   # A file name is attacker data: show only a safe, short form in workflow commands.
   shown="$(printf '%s' "$name" | LC_ALL=C tr -c 'A-Za-z0-9._-' '?' | head -c 60)"
@@ -31,8 +34,6 @@ while IFS= read -r -d '' entry; do
   [ "$total" -le "$max_total" ] || { echo "::error::Total size over the limit"; exit 1; }
   # Every chunk, CRC, IHDR first, IEND last with nothing after it, and a size within budget (verify-png.py).
   python3 -I -B "$here/verify-png.py" "$entry" 2>/dev/null || { echo "::error::Not an acceptable PNG: $shown"; exit 1; }
-  count=$((count + 1))
 done < <(find "$dir" -mindepth 1 -print0)
-[ "$count" -le "$max_files" ] || { echo "::error::Too many files: $count"; exit 1; }
 echo "Verified $count screenshots"
 echo "ready=true" >> "$out"

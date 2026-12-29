@@ -18,12 +18,9 @@ final class GrammarUITests: XCTestCase {
         XCTAssertTrue(app.navigationBars[language == "es" ? "Gramática" : "Grammar"].waitForExistence(timeout: 10))
     }
 
-    /// A row of the list: its label is "<title>, <level>", its value the state.
-    func row(_ title: String) -> XCUIElement {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        _ = reveal(row)
-        return row
-    }
+    /// A row of a rule: its label is "<title>, <level>", its value the state. From 13 rules the list shows categories (S20),
+    /// so the rule is reached through its category page unless "Recent" or a search shows it.
+    func row(_ title: String) -> XCUIElement { app.grammarRuleRow(title) }
 
     /// A list builds its rows as they scroll into view, so a row further down is not there until the list is scrolled.
     @discardableResult
@@ -67,20 +64,31 @@ final class GrammarUITests: XCTestCase {
 
     func testTheListShowsTheCategoriesWithTheirRulesLevelsAndStates() {
         launch("-ui-testing-grammar-states")
-        // With a Spanish translation language (the default test setup) Sounds and Words come first (SPEC S20), so the first
-        // file category is below the fold until the list is scrolled.
-        XCTAssertTrue(reveal(header("Sentence building")), "the first category of the file has its header")
-        let new = row("His, her, its")
-        XCTAssertEqual(new.label, "His, her, its, A1, Beginner", "commas, no dot, in what a screen reader says")
-        XCTAssertEqual(new.value as? String, "New", "a New rule draws no state, VoiceOver says New")
-        XCTAssertEqual(row("Irregular past").value as? String, "Practiced")
-        XCTAssertEqual(row("Irregular past").label, "Irregular past, A2, Elementary")
-        XCTAssertEqual(row("The -s in the present").value as? String, "In Review", "In Review overrides Practiced (S20)")
-        XCTAssertTrue(reveal(header("Verbs and tenses")), "the second category has its header")
+        // 13 rules or more: one row per category (S20). With a Spanish translation language (the default test setup) Sounds and Words
+        // come first and the core categories still start on the first screen, with no scrolling.
+        let sentence = app.buttons["Sentence building"]
+        XCTAssertTrue(sentence.waitForExistence(timeout: 5), "the first category of the file is on the first screen")
+        XCTAssertTrue(sentence.isHittable, "…and is reachable without scrolling")
+        XCTAssertTrue((sentence.value as? String)?.hasSuffix("rules") == true, "its count, and nothing practiced: no 'practiced' part")
+        let verbs = app.buttons["Verbs and tenses"]
+        let counted = "one Practiced, one In Review that earned Practiced: both count"
+        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 2 practiced") == true, counted)
         let shot = XCTAttachment(screenshot: app.screenshot())
         shot.name = "en-light-grammar-list"
         shot.lifetime = .keepAlways
         add(shot)
+        verbs.tap()
+        XCTAssertEqual(row("Irregular past").value as? String, "Practiced")
+        XCTAssertEqual(row("Irregular past").label, "Irregular past, A2, Elementary")
+        XCTAssertEqual(row("The -s in the present").value as? String, "In Review", "In Review overrides Practiced (S20)")
+        let page = XCTAttachment(screenshot: app.screenshot())
+        page.name = "en-light-grammar-category"
+        page.lifetime = .keepAlways
+        add(page)
+        back()
+        sentence.tap()
+        XCTAssertEqual(row("His, her, its").label, "His, her, its, A1, Beginner", "commas, no dot, in what a screen reader says")
+        XCTAssertEqual(row("His, her, its").value as? String, "New", "a New rule draws no state, VoiceOver says New")
     }
 
     func testRecentShowsOnlyOnceThreeRulesHaveBeenOpened() {
@@ -90,7 +98,9 @@ final class GrammarUITests: XCTestCase {
             openRule(title)
             XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 5), "\(title) opened")
             back()
-            XCTAssertTrue(row(title).waitForExistence(timeout: 5))
+            XCTAssertTrue(row(title).waitForExistence(timeout: 5), "back on its category page")
+            back()
+            XCTAssertTrue(app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 5), "back on the list")
             scrollToTop()
             if title != "Questions and negatives" { XCTAssertFalse(header("Recent").exists, "after fewer than 3 openings") }
         }
@@ -104,6 +114,12 @@ final class GrammarUITests: XCTestCase {
                                                     "His, her, its", "Irregular past", "Questions and negatives"))
         // The seed opened his-her-its, irregular-past, do-does-did (oldest first): Recent shows the newest first.
         XCTAssertTrue(rows.element(boundBy: 0).label.hasPrefix("Questions and negatives"), "newest first")
+        rows.element(boundBy: 0).tap()
+        let skip = app.buttons["grammar-skip-pretest"]
+        if skip.waitForExistence(timeout: 3) { skip.tap() }
+        XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 5) || app.buttons["Practice"].exists, "a Recent row opens its rule")
+        back()
+        XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 5), "back to the list it came from")
     }
 
     // MARK: Search
@@ -116,7 +132,7 @@ final class GrammarUITests: XCTestCase {
         search.typeText("pasado")
         XCTAssertTrue(header("Rules").waitForExistence(timeout: 5), "the section header is always there")
         XCTAssertTrue(row("Irregular past").waitForExistence(timeout: 5), "found by its Spanish word")
-        XCTAssertFalse(header("Sentence building").exists, "the categories give way to the results")
+        XCTAssertFalse(app.buttons["Sentence building"].exists, "the categories give way to the results")
         app.buttons["Clear text"].tap()
         search.typeText("zzz")
         XCTAssertTrue(
@@ -205,7 +221,7 @@ final class GrammarUITests: XCTestCase {
     func testNoReviewCardWhenNothingIsDue() {
         launch("-ui-testing-grammar-states")
         XCTAssertTrue(app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 5), "the list is on screen")
-        XCTAssertTrue(reveal(header("Sentence building")))
+        XCTAssertTrue(app.buttons["Sentence building"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.descendants(matching: .any)["grammar-review-card"].exists, "added today: due tomorrow, no card")
     }
 
@@ -262,7 +278,7 @@ final class GrammarUITests: XCTestCase {
         XCTAssertFalse(app.buttons["Try it"].exists)
         XCTAssertFalse(app.buttons["Practice"].exists)
         app.buttons["See other rules"].tap()
-        XCTAssertTrue(app.navigationBars["Grammar"].waitForExistence(timeout: 5), "back to the list")
+        XCTAssertTrue(app.navigationBars["Prepositions"].waitForExistence(timeout: 5), "back to the page of the rule's category")
     }
 
     func testWithFourAnsweredTodayThereIsStillARoundOfTwo() {
@@ -277,6 +293,13 @@ final class GrammarUITests: XCTestCase {
     func testTheTabTheListAndTheRulePageAreInSpanish() {
         launch("-ui-testing-grammar-states", "-ui-testing-grammar-recent", language: "es")
         XCTAssertTrue(header("Recientes").exists)
+        let verbs = app.buttons["Verbos y tiempos"]
+        XCTAssertTrue(verbs.waitForExistence(timeout: 5), "a category row, in Spanish")
+        XCTAssertTrue((verbs.value as? String)?.hasSuffix(", 2 practicadas") == true, "the count in Spanish")
+        let words = app.buttons["Palabras y partes de palabras"]
+        XCTAssertTrue(words.waitForExistence(timeout: 5), "the longest title, first for a Spanish speaker")
+        XCTAssertLessThan(words.frame.height, 80, "its title and count are two short lines, not a wrapped block")
+        verbs.tap()
         let practiced = app.buttons.matching(NSPredicate(format: "value == %@", "Practicada")).firstMatch
         XCTAssertTrue(reveal(practiced), "the state word in Spanish")
         XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "Nueva")).firstMatch))

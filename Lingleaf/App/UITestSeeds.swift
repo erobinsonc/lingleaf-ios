@@ -27,6 +27,12 @@ extension Library {
                     author: "Lingleaf", text: Self.testStory, level: "B1")
             addBook(title: "A Remarkably Long Title That Goes On and On", author: "Lingleaf", text: Self.testStory, level: "A2")
         }
+        if arguments.contains("-ui-testing-verbs") {
+            // The regular twin of "lie" in a book, and a verb marked as known from its page's card (S24).
+            addBook(title: "Two Friends", author: "Lingleaf", text: "The boy lied to his friend. They sat in the garden.", level: "A1")
+            saveWord("take", learned: true, translation: "tomar", translationLanguage: "es", context: "She took the bus.",
+                     sense: Sense.verb, form: "took", formRange: WordRange(4, 8))
+        }
         if arguments.contains("-ui-testing-due-lie") {
             // A verb with a regular twin: Review's prompt shows its sentence (S7).
             saveWord("lie", learned: false, translation: "estar acostado, tumbarse", translationLanguage: "es",

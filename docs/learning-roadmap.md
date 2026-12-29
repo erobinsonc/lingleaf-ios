@@ -57,7 +57,7 @@ Candidate rules (the content PRs pick the final list and check levels against th
   say-tell, much-many, ing-ed-adjectives, like-doing-want-to.
 - **B1:** passive, past-perfect, relative-clauses, first-conditional, second-conditional, reported-speech,
   present-perfect-continuous, gerund-infinitive / preposition-ing, for-since-ago, make-let, so-neither,
-  must-might-guess, phrasal-verb-object.
+  must-might-guess, phrasal-verb-object (done as `phrasal-it`, category Phrasal verbs).
 - **B2:** hidden-relatives, modal-perfects, third-conditional, wish-if-only, used-to-be-used-to, causative-have,
   participle-clauses, past-perfect-continuous, passive-tenses, although-despite, as-if, future-in-past.
 - **C1:** negative-inversion, conditional-inversion, mixed-conditionals, mandative-subjunctive (suggest that he

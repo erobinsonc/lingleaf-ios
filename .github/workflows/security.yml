@@ -10,6 +10,11 @@ on:
 permissions:
   contents: read
 
+# As in ios.yml: a newer push to a pull request cancels the superseded run (its tries could wait for hours), except on a release.
+concurrency:
+  group: security-${{ github.ref }}-${{ github.event_name == 'pull_request' && 'pr' || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' && github.base_ref != 'main' }}
+
 jobs:
   secrets:
     name: Secret scan (gitleaks)
@@ -39,12 +44,13 @@ jobs:
         with:
           fail-on-severity: high
 
-  # Tries 2 and 3 run only when GitHub never gave the one before a macOS runner (`abandoned`; see ios.yml).
+  # Tries 2 to 5 run (2 and 4 at once, on Intel; 3 and 5 after an hour) only when GitHub never gave the one before a macOS runner (`abandoned`; see ios.yml).
   codeql:
     name: CodeQL analysis (macOS)
     # Code scanning is free for public repositories.
     if: ${{ !github.event.repository.private }}
     runs-on: macos-15
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -59,7 +65,7 @@ jobs:
       - run: |
           brew install xcodegen
           xcodegen generate
-      - uses: github/codeql-action/init@4bfa242aa49c5f7c6770b98670d354a7dfac05f8 # v3.39.1
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         with:
           languages: swift
           build-mode: manual
@@ -74,17 +80,61 @@ jobs:
     name: CodeQL analysis (macOS, try 2)
     needs: codeql
     if: ${{ !cancelled() && needs.codeql.result == 'abandoned' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
     steps: *codeql-steps
 
-  codeql-3:
-    name: CodeQL analysis (macOS, try 3)
+  codeql-pause-2:
+    name: CodeQL analysis (pause after try 2)
     needs: codeql-2
     if: ${{ !cancelled() && needs.codeql-2.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
+
+  codeql-3:
+    name: CodeQL analysis (macOS, try 3)
+    needs: codeql-pause-2
+    if: ${{ !cancelled() && needs.codeql-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 90
+    permissions:
+      security-events: write
+      contents: read
+    steps: *codeql-steps
+
+  codeql-4:
+    name: CodeQL analysis (macOS, try 4)
+    needs: codeql-3
+    if: ${{ !cancelled() && needs.codeql-3.result == 'abandoned' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 90
+    permissions:
+      security-events: write
+      contents: read
+    steps: *codeql-steps
+
+  codeql-pause-4:
+    name: CodeQL analysis (pause after try 4)
+    needs: codeql-4
+    if: ${{ !cancelled() && needs.codeql-4.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
+
+  codeql-5:
+    name: CodeQL analysis (macOS, try 5)
+    needs: codeql-pause-4
+    if: ${{ !cancelled() && needs.codeql-pause-4.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 90
     permissions:
       security-events: write
       contents: read
@@ -93,7 +143,7 @@ jobs:
   # The required check: green only if the try that got a runner succeeded.
   codeql-gate:
     name: CodeQL
-    needs: [codeql, codeql-2, codeql-3]
+    needs: [codeql, codeql-2, codeql-3, codeql-4, codeql-5]
     if: ${{ always() && !github.event.repository.private }} # also on a cancelled run: a skipped check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -104,4 +154,4 @@ jobs:
       - env:
           MODE: full
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --no-plan --heavy "codeql>codeql-2>codeql-3"
+        run: python3 -I -B .github/scripts/ci-gate.py --no-plan --heavy "codeql>codeql-2>codeql-3>codeql-4>codeql-5"
