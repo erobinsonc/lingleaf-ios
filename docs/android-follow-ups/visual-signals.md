@@ -16,3 +16,10 @@ UI behaviour to mirror (Compose, Material 3):
 - Discover chips "A1 · Beginner"; chip and badge descriptions "Level A1, Beginner".
 - Grammar list: the Practiced check tinted with the right-answer colour, the word in the secondary colour.
 - Daily goal: a check inside the ring when the goal is met (hidden from TalkBack).
+
+## The word card is more compact (0.5.1, SPEC S3 and S15)
+- The translation and the language button share one line; the button goes under the translation when both do not fit. While
+  the translation is on its way the progress indicator is in its place, so nothing moves when it arrives.
+- Less space above the headword, around the divider and above "Read from here", so that with a sentence of two lines and its
+  translation the whole of "Read from here" is in view when the card opens at half height.
+- Android: every control of the card keeps its 48 dp target.

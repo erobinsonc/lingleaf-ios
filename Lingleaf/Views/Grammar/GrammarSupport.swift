@@ -68,6 +68,14 @@ enum GrammarLabels {
     }
 
     static func ruleCount(_ count: Int) -> String { String(localized: "\(count) rules") }
+
+    static func practicedCount(_ count: Int) -> String { String(localized: "\(count) practiced") }
+
+    /// A category's row in layout B (SPEC S20): "7 rules" and, once at least one rule is Practiced, "7 rules · 2 practiced". A
+    /// screen reader gets the same with a comma ("7 rules, 2 practiced").
+    static func categoryCount(rules: Int, practiced: Int, separator: String = " · ") -> String {
+        practiced > 0 ? "\(ruleCount(rules))\(separator)\(practicedCount(practiced))" : ruleCount(rules)
+    }
 }
 
 extension AppModel {

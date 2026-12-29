@@ -325,7 +325,9 @@ enum IrregularVerbsError: Error, Equatable {
 }
 
 /// A verb of the table.
-public struct IrregularVerb: Equatable, Sendable {
+public struct IrregularVerb: Equatable, Sendable, Identifiable {
+    /// One entry per base in the table.
+    public var id: String { base }
     public let base: String
     /// Most common first; US spelling before UK ("gotten", "got").
     public let past: [String]

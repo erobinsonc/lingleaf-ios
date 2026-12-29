@@ -16,16 +16,28 @@ import sys
 from pathlib import Path
 
 T = "LingleafUITests"  # the UI test target
-# Balanced from measured times (seconds, macos-15): tours EnglishLight 403, EnglishDark 465,
-# SpanishLight 396, EnglishLargestText 251, SpanishLargestText 243; accessibility audit 198,
-# listen 92; the other UI tests 20-55 each. Each shard targets ~11 minutes of tests.
+# Balanced from measured times (minutes of tests, macos-15, 2026-12-28): the four tours of `tours` 37; the accessibility audit 32
+# and the Spanish light tour 7; the Grammar classes 28; the rest 41, of which testAuditedScreensScaleWithDynamicType is 27. The
+# old split had 69 minutes in one shard. Four shards on purpose: every shard needs a macOS runner of its own. `only` takes a test
+# (Class/test) or a whole class (Class).
 SHARDS = [
-    {"name": "tours-1", "only": ["ScreenTour/testTourEnglishDark", "ScreenTour/testTourSpanishLargestText"]},
-    {"name": "tours-2", "only": ["ScreenTour/testTourEnglishLight", "ScreenTour/testTourEnglishLargestText"]},
+    {"name": "tours", "only": [
+        "ScreenTour/testTourEnglishDark",
+        "ScreenTour/testTourSpanishLargestText",
+        "ScreenTour/testTourEnglishLight",
+        "ScreenTour/testTourEnglishLargestText",
+    ]},
     {"name": "tour-3-audit", "only": [
         "ScreenTour/testTourSpanishLight",
         "LingleafUITests/testAccessibilityAudit",
         "LingleafUITests/testListenReadsTheWordTheSentenceAndTheParagraph",
+    ]},
+    {"name": "ui-grammar", "only": [
+        "GrammarUITests",
+        "GrammarVerbsUITests",
+        "GrammarBottomClearanceTests",
+        "GrammarPracticeUITests",
+        "GrammarTranslationUITests",
     ]},
     {"name": "ui-rest", "rest": True},
 ]
@@ -86,7 +98,7 @@ def check(root):
     for dup in {n for n in names if names.count(n) > 1}:
         problems.append(f"listed in more than one shard: {dup}")
     for n in names:
-        if n not in tests:
+        if not any(t == n or t.startswith(n + "/") for t in tests):
             problems.append(f"does not exist in the sources: {n}")
     if sum(1 for s in SHARDS if s.get("rest")) != 1:
         problems.append("exactly one shard must be the `rest` shard")

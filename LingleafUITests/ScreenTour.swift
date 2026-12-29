@@ -76,9 +76,11 @@ final class ScreenTour: XCTestCase {
         // Grammar at the largest size: the list, and the question first (Skip moves to the navigation bar).
         launch(labels, ["-ui-testing"] + Self.largestText)
         tab(3)
-        _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", labels.grammarRule)).firstMatch.waitForExistence(timeout: 10)
+        _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("60-grammar-list-ax5")
-        let first = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", labels.grammarRule)).firstMatch
+        // The rule is on its category page: this snapshot is that page, not the list.
+        let first = app.grammarRuleRow(labels.grammarRule)
+        snap("60b-grammar-category-ax5")
         if first.exists {
             first.tap()
             _ = app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10)
@@ -200,9 +202,11 @@ final class ScreenTour: XCTestCase {
     private func grammarTour(_ labels: Labels) {
         launch(labels, ["-ui-testing", "-ui-testing-grammar-states", "-ui-testing-grammar-recent"])
         app.tabBars.buttons[labels.grammarTab].tap()
-        let rule = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", labels.grammarRule)).firstMatch
-        _ = rule.waitForExistence(timeout: 10)
+        _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("50-grammar-list")
+        // 13 rules or more: the list is one row per category (S20); the rule is on its category page.
+        let rule = app.grammarRuleRow(labels.grammarRule)
+        snap("50b-grammar-category")
         if rule.exists {
             rule.tap()
             // A rule never answered or skipped starts with a question; the rule is under it.
@@ -241,12 +245,20 @@ final class ScreenTour: XCTestCase {
                 row.tap()
                 RunLoop.current.run(until: Date().addingTimeInterval(1))
                 snap("58-grammar-verb-page")
+                let save = app.buttons["verb-save-0"]
+                for _ in 0..<8 where !(save.exists && save.isHittable) { app.swipeUp() }
+                if save.exists { save.tap() }
+                RunLoop.current.run(until: Date().addingTimeInterval(1))
+                snap("60-grammar-verb-saved")
             }
         }
         launch(labels, ["-ui-testing", "-ui-testing-grammar-limit"])
         app.tabBars.buttons[labels.grammarTab].tap()
-        let limited = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "In, on, at")).firstMatch
-        if limited.waitForExistence(timeout: 10) {
+        _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
+        // The first rule of Prepositions, on its category page; its title starts the same in English and Spanish.
+        let limited = app.grammarRuleRow("In, on, at")
+        XCTAssertTrue(limited.exists, "the rule of the daily-limit screenshot is on its category page")
+        if limited.exists {
             limited.tap()
             if app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 5) { app.buttons["grammar-skip-pretest"].tap() }
             RunLoop.current.run(until: Date().addingTimeInterval(1))

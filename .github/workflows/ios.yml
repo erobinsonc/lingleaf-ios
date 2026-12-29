@@ -27,11 +27,16 @@ concurrency:
 # The required checks are the two gate jobs, which run on a cheap runner and decide from the
 # exact result of the jobs they need (.github/scripts/ci-gate.py); the macOS work has other names.
 #
-# Retries (`-2`, `-3`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
+# Retries (`-2` to `-5`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
 # reports it as `abandoned`. Only then does the next try run, with the same steps (a YAML anchor). A job that ran and failed is
 # never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
 # 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
 # and must pass whole.
+# Even tries of the core tests, the build and CodeQL use the Intel runners, another pool, so they start at once. The shortage comes
+# and goes over hours (three tries in a row were spent in 45 minutes on 2026-12-28), so an hour passes before going back to the
+# first pool. The build is universal (arm64 and x86_64), so the shards run it whichever pool compiled it. The shards' even tries use
+# macos-26, a third pool: the Intel runners take almost three times as long and Apple's accessibility audit gives up there
+# (run 52433189624). Every shard uses the Xcode and the simulator runtime of the build, which both images have.
 
 jobs:
   scripts:
@@ -61,6 +66,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none # commits and trees only: the screenshots branch holds gigabytes of old images
       - id: plan
         env:
           GH_TOKEN: ${{ github.token }}
@@ -89,6 +95,7 @@ jobs:
         with:
           persist-credentials: false
           fetch-depth: 0
+          filter: blob:none # commits and trees only: the screenshots branch holds gigabytes of old images
       # The ancestry is checked again here, not only in the plan: main may have moved since.
       - env:
           GH_TOKEN: ${{ github.token }}
@@ -100,6 +107,7 @@ jobs:
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: macos-15
+    timeout-minutes: 30
     steps: &core-tests-steps
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -125,19 +133,57 @@ jobs:
     name: Core tests (macOS, try 2)
     needs: core-tests
     if: ${{ !cancelled() && needs.core-tests.result == 'abandoned' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
+    timeout-minutes: 30
     steps: *core-tests-steps
+
+  core-tests-pause-2:
+    name: Core tests (pause after try 2)
+    needs: core-tests-2
+    if: ${{ !cancelled() && needs.core-tests-2.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
 
   core-tests-3:
     name: Core tests (macOS, try 3)
-    needs: core-tests-2
-    if: ${{ !cancelled() && needs.core-tests-2.result == 'abandoned' }}
+    needs: core-tests-pause-2
+    if: ${{ !cancelled() && needs.core-tests-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 30
+    steps: *core-tests-steps
+
+  core-tests-4:
+    name: Core tests (macOS, try 4)
+    needs: core-tests-3
+    if: ${{ !cancelled() && needs.core-tests-3.result == 'abandoned' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 30
+    steps: *core-tests-steps
+
+  core-tests-pause-4:
+    name: Core tests (pause after try 4)
+    needs: core-tests-4
+    if: ${{ !cancelled() && needs.core-tests-4.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
+
+  core-tests-5:
+    name: Core tests (macOS, try 5)
+    needs: core-tests-pause-4
+    if: ${{ !cancelled() && needs.core-tests-pause-4.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 30
     steps: *core-tests-steps
 
   core:
     name: Core logic (tests, coverage ≥90%)
-    needs: [plan, scripts, core-tests, core-tests-2, core-tests-3, release-verify]
+    needs: [plan, scripts, core-tests, core-tests-2, core-tests-3, core-tests-4, core-tests-5, release-verify]
     if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -148,13 +194,14 @@ jobs:
       - env:
           MODE: ${{ needs.plan.outputs.mode }}
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --heavy "core-tests>core-tests-2>core-tests-3" --verify release-verify --required scripts
+        run: python3 -I -B .github/scripts/ci-gate.py --heavy "core-tests>core-tests-2>core-tests-3>core-tests-4>core-tests-5" --verify release-verify --required scripts
 
   app-build:
     name: Lint and build for testing (macOS)
     needs: plan
     if: needs.plan.outputs.mode == 'full'
     runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -164,6 +211,8 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/use-xcode-26
       - name: Install tools
+        env:
+          HOMEBREW_NO_INSTALL_UPGRADE: "1" # the Intel image already has SwiftLint
         run: brew install xcodegen swiftlint
       - name: SwiftLint
         run: swiftlint lint --reporter github-actions-logging
@@ -185,7 +234,11 @@ jobs:
             -scheme Lingleaf \
             -destination "id=$UDID" \
             -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
             CODE_SIGNING_ALLOWED=NO
+      # The shards may run on another kind of machine than this one. Apple Silicon runs only signed code: the linker signs it.
+      - name: The build runs on both kinds of machine
+        run: bash .github/scripts/check-universal-build.sh build/Build/Products
       # A tar keeps the executable bits that an artifact zip would drop.
       - name: Pack the build products
         run: tar -cf build-products.tar -C build Build/Products
@@ -200,17 +253,61 @@ jobs:
     name: Lint and build for testing (macOS, try 2)
     needs: app-build
     if: ${{ !cancelled() && needs.app-build.result == 'abandoned' }}
-    runs-on: macos-15
+    runs-on: macos-15-intel
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
     steps: *app-build-steps
 
-  app-build-3:
-    name: Lint and build for testing (macOS, try 3)
+  app-build-pause-2:
+    name: Lint and build (pause after try 2)
     needs: app-build-2
     if: ${{ !cancelled() && needs.app-build-2.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
+
+  app-build-3:
+    name: Lint and build for testing (macOS, try 3)
+    needs: app-build-pause-2
+    if: ${{ !cancelled() && needs.app-build-pause-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 45
+    outputs:
+      xcode: ${{ steps.toolchain.outputs.xcode }}
+      runtime: ${{ steps.toolchain.outputs.runtime }}
+    steps: *app-build-steps
+
+  app-build-4:
+    name: Lint and build for testing (macOS, try 4)
+    needs: app-build-3
+    if: ${{ !cancelled() && needs.app-build-3.result == 'abandoned' }}
+    runs-on: macos-15-intel
+    timeout-minutes: 45
+    outputs:
+      xcode: ${{ steps.toolchain.outputs.xcode }}
+      runtime: ${{ steps.toolchain.outputs.runtime }}
+    steps: *app-build-steps
+
+  app-build-pause-4:
+    name: Lint and build (pause after try 4)
+    needs: app-build-4
+    if: ${{ !cancelled() && needs.app-build-4.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions: {}
+    steps:
+      - run: sleep 3600
+
+  app-build-5:
+    name: Lint and build for testing (macOS, try 5)
+    needs: app-build-pause-4
+    if: ${{ !cancelled() && needs.app-build-pause-4.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 45
     outputs:
       xcode: ${{ steps.toolchain.outputs.xcode }}
       runtime: ${{ steps.toolchain.outputs.runtime }}
@@ -218,9 +315,10 @@ jobs:
 
   app-tests:
     name: Tests ${{ matrix.name }} (macOS)
-    needs: [plan, app-build, app-build-2, app-build-3]
-    if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && (needs.app-build.result == 'success' || needs.app-build-2.result == 'success' || needs.app-build-3.result == 'success') }}
+    needs: [plan, app-build, app-build-2, app-build-3, app-build-4, app-build-5]
+    if: ${{ !cancelled() && needs.plan.outputs.mode == 'full' && (needs.app-build.result == 'success' || needs.app-build-2.result == 'success' || needs.app-build-3.result == 'success' || needs.app-build-4.result == 'success' || needs.app-build-5.result == 'success') }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.plan.outputs.shards) }}
@@ -229,6 +327,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/use-xcode-26
+        with:
+          built-with: ${{ needs.app-build.outputs.xcode || needs.app-build-2.outputs.xcode || needs.app-build-3.outputs.xcode || needs.app-build-4.outputs.xcode || needs.app-build-5.outputs.xcode }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: build-products
@@ -244,11 +344,11 @@ jobs:
           TEST_ARGS: ${{ matrix.args }}
           SHARD: ${{ matrix.name }}
           EXPECTED_COUNT: ${{ matrix.count }}
-          BUILT_WITH_XCODE: ${{ needs.app-build.outputs.xcode || needs.app-build-2.outputs.xcode || needs.app-build-3.outputs.xcode }}
-          BUILT_FOR_RUNTIME: ${{ needs.app-build.outputs.runtime || needs.app-build-2.outputs.runtime || needs.app-build-3.outputs.runtime }}
+          BUILT_WITH_XCODE: ${{ needs.app-build.outputs.xcode || needs.app-build-2.outputs.xcode || needs.app-build-3.outputs.xcode || needs.app-build-4.outputs.xcode || needs.app-build-5.outputs.xcode }}
+          BUILT_FOR_RUNTIME: ${{ needs.app-build.outputs.runtime || needs.app-build-2.outputs.runtime || needs.app-build-3.outputs.runtime || needs.app-build-4.outputs.runtime || needs.app-build-5.outputs.runtime }}
         run: |
           set -o pipefail
-          read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py)
+          read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py "$BUILT_FOR_RUNTIME")
           echo "Simulator: $UDID ($RUNTIME)"
           [ "$RUNTIME" = "$BUILT_FOR_RUNTIME" ] || { echo "::error::Simulator runtime differs from the build: $RUNTIME vs $BUILT_FOR_RUNTIME"; exit 1; }
           [ "$(xcodebuild -version | tr '\n' ' ')" = "$BUILT_WITH_XCODE" ] || { echo "::error::Xcode differs from the build's"; exit 1; }
@@ -295,7 +395,7 @@ jobs:
     needs: [plan, app-tests]
     if: ${{ !cancelled() && needs.app-tests.result == 'abandoned' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 65
     permissions:
       contents: read
       actions: read # lists the jobs of this run
@@ -316,12 +416,17 @@ jobs:
           gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?filter=latest&per_page=100" > "$RUNNER_TEMP/jobs.json"
           shards="$(python3 -I -B .github/scripts/missing-shards.py "$RUNNER_TEMP/jobs.json")"
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
+      # The next try after an odd one is on the other pool: it starts at once.
+      - name: Wait an hour before going back to the first pool
+        if: env.TRY == '2' || env.TRY == '4'
+        run: sleep 3600
 
   app-tests-2:
     name: Tests ${{ matrix.name }} (macOS, try 2)
-    needs: [app-build, app-build-2, app-build-3, missing-shards]
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards]
     if: ${{ !cancelled() && needs.missing-shards.result == 'success' }}
-    runs-on: macos-15
+    runs-on: macos-26
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards.outputs.shards) }}
@@ -332,7 +437,7 @@ jobs:
     needs: [missing-shards, app-tests-2]
     if: ${{ !cancelled() && needs.app-tests-2.result == 'abandoned' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 65
     permissions:
       contents: read
       actions: read # lists the jobs of this run
@@ -345,17 +450,72 @@ jobs:
 
   app-tests-3:
     name: Tests ${{ matrix.name }} (macOS, try 3)
-    needs: [app-build, app-build-2, app-build-3, missing-shards-2]
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-2]
     if: ${{ !cancelled() && needs.missing-shards-2.result == 'success' }}
     runs-on: macos-15
+    timeout-minutes: 120
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.missing-shards-2.outputs.shards) }}
     steps: *app-tests-steps
 
+  missing-shards-3:
+    name: Shards without a runner (try 3)
+    needs: [missing-shards-2, app-tests-3]
+    if: ${{ !cancelled() && needs.app-tests-3.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-2.outputs.shards }}
+      TRY: "3"
+    steps: *missing-shards-steps
+
+  app-tests-4:
+    name: Tests ${{ matrix.name }} (macOS, try 4)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-3]
+    if: ${{ !cancelled() && needs.missing-shards-3.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-3.outputs.shards) }}
+    steps: *app-tests-steps
+
+  missing-shards-4:
+    name: Shards without a runner (try 4)
+    needs: [missing-shards-3, app-tests-4]
+    if: ${{ !cancelled() && needs.app-tests-4.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-3.outputs.shards }}
+      TRY: "4"
+    steps: *missing-shards-steps
+
+  app-tests-5:
+    name: Tests ${{ matrix.name }} (macOS, try 5)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-4]
+    if: ${{ !cancelled() && needs.missing-shards-4.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-4.outputs.shards) }}
+    steps: *app-tests-steps
+
   app:
     name: App (SwiftLint, build, UI + accessibility tests)
-    needs: [plan, scripts, app-build, app-build-2, app-build-3, app-tests, app-tests-2, app-tests-3, release-verify]
+    needs: [plan, scripts, app-build, app-build-2, app-build-3, app-build-4, app-build-5, app-tests, app-tests-2, app-tests-3, app-tests-4, app-tests-5, release-verify]
     if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -366,7 +526,7 @@ jobs:
       - env:
           MODE: ${{ needs.plan.outputs.mode }}
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --heavy "app-build>app-build-2>app-build-3,app-tests>app-tests-2>app-tests-3" --verify release-verify --required scripts
+        run: python3 -I -B .github/scripts/ci-gate.py --heavy "app-build>app-build-2>app-build-3>app-build-4>app-build-5,app-tests>app-tests-2>app-tests-3>app-tests-4>app-tests-5" --verify release-verify --required scripts
 
   # Two jobs on purpose. The first runs the bumped actions with a read-only token and
   # hands over only files that passed a strict check. The second holds the write token

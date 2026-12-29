@@ -5,9 +5,9 @@ import XCTest
 extension LingleafUITests {
     /// Every audited screen, in the order the walk opens them.
     static let auditedScreens = [
-        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar pretest", "Grammar rule", "Reader",
-        "Word card (half height)", "Word card", "Reader with a learning word and the Undo message", "Words with a word",
-        "Review", "Review with the meaning",
+        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
+        "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
+        "Words with a word", "Review", "Review with the meaning",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -41,13 +41,34 @@ extension LingleafUITests {
             try visit(tab, true)
         }
         app.tabBars.buttons["Grammar"].tap()
-        // A Grammar rule page (its pretest first, then the rule with its button pinned to the bottom edge).
-        button(startingWith: "His, her, its").tap()
+        // A category page (S20: the list shows one row per category), then one of its rules (its pretest first, then the rule
+        // with its button pinned to the bottom edge).
+        let list = app.navigationBars["Grammar"], category = app.navigationBars["Sentence building"]
+        app.openGrammarCategory(["Sentence building", "Armar oraciones"])
+        XCTAssertTrue(category.waitForExistence(timeout: 10))
+        try visit("Grammar category", true)
+        app.grammarRuleRow("His, her, its").tap()
         XCTAssertTrue(app.buttons["grammar-skip-pretest"].waitForExistence(timeout: 10))
         try visit("Grammar pretest", true)
         app.buttons["grammar-skip-pretest"].tap()
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
         try visit("Grammar rule", true)
+        // Back to the category page, then to the list.
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(button(startingWith: "His, her, its").waitForExistence(timeout: 10), "back on the category page")
+        XCTAssertTrue(category.exists, "the row is the category page's, not one in Recent")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(list.waitForExistence(timeout: 10), "back on the Grammar list")
+        // At the largest size the list was scrolled to reach the category: its first row exists only at the top.
+        let verbs = app.buttons["grammar-irregular-verbs"]
+        for _ in 0..<8 where !verbs.exists || !verbs.isHittable { app.swipeDown() }
+        verbs.tap()
+        let verb = app.descendants(matching: .any)["grammar-verb-row"].firstMatch
+        XCTAssertTrue(verb.waitForExistence(timeout: 10))
+        verb.tap()
+        XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 10))
+        try visit("Verb page", true)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
         app.navigationBars.buttons.element(boundBy: 0).tap()
         app.tabBars.buttons["Library"].tap()
         button(startingWith: "The Red Boat").tap()
@@ -215,7 +236,13 @@ extension LingleafUITests {
         // Pixels under the bars are not the element's own. In the strip above the tab bar scrolling content is blurred and
         // dimmed, which changes a line of ink by a fraction of a point: what is read there is kept apart and used only for
         // an element never read clear of it (the answers pinned above the tab bar in Review, which do not scroll).
-        let covered = app.navigationBars.allElementsBoundByIndex.map(\.frame) + [tabBar]
+        // A navigation bar behind a sheet covers nothing: none of its buttons can be touched. (At the largest size the word
+        // card fills the screen, and its Listen button stands where the reader's bar is, behind it.)
+        let bars = app.navigationBars.allElementsBoundByIndex.filter { bar in
+            let buttons = bar.buttons.allElementsBoundByIndex
+            return buttons.isEmpty || buttons.contains(where: \.isHittable)
+        }
+        let covered = bars.map(\.frame) + [tabBar]
         let strip = Glass.zone(above: tabBar)
         let pinned = app.otherElements["grammar-bottom-bar"]
         let pinnedFrame = pinned.exists ? pinned.frame : CGRect.null
@@ -247,6 +274,10 @@ extension LingleafUITests {
                     if pixels == nil { pixels = Pixels(app: app) }
                     if let ink = pixels?.firstLineInkHeight(in: frame, shaped: type == .button) {
                         if inStrip { found[key]?.stripInks.append(ink) } else { found[key]?.inks.append(ink) }
+                    }
+                    if type == .button, found[key]?.holdsTexts == false, (found[key]?.extents.count ?? 0) < Self.inkSamples,
+                       let extent = pixels?.inkExtent(in: frame) {
+                        found[key]?.extents.append(extent)
                     }
                 }
             }

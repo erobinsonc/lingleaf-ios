@@ -89,11 +89,11 @@ struct GrammarDownloadLine: View {
                 if translator.downloadFailed {
                     Text("Couldn't download the language. Check your connection and tap Download.").font(.footnote).foregroundStyle(Brand.secondaryText)
                 }
-                Button("Download") { translator.download() }
-                    .buttonStyle(.borderless)
-                    .frame(minWidth: 44, minHeight: 44, alignment: .leading)
-                    .contentShape(Rectangle())
-                    .accessibilityLabel(Text("Download language"))
+                Button { translator.download() } label: {
+                    Text("Download").frame(minWidth: 44, minHeight: 44, alignment: .leading).contentShape(Rectangle())
+                }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text("Download language"))
             }
         }
     }

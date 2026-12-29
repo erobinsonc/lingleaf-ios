@@ -133,6 +133,19 @@ echo changed > c; git_ add c; git_ commit -qm "workflow-like change"
 want "any difference in tree" "$(FAKE_CASE=good plan pull_request develop fix/sync-again "$(git rev-parse HEAD)" true)" full
 want "garbage sha" "$(plan pull_request develop fix/x 'not-a-sha' true)" full
 want "garbage base" "$(plan pull_request '--upload-pack=x' fix/x "$(git rev-parse HEAD)" true)" full
+# The same decisions in a partial clone, which is what the workflow checks out.
+git_ -C "$o" config uploadpack.allowFilter true; git_ push -q origin HEAD:refs/heads/fix/differs
+differs_sha="$(git rev-parse HEAD)"
+git_ clone -q --filter=blob:none "file://$o" "$t/partial" 2>/dev/null; cd "$t/partial" || exit 1
+[ "$(git config remote.origin.promisor)" = true ] && ok "plan partial clone: file contents were left out" || bad "plan partial clone: not a partial clone"
+want "partial clone, release" "$(plan pull_request main develop "$sync_sha" true)" release
+want "partial clone, identical tree, base tip CI green" "$(FAKE_CASE=good plan pull_request develop fix/sync-again "$sync_sha" true)" same-tree
+want "partial clone, identical tree, base tip CI failed" "$(FAKE_CASE=failed plan pull_request develop fix/sync-again "$sync_sha" true)" full
+want "partial clone, different tree" "$(FAKE_CASE=good plan pull_request develop fix/differs "$differs_sha" true)" full
+# A head that the origin has and the checkout does not: it would pass as a release if git fetched it on demand.
+late_sha="$(git_ -C "$w" commit-tree "$sync_sha^{tree}" -p "$sync_sha" -m late)"
+git_ -C "$w" push -q origin "$late_sha:refs/heads/late"
+want "partial clone, head missing from the checkout" "$(plan pull_request main develop "$late_sha" true)" full
 cd "$t" || exit 1
 
 sha=0123456789abcdef0123456789abcdef01234567
@@ -170,6 +183,10 @@ sim2='{"devices":{"com.apple.CoreSimulator.SimRuntime.iOS-9-3":[{"name":"iPhone 
 sim3='{"devices":{"com.apple.CoreSimulator.SimRuntime.iOS-26-0":[{"name":"iPhone 17","udid":"F"}],"com.apple.CoreSimulator.SimRuntime.iOS-26-4":[{"name":"iPhone 17e","udid":"H"}]}}'
 [ "$(printf '%s' "$sim3" | python3 -I -B "$here/pick-simulator.py" | cut -d' ' -f1)" = H ] && ok "simulator: iOS-26-4 beats iOS-26-0" || bad "simulator: minor version"
 printf '{"devices":{}}' | python3 -I -B "$here/pick-simulator.py" >/dev/null 2>&1 && bad "simulator: none accepted" || ok "simulator: none fails"
+rt=com.apple.CoreSimulator.SimRuntime.iOS-26
+[ "$(printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" $rt-0)" = "F $rt-0" ] && ok "simulator: the runtime of the build, though there are newer ones" || bad "simulator: runtime asked for"
+printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" $rt-2 >/dev/null 2>&1 && bad "simulator: another runtime accepted" || ok "simulator: without the runtime of the build it fails"
+printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" "" >/dev/null 2>&1 && bad "simulator: empty runtime accepted" || ok "simulator: an empty runtime fails"
 
 # --- shards: modifiers and attributes on classes and tests, and the per-shard count ---
 mkdir -p "$t/src/LingleafUITests"
@@ -242,7 +259,7 @@ missing fail "a shard that is not listed" 1 1 "$lost"
 missing fail "a shard listed twice" 1 3 "$one,$one,$lost"
 missing fail "an incomplete job list" 1 120 "$one,$lost"
 missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"' '[{}]')"
-for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try 2)'; do
+for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try '{2,3,4,5}')'; do
   [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
 done
 # Every retry waits for `abandoned` (or for missing-shards.py), and the gates always run.
@@ -250,15 +267,66 @@ retry_if() { # <workflow> <job> <condition>
   awk -v job="  $2:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    if: /{print;exit}' "$root/.github/workflows/$1" | grep -qF "$3" \
     && ok "$1: $2 runs only if $3" || bad "$1: the condition of $2 is not $3"
 }
-for job in core-tests app-build; do
-  retry_if ios.yml "$job-2" "{ !cancelled() && needs.$job.result == 'abandoned' }"
-  retry_if ios.yml "$job-3" "{ !cancelled() && needs.$job-2.result == 'abandoned' }"
+# An even try (Intel, another pool) starts as soon as the odd one was `abandoned`. Before going back to the first pool, a pause that
+# starts only if the even try was `abandoned`; the odd try starts only if the pause ended well.
+tries() { # <workflow> <job>
+  local odd even odds=("$2" "$2-3" "$2-5")
+  for n in 2 4; do
+    odd="${odds[$((n / 2 - 1))]}"; even="$2-$n"
+    retry_if "$1" "$even" "{ !cancelled() && needs.$odd.result == 'abandoned' }"
+    retry_if "$1" "$2-pause-$n" "{ !cancelled() && needs.$even.result == 'abandoned' }"
+    retry_if "$1" "$2-$((n + 1))" "{ !cancelled() && needs.$2-pause-$n.result == 'success' }"
+  done
+}
+tries ios.yml core-tests; tries ios.yml app-build; tries security.yml codeql
+before=app-tests; list=missing-shards
+for n in 2 3 4 5; do
+  retry_if ios.yml "$list" "{ !cancelled() && needs.$before.result == 'abandoned' }"
+  retry_if ios.yml "app-tests-$n" "{ !cancelled() && needs.$list.result == 'success' }"
+  grep -qxF "      TRY: \"$((n - 1))\"" "$root/.github/workflows/ios.yml" && ok "ios.yml: try $((n - 1)) lists its shards" || bad "ios.yml: no TRY $((n - 1))"
+  before="app-tests-$n"; list="missing-shards-$n"
 done
-retry_if security.yml codeql-2 "{ !cancelled() && needs.codeql.result == 'abandoned' }"
-retry_if security.yml codeql-3 "{ !cancelled() && needs.codeql-2.result == 'abandoned' }"
-retry_if ios.yml missing-shards "{ !cancelled() && needs.app-tests.result == 'abandoned' }"
-retry_if ios.yml missing-shards-2 "{ !cancelled() && needs.app-tests-2.result == 'abandoned' }"
-retry_if ios.yml app-tests-2 "{ !cancelled() && needs.missing-shards.result == 'success' }"
-retry_if ios.yml app-tests-3 "{ !cancelled() && needs.missing-shards-2.result == 'success' }"
+# The gates read every try: a try left out of the chain or of `needs` would leave a red check green, or a green one red.
+for job in core-tests app-build app-tests; do
+  grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
+done
+grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
+# Intel on the even tries, and only there; for the shards, macos-26.
+for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
+  for n in "" -2 -3 -4 -5; do
+    case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
+    awk -v job="  ${pair#*:}$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/${pair%%:*}" | grep -qxF "    runs-on: $want" \
+      && ok "${pair%%:*}: ${pair#*:}$n runs on $want" || bad "${pair%%:*}: ${pair#*:}$n is not on $want"
+  done
+done
+for n in "" -2 -3 -4 -5; do
+  case "$n" in -2|-4) want=macos-26 ;; *) want=macos-15 ;; esac
+  awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: $want" \
+    && ok "ios.yml: app-tests$n runs on $want" || bad "ios.yml: app-tests$n is not on $want"
+done
+# The hour's wait stands before a try on the first pool only (after tries 2 and 4).
+grep -A1 -F "name: Wait an hour before going back to the first pool" "$root/.github/workflows/ios.yml" | grep -qxF "        if: env.TRY == '2' || env.TRY == '4'" \
+  && ok "ios.yml: a try on the other pool starts at once" || bad "ios.yml: the wait between tries of the shards changed"
+# check-universal-build.sh, with stand-ins for lipo and codesign (macOS only).
+uni="$(mktemp -d)"; mkdir -p "$uni/bin" "$uni/p/Lingleaf.app" "$uni/p/UITests-Runner.app/PlugIns/UITests.xctest"
+printf '#!/bin/sh\n[ "$1" = -archs ] && cat "$2"\n' > "$uni/bin/lipo"; printf '#!/bin/sh\n[ ! -e "$(eval echo \\${$#}).unsigned" ]\n' > "$uni/bin/codesign"; chmod +x "$uni/bin/"*
+app="$uni/p/Lingleaf.app/Lingleaf"; xct="$uni/p/UITests-Runner.app/PlugIns/UITests.xctest/UITests"; run="$uni/p/UITests-Runner.app/UITests-Runner"
+universal() { # <pass|fail> <name>
+  if PATH="$uni/bin:$PATH" bash "$here/check-universal-build.sh" "$uni/p" >/dev/null 2>&1; then r=pass; else r=fail; fi
+  [ "$r" = "$1" ] && ok "check-universal-build.sh: $2" || bad "check-universal-build.sh: $2 ($r)"
+}
+both() { for f in "$app" "$xct" "$run"; do echo "x86_64 arm64" > "$f"; done; rm -f "$app.unsigned"; }
+both; universal pass "both architectures, signed"
+echo "x86_64" > "$xct"; universal fail "a test bundle for Intel only"
+both; echo "arm64" > "$app"; universal fail "an app for Apple Silicon only"
+both; touch "$app.unsigned"; universal fail "an app without a signature"
+both; echo "x86_64 arm64" > "$app.debug.dylib"; universal pass "the app's library for both"
+echo "x86_64" > "$app.debug.dylib"; universal fail "the app's library for Intel only"; rm "$app.debug.dylib"
+both; rm "$app"; universal fail "an app without its program"
+rm -rf "$uni/p"/*; universal fail "no app at all"
+rm -rf "$uni"
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
+# A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
+awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /^ *filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \
+  && ok "ios.yml: the full-history checkouts leave the file contents out" || bad "ios.yml: a full-history checkout downloads every file version"
 exit $fail
