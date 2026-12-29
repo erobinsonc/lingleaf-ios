@@ -5,6 +5,7 @@ struct WordsView: View {
     @Environment(AppModel.self) private var model
     @Environment(GrammarModel.self) private var grammar
     @State private var showLearned = false
+    @State private var isReviewing = false
     /// "“beach” deleted" with Undo, after deleting a word.
     @State private var undo: UndoMessage?
 
@@ -20,9 +21,9 @@ struct WordsView: View {
                     // nothing due the row is plain text instead.
                     if due > 0 {
                         // The one thing to do on this tab when words are due: the app's prominent button, full width.
-                        NavigationLink {
-                            ReviewView()
-                        } label: {
+                        // A button, not a link: in a list a NavigationLink keeps the style's text colour and loses its fill,
+                        // which left white text on the page.
+                        Button { isReviewing = true } label: {
                             Text("Review \(due) words").frame(maxWidth: .infinity)
                         }
                         .brandProminent()
@@ -106,6 +107,7 @@ struct WordsView: View {
                 }
             }
             .navigationTitle("Words")
+            .navigationDestination(isPresented: $isReviewing) { ReviewView() }
             .undoMessage($undo)
         }
         // Words saved offline, or in another language, get their translation on the device.

@@ -7,7 +7,7 @@ extension LingleafUITests {
     static let auditedScreens = [
         "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
         "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
-        "Words with a word", "Review", "Review with the meaning",
+        "Words with a word", "Words with a word due", "Review", "Review with the meaning",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -94,7 +94,9 @@ extension LingleafUITests {
         // New words are first due tomorrow: a word due now comes from the test launch argument.
         launch(["-ui-testing", "-ui-testing-due"])
         app.tabBars.buttons["Words"].tap()
-        reviewButton().tap()
+        let review = reviewButton()
+        try visit("Words with a word due", false)
+        review.tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
         try visit("Review", false)
         app.buttons["Show meaning"].tap()

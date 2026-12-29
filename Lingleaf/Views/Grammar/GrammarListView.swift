@@ -178,6 +178,8 @@ struct GrammarRuleRow: View {
                     stateLabel(state)
                 }
             }
+            // The separator starts at the title, not at the text of the state's label.
+            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: "\(title), \(GrammarLabels.levelSpoken(rule.level))"))
             .accessibilityValue(Text(verbatim: GrammarLabels.state(state)))

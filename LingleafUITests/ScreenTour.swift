@@ -9,7 +9,7 @@ import XCTest
 /// Shot numbers: the tour owns 01-79; the behaviour tests in `LingleafUITests` own 81-99 (their
 /// names never collide with the tour's).
 final class ScreenTour: XCTestCase {
-    private struct Labels {
+    struct Labels {
         let language: String
         let saveWord: String
         let undo: String
@@ -39,7 +39,7 @@ final class ScreenTour: XCTestCase {
     /// The largest accessibility text size (AX5).
     private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
 
-    private var app: XCUIApplication!
+    var app: XCUIApplication!
     private var prefix = ""
 
     override func setUp() {
@@ -101,7 +101,7 @@ final class ScreenTour: XCTestCase {
         snap("22-review-unsure-meaning")
     }
 
-    private func launch(_ labels: Labels, _ arguments: [String]) {
+    func launch(_ labels: Labels, _ arguments: [String]) {
         app?.terminate()
         app = XCUIApplication()
         app.launchArguments = arguments + ["-AppleLanguages", "(\(labels.language))", "-AppleLocale", labels.language]
@@ -194,6 +194,7 @@ final class ScreenTour: XCTestCase {
         storiesTour(labels)
         moreScreens(labels)
         grammarTour(labels)
+        phrasalVerbsTour(labels)
         app.terminate()
     }
 
@@ -205,6 +206,8 @@ final class ScreenTour: XCTestCase {
         _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("50-grammar-list")
         // 13 rules or more: the list is one row per category (S20); the rule is on its category page.
+        // "Recent" shows that rule too, so the page is opened by its name.
+        app.openGrammarCategory(["Sentence building", "Armar oraciones"])
         let rule = app.grammarRuleRow(labels.grammarRule)
         snap("50b-grammar-category")
         if rule.exists {
@@ -264,32 +267,6 @@ final class ScreenTour: XCTestCase {
             RunLoop.current.run(until: Date().addingTimeInterval(1))
             snap("59-grammar-rule-daily-limit")
         }
-    }
-
-    /// The app's own stories (SPEC S19): the Library rows, Discover's stories at a level, a story in the
-    /// reader and the cards of a word with the story's sense and of a name.
-    private func storiesTour(_ labels: Labels, extra: [String] = []) {
-        launch(labels, ["-ui-testing"] + extra)
-        _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "The Red Boat")).firstMatch.waitForExistence(timeout: 10)
-        snap("24-library-original-stories")
-        openStory(labels, level: "A1", title: "A Shoe in the Fridge")
-        snap("26-story-reader")
-        tapWord("mom", labels)
-        snap("27-story-word-card")
-        launch(labels, ["-ui-testing"] + extra)
-        openStory(labels, level: "A2", title: "The Oven Next Door")
-        tapWord("Blue", labels)
-        snap("28-story-name-card")
-    }
-
-    /// Discover at `level`, then Read on the story `title`.
-    private func openStory(_ labels: Labels, level: String, title: String) {
-        tab(1)
-        let chip = app.buttons["level-filter-\(level)"]
-        if chip.waitForExistence(timeout: 10) { tapWhenHittable(chip) }
-        snap("25-discover-original-stories-\(level)")
-        let read = app.buttons["\(labels.read) \(title)"]
-        if read.waitForExistence(timeout: 5) { tapWhenHittable(read) }
     }
 
     /// Screens the main tour doesn't reach: Words with nothing saved, Discover offline and with a
@@ -395,7 +372,7 @@ final class ScreenTour: XCTestCase {
     }
 
     /// Taps `word` in the reader and waits for its card.
-    private func tapWord(_ word: String, _ labels: Labels) {
+    func tapWord(_ word: String, _ labels: Labels) {
         let link = app.links[word].firstMatch
         if link.waitForExistence(timeout: 10) { tapWhenHittable(link, onFirstLineIfNeeded: true) }
         _ = app.buttons[labels.listen].firstMatch.waitForExistence(timeout: 10)
@@ -406,7 +383,6 @@ final class ScreenTour: XCTestCase {
         if review.waitForExistence(timeout: 10) { tapWhenHittable(review) }
         _ = app.buttons[labels.showMeaning].waitForExistence(timeout: 5)
     }
-
 
     /// The fake dictionary gives "sand" a definition of several lines and "waves" one over
     /// 500 characters, which the card cuts and marks as shortened.
@@ -428,7 +404,7 @@ final class ScreenTour: XCTestCase {
 
     /// Taps a tab. After going back from the reader (which hides the tab bar) the bar slides
     /// back in: wait for it, and keep evidence if it never comes back.
-    private func tab(_ index: Int) {
+    func tab(_ index: Int) {
         let bar = app.tabBars.firstMatch
         if !bar.waitForExistence(timeout: 10) {
             // The back tap did not land (the reader was still closing, or the tap hit mid-animation): the
@@ -453,7 +429,7 @@ final class ScreenTour: XCTestCase {
     /// not hittable (off screen in a list: XCTest scrolls to it itself; a long word wrapped over lines at the largest
     /// text size: tapped on its first line), the tap is left to XCTest, which fails with its own message when it
     /// cannot. An element that does not exist fails here, named. Nothing is skipped.
-    private func tapWhenHittable(_ element: XCUIElement, timeout: TimeInterval = 6, onFirstLineIfNeeded: Bool = false) {
+    func tapWhenHittable(_ element: XCUIElement, timeout: TimeInterval = 6, onFirstLineIfNeeded: Bool = false) {
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
             if element.exists, element.isHittable {
@@ -477,7 +453,7 @@ final class ScreenTour: XCTestCase {
         tapWhenHittable(app.navigationBars.buttons.element(boundBy: 0))
     }
 
-    private func snap(_ name: String) {
+    func snap(_ name: String) {
         // Lets the screen settle (sheets, translations) before capturing.
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         let attachment = XCTAttachment(screenshot: app.screenshot())

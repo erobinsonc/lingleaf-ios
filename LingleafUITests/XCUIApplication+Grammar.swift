@@ -31,7 +31,7 @@ extension XCUIApplication {
 
     /// A category's row on the Grammar list, by its title in English or Spanish.
     func grammarCategoryRow(_ names: [String]) -> XCUIElement {
-        buttons.matching(NSPredicate(format: "label == %@ OR label == %@", names[0], names[1])).firstMatch
+        buttons.matching(NSPredicate(format: "label IN %@", names)).firstMatch
     }
 
     /// Opens a category page from the list or from another category's page (nothing to do when it is the one on screen).
