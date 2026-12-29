@@ -34,7 +34,7 @@ SPEC.md also holds the spec of the Grammar screens and the verb pages: the prete
 - Tab "Grammar" / "Gramática", fifth tab between Words and Settings (a lightbulb icon).
 - Try it: the rule is hidden until the first pretest answer or Skip; later 3 items (never seen or missed first; items above the rule's level never drawn); at most 2 rounds (6 items) a rule a day, then "You've finished today's practice for this rule. Try another rule, or come back tomorrow." with "See other rules"; immediate feedback with icon and words, in the rule-text language; after a right answer only the chosen option is explained ("Why not the others?" one tap away); "Not sure" counts as wrong ("That's okay. Right: ..."). A repeat after a miss comes at least 3 cards later.
 - The Spanish line heading is "If you speak Spanish" / "Si hablas español". Buttons are "Try it" the first time, then "Practice".
-- "In your books" is not shown in 0.5.0 and nothing stands in its place. No streaks, no percentages, no message about missed days. Fully offline (everything bundled).
+- "In your books" is not shown in 0.5.0 or 0.5.1 and nothing stands in its place. No streaks, no percentages, no message about missed days. Fully offline (everything bundled).
 
 ## Android UI tests and tour steps to write (mirror the iOS ones)
 Option order is the SPEC's for a sample item and stable between launches; a `fixedOrder` item keeps the file's order; feedback after a right answer explains only the chosen option; the daily limit message after 2 rounds; the Grammar tab with the due card; the Words tab with the rules row; the rules end screen; a rules session at the largest text size and in Spanish; the language toggle is remembered; a session never contains both kinds.

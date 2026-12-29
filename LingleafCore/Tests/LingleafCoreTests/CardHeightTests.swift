@@ -37,4 +37,13 @@ final class CardHeightTests: XCTestCase {
             }
         }
     }
+
+    func testAWordIsPutHigherThanWhereItMayStay() {
+        for tall in [false, true] {
+            XCTAssertLessThan(
+                CardHeight.wordPlace(reader: 724, tall: tall), CardHeight.lowestWord(reader: 724, textSize: 17, tall: tall)
+            )
+        }
+        XCTAssertLessThan(CardHeight.wordPlace(reader: 724, tall: true), CardHeight.wordPlace(reader: 724), "a taller card")
+    }
 }

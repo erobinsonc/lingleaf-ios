@@ -277,6 +277,19 @@ struct Pixels {
         (max(first, second) + 0.05) / (min(first, second) + 0.05)
     }
 
+    /// The height (points) of the reader's yellow marker as drawn above `limit`: what a card does not cover. Dimmed or not,
+    /// it is far more red than blue; the text, the page and the grey bars are not.
+    func markerHeight(above limit: CGFloat) -> CGFloat {
+        let last = min(height, Int((limit - origin.y) * scale))
+        let rows = (0..<max(0, last)).filter { y in
+            stride(from: 0, to: width, by: 2).filter { x in
+                let index = (y * width + x) * 4
+                return rgba[index] > 140 && Int(rgba[index]) - Int(rgba[index + 2]) > 90
+            }.count >= 8
+        }
+        return CGFloat(rows.count) / scale
+    }
+
     func luminance(_ x: Int, _ y: Int) -> Double {
         func channel(_ byte: UInt8) -> Double {
             let value = Double(byte) / 255

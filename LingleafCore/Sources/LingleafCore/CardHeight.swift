@@ -16,7 +16,13 @@ public enum CardHeight {
 
     /// How low the tapped word may start and still stand clear above the highest card: a quarter of the reader, less when the
     /// learner reads in large text (two lines of it must fit between the word and the card). Below it, the reader scrolls.
-    public static func lowestWord(reader: Double, textSize: Double) -> Double {
-        min(reader * 0.25, reader * (1 - largestShare) - 2 * 1.35 * textSize)
+    /// The card of a word with two readings shows all its content (`tall`): its word may start only in the top tenth.
+    public static func lowestWord(reader: Double, textSize: Double, tall: Bool = false) -> Double {
+        tall ? reader * 0.1 : min(reader * 0.25, reader * (1 - largestShare) - 2 * 1.35 * textSize)
+    }
+
+    /// Where the reader puts a word that starts lower than that.
+    public static func wordPlace(reader: Double, tall: Bool = false) -> Double {
+        reader * (tall ? 0.05 : 0.15)
     }
 }

@@ -35,6 +35,12 @@ final class WordsReviewButtonUITests: XCTestCase {
         let label = try XCTUnwrap(pixels.textContrast(in: inside), "the label is drawn on one background")
         print("REVIEWBUTTON \(review.frame) label \(label):1")
         XCTAssertGreaterThanOrEqual(label, Glass.minimumContrast, "the label on the button")
+        // And it looks like a button: its fill stands out from the page beside it (WCAG 1.4.11).
+        func drawn(_ x: CGFloat) -> Double {
+            pixels.luminance(Int((x - pixels.origin.x) * pixels.scale), Int((review.frame.midY - pixels.origin.y) * pixels.scale))
+        }
+        let fill = Pixels.ratio(drawn(review.frame.minX + 24), drawn(review.frame.minX - 8))
+        XCTAssertGreaterThanOrEqual(fill, 3, "the button's fill on the page")
         XCTAssertGreaterThanOrEqual(review.frame.height, 44)
         review.tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5), "the button opens Review")

@@ -11,6 +11,12 @@ extension Library {
     The wind blew all night.
     """
 
+    /// The same unsure "left" in the middle of a longer text, low on the screen when the story opens.
+    private static let lowWordStory: String = {
+        let line = "The sun was warm and the street was quiet. People sat by the river and talked."
+        return ([line, line, line, "Some left early."] + Array(repeating: line, count: 12)).joined(separator: "\n\n")
+    }()
+
     func seedForUITests(_ arguments: [String], offline: Bool) {
         let spanish: (String) -> String? = { offline ? nil : $0 }
         if arguments.contains("-ui-testing-tour") {
@@ -26,6 +32,9 @@ extension Library {
             addBook(title: "The Extraordinary and Entirely True Adventures of a Very Patient Lighthouse Keeper and His Cat",
                     author: "Lingleaf", text: Self.testStory, level: "B1")
             addBook(title: "A Remarkably Long Title That Goes On and On", author: "Lingleaf", text: Self.testStory, level: "A2")
+        }
+        if arguments.contains("-ui-testing-low-word") {
+            addBook(title: "Low Word", author: "Lingleaf", text: Self.lowWordStory, level: "A1")
         }
         if arguments.contains("-ui-testing-verbs") {
             // The regular twin of "lie" in a book, and a verb marked as known from its page's card (S24).

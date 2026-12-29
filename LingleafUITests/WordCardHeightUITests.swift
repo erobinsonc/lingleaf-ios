@@ -56,6 +56,28 @@ final class WordCardHeightUITests: XCTestCase {
         XCTAssertLessThanOrEqual(button.frame.maxY, save.frame.minY, "a short scroll shows it whole")
     }
 
+    /// A word whose sentence doesn't tell: its card shows both readings whole, and the reader brings the word above it.
+    func testTheTallerCardOfTwoReadingsLeavesItsWordInView() throws {
+        app.launchArguments.append("-ui-testing-low-word")
+        open("left", in: "Low Word")
+        let reading = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'the left'")).firstMatch
+        XCTAssertTrue(reading.waitForExistence(timeout: 10))
+        let listen = app.buttons["Listen"].firstMatch, save = app.buttons["Save word"]
+        for chosen in [false, true] {
+            if chosen { reading.tap() }
+            RunLoop.current.run(until: Date().addingTimeInterval(2))
+            let shot = XCTAttachment(screenshot: app.screenshot())
+            shot.name = chosen ? "en-light-card-two-readings-chosen" : "en-light-card-two-readings"
+            shot.lifetime = .keepAlways
+            add(shot)
+            // The word's marker as drawn: with a sheet open the reader's own elements may not be listed.
+            let marker = try XCTUnwrap(Pixels(app: app)).markerHeight(above: listen.frame.minY - 24)
+            print("CARDHEIGHT two readings, chosen \(chosen): marker \(marker) pt, Listen \(listen.frame), Save word \(save.frame)")
+            XCTAssertLessThanOrEqual(reading.frame.maxY, save.frame.minY, "both readings are whole")
+            XCTAssertGreaterThanOrEqual(marker, 18, "the tapped word is whole above the card")
+        }
+    }
+
     private func open(_ word: String, in story: String) {
         app.launch()
         app.tabBars.buttons["Library"].tap()

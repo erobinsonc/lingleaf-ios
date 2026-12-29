@@ -371,10 +371,13 @@ struct ReaderView: View {
         guard !dynamicTypeSize.isAccessibilitySize, viewportHeight > 0, length > 0 else { return }
         let fraction = CGFloat(selected.range.start) / CGFloat(length)
         let wordY = frame.minY + frame.height * fraction
-        guard wordY > CardHeight.lowestWord(reader: viewportHeight, textSize: model.state.settings.fontSize) || wordY < 0 else { return }
+        // The card of a word whose sentence doesn't tell shows both readings whole: it is taller (SPEC S17).
+        let tall = isUnsureCard(selected)
+        let lowest = CardHeight.lowestWord(reader: viewportHeight, textSize: model.state.settings.fontSize, tall: tall)
+        guard wordY > lowest || wordY < 0 else { return }
         // `scrollTo` lines up the same unit point of the paragraph and of the viewport;
-        // this one puts the word at 15 % of the visible height.
-        let target = viewportHeight * 0.15 - frame.height * fraction
+        // this one puts the word near the top (`CardHeight.wordPlace`).
+        let target = CardHeight.wordPlace(reader: viewportHeight, tall: tall) - frame.height * fraction
         let difference = viewportHeight - frame.height
         let anchor = abs(difference) < 1 ? UnitPoint.top : UnitPoint(x: 0, y: target / difference)
         withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(selected.paragraph, anchor: anchor) }

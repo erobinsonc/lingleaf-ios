@@ -21,10 +21,12 @@ UI behaviour to mirror (Compose, Material 3):
 - The translation and the language button share one line; the button goes under the translation when both do not fit. While
   the translation is on its way the progress indicator is in its place, so nothing moves when it arrives.
 - Less space above the headword, around the divider and above "Read from here", so that with a sentence of two lines and its
-  translation the whole of "Read from here" is in view when the card opens at half height.
+  translation the whole of "Read from here" is in view when the card opens.
 - Android: every control of the card keeps its 48 dp target.
 - The card opens at the height that shows everything down to "Read from here", up to 70% of the reader (`CardHeight` in the
-  core, with its tests): the edge never cuts the button. It takes its height when the sentence's translation shows or
+  core, with its tests): the edge never cuts the button. It first shows at half height and takes its own when the sentence's translation shows or
   fails and the dictionary answered (after 1.5 s, without it), and follows its content after that (a late IPA, another
   language), but never moves a card that the learner has dragged.
 - A tapped word stays where it is only above `CardHeight.lowestWord` (less than a quarter of the reader for large text).
+- A word with two readings (unsure): its card shows all its content, without the 70% limit, and grows when a reading is
+  chosen; its word stays only in the top tenth of the reader, else it goes to `CardHeight.wordPlace` (S17).
