@@ -1,0 +1,42 @@
+name: Diag Intel shards
+# Temporary, never merged: do the UI tests pass on the Intel runners? Uses the universal build of PR #126's run.
+on:
+  push:
+    branches: [diag/intel-shards]
+permissions:
+  contents: read
+  actions: read # downloads the build of another run of this repository
+jobs:
+  shard:
+    name: Intel ${{ matrix.name }}
+    runs-on: macos-15-intel
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [ui-rest, tour-3-audit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/use-xcode-26
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: build-products
+          run-id: 52414776860
+          github-token: ${{ github.token }}
+      - name: Test
+        env:
+          SHARD: ${{ matrix.name }}
+        run: |
+          set -o pipefail
+          mkdir build && tar -xf build-products.tar -C build
+          sysctl -n machdep.cpu.brand_string hw.ncpu hw.memsize
+          read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py)
+          echo "Simulator: $UDID ($RUNTIME)"
+          RUNS=(build/Build/Products/*.xctestrun)
+          ARGS_LINE=$(python3 -I -B .github/scripts/test-shards.py --matrix | python3 -c 'import json,os,sys; print([s["args"] for s in json.load(sys.stdin)["include"] if s["name"]==os.environ["SHARD"]][0])')
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b
+          read -ra ARGS <<< "$ARGS_LINE"
+          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" -resultBundlePath "TestResults-$SHARD.xcresult" "${ARGS[@]}" 2>&1 | tee xcodebuild.log
