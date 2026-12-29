@@ -116,9 +116,16 @@ struct TypeMeasure: Equatable {
     /// style requires (`LingleafUITests.settle`).
     var texts: [String] = []
 
-    /// For a button: how wide and tall all its ink is. Used only when no first line can be read at both
-    /// sizes: an icon, whose frame keeps the least size of a target (47 pt) at the default text size while the icon grows.
+    /// For a button: how wide and tall all its ink is. Used for an icon, whose frame keeps the least size of a target (47 pt)
+    /// at the default text size while the icon grows.
     var extents: [CGSize] = []
+
+    /// Drawn as an icon: a label of four letters or more, and ink no wider than one and a half times its height ("More" in
+    /// one line is more than twice as wide as tall). Its "first line" is a slice of the drawing that changes with a fraction
+    /// of a point (4 or 15 pt for the same speaker), so it tells nothing.
+    var isIcon: Bool {
+        type == .button && !holdsTexts && label.count >= 4 && !extents.isEmpty && extents.allSatisfy { $0.width <= $0.height * 1.5 }
+    }
 
     /// The first lines of ink to judge by: those read clear of the strip, or else those read in it.
     var readInks: [CGFloat] { inks.isEmpty ? stripInks : inks }
@@ -154,7 +161,8 @@ struct TypeMeasure: Equatable {
         var evidence = String(format: "frame %.1f→%.1f pt (%.2f×, needs %.2f×)", small, big, frame, floor)
         // Each way is judged against its own requirement; the result is reported against the frame's (the floor).
         var shortfall = floor > 0 ? frame / floor : 0
-        if let smallInk = readInks.max(), let bigInk = large.readInks.min(), smallInk > 0 {
+        let icon = isIcon && large.isIcon
+        if !icon, let smallInk = readInks.max(), let bigInk = large.readInks.min(), smallInk > 0 {
             let need = holdsTexts ? (growth: floor, basis: TypeGrowth.unknownBasis)
                 : TypeGrowth.required(inkHeight: smallInk, of: label, styles: styles)
             let grown = bigInk / smallInk
@@ -170,6 +178,8 @@ struct TypeMeasure: Equatable {
             evidence += String(format: ", all its ink %.1f×%.1f→%.1f×%.1f pt (%.2f×)", ink.width, ink.height, bigInk.width,
                                bigInk.height, grown)
             shortfall = max(shortfall, grown / floor)
+        } else {
+            evidence += ", no ink read clear of the bars at \(readInks.isEmpty ? "the default" : "the largest") size"
         }
         return (shortfall * floor, floor, evidence)
     }

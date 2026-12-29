@@ -137,6 +137,18 @@ extension LingleafUITests {
             return result.growth >= result.required
         }
         XCTAssertTrue(grows(34, 60))
+        // What its first line reads is noise, and does not decide.
+        var noisy = Self.buttonMeasure("Listen", 47, ink: 15.3), noisyLarge = Self.buttonMeasure("Listen", 68, ink: 8)
+        noisy.extents = [CGSize(width: 32.7, height: 32.7)]
+        noisyLarge.extents = [CGSize(width: 60, height: 60)]
+        let read = noisy.growth(to: noisyLarge, styles: Self.knownStyles)
+        XCTAssertGreaterThanOrEqual(read.growth, read.required, read.evidence)
+        // A word is not an icon: its first line decides, even when all its ink grew enough for the floor.
+        var word = Self.buttonMeasure("More", 47, ink: 12), wordLarge = Self.buttonMeasure("More", 70, ink: 19.8)
+        word.extents = [CGSize(width: 40, height: 15)]
+        wordLarge.extents = [CGSize(width: 72, height: 27)]
+        let capped = word.growth(to: wordLarge, styles: Self.knownStyles)
+        XCTAssertLessThan(capped.growth, capped.required, "a word capped at AX1: \(capped.evidence)")
         XCTAssertFalse(grows(34, 34), "a fixed icon")
         XCTAssertFalse(grows(34, 44), "an icon that stopped growing early")
         XCTAssertFalse(grows(34, 90, width: 36), "taller but no wider: a text that only wrapped")
