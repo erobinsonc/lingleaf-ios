@@ -367,7 +367,7 @@ struct ReaderView: View {
         guard !dynamicTypeSize.isAccessibilitySize, viewportHeight > 0, length > 0 else { return }
         let fraction = CGFloat(selected.range.start) / CGFloat(length)
         let wordY = frame.minY + frame.height * fraction
-        guard wordY > viewportHeight * 0.25 || wordY < 0 else { return }
+        guard wordY > CardHeight.lowestWord(reader: viewportHeight, textSize: model.state.settings.fontSize) || wordY < 0 else { return }
         // `scrollTo` lines up the same unit point of the paragraph and of the viewport;
         // this one puts the word at 15 % of the visible height.
         let target = viewportHeight * 0.15 - frame.height * fraction
@@ -528,13 +528,14 @@ struct ReaderView: View {
         return openingHeight.map { [.height($0), .large] } ?? [.medium, .large]
     }
 
-    /// An ordinary card settles once at the height that shows "Read from here" whole (SPEC S3); one that the learner has
-    /// dragged stays where it is.
+    /// An ordinary card stands at the height that shows "Read from here" whole (SPEC S3), and follows it when its content
+    /// changes (the IPA came late, another language). One that the learner dragged to full height stays there.
     private func openAtItsHeight(_ selection: WordSelection, essentials: CGFloat) {
-        guard openingHeight == nil, cardDetent == .medium, !isUnsureCard(selection),
-              let height = CardHeight.opening(essentials: essentials, reader: viewportHeight) else { return }
+        guard !isUnsureCard(selection), let height = CardHeight.opening(essentials: essentials, reader: viewportHeight),
+              abs(height - (openingHeight ?? 0)) > 1 else { return }
+        let wasDragged = cardDetent == .large
         openingHeight = height
-        cardDetent = .height(height)
+        if !wasDragged { cardDetent = .height(height) }
     }
 
     static let defaultFittedHeight: CGFloat = 480

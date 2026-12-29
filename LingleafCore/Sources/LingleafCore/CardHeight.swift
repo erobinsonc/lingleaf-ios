@@ -13,4 +13,10 @@ public enum CardHeight {
         let most = reader * largestShare
         return essentials <= most ? essentials : min(most, essentials - readFromHere)
     }
+
+    /// How low the tapped word may start and still stand clear above the highest card: a quarter of the reader, less when the
+    /// learner reads in large text (two lines of it must fit between the word and the card). Below it, the reader scrolls.
+    public static func lowestWord(reader: Double, textSize: Double) -> Double {
+        min(reader * 0.25, reader * (1 - largestShare) - 2 * 1.35 * textSize)
+    }
 }

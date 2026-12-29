@@ -24,5 +24,7 @@ UI behaviour to mirror (Compose, Material 3):
   translation the whole of "Read from here" is in view when the card opens at half height.
 - Android: every control of the card keeps its 48 dp target.
 - The card opens at the height that shows everything down to "Read from here", up to 70% of the reader (`CardHeight` in the
-  core, with its tests): the edge never cuts the button. It settles once, when the sentence's translation shows or fails, and
-  never moves a card that the learner has dragged.
+  core, with its tests): the edge never cuts the button. It takes its height when the sentence's translation shows or
+  fails and the dictionary answered (after 1.5 s, without it), and follows its content after that (a late IPA, another
+  language), but never moves a card that the learner has dragged.
+- A tapped word stays where it is only above `CardHeight.lowestWord` (less than a quarter of the reader for large text).

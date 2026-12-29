@@ -25,4 +25,16 @@ final class CardHeightTests: XCTestCase {
         XCTAssertNil(CardHeight.opening(essentials: .nan, reader: 724))
         XCTAssertNil(CardHeight.opening(essentials: 423, reader: .infinity))
     }
+
+    func testAWordThatStaysPutIsClearOfTheHighestCard() {
+        XCTAssertEqual(CardHeight.lowestWord(reader: 900, textSize: 14), 225, accuracy: 0.001, "a quarter of the reader")
+        for reader in stride(from: 450.0, through: 900, by: 50) {
+            for textSize in stride(from: 14.0, through: 34, by: 2) {
+                let line = 1.35 * textSize
+                let word = CardHeight.lowestWord(reader: reader, textSize: textSize)
+                XCTAssertGreaterThan(word, 0)
+                XCTAssertLessThanOrEqual(word + 2 * line, reader * (1 - CardHeight.largestShare) + 0.001)
+            }
+        }
+    }
 }
