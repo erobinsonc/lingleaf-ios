@@ -183,6 +183,10 @@ sim2='{"devices":{"com.apple.CoreSimulator.SimRuntime.iOS-9-3":[{"name":"iPhone 
 sim3='{"devices":{"com.apple.CoreSimulator.SimRuntime.iOS-26-0":[{"name":"iPhone 17","udid":"F"}],"com.apple.CoreSimulator.SimRuntime.iOS-26-4":[{"name":"iPhone 17e","udid":"H"}]}}'
 [ "$(printf '%s' "$sim3" | python3 -I -B "$here/pick-simulator.py" | cut -d' ' -f1)" = H ] && ok "simulator: iOS-26-4 beats iOS-26-0" || bad "simulator: minor version"
 printf '{"devices":{}}' | python3 -I -B "$here/pick-simulator.py" >/dev/null 2>&1 && bad "simulator: none accepted" || ok "simulator: none fails"
+rt=com.apple.CoreSimulator.SimRuntime.iOS-26
+[ "$(printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" $rt-0)" = "F $rt-0" ] && ok "simulator: the runtime of the build, though there are newer ones" || bad "simulator: runtime asked for"
+printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" $rt-2 >/dev/null 2>&1 && bad "simulator: another runtime accepted" || ok "simulator: without the runtime of the build it fails"
+printf '%s' "$sim2" | python3 -I -B "$here/pick-simulator.py" "" >/dev/null 2>&1 && bad "simulator: empty runtime accepted" || ok "simulator: an empty runtime fails"
 
 # --- shards: modifiers and attributes on classes and tests, and the per-shard count ---
 mkdir -p "$t/src/LingleafUITests"
@@ -287,7 +291,7 @@ for job in core-tests app-build app-tests; do
   grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
 done
 grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
-# Intel on the even tries, and only there.
+# Intel on the even tries, and only there; for the shards, macos-26.
 for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
   for n in "" -2 -3 -4 -5; do
     case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
@@ -296,13 +300,13 @@ for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
   done
 done
 for n in "" -2 -3 -4 -5; do
-  case "$n" in -2|-4) want=macos-15-intel ;; *) want=macos-15 ;; esac
+  case "$n" in -2|-4) want=macos-26 ;; *) want=macos-15 ;; esac
   awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: $want" \
     && ok "ios.yml: app-tests$n runs on $want" || bad "ios.yml: app-tests$n is not on $want"
 done
 # The hour's wait stands before a try on the first pool only (after tries 2 and 4).
 grep -A1 -F "name: Wait an hour before going back to the first pool" "$root/.github/workflows/ios.yml" | grep -qxF "        if: env.TRY == '2' || env.TRY == '4'" \
-  && ok "ios.yml: a try on the Intel pool starts at once" || bad "ios.yml: the wait between tries of the shards changed"
+  && ok "ios.yml: a try on the other pool starts at once" || bad "ios.yml: the wait between tries of the shards changed"
 # check-universal-build.sh, with stand-ins for lipo and codesign (macOS only).
 uni="$(mktemp -d)"; mkdir -p "$uni/bin" "$uni/p/Lingleaf.app" "$uni/p/UITests-Runner.app/PlugIns/UITests.xctest"
 printf '#!/bin/sh\n[ "$1" = -archs ] && cat "$2"\n' > "$uni/bin/lipo"; printf '#!/bin/sh\n[ ! -e "$(eval echo \\${$#}).unsigned" ]\n' > "$uni/bin/codesign"; chmod +x "$uni/bin/"*
