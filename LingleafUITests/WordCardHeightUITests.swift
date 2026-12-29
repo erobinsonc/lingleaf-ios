@@ -33,6 +33,29 @@ final class WordCardHeightUITests: XCTestCase {
         assertReadFromHereIsWhole("en-light-card-height-after-the-ipa")
     }
 
+    /// The largest text that still opens at part height: what must show can be more than the card may cover. Then the edge
+    /// falls above the button, which is whole after a short scroll; it never falls through it.
+    func testTheEdgeNeverCutsReadFromHereInLargeText() {
+        app.launchArguments += ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryXXXL"]
+        open("took", in: "A Day at the Market")
+        let button = app.buttons["Read from here"], save = app.buttons["Save word"]
+        XCTAssertTrue(button.waitForExistence(timeout: 10))
+        // The buttons' own padding stands between the edge and Save word.
+        func isWhole() -> Bool { button.frame.maxY <= save.frame.minY || button.frame.minY >= save.frame.minY - 16 }
+        let deadline = Date().addingTimeInterval(3)
+        while Date() < deadline { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+        let shot = XCTAttachment(screenshot: app.screenshot())
+        shot.name = "en-light-card-height-xxxl"
+        shot.lifetime = .keepAlways
+        add(shot)
+        print("CARDHEIGHT xxxl: Read from here \(button.frame), Save word \(save.frame)")
+        XCTAssertTrue(isWhole(), "the edge cuts the button: \(button.frame), Save word \(save.frame)")
+        for _ in 0..<4 where button.frame.maxY > save.frame.minY {
+            app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'ES: '")).firstMatch.swipeUp(velocity: .slow)
+        }
+        XCTAssertLessThanOrEqual(button.frame.maxY, save.frame.minY, "a short scroll shows it whole")
+    }
+
     private func open(_ word: String, in story: String) {
         app.launch()
         app.tabBars.buttons["Library"].tap()
