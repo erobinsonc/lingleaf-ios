@@ -29,4 +29,5 @@ UI behaviour to mirror (Compose, Material 3):
   language), but never moves a card that the learner has dragged.
 - A tapped word stays where it is only above `CardHeight.lowestWord` (less than a quarter of the reader for large text).
 - A word with two readings (unsure): its card shows all its content, without the 70% limit, and grows when a reading is
-  chosen; its word stays only in the top tenth of the reader, else it goes to `CardHeight.wordPlace` (S17).
+  chosen; its word stays only in the top tenth of the reader, else it goes to
+  `CardHeight.wordPlace`, 5% of the reader from the top (15% for the other words, S17).

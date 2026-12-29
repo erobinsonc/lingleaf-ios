@@ -20,7 +20,11 @@ extension ScreenTour {
         snap("28-story-name-card")
         // S24: the card of an irregular form, and the verb page its forms open.
         launch(labels, ["-ui-testing"] + extra)
-        openStory(labels, level: "A1", title: "A Day at the Market")
+        let market = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A Day at the Market")).firstMatch
+        _ = market.waitForExistence(timeout: 10)
+        scrollIntoReach(market)
+        tapWhenHittable(market)
+        XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "the story opens in the reader")
         scrollIntoReach(app.links["took"].firstMatch)
         tapWord("took", labels)
         let forms = app.buttons["card-verb-link"]
