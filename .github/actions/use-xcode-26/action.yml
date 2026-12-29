@@ -14,6 +14,8 @@ runs:
       env:
         BUILT_WITH: ${{ inputs.built-with }}
       run: |
+        # It is printed in error messages: a line break in it could write workflow commands.
+        BUILT_WITH=$(printf '%s' "$BUILT_WITH" | tr -cd 'A-Za-z0-9. ')
         if [ -z "$BUILT_WITH" ]; then
           xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
         elif [[ "$BUILT_WITH" =~ ^Xcode\ (26(\.[0-9]+){1,2})\ Build ]]; then
