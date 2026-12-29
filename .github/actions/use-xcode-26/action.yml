@@ -1,15 +1,31 @@
 name: Use Xcode 26
 description: >
   Selects the newest Xcode 26 on the runner. App Store Connect only accepts builds made with
-  the iOS 26 SDK, so tests, CodeQL and TestFlight all build with it.
+  the iOS 26 SDK, so tests, CodeQL and TestFlight all build with it. The jobs that run tests built
+  by another job ask for that job's Xcode instead: runner images hold different sets of them.
+inputs:
+  built-with:
+    description: "The first lines of `xcodebuild -version` of the build, on one line. Empty: the newest Xcode 26."
+    default: ""
 runs:
   using: composite
   steps:
     - shell: bash
+      env:
+        BUILT_WITH: ${{ inputs.built-with }}
       run: |
-        xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+        # It is printed in error messages: a line break in it could write workflow commands.
+        BUILT_WITH=$(printf '%s' "$BUILT_WITH" | tr -cd 'A-Za-z0-9. ')
+        if [ -z "$BUILT_WITH" ]; then
+          xcode=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -n 1)
+        elif [[ "$BUILT_WITH" =~ ^Xcode\ (26(\.[0-9]+){1,2})\ Build ]]; then
+          xcode=$(ls -d "/Applications/Xcode_${BASH_REMATCH[1]}.app" 2>/dev/null || true)
+        else
+          echo "::error::Not an Xcode 26 version: $BUILT_WITH"
+          exit 1
+        fi
         if [ -z "$xcode" ]; then
-          echo "::error::No Xcode 26 on this runner. Available: $(ls -d /Applications/Xcode_*.app | xargs -n1 basename | tr '\n' ' ')"
+          echo "::error::No ${BUILT_WITH:-Xcode 26} on this runner. Available: $(ls -d /Applications/Xcode_*.app | xargs -n1 basename | tr '\n' ' ')"
           exit 1
         fi
         sudo xcode-select -s "$xcode"
