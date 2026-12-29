@@ -29,7 +29,7 @@ final class WordCardHeightUITests: XCTestCase {
         open("beach", in: "The Red Boat")
         assertReadFromHereIsWhole("en-light-card-height-before-the-ipa")
         XCTAssertFalse(app.staticTexts["/test/"].exists, "the card did not wait for the dictionary")
-        XCTAssertTrue(app.staticTexts["/test/"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.staticTexts["/test/"].waitForExistence(timeout: 30))
         assertReadFromHereIsWhole("en-light-card-height-after-the-ipa")
     }
 
@@ -50,9 +50,20 @@ final class WordCardHeightUITests: XCTestCase {
         add(shot)
         print("CARDHEIGHT xxxl: Read from here \(button.frame), Save word \(save.frame)")
         XCTAssertTrue(isWhole(), "the edge cuts the button: \(button.frame), Save word \(save.frame)")
-        for _ in 0..<4 where button.frame.maxY > save.frame.minY {
-            app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH 'ES: '")).firstMatch.swipeUp(velocity: .slow)
+        // A drag from the middle of what shows: the learner's thumb, whichever text is there.
+        let window = app.windows.firstMatch
+        func at(_ y: CGFloat) -> XCUICoordinate {
+            window.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: y / window.frame.height))
         }
+        for _ in 0..<3 where button.frame.maxY > save.frame.minY {
+            at(save.frame.minY - 60).press(forDuration: 0.1, thenDragTo: at(save.frame.minY - 260))
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+        }
+        let after = XCTAttachment(screenshot: app.screenshot())
+        after.name = "en-light-card-height-xxxl-scrolled"
+        after.lifetime = .keepAlways
+        add(after)
+        print("CARDHEIGHT xxxl after the drag: Read from here \(button.frame), Save word \(save.frame)")
         XCTAssertLessThanOrEqual(button.frame.maxY, save.frame.minY, "a short scroll shows it whole")
     }
 

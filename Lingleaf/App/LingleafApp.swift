@@ -161,7 +161,7 @@ final class AppModel {
             if url.contains("gutenberg.org/cache/epub/") { return HttpResponse(status: 200, text: fakeBookText) }
             guard url.contains("dictionaryapi.dev") else { return HttpResponse(status: 404, text: "") }
             // With -ui-testing-slow-dictionary its answer comes after the card took its height.
-            if UITestMode.arguments.contains("-ui-testing-slow-dictionary") { try await Task.sleep(for: .seconds(4)) }
+            if UITestMode.arguments.contains("-ui-testing-slow-dictionary") { try await Task.sleep(for: .seconds(15)) }
             let word = url.split(separator: "/").last.map(String.init) ?? ""
             let definition = fakeDefinitions[word] ?? "Definition of \(word)."
             let meaning = #"{"partOfSpeech": "noun", "definitions": [{"definition": "\#(definition)"}]}"#

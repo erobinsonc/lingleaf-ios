@@ -229,7 +229,7 @@ extension LingleafUITests {
     }
 
     /// Adds what the screen shows now to `sizes`: each element's frame height, and, for a button or a text whose frame is
-    /// not one line of a style (a minimum height) lying fully on screen and clear of the bars, its first line of ink,
+    /// not surely one line of a style (a minimum height) lying fully on screen and clear of the bars, its first line of ink,
     /// from a screenshot, a few times per key. Returns where each element is, to tell whether a drag moved anything.
     private func collectMeasures(into sizes: inout TypeSizes) -> Set<String> {
         guard let root = try? app.snapshot() else { return [] }
@@ -268,8 +268,7 @@ extension LingleafUITests {
                 let inPinned = !pinnedFrame.isNull && pinnedFrame.contains(frame)
                 let clear = window.contains(frame) && !covered.contains { !$0.isNull && $0.intersects(frame) }
                     && (inPinned || pinnedFrame.isNull || !pinnedFrame.intersects(frame))
-                let padded = type == .staticText
-                    && TypeGrowth.required(textHeight: frame.height).basis == TypeGrowth.unknownBasis
+                let padded = type == .staticText && TypeGrowth.mayBePadded(frame.height)
                 let inStrip = !strip.isNull && strip.intersects(frame)
                 let taken = inStrip ? found[key]?.stripInks.count : found[key]?.inks.count
                 if type == .button || padded, (taken ?? 0) < Self.inkSamples, clear {

@@ -78,6 +78,22 @@ enum TypeGrowth {
         required(matching: styles.filter { abs(height - $0.normal) <= $0.normal * styleTolerance }, styles: styles)
     }
 
+    /// A text's frame that may be more than its line: no style has a line of that height, or only the tallest has (a small
+    /// text in a target of 44 pt or so has the frame of a large title). Its ink tells.
+    static func mayBePadded(_ height: CGFloat, styles: [Style] = system) -> Bool {
+        let matching = styles.filter { abs(height - $0.normal) <= $0.normal * styleTolerance }
+        return matching.isEmpty || matching.map(\.normal).min() == styles.map(\.normal).max()
+    }
+
+    /// Whether the first line of `label`, drawn in a style whose line is as tall as `frame`, can have ink of that height.
+    static func ink(_ ink: CGFloat, of label: String, fits frame: CGFloat, styles: [Style] = system) -> Bool {
+        styles.contains {
+            let range = $0.inkRange(of: label)
+            return abs(frame - $0.normal) <= $0.normal * styleTolerance
+                && ink >= range.lowerBound * (1 - styleTolerance) && ink <= range.upperBound * (1 + styleTolerance)
+        }
+    }
+
     /// The growth a button's first line of ink needs, from its height at the default size and the button's label: every
     /// style in which that label's ink can be that tall may be the one. In each, the first line at the largest size must
     /// reach `shareOfStyle` of the ink its first word alone has there (a first line that wrapped holds at least that word,
@@ -139,7 +155,8 @@ struct TypeMeasure: Equatable {
     }
 
     /// How much `large` grew from `self`, and what it needed, in this order:
-    /// 1. A text whose frame is one line of a style: by its frame, against that style.
+    /// 1. A text whose frame is one line of a style, unless its ink was read and is not that style's: by its frame, against
+    ///    that style.
     /// 2. A text whose frame is padded (a minimum height) and a button with no texts of its own: by its first line of ink,
     ///    when that ink fits a style of its label, against that style alone (its frame can grow by wrapping, or stay at
     ///    its minimum height, while its text does something else).
@@ -152,7 +169,10 @@ struct TypeMeasure: Equatable {
         let frame = small > 0 ? big / small : 0
         if type != .button {
             let need = TypeGrowth.required(textHeight: small, styles: styles)
-            if need.basis != TypeGrowth.unknownBasis || readInks.isEmpty || large.readInks.isEmpty {
+            // A frame as tall as a line of a style, around ink that no such line has, is a padded one.
+            let isLine = need.basis != TypeGrowth.unknownBasis
+                && (readInks.max().map { TypeGrowth.ink($0, of: label, fits: small, styles: styles) } ?? true)
+            if isLine || readInks.isEmpty || large.readInks.isEmpty {
                 let evidence = String(format: "%.1f→%.1f pt (%.2f×, needs %.2f×, %@)", small, big, frame, need.growth, need.basis)
                 return (frame, need.growth, evidence)
             }
