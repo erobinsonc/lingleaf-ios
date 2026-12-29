@@ -27,7 +27,7 @@ concurrency:
 # The required checks are the two gate jobs, which run on a cheap runner and decide from the
 # exact result of the jobs they need (.github/scripts/ci-gate.py); the macOS work has other names.
 #
-# Retries (`-2` to `-5`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
+# Retries (`-2` to `-5`, the shards to `-9`): when GitHub has no macOS runner free it drops a job after 15 minutes without running a step, and `needs`
 # reports it as `abandoned`. Only then does the next try run, with the same steps (a YAML anchor). A job that ran and failed is
 # never retried: `failure` and `cancelled` are results. A matrix can be `abandoned` with a failed shard in it (seen in run
 # 52132650320), so missing-shards.py checks every shard through the API. Whatever the reason of a retry, it runs every step again
@@ -36,7 +36,8 @@ concurrency:
 # and goes over hours (three tries in a row were spent in 45 minutes on 2026-12-28), so an hour passes before going back to the
 # first pool. The build is universal (arm64 and x86_64), so the shards run it whichever pool compiled it. The shards' even tries use
 # macos-26, a third pool: the Intel runners take almost three times as long and Apple's accessibility audit gives up there
-# (run 52433189624). Every shard uses the Xcode and the simulator runtime of the build, which both images have.
+# (run 52433189624). They get nine tries, over about seven hours: they need four machines at once, and one shard of run
+# 52506982236 found none in five tries while the other three passed. Every shard uses the Xcode and the simulator runtime of the build, which both images have.
 
 jobs:
   scripts:
@@ -418,7 +419,7 @@ jobs:
           echo "shards=$shards" >> "$GITHUB_OUTPUT"
       # The next try after an odd one is on the other pool: it starts at once.
       - name: Wait an hour before going back to the first pool
-        if: env.TRY == '2' || env.TRY == '4'
+        if: contains(fromJSON('["2","4","6","8"]'), env.TRY)
         run: sleep 3600
 
   app-tests-2:
@@ -513,9 +514,117 @@ jobs:
       matrix: ${{ fromJSON(needs.missing-shards-4.outputs.shards) }}
     steps: *app-tests-steps
 
+  missing-shards-5:
+    name: Shards without a runner (try 5)
+    needs: [missing-shards-4, app-tests-5]
+    if: ${{ !cancelled() && needs.app-tests-5.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-4.outputs.shards }}
+      TRY: "5"
+    steps: *missing-shards-steps
+
+  app-tests-6:
+    name: Tests ${{ matrix.name }} (macOS, try 6)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-5]
+    if: ${{ !cancelled() && needs.missing-shards-5.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-5.outputs.shards) }}
+    steps: *app-tests-steps
+
+  missing-shards-6:
+    name: Shards without a runner (try 6)
+    needs: [missing-shards-5, app-tests-6]
+    if: ${{ !cancelled() && needs.app-tests-6.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-5.outputs.shards }}
+      TRY: "6"
+    steps: *missing-shards-steps
+
+  app-tests-7:
+    name: Tests ${{ matrix.name }} (macOS, try 7)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-6]
+    if: ${{ !cancelled() && needs.missing-shards-6.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-6.outputs.shards) }}
+    steps: *app-tests-steps
+
+  missing-shards-7:
+    name: Shards without a runner (try 7)
+    needs: [missing-shards-6, app-tests-7]
+    if: ${{ !cancelled() && needs.app-tests-7.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-6.outputs.shards }}
+      TRY: "7"
+    steps: *missing-shards-steps
+
+  app-tests-8:
+    name: Tests ${{ matrix.name }} (macOS, try 8)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-7]
+    if: ${{ !cancelled() && needs.missing-shards-7.result == 'success' }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-7.outputs.shards) }}
+    steps: *app-tests-steps
+
+  missing-shards-8:
+    name: Shards without a runner (try 8)
+    needs: [missing-shards-7, app-tests-8]
+    if: ${{ !cancelled() && needs.app-tests-8.result == 'abandoned' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    permissions:
+      contents: read
+      actions: read # lists the jobs of this run
+    outputs:
+      shards: ${{ steps.missing.outputs.shards }}
+    env:
+      SHARDS: ${{ needs.missing-shards-7.outputs.shards }}
+      TRY: "8"
+    steps: *missing-shards-steps
+
+  app-tests-9:
+    name: Tests ${{ matrix.name }} (macOS, try 9)
+    needs: [app-build, app-build-2, app-build-3, app-build-4, app-build-5, missing-shards-8]
+    if: ${{ !cancelled() && needs.missing-shards-8.result == 'success' }}
+    runs-on: macos-15
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.missing-shards-8.outputs.shards) }}
+    steps: *app-tests-steps
+
   app:
     name: App (SwiftLint, build, UI + accessibility tests)
-    needs: [plan, scripts, app-build, app-build-2, app-build-3, app-build-4, app-build-5, app-tests, app-tests-2, app-tests-3, app-tests-4, app-tests-5, release-verify]
+    needs: [plan, scripts, app-build, app-build-2, app-build-3, app-build-4, app-build-5, app-tests, app-tests-2, app-tests-3, app-tests-4, app-tests-5, app-tests-6, app-tests-7, app-tests-8, app-tests-9, release-verify]
     if: ${{ always() }} # also on a cancelled run: a skipped required check would count as passed
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -526,7 +635,7 @@ jobs:
       - env:
           MODE: ${{ needs.plan.outputs.mode }}
           NEEDS: ${{ toJSON(needs) }}
-        run: python3 -I -B .github/scripts/ci-gate.py --heavy "app-build>app-build-2>app-build-3>app-build-4>app-build-5,app-tests>app-tests-2>app-tests-3>app-tests-4>app-tests-5" --verify release-verify --required scripts
+        run: python3 -I -B .github/scripts/ci-gate.py --heavy "app-build>app-build-2>app-build-3>app-build-4>app-build-5,app-tests>app-tests-2>app-tests-3>app-tests-4>app-tests-5>app-tests-6>app-tests-7>app-tests-8>app-tests-9" --verify release-verify --required scripts
 
   # Two jobs on purpose. The first runs the bumped actions with a read-only token and
   # hands over only files that passed a strict check. The second holds the write token
