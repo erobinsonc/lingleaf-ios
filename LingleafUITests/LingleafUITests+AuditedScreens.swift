@@ -236,7 +236,13 @@ extension LingleafUITests {
         // Pixels under the bars are not the element's own. In the strip above the tab bar scrolling content is blurred and
         // dimmed, which changes a line of ink by a fraction of a point: what is read there is kept apart and used only for
         // an element never read clear of it (the answers pinned above the tab bar in Review, which do not scroll).
-        let covered = app.navigationBars.allElementsBoundByIndex.map(\.frame) + [tabBar]
+        // A navigation bar behind a sheet covers nothing: none of its buttons can be touched. (At the largest size the word
+        // card fills the screen, and its Listen button stands where the reader's bar is, behind it.)
+        let bars = app.navigationBars.allElementsBoundByIndex.filter { bar in
+            let buttons = bar.buttons.allElementsBoundByIndex
+            return buttons.isEmpty || buttons.contains(where: \.isHittable)
+        }
+        let covered = bars.map(\.frame) + [tabBar]
         let strip = Glass.zone(above: tabBar)
         let pinned = app.otherElements["grammar-bottom-bar"]
         let pinnedFrame = pinned.exists ? pinned.frame : CGRect.null
@@ -268,6 +274,10 @@ extension LingleafUITests {
                     if pixels == nil { pixels = Pixels(app: app) }
                     if let ink = pixels?.firstLineInkHeight(in: frame, shaped: type == .button) {
                         if inStrip { found[key]?.stripInks.append(ink) } else { found[key]?.inks.append(ink) }
+                    }
+                    if type == .button, found[key]?.holdsTexts == false, (found[key]?.extents.count ?? 0) < Self.inkSamples,
+                       let extent = pixels?.inkExtent(in: frame) {
+                        found[key]?.extents.append(extent)
                     }
                 }
             }

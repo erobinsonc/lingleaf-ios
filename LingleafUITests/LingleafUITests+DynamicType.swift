@@ -112,6 +112,53 @@ extension LingleafUITests {
         XCTAssertEqual(TypeGrowth.required(inkHeight: 60, of: "Option", styles: styles).basis, TypeGrowth.unknownBasis)
     }
 
+    /// The same word in two styles is judged copy by copy, and a fixed copy of either still fails.
+    func testAWordShownInTwoStylesIsJudgedCopyByCopy() {
+        func grows(_ small: [CGFloat], _ large: [CGFloat]) -> Bool {
+            var normal = Self.text("put", small[0]), largest = Self.text("put", large[0])
+            normal.heights = small
+            largest.heights = large
+            let result = normal.growth(to: largest, styles: Self.knownStyles)
+            return result.growth >= result.required
+        }
+        XCTAssertTrue(grows([41, 22], [66, 72]), "each grew as its own style")
+        XCTAssertFalse(grows([41, 22], [41, 66]), "the title is fixed")
+        XCTAssertFalse(grows([41, 22], [72, 22]), "the body copy is fixed")
+        XCTAssertFalse(grows([22, 22.3], [66, 22]), "one of two equal copies is fixed")
+    }
+
+    /// An icon in a button with a least size is judged by how tall it is drawn, not by the button's frame.
+    func testAnIconIsJudgedByItsInk() {
+        func grows(_ smallInk: CGFloat, _ largeInk: CGFloat, width: CGFloat? = nil) -> Bool {
+            var normal = Self.buttonMeasure("Listen", 47), largest = Self.buttonMeasure("Listen", 68)
+            normal.extents = [CGSize(width: smallInk, height: smallInk)]
+            largest.extents = [CGSize(width: width ?? largeInk, height: largeInk)]
+            let result = normal.growth(to: largest, styles: Self.knownStyles)
+            return result.growth >= result.required
+        }
+        XCTAssertTrue(grows(34, 60))
+        // What its first line reads is noise, and does not decide.
+        var noisy = Self.buttonMeasure("Listen", 47, ink: 15.3), noisyLarge = Self.buttonMeasure("Listen", 68, ink: 8)
+        noisy.extents = [CGSize(width: 32.7, height: 32.7)]
+        noisyLarge.extents = [CGSize(width: 60, height: 60)]
+        let read = noisy.growth(to: noisyLarge, styles: Self.knownStyles)
+        XCTAssertGreaterThanOrEqual(read.growth, read.required, read.evidence)
+        // A word is not an icon: its first line decides, even when all its ink grew enough for the floor.
+        var word = Self.buttonMeasure("More", 47, ink: 12), wordLarge = Self.buttonMeasure("More", 70, ink: 19.8)
+        word.extents = [CGSize(width: 40, height: 15)]
+        wordLarge.extents = [CGSize(width: 72, height: 27)]
+        let capped = word.growth(to: wordLarge, styles: Self.knownStyles)
+        XCTAssertLessThan(capped.growth, capped.required, "a word capped at AX1: \(capped.evidence)")
+        XCTAssertFalse(grows(34, 34), "a fixed icon")
+        XCTAssertFalse(grows(34, 44), "an icon that stopped growing early")
+        XCTAssertFalse(grows(34, 90, width: 36), "taller but no wider: a text that only wrapped")
+        var normal = Self.buttonMeasure("Listen", 47), largest = Self.buttonMeasure("Listen", 68)
+        normal.extents = [CGSize(width: 34, height: 34), CGSize(width: 34, height: 34)]
+        largest.extents = [CGSize(width: 60, height: 60), CGSize(width: 34, height: 34)]
+        let result = normal.growth(to: largest, styles: Self.knownStyles)
+        XCTAssertLessThan(result.growth, result.required, "a fixed copy after one that grows")
+    }
+
     /// The system's own styles in this runner: every one grows, the large title least, so the floor is real.
     func testTheSystemStylesGrow() {
         XCTAssertEqual(TypeGrowth.system.count, 11)
