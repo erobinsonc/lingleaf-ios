@@ -165,6 +165,10 @@ struct ReaderView: View {
             .onChange(of: fittedHeight) { old, new in
                 if cardDetent == .height(old) { cardDetent = .height(new) }
             }
+            // The text grew to an accessibility size with the card open: full height is its only one.
+            .onChange(of: dynamicTypeSize.isAccessibilitySize) { _, isLarge in
+                if isLarge { cardDetent = .large }
+            }
             .presentationDragIndicator(.visible)
         }
         .environment(\.openURL, OpenURLAction { url in
