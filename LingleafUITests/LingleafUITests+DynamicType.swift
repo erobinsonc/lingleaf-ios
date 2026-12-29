@@ -137,6 +137,17 @@ extension LingleafUITests {
             return result.growth >= result.required
         }
         XCTAssertTrue(grows(34, 60))
+        var still = Self.buttonMeasure("Listen", 47), roomier = Self.buttonMeasure("Listen", 90)
+        still.extents = [CGSize(width: 34, height: 34)]
+        roomier.extents = still.extents
+        let fixed = still.growth(to: roomier, styles: Self.knownStyles)
+        XCTAssertLessThan(fixed.growth, fixed.required, "a fixed icon in a button that grew: \(fixed.evidence)")
+        // Two short lines of text are wider than an icon: their first line decides.
+        var lines = Self.buttonMeasure("Save word", 60, ink: 12), linesLarge = Self.buttonMeasure("Save word", 110, ink: 19.8)
+        lines.extents = [CGSize(width: 44, height: 34)]
+        linesLarge.extents = [CGSize(width: 85, height: 66)]
+        let wrapped = lines.growth(to: linesLarge, styles: Self.knownStyles)
+        XCTAssertLessThan(wrapped.growth, wrapped.required, "a capped text in two lines: \(wrapped.evidence)")
         // What its first line reads is noise, and does not decide.
         var noisy = Self.buttonMeasure("Listen", 47, ink: 15.3), noisyLarge = Self.buttonMeasure("Listen", 68, ink: 8)
         noisy.extents = [CGSize(width: 32.7, height: 32.7)]

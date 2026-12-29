@@ -120,11 +120,11 @@ struct TypeMeasure: Equatable {
     /// at the default text size while the icon grows.
     var extents: [CGSize] = []
 
-    /// Drawn as an icon: a label of four letters or more, and ink no wider than one and a half times its height ("More" in
+    /// Drawn as an icon: a label of four letters or more, and ink no wider than 1.2 times its height ("More" in
     /// one line is more than twice as wide as tall). Its "first line" is a slice of the drawing that changes with a fraction
     /// of a point (4 or 15 pt for the same speaker), so it tells nothing.
     var isIcon: Bool {
-        type == .button && !holdsTexts && label.count >= 4 && !extents.isEmpty && extents.allSatisfy { $0.width <= $0.height * 1.5 }
+        type == .button && !holdsTexts && label.count >= 4 && !extents.isEmpty && extents.allSatisfy { $0.width <= $0.height * 1.2 }
     }
 
     /// The first lines of ink to judge by: those read clear of the strip, or else those read in it.
@@ -177,6 +177,8 @@ struct TypeMeasure: Equatable {
             let grown = min(bigInk.width / ink.width, bigInk.height / ink.height)
             evidence += String(format: ", all its ink %.1f×%.1f→%.1f×%.1f pt (%.2f×)", ink.width, ink.height, bigInk.width,
                                bigInk.height, grown)
+            // The button around an icon can grow while the icon does not.
+            if icon { return (grown, floor, evidence + ": its ink decides") }
             shortfall = max(shortfall, grown / floor)
         } else {
             evidence += ", no ink read clear of the bars at \(readInks.isEmpty ? "the default" : "the largest") size"
