@@ -1,7 +1,7 @@
 # Android mirror: visual signals (iOS PR #110, 0.5.1)
 
 Android is paused by the maintainer's decision (December 2026); this is the twin PR's checklist for when it resumes.
-SPEC.md changed in S7, S9 and S22 (the iOS diff is the text to copy).
+SPEC.md changed in S3, S7, S9, S15, S17 and S22 (the iOS diff is the text to copy).
 
 Shared logic (same vectors, `CoverInitialTests`): `CoverInitial.of(title)` — the first letter or digit, upper case
 (kept as is when upper case is more than one character, "ß"), after a leading "A", "An" or "The" (a whole word, and not
@@ -24,7 +24,8 @@ UI behaviour to mirror (Compose, Material 3):
   translation the whole of "Read from here" is in view when the card opens.
 - Android: every control of the card keeps its 48 dp target.
 - The card opens at the height that shows everything down to "Read from here", up to 70% of the reader (`CardHeight` in the
-  core, with its tests): the edge never cuts the button. It first shows at half height and takes its own when the sentence's translation shows or
+  core, with its tests): the edge never cuts the button. When that does not fit in the 70% (large text), one drag up
+  shows the button whole and takes the card to full height (UI test at XXXL). It first shows at half height and takes its own when the sentence's translation shows or
   fails and the dictionary answered (after 1.5 s, without it), and follows its content after that (a late IPA, another
   language), but never moves a card that the learner has dragged.
 - A tapped word stays where it is only above `CardHeight.lowestWord` (less than a quarter of the reader for large text).

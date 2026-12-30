@@ -93,9 +93,9 @@ struct ReviewView: View {
             }
         } description: {
             if dueNow > 0 {
-                Text("\(dueNow) more due today.")
+                Text("\(dueNow) more due today.").foregroundStyle(Brand.secondaryText)
             } else if tomorrow > 0 {
-                Text("\(tomorrow) words tomorrow.")
+                Text("\(tomorrow) words tomorrow.").foregroundStyle(Brand.secondaryText)
             }
         } actions: {
             // Back to the list the session started from (not "Done", which the toolbar also says).

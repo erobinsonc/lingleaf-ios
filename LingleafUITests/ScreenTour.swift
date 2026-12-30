@@ -195,6 +195,7 @@ final class ScreenTour: XCTestCase {
         moreScreens(labels)
         grammarTour(labels)
         phrasalVerbsTour(labels)
+        ruleReviewTour(labels)
         app.terminate()
     }
 
