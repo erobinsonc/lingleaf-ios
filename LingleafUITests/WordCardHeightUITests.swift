@@ -93,7 +93,7 @@ final class WordCardHeightUITests: XCTestCase {
         app.launch()
         app.tabBars.buttons["Library"].tap()
         let book = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", story)).firstMatch
-        for _ in 0..<12 where !book.exists || !book.isHittable { app.swipeUp() }
+        app.scroll(to: book)
         book.tap()
         let link = app.links[word].firstMatch
         XCTAssertTrue(link.waitForExistence(timeout: 10))

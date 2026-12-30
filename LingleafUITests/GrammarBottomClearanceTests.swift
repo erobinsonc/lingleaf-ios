@@ -61,8 +61,7 @@ final class GrammarBottomClearanceTests: XCTestCase {
         launch(size: "UICTContentSizeCategoryAccessibilityM")
         let words = app.grammarCategoryRow(["Words and word parts", "Palabras y partes de palabras"])
         _ = words.waitForExistence(timeout: 10)
-        for _ in 0..<8 where !words.isHittable { app.swipeUp() }
-        words.tap()
+        app.scroll(to: words, swipes: 8).tap()
         XCTAssertTrue(app.navigationBars["Words and word parts"].waitForExistence(timeout: 10))
         scrollToEnd()
         let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))

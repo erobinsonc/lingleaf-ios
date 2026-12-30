@@ -23,8 +23,7 @@ final class GrammarVerbsUITests: XCTestCase {
     /// A list builds its rows as they scroll in: a verb further down is found by scrolling.
     func reveal(_ element: XCUIElement) -> XCUIElement {
         _ = element.waitForExistence(timeout: 3)
-        for _ in 0..<12 where !element.exists || !element.isHittable { app.swipeUp() }
-        return element
+        return app.scroll(to: element)
     }
 
     /// The top of a page, where Save word is.
@@ -287,7 +286,7 @@ final class GrammarTranslationUITests: XCTestCase {
     func testTheVerbListShowsTheTranslationOfToTakeAsItsMeaning() {
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Irregular verbs")).firstMatch.tap()
         let take = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "take, took, taken")).firstMatch
-        for _ in 0..<12 where !take.exists || !take.isHittable { app.swipeUp() }
+        app.scroll(to: take)
         XCTAssertEqual(take.value as? String, "ES: to take")
         take.tap()
         XCTAssertTrue(app.staticTexts["In sentences"].waitForExistence(timeout: 5))

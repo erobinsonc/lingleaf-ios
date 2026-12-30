@@ -26,7 +26,7 @@ final class GrammarUITests: XCTestCase {
     @discardableResult
     func reveal(_ element: XCUIElement) -> Bool {
         _ = element.waitForExistence(timeout: 3)
-        for _ in 0..<8 where !element.exists || !element.isHittable { app.swipeUp() }
+        app.scroll(to: element, swipes: 8)
         return element.exists
     }
 

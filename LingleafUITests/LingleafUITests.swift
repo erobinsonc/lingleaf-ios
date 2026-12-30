@@ -73,8 +73,7 @@ final class LingleafUITests: XCTestCase {
         button(startingWith: "A Day at the Market").tap()
         let that = app.links["That's"].firstMatch
         XCTAssertTrue(that.waitForExistence(timeout: 10))
-        for _ in 0..<6 where !that.isHittable { app.swipeUp() }
-        that.tap()
+        app.scroll(to: that, swipes: 6).tap()
         XCTAssertTrue(app.staticTexts["that is"].waitForExistence(timeout: 10), "the contraction's expansion is its base form")
         XCTAssertTrue(app.staticTexts["“that's” = “that is”."].exists)
         XCTAssertFalse(app.staticTexts["Helper verb"].exists, "a plain contraction has no label")
@@ -597,7 +596,7 @@ final class LingleafUITests: XCTestCase {
     func button(startingWith prefix: String) -> XCUIElement {
         let element = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
         _ = element.waitForExistence(timeout: 10)
-        for _ in 0..<8 where !element.exists || !element.isHittable { app.swipeUp() }
+        app.scroll(to: element, swipes: 8)
         XCTAssertTrue(element.waitForExistence(timeout: 10), "button starting with \(prefix)")
         return element
     }
