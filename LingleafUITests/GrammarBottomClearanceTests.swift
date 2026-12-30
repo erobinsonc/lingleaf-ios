@@ -96,7 +96,7 @@ final class GrammarBottomClearanceTests: XCTestCase {
         screen.name = "rule-page-did-not-open"
         screen.lifetime = .keepAlways
         add(screen)
-        print("RULEPAGE not opened by the tap: \(place)\n\(app.debugDescription)")
+        app.logWhatIsInFront("rule page not opened by the tap: \(place)")
         XCTFail("the tap on \"\(title)\" did not open its rule page: \(place)")
     }
 

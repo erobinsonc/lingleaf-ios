@@ -23,6 +23,23 @@ extension XCUIApplication {
         return element
     }
 
+    /// The simulator can put a running app in the background (seen as a tab button without a place on screen and the audit's
+    /// "Invalid target app", run 52673519524, 1 round in 19). Then, and only then, brings it back. An app that crashed is not
+    /// started again: the test goes on and fails.
+    func returnToFront(before step: String) {
+        guard state == .runningBackground || state == .runningBackgroundSuspended else { return }
+        logWhatIsInFront("in the background before \(step)")
+        activate()
+        _ = wait(for: .runningForeground, timeout: 10)
+    }
+
+    /// For the log of a step that did not happen: the app's state, its elements and those of the system's own screens.
+    func logWhatIsInFront(_ reason: String) {
+        let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        print("INFRONT \(reason): app state \(state.rawValue), system state \(system.state.rawValue)")
+        print("INFRONT app\n\(debugDescription)\nINFRONT system\n\(system.debugDescription)")
+    }
+
     private func bringToTheMiddle(_ element: XCUIElement) {
         let window = windows.firstMatch.frame
         let away = element.frame.midY - window.midY
