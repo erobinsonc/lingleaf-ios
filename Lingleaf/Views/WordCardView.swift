@@ -17,6 +17,8 @@ struct WordCardView: View {
     /// Told the height that fits the whole card (its content, the buttons and the sheet's edge), for a
     /// sheet that opens at the card's own height; nil when nothing needs it.
     var onFittedHeight: ((CGFloat) -> Void)?
+    /// Told the height that shows all down to "Read from here", once the sentence's translation is there or will not come.
+    var onEssentialsHeight: ((CGFloat) -> Void)?
     /// Called when a button changed the word, just before the card closes, with
     /// the message (and its Undo) the reader shows.
     let onAction: (UndoMessage) -> Void
@@ -45,11 +47,18 @@ struct WordCardView: View {
     /// What the content and the buttons measure, to tell `onFittedHeight`.
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
+    /// Where "Read from here" ends in the content.
+    @State private var essentialsEnd: CGFloat = 0
+    /// The dictionary had its time to answer: the card takes its height without it, and follows when it does.
+    @State private var dictionaryIsLate = false
     /// The verb page opened from the card's line of forms (S24).
     @State var verbPage: IrregularVerb?
 
     /// The sheet's drag indicator and, on iOS 26, the panel's margin: added to the content's height.
     private static let sheetChrome: CGFloat = 40
+    /// What the sheet takes from its own height around the panel on iOS 26: without it the edge would fall too low, through
+    /// "Read from here" or a line of the definition.
+    private static var sheetMargin: CGFloat { hasGlass ? 16 : 0 }
 
     /// The dictionary's entry for a story sense's base form, when it has one of the sense's part of speech.
     @State var storyEntry: DictionaryEntry?
@@ -234,6 +243,10 @@ struct WordCardView: View {
                     translationView
                     Divider()
                     contextView(readFromHere: true)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.contentSpace)).maxY } action: { end in
+                            essentialsEnd = end
+                            reportEssentialsHeight()
+                        }
                     if isUnsure { readingsView }
                     // A word whose sentence doesn't tell shows a definition only for the reading chosen.
                     if !isUnsure || chosen != nil { definitionView }
@@ -241,11 +254,14 @@ struct WordCardView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 16)
                 .padding(.bottom, 12)
+                .coordinateSpace(.named(Self.contentSpace))
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                     contentHeight = height
                     reportFittedHeight()
                 }
             }
+            // The definition may be below the edge: the indicator shows that there is more.
+            .scrollIndicatorsFlash(onAppear: true)
             // A name or a word from another language is not offered to save: it would mark the common word
             // it is spelled like ("Long" in "Mr. Long") in every book.
             if storyAllowsSave {
@@ -253,6 +269,7 @@ struct WordCardView: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                         actionsHeight = height
                         reportFittedHeight()
+                        reportEssentialsHeight()
                     }
             }
         }
@@ -265,6 +282,10 @@ struct WordCardView: View {
             await translate(using: session)
         }
         .task { await load() }
+        .task {
+            try? await Task.sleep(for: .seconds(1.5))
+            dictionaryIsLate = true
+        }
         // A chosen reading brings its own dictionary entry: definition and IPA (SPEC S3).
         .task(id: chosen) {
             guard let chosen else { return }
@@ -273,6 +294,8 @@ struct WordCardView: View {
             choiceEntry = await model.dictionary.lookup(selection.word, reading: chosen.reading, nounIPA: nounIPA(chosen.kind))
             choiceLoaded = true
         }
+        // An answer that brings nothing changes no size; one that does is measured again, and the sheet follows.
+        .onChange(of: essentialsAreSettled) { _, _ in reportEssentialsHeight() }
         // A language chosen on this card (or changed with its menu) translates in place.
         .onChange(of: model.targetLanguage) { _, _ in
             startTranslation()
@@ -299,6 +322,18 @@ struct WordCardView: View {
         let meanings = rowMeanings
         if translationFailed, choices.contains(where: { meanings[$0.id]?.isEmpty ?? true }) { return [:] }
         return meanings
+    }
+
+    private static let contentSpace = "word-card-content"
+
+    /// The sentence has its translation, or none is coming; and the word its IPA, unless the dictionary is late.
+    private var essentialsAreSettled: Bool {
+        (sentenceTranslation != nil || translationFailed || model.targetLanguage == nil) && (entryLoaded || dictionaryIsLate)
+    }
+
+    private func reportEssentialsHeight() {
+        guard essentialsAreSettled, essentialsEnd > 0, actionsHeight > 0 || !storyAllowsSave else { return }
+        onEssentialsHeight?(essentialsEnd + 10 + (storyAllowsSave ? actionsHeight : 0) + Self.sheetMargin)
     }
 
     private func reportFittedHeight() {
@@ -740,42 +775,5 @@ extension WordCardView {
     static var hasGlass: Bool {
         if #available(iOS 26, *) { return true }
         return false
-    }
-}
-
-/// The card's buttons on iOS 26: system glass (prominent for the primary action), so they
-/// share the system's metrics and stay legible on the glass sheet. Before iOS 26, plain
-/// buttons that draw their own background.
-struct GlassButtonStyle: ViewModifier {
-    var prominent = false
-    var isOff = false
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *), !isOff {
-            if prominent {
-                content.buttonStyle(.glassProminent)
-            } else {
-                content.buttonStyle(.glass)
-            }
-        } else {
-            content.buttonStyle(.plain)
-        }
-    }
-}
-
-/// iOS 26, half-height card: the sheet is glass and the book shows through it, so the
-/// content sits on one opaque panel, concentric with the sheet (glass is for controls,
-/// not content). A UIKit colour on purpose: inside a glass sheet `.background` is the glass.
-private struct ContentPanel: ViewModifier {
-    var enabled: Bool
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *), enabled {
-            content
-                .background(Color(uiColor: .secondarySystemBackground), in: ConcentricRectangle())
-                .padding(8)
-        } else {
-            content
-        }
     }
 }

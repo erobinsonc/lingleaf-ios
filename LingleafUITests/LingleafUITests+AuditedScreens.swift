@@ -7,7 +7,7 @@ extension LingleafUITests {
     static let auditedScreens = [
         "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
         "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
-        "Words with a word", "Review", "Review with the meaning",
+        "Words with a word", "Words with a word due", "Review", "Review with the meaning",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -94,7 +94,9 @@ extension LingleafUITests {
         // New words are first due tomorrow: a word due now comes from the test launch argument.
         launch(["-ui-testing", "-ui-testing-due"])
         app.tabBars.buttons["Words"].tap()
-        reviewButton().tap()
+        let review = reviewButton()
+        try visit("Words with a word due", false)
+        review.tap()
         XCTAssertTrue(app.buttons["Show meaning"].waitForExistence(timeout: 5))
         try visit("Review", false)
         app.buttons["Show meaning"].tap()
@@ -227,7 +229,7 @@ extension LingleafUITests {
     }
 
     /// Adds what the screen shows now to `sizes`: each element's frame height, and, for a button or a text whose frame is
-    /// not one line of a style (a minimum height) lying fully on screen and clear of the bars, its first line of ink,
+    /// not surely one line of a style (a minimum height) lying fully on screen and clear of the bars, its first line of ink,
     /// from a screenshot, a few times per key. Returns where each element is, to tell whether a drag moved anything.
     private func collectMeasures(into sizes: inout TypeSizes) -> Set<String> {
         guard let root = try? app.snapshot() else { return [] }
@@ -266,8 +268,7 @@ extension LingleafUITests {
                 let inPinned = !pinnedFrame.isNull && pinnedFrame.contains(frame)
                 let clear = window.contains(frame) && !covered.contains { !$0.isNull && $0.intersects(frame) }
                     && (inPinned || pinnedFrame.isNull || !pinnedFrame.intersects(frame))
-                let padded = type == .staticText
-                    && TypeGrowth.required(textHeight: frame.height).basis == TypeGrowth.unknownBasis
+                let padded = type == .staticText && TypeGrowth.mayBePadded(frame.height)
                 let inStrip = !strip.isNull && strip.intersects(frame)
                 let taken = inStrip ? found[key]?.stripInks.count : found[key]?.inks.count
                 if type == .button || padded, (taken ?? 0) < Self.inkSamples, clear {

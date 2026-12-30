@@ -12,10 +12,12 @@ evidence, never on Instagram-style claims.
 
 | Release | Scope |
 |---|---|
-| 0.5.1 | What 0.5.0 held back: Review for rules (S25), "In your books" (S23), verb sentences and Save word (S24), the word card's link to a verb page. Visual signals from the UX review (below). |
+| 0.5.1 | What 0.5.0 held back, except "In your books" (S23): Review for rules (S25), verb sentences and Save word (S24), the word card's link to a verb page. Phrasal verbs. Visual signals from the UX review (below). |
 | 0.6 | Grammar wave 2a (A2 and B1). False friends. First 5 shortcuts. |
 | 0.7 | Grammar wave 2b (B2). Word parts (affixes). The other shortcuts. |
 | 0.8 | Grammar wave 2c (C1 and C2), shipped with the S23 matcher. |
+
+"In your books" (S23) moved out of 0.5.1 (maintainer, 2026-12-29): which books the app offers is to be decided first.
 
 ## Visual signals (UX review, 0.5.1)
 

@@ -25,13 +25,12 @@ extension XCUIApplication {
             }
         }
         _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !row.exists || !row.isHittable { swipeUp() }
-        return row
+        return scroll(to: row, swipes: 8)
     }
 
     /// A category's row on the Grammar list, by its title in English or Spanish.
     func grammarCategoryRow(_ names: [String]) -> XCUIElement {
-        buttons.matching(NSPredicate(format: "label == %@ OR label == %@", names[0], names[1])).firstMatch
+        buttons.matching(NSPredicate(format: "label IN %@", names)).firstMatch
     }
 
     /// Opens a category page from the list or from another category's page (nothing to do when it is the one on screen).
@@ -41,7 +40,6 @@ extension XCUIApplication {
         if !list.exists { navigationBars.buttons.element(boundBy: 0).tap() }
         let category = grammarCategoryRow(names)
         _ = category.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !category.exists || !category.isHittable { swipeUp() }
-        category.tap()
+        scroll(to: category, swipes: 8).tap()
     }
 }

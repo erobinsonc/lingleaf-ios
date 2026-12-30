@@ -35,7 +35,8 @@ struct WordActionButton: View {
             }
             .font(.headline)
             .foregroundStyle(primary ? Color.black : Color.primary)
-            .padding(.horizontal, 12)
+            // The glass button has its own margin: with 12 more, "Guardar palabra" took two lines.
+            .padding(.horizontal, hasGlass ? 4 : 12)
             .padding(.vertical, 8)
             .frame(maxWidth: .infinity, minHeight: 50, maxHeight: .infinity)
             .background(background, in: shape)

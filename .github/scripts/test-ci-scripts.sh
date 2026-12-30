@@ -259,7 +259,7 @@ missing fail "a shard that is not listed" 1 1 "$lost"
 missing fail "a shard listed twice" 1 3 "$one,$one,$lost"
 missing fail "an incomplete job list" 1 120 "$one,$lost"
 missing fail "nothing is missing" 1 2 "$one,$(job 'Tests two (macOS)' '"success"' '[{}]')"
-for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try '{2,3,4,5}')'; do
+for name in 'Tests ${{ matrix.name }} (macOS)' 'Tests ${{ matrix.name }} (macOS, try '{2..9}')'; do
   [ "$(grep -cxF "    name: $name" "$root/.github/workflows/ios.yml")" = 1 ] && ok "ios.yml has the job '$name'" || bad "missing-shards.py looks for '$name', not in ios.yml"
 done
 # Every retry waits for `abandoned` (or for missing-shards.py), and the gates always run.
@@ -280,14 +280,16 @@ tries() { # <workflow> <job>
 }
 tries ios.yml core-tests; tries ios.yml app-build; tries security.yml codeql
 before=app-tests; list=missing-shards
-for n in 2 3 4 5; do
+for n in {2..9}; do
   retry_if ios.yml "$list" "{ !cancelled() && needs.$before.result == 'abandoned' }"
   retry_if ios.yml "app-tests-$n" "{ !cancelled() && needs.$list.result == 'success' }"
   grep -qxF "      TRY: \"$((n - 1))\"" "$root/.github/workflows/ios.yml" && ok "ios.yml: try $((n - 1)) lists its shards" || bad "ios.yml: no TRY $((n - 1))"
   before="app-tests-$n"; list="missing-shards-$n"
 done
 # The gates read every try: a try left out of the chain or of `needs` would leave a red check green, or a green one red.
-for job in core-tests app-build app-tests; do
+grep -qF ",app-tests>app-tests-2>app-tests-3>app-tests-4>app-tests-5>app-tests-6>app-tests-7>app-tests-8>app-tests-9\"" "$root/.github/workflows/ios.yml" \
+  && ok "ios.yml: the gate reads the nine tries of app-tests" || bad "ios.yml: gate chain of app-tests"
+for job in core-tests app-build; do
   grep -qF "$job>$job-2>$job-3>$job-4>$job-5" "$root/.github/workflows/ios.yml" && ok "ios.yml: the gate reads the five tries of $job" || bad "ios.yml: gate chain of $job"
 done
 grep -qF "codeql>codeql-2>codeql-3>codeql-4>codeql-5" "$root/.github/workflows/security.yml" && ok "security.yml: the gate reads the five tries" || bad "security.yml: gate chain"
@@ -299,13 +301,13 @@ for pair in ios.yml:core-tests ios.yml:app-build security.yml:codeql; do
       && ok "${pair%%:*}: ${pair#*:}$n runs on $want" || bad "${pair%%:*}: ${pair#*:}$n is not on $want"
   done
 done
-for n in "" -2 -3 -4 -5; do
-  case "$n" in -2|-4) want=macos-26 ;; *) want=macos-15 ;; esac
+for n in "" -{2..9}; do
+  case "$n" in -2|-4|-6|-8) want=macos-26 ;; *) want=macos-15 ;; esac
   awk -v job="  app-tests$n:" '$0==job{on=1;next} on&&/^  [^ ]/{exit} on&&/^    runs-on: /{print;exit}' "$root/.github/workflows/ios.yml" | grep -qxF "    runs-on: $want" \
     && ok "ios.yml: app-tests$n runs on $want" || bad "ios.yml: app-tests$n is not on $want"
 done
-# The hour's wait stands before a try on the first pool only (after tries 2 and 4).
-grep -A1 -F "name: Wait an hour before going back to the first pool" "$root/.github/workflows/ios.yml" | grep -qxF "        if: env.TRY == '2' || env.TRY == '4'" \
+# The hour's wait stands before a try on the first pool only (after the even tries).
+grep -A1 -F "name: Wait an hour before going back to the first pool" "$root/.github/workflows/ios.yml" | grep -qxF "        if: contains(fromJSON('[\"2\",\"4\",\"6\",\"8\"]'), env.TRY)" \
   && ok "ios.yml: a try on the other pool starts at once" || bad "ios.yml: the wait between tries of the shards changed"
 # check-universal-build.sh, with stand-ins for lipo and codesign (macOS only).
 uni="$(mktemp -d)"; mkdir -p "$uni/bin" "$uni/p/Lingleaf.app" "$uni/p/UITests-Runner.app/PlugIns/UITests.xctest"

@@ -64,8 +64,8 @@ extension LingleafUITests {
         TypeGrowth.Style(name: "body", normal: 22, largest: 66, inkLow: 9, inkHigh: 21),
     ]
 
-    private static func text(_ label: String, _ height: CGFloat) -> TypeMeasure {
-        TypeMeasure(type: .staticText, label: label, height: height)
+    private static func text(_ label: String, _ height: CGFloat, ink: CGFloat? = nil) -> TypeMeasure {
+        TypeMeasure(type: .staticText, label: label, height: height, ink: ink)
     }
 
     private static func buttonMeasure(_ label: String, _ height: CGFloat, ink: CGFloat? = nil) -> TypeMeasure {
@@ -110,6 +110,22 @@ extension LingleafUITests {
         XCTAssertEqual(TypeGrowth.required(textHeight: 22, styles: styles).basis, "body")
         XCTAssertEqual(TypeGrowth.required(textHeight: 30, styles: styles).basis, TypeGrowth.unknownBasis)
         XCTAssertEqual(TypeGrowth.required(inkHeight: 60, of: "Option", styles: styles).basis, TypeGrowth.unknownBasis)
+    }
+
+    /// A small text in a target as tall as a line of the large title is judged by its ink; a real title by its frame.
+    func testATextInABoxAsTallAsATitleIsJudgedByItsInk() {
+        func passes(_ normal: TypeMeasure, _ large: TypeMeasure) -> Bool {
+            let result = normal.growth(to: large, styles: Self.knownStyles)
+            return result.growth >= result.required
+        }
+        XCTAssertTrue(TypeGrowth.mayBePadded(45, styles: Self.knownStyles), "the tallest style's line, or a target")
+        XCTAssertTrue(TypeGrowth.mayBePadded(60, styles: Self.knownStyles), "no style's line")
+        XCTAssertFalse(TypeGrowth.mayBePadded(22, styles: Self.knownStyles), "a line of body text")
+        XCTAssertTrue(passes(Self.text("Language", 45, ink: 12), Self.text("Language", 62, ink: 36)), "its text grew")
+        XCTAssertFalse(passes(Self.text("Language", 45, ink: 12), Self.text("Language", 62, ink: 12)), "its text is fixed")
+        XCTAssertTrue(passes(Self.text("Title", 41, ink: 30), Self.text("Title", 72, ink: 53)), "a title grew")
+        XCTAssertFalse(passes(Self.text("Title", 41, ink: 30), Self.text("Title", 50, ink: 53)), "a title by its frame")
+        XCTAssertFalse(passes(Self.text("Title", 41), Self.text("Title", 50)), "no ink read: its frame decides")
     }
 
     /// The same word in two styles is judged copy by copy, and a fixed copy of either still fails.
