@@ -10,7 +10,7 @@ Assume the attacker has read every line of both repos, their CI workflows and th
 
 ## Rules of engagement
 - Only this code, local builds, simulators/emulators and test doubles.
-- Never attack or load-test third-party services (gutenberg.org, gutendex.com, api.dictionaryapi.dev, GitHub, Apple, Google); send them nothing beyond what the app normally does.
+- Never attack or load-test third-party services (api.dictionaryapi.dev, GitHub, Apple, Google); send them nothing beyond what the app normally does.
 - Never use real user data. If you find a secret, report where it is, never its value.
 - Proofs of concept live in the scratchpad or as a test you describe; you don't commit them.
 

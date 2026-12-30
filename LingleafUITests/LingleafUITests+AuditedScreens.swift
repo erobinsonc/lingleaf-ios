@@ -5,7 +5,7 @@ import XCTest
 extension LingleafUITests {
     /// Every audited screen, in the order the walk opens them.
     static let auditedScreens = [
-        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
+        "Library", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
         "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
         "Words with a word", "Words with a word due", "Review", "Review with the meaning",
     ]
@@ -23,7 +23,7 @@ extension LingleafUITests {
     static let systemLabels: Set<String> = ["Sheet Grabber"]
     /// The most drags a scrolling screen gets to reach its end (each moves about a third of the screen): Library's rows at
     /// the largest size take about one drag each. A screen that does not reach its end fails: the rest was not measured.
-    static let maxDrags = 60
+    static let maxDrags = 90
     /// How many times a button's first line of ink is measured (on different elements with its label, or as it scrolls).
     static let inkSamples = 4
 
@@ -34,7 +34,7 @@ extension LingleafUITests {
     /// with the given arguments; the walk launches it twice (a word due for review needs its own launch argument).
     func walkAuditedScreens(launch: ([String]) -> Void, visit: (_ screen: String, _ scrolls: Bool) throws -> Void) rethrows {
         launch(["-ui-testing"])
-        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
+        for tab in ["Library", "Words", "Grammar", "Settings"] {
             app.returnToFront(before: "the \(tab) tab")
             app.tabBars.buttons[tab].tap()
             // The tab's own screen is there (its title), then still: another screen must not be audited in its place.
@@ -142,7 +142,7 @@ extension LingleafUITests {
         var sizes = TypeSizes()
         _ = waitUntilSettled()
         var seen = collectMeasures(into: &sizes)
-        // Rows that scroll sideways (Discover's level filters) are measured to their end first, at the top of the screen.
+        // Rows that scroll sideways are measured to their end first, at the top of the screen.
         if scrolls { measureSideways(into: &sizes) }
         var drags = 0
         while scrolls, drags < Self.maxDrags {

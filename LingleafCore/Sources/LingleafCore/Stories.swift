@@ -2,20 +2,8 @@ import Foundation
 
 // The original stories shipped with the app (Resources/Books) and where the Library finds their copies.
 
-public struct BundledStory: Sendable {
-    public let title: String
-    public let level: String
-    public let text: String
-    /// One of the 18 stories added with senses (SPEC S19), not one of the first three.
-    public let hasSenses: Bool
-
-    public init(title: String, level: String, text: String, hasSenses: Bool = false) {
-        self.title = title
-        self.level = level
-        self.text = text
-        self.hasSenses = hasSenses
-    }
-}
+/// The app's own stories.
+public enum BundledStory {}
 
 /// A story shipped with the app: its resource file name (without ".txt"), title and level.
 public struct ShelfStory: Hashable, Sendable {
@@ -36,7 +24,7 @@ public struct ShelfStory: Hashable, Sendable {
 extension BundledStory {
     /// The original stories shipped with the app (resource file name, title, level), in the order the
     /// Library lists them on a first launch, top to bottom: A1 to C2, the first three at the start of
-    /// their own level. Discover lists them under their level too, so no level of the filter is empty.
+    /// their own level.
     public static let shelf: [ShelfStory] = [
         ShelfStory(resource: "the-red-boat", title: "The Red Boat", level: "A1", hasSenses: false),
         ShelfStory(resource: "a-shoe-in-the-fridge", title: "A Shoe in the Fridge", level: "A1"),
@@ -64,6 +52,19 @@ extension BundledStory {
     /// The author the bundled stories are saved with: internal data that finds the library's copy of a shelf
     /// story, never shown (a row says "Our story"). The one place to change if the app is renamed.
     public static let author = "Lingleaf"
+
+    /// CEFR levels, easiest first.
+    public static let levels = ["A1", "A2", "B1", "B2", "C1", "C2"]
+
+    /// The stories an install from before the app recorded what it had offered (0.5.1 or older) already got, by
+    /// resource name: the first three, then the 18 with senses. One that is not in its library was deleted.
+    static let firstThree = ["the-red-boat", "a-day-at-the-market", "the-lighthouse-keeper"]
+    static let offeredBefore: Set<String> = Set(firstThree + [
+        "a-shoe-in-the-fridge", "an-empty-apartment", "nours-long-race", "a-part-for-lila", "the-oven-next-door",
+        "the-tree-in-the-second-row", "a-very-important-visitor", "the-beat-on-the-hill", "the-chess-table-by-the-lake",
+        "notes-on-the-fridge", "the-presentation-in-kisumu", "three-in-the-morning", "a-number-in-osaka",
+        "an-apartment-full-of-notes", "lane-four", "five-minutes-maximum", "the-exit-interview", "the-second-violin",
+    ])
 
     /// Shelf stories at `level`, in order; a nil level keeps every story.
     public static func shelf(level: String?) -> [ShelfStory] {

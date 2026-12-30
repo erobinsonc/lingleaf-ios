@@ -12,7 +12,7 @@ refused); data is stored in the app sandbox; no secrets live in the code.
 The code is public, so we assume attackers have read it. Security is the first design driver.
 We defend against:
 
-- a compromised or hostile content host (Project Gutenberg, Gutendex, the dictionary API) sending crafted data over valid TLS;
+- a compromised or hostile content host (the dictionary API) sending crafted data over valid TLS;
 - a hostile network;
 - a malicious file the learner imports;
 - another app on the same device;

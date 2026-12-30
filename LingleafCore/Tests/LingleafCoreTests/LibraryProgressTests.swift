@@ -130,7 +130,7 @@ final class LibraryProgressTests: XCTestCase {
 
     func testOpenProgressAndDeleteABook() {
         let library = library()
-        let book = library.addBook(title: "Alice", author: "Lewis Carroll", text: "One.\n\nTwo.\n\nThree.", level: "B2", gutenbergID: 11)
+        let book = library.addBook(title: "Alice", author: "Lewis Carroll", text: "One.\n\nTwo.\n\nThree.", level: "B2")
         XCTAssertEqual(library.openBook(book.id), ["One.", "Two.", "Three."])
         XCTAssertEqual(library.state.lastOpened?.id, book.id)
 

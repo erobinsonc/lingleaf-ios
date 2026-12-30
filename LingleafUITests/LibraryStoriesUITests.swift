@@ -1,0 +1,106 @@
+import XCTest
+
+/// The Library's sections (SPEC S1, S9, S13): the app's own stories by level, removing one and putting it back, and the
+/// learner's own books after an update.
+final class LibraryStoriesUITests: XCTestCase {
+    private var app: XCUIApplication!
+
+    override func setUp() {
+        continueAfterFailure = false
+        app = XCUIApplication()
+    }
+
+    private func launch(_ arguments: [String] = []) {
+        app.terminate()
+        app.launchArguments = ["-ui-testing"] + arguments + ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+    }
+
+    /// The first row whose label starts with `title`, wherever it is in the list.
+    private func row(_ title: String) -> XCUIElement {
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+    }
+
+    private func scroll(to element: XCUIElement) {
+        _ = element.waitForExistence(timeout: 5)
+        app.scroll(to: element, swipes: 20)
+        XCTAssertTrue(element.waitForExistence(timeout: 5), "\(element) is in the list")
+    }
+
+    /// Opens the level menu and picks the entry whose label starts with `level`.
+    private func choose(_ level: String) {
+        let menu = app.buttons["library-level"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), "the level menu is the first row of Our stories")
+        app.scroll(to: menu, swipes: 4)
+        menu.tap()
+        let isEntry = NSPredicate(format: "label BEGINSWITH %@ AND NOT (identifier == %@)", level, "library-level")
+        let entry = app.buttons.matching(isEntry).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 5), "\(level) is in the menu")
+        entry.tap()
+    }
+
+    func testTheLevelMenuShowsTheStoriesOfThatLevel() {
+        launch()
+        XCTAssertTrue(row("The Red Boat").waitForExistence(timeout: 10))
+        XCTAssertTrue(row("The Red Boat").label.contains("Beginner"), "a story says its level in words")
+        XCTAssertFalse(app.tabBars.buttons["Discover"].exists)
+        XCTAssertFalse(app.staticTexts["Your books"].exists, "no empty section for a learner without books")
+        choose("C2")
+        XCTAssertTrue(row("The Second Violin").waitForExistence(timeout: 5), "the C2 stories show")
+        XCTAssertTrue(row("The Red Boat").waitForNonExistence(timeout: 5), "and only those")
+        let notice = app.staticTexts[LingleafUITests.storiesNoticeText]
+        scroll(to: notice)
+        XCTAssertTrue(app.buttons["library-import"].exists, "importing a book is offered below the stories")
+        choose("All levels")
+        XCTAssertTrue(row("The Red Boat").waitForExistence(timeout: 5), "every level again")
+        row("The Red Boat").tap()
+        XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "a tap on the row opens the story")
+    }
+
+    func testARemovedStoryCanBePutBack() {
+        launch()
+        let boat = row("The Red Boat")
+        XCTAssertTrue(boat.waitForExistence(timeout: 10))
+        boat.swipeLeft()
+        app.buttons["Remove"].firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Remove story?"].waitForExistence(timeout: 5), "it asks first")
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "You can put it back")).firstMatch.exists)
+        app.buttons.matching(identifier: "Remove").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        XCTAssertTrue(boat.waitForNonExistence(timeout: 5), "the story left the list")
+
+        choose("A1")
+        let removed = app.buttons["library-removed-stories"]
+        scroll(to: removed)
+        removed.tap()
+        XCTAssertTrue(app.navigationBars["Removed stories"].waitForExistence(timeout: 5))
+        app.buttons["Put back The Red Boat"].tap()
+        XCTAssertTrue(app.staticTexts["All our stories are in your library."].waitForExistence(timeout: 5))
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.swipeDown()
+        XCTAssertTrue(boat.waitForExistence(timeout: 5), "it is back in its place")
+        XCTAssertFalse(app.buttons["library-removed-stories"].exists)
+    }
+
+    /// A learner who comes from 0.5.1 with five downloaded classics and two imported books keeps them all.
+    func testBooksFromAnEarlierVersionStay() {
+        launch(["-ui-testing-own-books"])
+        XCTAssertTrue(app.staticTexts["Your books"].waitForExistence(timeout: 10))
+        XCTAssertTrue(row("Recipes").exists, "the last opened one shows")
+        app.buttons["library-see-all"].tap()
+        for title in ["Ozma of Oz", "The Railway Children", "Alice's Adventures in Wonderland", "Daisy Miller", "The Turn of the Screw",
+                      "My first letters", "Recipes"] {
+            scroll(to: row(title))
+        }
+        let classic = row("Daisy Miller")
+        app.swipeDown()
+        scroll(to: classic)
+        classic.swipeLeft()
+        app.buttons["Delete"].firstMatch.tap()
+        let warning = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "You can't download it again")).firstMatch
+        XCTAssertTrue(warning.waitForExistence(timeout: 5), "a classic can't be downloaded again: the question says so")
+        app.buttons.matching(identifier: "Delete").allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        XCTAssertTrue(classic.waitForNonExistence(timeout: 5))
+        row("Ozma of Oz").tap()
+        XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "a downloaded classic opens")
+    }
+}

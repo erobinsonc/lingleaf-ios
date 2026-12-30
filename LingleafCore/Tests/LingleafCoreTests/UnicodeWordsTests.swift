@@ -259,26 +259,11 @@ final class UnicodeWordsTests: XCTestCase {
     }
 
     /// A word in an address is percent-encoded as UTF-8: no letter outside ASCII is left as it is.
-    func testAccentsAreEncodedInTheAddressOfADictionaryOrCatalogRequest() async throws {
+    func testAccentsAreEncodedInTheAddressOfADictionaryRequest() async {
         let requests = Requests()
         _ = await client(requests).lookup("Straße")
         let sent = await requests.words
         XCTAssertEqual(sent, ["stra%C3%9Fe"])
-        let urls = UrlRecorder()
-        let catalog = GutenbergClient(http: ClosureFetcher { url in
-            await urls.add(url)
-            return HttpResponse(status: 200, text: #"{"results": []}"#)
-        })
-        _ = try await catalog.search("Les Misérables 東京")
-        let seen = await urls.list
-        XCTAssertEqual(seen.count, 1)
-        XCTAssertTrue(seen[0].hasSuffix("search=Les%20Mis%C3%A9rables%20%E6%9D%B1%E4%BA%AC"), seen[0])
-        XCTAssertTrue(seen[0].allSatisfy(\.isASCII), "an ASCII address")
-    }
-
-    private actor UrlRecorder {
-        var list: [String] = []
-        func add(_ url: String) { list.append(url) }
     }
 
     /// The same key wherever an id is made from a word: a run of letters longer than the cap is cut
@@ -315,18 +300,6 @@ final class UnicodeWordsTests: XCTestCase {
         library.saveWord("hello", learned: false, context: "Hello \u{2066}evil\u{2069} world.")
         XCTAssertEqual(library.state.word("hello")?.context, "Hello evil world.")
         XCTAssertEqual(TextTools.stripFormat("plain é 東"), "plain é 東")
-    }
-
-    /// A search text is cut before it is sent, and an address stays ASCII.
-    func testASearchTextIsCutToItsLimit() async throws {
-        let urls = UrlRecorder()
-        let catalog = GutenbergClient(http: ClosureFetcher { url in
-            await urls.add(url)
-            return HttpResponse(status: 200, text: #"{"results": []}"#)
-        })
-        _ = try await catalog.search(String(repeating: "東", count: 5000))
-        let seen = await urls.list
-        XCTAssertEqual(seen[0].hasSuffix("search=" + String(repeating: "%E6%9D%B1", count: GutenbergClient.maxQuery)), true)
     }
 
     /// A reading's base is a key: "Café" and "café" are one dictionary entry.
@@ -489,18 +462,6 @@ final class UnicodeWordsTests: XCTestCase {
             let text = "你好。\(mark)再见"
             XCTAssertEqual(TextTools.sentenceRanges(text).map { TextTools.substring(text, $0) }, ["你好。\(mark)", "再见"], "after 。 \(mark)")
         }
-    }
-
-    /// A lone surrogate can't be sent as it is: it is U+FFFD.
-    func testALoneSurrogateInASearchIsTheReplacementCharacter() async throws {
-        let urls = UrlRecorder()
-        let catalog = GutenbergClient(http: ClosureFetcher { url in
-            await urls.add(url)
-            return HttpResponse(status: 200, text: #"{"results": []}"#)
-        })
-        _ = try await catalog.search(String(decoding: [0x61, 0xD800, 0x62], as: UTF16.self))
-        let seen = await urls.list
-        XCTAssertTrue(seen[0].hasSuffix("search=a%EF%BF%BDb"), seen[0])
     }
 
     func testWhichTokensMayBeLookedUp() {

@@ -2,19 +2,19 @@ import XCTest
 
 /// The parts of the tour on the app's own stories, the verb page their cards open, and the phrasal verbs.
 extension ScreenTour {
-    /// The app's own stories (SPEC S19): the Library rows, Discover's stories at a level, a story in the
+    /// The app's own stories (SPEC S19): the Library rows, a story in the
     /// reader and the cards of a word with the story's sense and of a name.
     func storiesTour(_ labels: Labels, extra: [String] = []) {
         launch(labels, ["-ui-testing"] + extra)
         _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "The Red Boat")).firstMatch.waitForExistence(timeout: 10)
         snap("24-library-original-stories")
-        openStory(labels, level: "A1", title: "A Shoe in the Fridge")
+        openStory("A Shoe in the Fridge")
         snap("26-story-reader")
         scrollIntoReach(app.links["mom"].firstMatch)
         tapWord("mom", labels)
         snap("27-story-word-card")
         launch(labels, ["-ui-testing"] + extra)
-        openStory(labels, level: "A2", title: "The Oven Next Door")
+        openStory("The Oven Next Door")
         scrollIntoReach(app.links["Blue"].firstMatch)
         tapWord("Blue", labels)
         snap("28-story-name-card")
@@ -35,22 +35,52 @@ extension ScreenTour {
         snap("30-verb-page-from-card")
     }
 
-    /// Discover at `level`, then Read on the story `title`.
-    func openStory(_ labels: Labels, level: String, title: String) {
-        tab(1)
-        let chip = app.buttons["level-filter-\(level)"]
-        XCTAssertTrue(chip.waitForExistence(timeout: 10), "the \(level) chip")
-        // At the largest text sizes the chips start under the tab bar, and the last ones are beyond the right edge.
-        scrollIntoReach(chip)
-        let row = app.scrollViews.containing(.button, identifier: "level-filter-all").firstMatch
-        for _ in 0..<6 where !chip.isHittable { row.swipeLeft(velocity: .slow) }
-        tapWhenHittable(chip)
-        snap("25-discover-original-stories-\(level)")
-        let read = app.buttons["\(labels.read) \(title)"]
-        _ = read.waitForExistence(timeout: 5)
-        scrollIntoReach(read)
-        tapWhenHittable(read)
+    /// Taps the Library row of `title`, scrolled to.
+    private func openStory(_ title: String) {
+        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
+        _ = row.waitForExistence(timeout: 5)
+        scrollIntoReach(row)
+        tapWhenHittable(row)
         XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "\(title) opens in the reader")
+    }
+
+    /// The Library's level menu open, its hardest level, a story removed (the question, the row, the page), and the
+    /// library of a learner who comes from an earlier version with books of their own (SPEC S13).
+    func libraryTour(_ labels: Labels) {
+        launch(labels, ["-ui-testing"])
+        let menu = app.buttons["library-level"].firstMatch
+        XCTAssertTrue(menu.waitForExistence(timeout: 10), "the level menu")
+        snap("10-library-first-launch")
+        tapWhenHittable(menu)
+        let hardest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "C2")).firstMatch
+        XCTAssertTrue(hardest.waitForExistence(timeout: 5), "the menu lists the levels")
+        snap("10b-library-level-menu")
+        tapWhenHittable(hardest)
+        let story = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "The Second Violin")).firstMatch
+        XCTAssertTrue(story.waitForExistence(timeout: 5), "the C2 stories")
+        snap("11-library-level-c2")
+        story.swipeLeft()
+        let remove = app.buttons[labels.remove].firstMatch
+        XCTAssertTrue(remove.waitForExistence(timeout: 5), "the swipe offers to remove it")
+        remove.tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("11b-library-remove-story")
+        app.buttons.matching(identifier: labels.remove).allElementsBoundByIndex.last { $0.isHittable }?.tap()
+        XCTAssertTrue(story.waitForNonExistence(timeout: 5), "the story left the library")
+        let removed = app.buttons["library-removed-stories"]
+        _ = removed.waitForExistence(timeout: 5)
+        scrollIntoReach(removed)
+        snap("11c-library-end")
+        tapWhenHittable(removed)
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("11d-library-removed-stories")
+        launch(labels, ["-ui-testing", "-ui-testing-own-books"])
+        let all = app.buttons["library-see-all"]
+        XCTAssertTrue(all.waitForExistence(timeout: 10), "more than three own books")
+        snap("11e-library-own-books")
+        tapWhenHittable(all)
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("11f-library-all-own-books")
     }
 
     /// The Phrasal verbs category and its first rule (its title starts the same in English and Spanish).
