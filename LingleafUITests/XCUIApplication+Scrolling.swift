@@ -35,9 +35,11 @@ extension XCUIApplication {
 
     /// For the log of a step that did not happen: the app's state, its elements and those of the system's own screens.
     func logWhatIsInFront(_ reason: String) {
+        print("INFRONT \(reason): app state \(state.rawValue)\nINFRONT app\n\(debugDescription)")
+        #if targetEnvironment(simulator) // Not on a person's iPhone: its notifications and apps would be in the log.
         let system = XCUIApplication(bundleIdentifier: "com.apple.springboard")
-        print("INFRONT \(reason): app state \(state.rawValue), system state \(system.state.rawValue)")
-        print("INFRONT app\n\(debugDescription)\nINFRONT system\n\(system.debugDescription)")
+        print("INFRONT system state \(system.state.rawValue)\n\(system.debugDescription)")
+        #endif
     }
 
     private func bringToTheMiddle(_ element: XCUIElement) {
