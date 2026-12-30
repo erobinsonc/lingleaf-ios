@@ -1040,11 +1040,11 @@
    "es": "agudo, perspicaz",
    "kind": "word"
   },
-  "sheet_paper": {
-   "lemma": "sheet",
+  "paper": {
+   "lemma": "paper",
    "pos": "noun",
-   "ipa": "ʃit",
-   "es": "hoja (de papel)",
+   "ipa": "ˈpeɪpər",
+   "es": "papel",
    "kind": "word"
   },
   "shelf": {
@@ -1724,6 +1724,19 @@
    "end": 80,
    "text": "figure",
    "sense": "figure_number"
+  },
+  {
+   "p": 14,
+   "start": 92,
+   "end": 96,
+   "text": "come",
+   "sense": "come_up",
+   "chunk": {
+    "start": 92,
+    "end": 99,
+    "text": "come up",
+    "es": "surgir"
+   }
   },
   {
    "p": 14,
@@ -2710,7 +2723,7 @@
    "start": 11,
    "end": 16,
    "text": "Paper",
-   "sense": "sheet_paper"
+   "sense": "paper"
   },
   {
    "p": 60,
@@ -2916,6 +2929,19 @@
     "end": 91,
     "text": "it was easily done",
     "es": "era un error fácil de cometer"
+   }
+  },
+  {
+   "p": 70,
+   "start": 148,
+   "end": 153,
+   "text": "wrote",
+   "sense": "write_down",
+   "chunk": {
+    "start": 148,
+    "end": 165,
+    "text": "wrote things down",
+    "es": "ponían las cosas por escrito"
    }
   },
   {

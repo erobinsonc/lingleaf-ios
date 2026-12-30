@@ -2870,7 +2870,13 @@
    "start": 178,
    "end": 182,
    "text": "read",
-   "sense": "read_past"
+   "sense": "read_back",
+   "chunk": {
+    "start": 178,
+    "end": 190,
+    "text": "read it back",
+    "es": "lo releía"
+   }
   },
   {
    "p": 35,
@@ -3349,6 +3355,19 @@
   },
   {
    "p": 54,
+   "start": 128,
+   "end": 134,
+   "text": "answer",
+   "sense": "answer_back",
+   "chunk": {
+    "start": 128,
+    "end": 139,
+    "text": "answer back",
+    "es": "contestar"
+   }
+  },
+  {
+   "p": 54,
    "start": 135,
    "end": 139,
    "text": "back",
@@ -3542,7 +3561,13 @@
    "start": 209,
    "end": 213,
    "text": "read",
-   "sense": "read_past"
+   "sense": "read_back",
+   "chunk": {
+    "start": 209,
+    "end": 221,
+    "text": "read it back",
+    "es": "lo releyó"
+   }
   },
   {
    "p": 64,
@@ -3648,6 +3673,19 @@
     "end": 196,
     "text": "a great deal of noise",
     "es": "muchísimo ruido"
+   }
+  },
+  {
+   "p": 68,
+   "start": 275,
+   "end": 281,
+   "text": "What's",
+   "sense": "whats_up",
+   "chunk": {
+    "start": 275,
+    "end": 284,
+    "text": "What's up",
+    "es": "¿Qué pasa?"
    }
   },
   {
@@ -3847,6 +3885,19 @@
   },
   {
    "p": 85,
+   "start": 159,
+   "end": 164,
+   "text": "sound",
+   "sense": "sound_off",
+   "chunk": {
+    "start": 150,
+    "end": 168,
+    "text": "with the sound off",
+    "es": "sin sonido"
+   }
+  },
+  {
+   "p": 85,
    "start": 165,
    "end": 168,
    "text": "off",
@@ -3911,6 +3962,19 @@
    "end": 157,
    "text": "trumpet",
    "sense": "trumpet"
+  },
+  {
+   "p": 89,
+   "start": 5,
+   "end": 10,
+   "text": "wrote",
+   "sense": "write_down",
+   "chunk": {
+    "start": 5,
+    "end": 20,
+    "text": "wrote that down",
+    "es": "escribiste eso"
+   }
   },
   {
    "p": 89,
@@ -4832,6 +4896,32 @@
    "end": 51,
    "text": "threw",
    "sense": "throw_object"
+  },
+  {
+   "p": 142,
+   "start": 100,
+   "end": 103,
+   "text": "let",
+   "sense": "let_have",
+   "chunk": {
+    "start": 100,
+    "end": 121,
+    "text": "let him have that one",
+    "es": "concedérselo"
+   }
+  },
+  {
+   "p": 142,
+   "start": 108,
+   "end": 112,
+   "text": "have",
+   "sense": "let_have",
+   "chunk": {
+    "start": 100,
+    "end": 121,
+    "text": "let him have that one",
+    "es": "concedérselo"
+   }
   },
   {
    "p": 142,

@@ -880,9 +880,9 @@
   },
   {
    "p": 1,
-   "start": 241,
-   "end": 247,
-   "text": "panels",
+   "start": 235,
+   "end": 240,
+   "text": "solar",
    "sense": "solar_lamp",
    "chunk": {
     "start": 229,
@@ -2368,6 +2368,19 @@
    "end": 33,
    "text": "letters",
    "sense": "letter_char"
+  },
+  {
+   "p": 88,
+   "start": 42,
+   "end": 46,
+   "text": "Keep",
+   "sense": "away_from",
+   "chunk": {
+    "start": 42,
+    "end": 83,
+    "text": "Keep your laptop away from the bus window",
+    "es": "Mantén la laptop lejos de la ventanilla del autobús"
+   }
   },
   {
    "p": 88,

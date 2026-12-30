@@ -965,12 +965,12 @@
    "es": "hacer (las maletas)",
    "kind": "word"
   },
-  "pass_by": {
-   "lemma": "pass",
-   "pos": "verb",
-   "ipa": "pæs",
+  "walk_past": {
+   "lemma": "walk past",
+   "pos": "phrasal verb",
+   "ipa": "wɔk pæst",
    "es": "pasar por delante de",
-   "kind": "word"
+   "kind": "chunk"
   },
   "pause_line": {
    "lemma": "line",
@@ -1527,6 +1527,13 @@
    "ipa": "ræp",
    "es": "envolver",
    "kind": "word"
+  },
+  "edge": {
+   "lemma": "edge",
+   "pos": "noun",
+   "ipa": "ɛdʒ",
+   "es": "borde",
+   "kind": "word"
   }
  },
  "entries": [
@@ -1878,7 +1885,13 @@
    "start": 133,
    "end": 138,
    "text": "still",
-   "sense": "still_yet"
+   "sense": "still_on",
+   "chunk": {
+    "start": 133,
+    "end": 141,
+    "text": "still on",
+    "es": "todavía puestos"
+   }
   },
   {
    "p": 9,
@@ -2333,7 +2346,7 @@
    "start": 24,
    "end": 29,
    "text": "Edges",
-   "sense": "frond"
+   "sense": "edge"
   },
   {
    "p": 24,
@@ -2396,6 +2409,19 @@
    "end": 147,
    "text": "heatwave",
    "sense": "heatwave"
+  },
+  {
+   "p": 25,
+   "start": 152,
+   "end": 156,
+   "text": "come",
+   "sense": "come_in_weather",
+   "chunk": {
+    "start": 148,
+    "end": 159,
+    "text": "had come in",
+    "es": "había llegado"
+   }
   },
   {
    "p": 25,
@@ -2770,7 +2796,26 @@
    "start": 130,
    "end": 136,
    "text": "walked",
-   "sense": "pass_by"
+   "sense": "walk_past",
+   "chunk": {
+    "start": 130,
+    "end": 141,
+    "text": "walked past",
+    "es": "había pasado por delante de"
+   }
+  },
+  {
+   "p": 37,
+   "start": 137,
+   "end": 141,
+   "text": "past",
+   "sense": "walk_past",
+   "chunk": {
+    "start": 130,
+    "end": 141,
+    "text": "walked past",
+    "es": "había pasado por delante de"
+   }
   },
   {
    "p": 37,
@@ -3842,6 +3887,19 @@
   },
   {
    "p": 88,
+   "start": 56,
+   "end": 61,
+   "text": "teams",
+   "sense": "teams_for",
+   "chunk": {
+    "start": 44,
+    "end": 69,
+    "text": "That's what teams are for",
+    "es": "Para eso están los equipos"
+   }
+  },
+  {
+   "p": 88,
    "start": 66,
    "end": 69,
    "text": "for",
@@ -4386,6 +4444,19 @@
    "end": 43,
    "text": "drowning",
    "sense": "drown"
+  },
+  {
+   "p": 117,
+   "start": 62,
+   "end": 66,
+   "text": "what",
+   "sense": "what_were_for",
+   "chunk": {
+    "start": 55,
+    "end": 76,
+    "text": "That's what we're for",
+    "es": "Para eso estamos"
+   }
   },
   {
    "p": 117,

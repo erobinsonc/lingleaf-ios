@@ -781,12 +781,12 @@
    "es": "mayores de 65 años",
    "kind": "word"
   },
-  "pass_by": {
-   "lemma": "pass",
-   "pos": "verb",
-   "ipa": "pæs",
+  "walk_past": {
+   "lemma": "walk past",
+   "pos": "phrasal verb",
+   "ipa": "wɔk pæst",
    "es": "pasar por delante de",
-   "kind": "word"
+   "kind": "chunk"
   },
   "pharmacist_assistant": {
    "lemma": "pharmacist's assistant",
@@ -1321,6 +1321,19 @@
   },
   {
    "p": 8,
+   "start": 176,
+   "end": 181,
+   "text": "going",
+   "sense": "go_back",
+   "chunk": {
+    "start": 176,
+    "end": 189,
+    "text": "going back in",
+    "es": "volver a meterse"
+   }
+  },
+  {
+   "p": 8,
    "start": 182,
    "end": 186,
    "text": "back",
@@ -1519,7 +1532,26 @@
    "start": 8,
    "end": 14,
    "text": "walked",
-   "sense": "pass_by"
+   "sense": "walk_past",
+   "chunk": {
+    "start": 8,
+    "end": 19,
+    "text": "walked past",
+    "es": "había pasado por delante de"
+   }
+  },
+  {
+   "p": 21,
+   "start": 15,
+   "end": 19,
+   "text": "past",
+   "sense": "walk_past",
+   "chunk": {
+    "start": 8,
+    "end": 19,
+    "text": "walked past",
+    "es": "había pasado por delante de"
+   }
   },
   {
    "p": 21,
@@ -1581,7 +1613,26 @@
    "start": 18,
    "end": 24,
    "text": "walked",
-   "sense": "pass_by"
+   "sense": "walk_past",
+   "chunk": {
+    "start": 18,
+    "end": 29,
+    "text": "walked past",
+    "es": "pasó por delante de"
+   }
+  },
+  {
+   "p": 23,
+   "start": 25,
+   "end": 29,
+   "text": "past",
+   "sense": "walk_past",
+   "chunk": {
+    "start": 18,
+    "end": 29,
+    "text": "walked past",
+    "es": "pasó por delante de"
+   }
   },
   {
    "p": 23,
@@ -2574,6 +2625,19 @@
    "end": 38,
    "text": "floats",
    "sense": "foam_float"
+  },
+  {
+   "p": 77,
+   "start": 120,
+   "end": 124,
+   "text": "lean",
+   "sense": "lean_back",
+   "chunk": {
+    "start": 120,
+    "end": 129,
+    "text": "lean back",
+    "es": "echarse hacia atrás"
+   }
   },
   {
    "p": 77,

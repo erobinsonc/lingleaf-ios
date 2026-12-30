@@ -2696,6 +2696,19 @@
   },
   {
    "p": 42,
+   "start": 106,
+   "end": 114,
+   "text": "thinking",
+   "sense": "think_over",
+   "chunk": {
+    "start": 106,
+    "end": 122,
+    "text": "thinking it over",
+    "es": "pensarlo bien"
+   }
+  },
+  {
+   "p": 42,
    "start": 118,
    "end": 122,
    "text": "over",
@@ -4188,6 +4201,19 @@
   },
   {
    "p": 121,
+   "start": 50,
+   "end": 54,
+   "text": "told",
+   "sense": "told_you_so",
+   "chunk": {
+    "start": 48,
+    "end": 61,
+    "text": "I told you so",
+    "es": "ya te lo dije"
+   }
+  },
+  {
+   "p": 121,
    "start": 59,
    "end": 61,
    "text": "so",
@@ -4212,6 +4238,19 @@
    "end": 103,
    "text": "rubbed",
    "sense": "rub"
+  },
+  {
+   "p": 125,
+   "start": 164,
+   "end": 167,
+   "text": "way",
+   "sense": "way_out",
+   "chunk": {
+    "start": 162,
+    "end": 171,
+    "text": "a way out",
+    "es": "una escapatoria"
+   }
   },
   {
    "p": 125,
@@ -4403,6 +4442,19 @@
    "end": 24,
    "text": "speech",
    "sense": "speech"
+  },
+  {
+   "p": 137,
+   "start": 33,
+   "end": 40,
+   "text": "written",
+   "sense": "write_out",
+   "chunk": {
+    "start": 33,
+    "end": 47,
+    "text": "written it out",
+    "es": "lo había escrito"
+   }
   },
   {
    "p": 137,

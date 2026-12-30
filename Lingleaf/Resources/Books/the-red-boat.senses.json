@@ -212,6 +212,32 @@
    }
   },
   {
+   "p": 0,
+   "start": 49,
+   "end": 54,
+   "text": "years",
+   "sense": "years_old",
+   "chunk": {
+    "start": 45,
+    "end": 58,
+    "text": "ten years old",
+    "es": "diez años (de edad)"
+   }
+  },
+  {
+   "p": 0,
+   "start": 55,
+   "end": 58,
+   "text": "old",
+   "sense": "years_old",
+   "chunk": {
+    "start": 45,
+    "end": 58,
+    "text": "ten years old",
+    "es": "diez años (de edad)"
+   }
+  },
+  {
    "p": 1,
    "start": 0,
    "end": 5,
@@ -268,9 +294,35 @@
   },
   {
    "p": 5,
+   "start": 9,
+   "end": 13,
+   "text": "home",
+   "sense": "run_home",
+   "chunk": {
+    "start": 4,
+    "end": 13,
+    "text": "runs home",
+    "es": "corre a casa"
+   }
+  },
+  {
+   "p": 5,
    "start": 18,
    "end": 22,
    "text": "asks",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 18,
+    "end": 42,
+    "text": "asks his grandfather for",
+    "es": "le pide a su abuelo"
+   }
+  },
+  {
+   "p": 5,
+   "start": 39,
+   "end": 42,
+   "text": "for",
    "sense": "ask_for",
    "chunk": {
     "start": 18,
@@ -302,9 +354,9 @@
   },
   {
    "p": 6,
-   "start": 70,
-   "end": 71,
-   "text": "a",
+   "start": 72,
+   "end": 75,
+   "text": "lot",
    "sense": "a_lot_of",
    "chunk": {
     "start": 70,
@@ -318,6 +370,19 @@
    "start": 39,
    "end": 43,
    "text": "work",
+   "sense": "work_on",
+   "chunk": {
+    "start": 39,
+    "end": 46,
+    "text": "work on",
+    "es": "trabajar en"
+   }
+  },
+  {
+   "p": 7,
+   "start": 44,
+   "end": 46,
+   "text": "on",
    "sense": "work_on",
    "chunk": {
     "start": 39,
@@ -369,6 +434,19 @@
   },
   {
    "p": 9,
+   "start": 76,
+   "end": 78,
+   "text": "in",
+   "sense": "jump_in",
+   "chunk": {
+    "start": 70,
+    "end": 78,
+    "text": "jumps in",
+    "es": "salta adentro"
+   }
+  },
+  {
+   "p": 9,
    "start": 113,
    "end": 117,
    "text": "calm",
@@ -383,9 +461,9 @@
   },
   {
    "p": 11,
-   "start": 1,
-   "end": 3,
-   "text": "Of",
+   "start": 4,
+   "end": 10,
+   "text": "course",
    "sense": "of_course",
    "chunk": {
     "start": 1,
@@ -416,9 +494,35 @@
   },
   {
    "p": 12,
+   "start": 39,
+   "end": 41,
+   "text": "at",
+   "sense": "look_at",
+   "chunk": {
+    "start": 33,
+    "end": 41,
+    "text": "looks at",
+    "es": "mira"
+   }
+  },
+  {
+   "p": 12,
    "start": 70,
    "end": 76,
    "text": "thinks",
+   "sense": "think_about",
+   "chunk": {
+    "start": 70,
+    "end": 82,
+    "text": "thinks about",
+    "es": "piensa en"
+   }
+  },
+  {
+   "p": 12,
+   "start": 77,
+   "end": 82,
+   "text": "about",
    "sense": "think_about",
    "chunk": {
     "start": 70,
@@ -439,6 +543,19 @@
    "start": 115,
    "end": 117,
    "text": "go",
+   "sense": "go_fishing",
+   "chunk": {
+    "start": 115,
+    "end": 125,
+    "text": "go fishing",
+    "es": "ir a pescar"
+   }
+  },
+  {
+   "p": 12,
+   "start": 118,
+   "end": 125,
+   "text": "fishing",
    "sense": "go_fishing",
    "chunk": {
     "start": 115,

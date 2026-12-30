@@ -10,43 +10,47 @@ Spanish policy of the senses: neutral Latin American Spanish, tú/ustedes, no vo
 
 What is and is not verified: the tests check the structure of the senses files and every offset against the
 story text. The IPA (US English) and the Spanish meanings are AI-written and were read by the maintainer's review
-agents; they were not checked against a dictionary. In the 13 newest and the first three, most of the IPA comes from the
-CMU Pronouncing Dictionary. The originality log below covers the 18 stories, and the short log after it the 13 newest;
+agents; they were not checked against a dictionary. In the 13 newest and the first three, the IPA of a word that no earlier
+story has was converted by script from the CMU Pronouncing Dictionary (BSD-style licence; the dictionary is not shipped);
+words with two pronunciations (tear, bow, object) were then set by hand after the content review. The originality log below covers the 18 stories, and the short log after it the 13 newest;
 **no similarity check was done on the first three**.
 
 | Level | Title | Id | Words | License |
 |---|---|---|---|---|
-| A1 | A Shoe in the Fridge | `a-shoe-in-the-fridge` | 410 | CC0-1.0 |
-| A1 | An Empty Apartment | `an-empty-apartment` | 403 | CC0-1.0 |
+| A1 | The Red Boat | `the-red-boat` | 248 | CC0-1.0 |
+| A2 | A Day at the Market | `a-day-at-the-market` | 328 | CC0-1.0 |
+| B1 | The Lighthouse Keeper | `the-lighthouse-keeper` | 507 | CC0-1.0 |
+| A1 | A Shoe in the Fridge | `a-shoe-in-the-fridge` | 403 | CC0-1.0 |
+| A1 | An Empty Apartment | `an-empty-apartment` | 402 | CC0-1.0 |
 | A1 | Nour's Long Race | `nours-long-race` | 400 | CC0-1.0 |
-| A2 | A Part for Lila | `a-part-for-lila` | 607 | CC0-1.0 |
-| A2 | The Oven Next Door | `the-oven-next-door` | 662 | CC0-1.0 |
-| A2 | The Tree in the Second Row | `the-tree-in-the-second-row` | 678 | CC0-1.0 |
-| B1 | A Very Important Visitor | `a-very-important-visitor` | 1424 | CC0-1.0 |
-| B1 | The Beat on the Hill | `the-beat-on-the-hill` | 1477 | CC0-1.0 |
-| B1 | The Chess Table by the Lake | `the-chess-table-by-the-lake` | 1466 | CC0-1.0 |
-| B2 | Notes on the Fridge | `notes-on-the-fridge` | 2524 | CC0-1.0 |
-| B2 | The Presentation in Kisumu | `the-presentation-in-kisumu` | 2600 | CC0-1.0 |
-| B2 | Three in the Morning | `three-in-the-morning` | 2551 | CC0-1.0 |
-| C1 | A Number in Osaka | `a-number-in-osaka` | 4194 | CC0-1.0 |
-| C1 | An Apartment Full of Notes | `an-apartment-full-of-notes` | 4271 | CC0-1.0 |
-| C1 | Lane Four | `lane-four` | 4130 | CC0-1.0 |
-| C2 | Five Minutes, Maximum | `five-minutes-maximum` | 5133 | CC0-1.0 |
-| C2 | The Exit Interview | `the-exit-interview` | 5228 | CC0-1.0 |
-| C2 | The Second Violin | `the-second-violin` | 5258 | CC0-1.0 |
-| B1 | The Toy Hospital | `the-toy-hospital` | 1674 | CC0-1.0 |
-| B1 | The Dog at Number Nineteen | `the-dog-at-number-nineteen` | 1723 | CC0-1.0 |
-| B1 | The Ninth of March | `the-ninth-of-march` | 1790 | CC0-1.0 |
+| A2 | A Part for Lila | `a-part-for-lila` | 608 | CC0-1.0 |
+| A2 | The Oven Next Door | `the-oven-next-door` | 659 | CC0-1.0 |
+| A2 | The Tree in the Second Row | `the-tree-in-the-second-row` | 679 | CC0-1.0 |
+| B1 | A Very Important Visitor | `a-very-important-visitor` | 1430 | CC0-1.0 |
+| B1 | The Beat on the Hill | `the-beat-on-the-hill` | 1461 | CC0-1.0 |
+| B1 | The Chess Table by the Lake | `the-chess-table-by-the-lake` | 1471 | CC0-1.0 |
+| B2 | Notes on the Fridge | `notes-on-the-fridge` | 2531 | CC0-1.0 |
+| B2 | The Presentation in Kisumu | `the-presentation-in-kisumu` | 2604 | CC0-1.0 |
+| B2 | Three in the Morning | `three-in-the-morning` | 2554 | CC0-1.0 |
+| C1 | A Number in Osaka | `a-number-in-osaka` | 4161 | CC0-1.0 |
+| C1 | An Apartment Full of Notes | `an-apartment-full-of-notes` | 4263 | CC0-1.0 |
+| C1 | Lane Four | `lane-four` | 4102 | CC0-1.0 |
+| C2 | Five Minutes, Maximum | `five-minutes-maximum` | 5140 | CC0-1.0 |
+| C2 | The Exit Interview | `the-exit-interview` | 5215 | CC0-1.0 |
+| C2 | The Second Violin | `the-second-violin` | 5246 | CC0-1.0 |
+| B1 | The Toy Hospital | `the-toy-hospital` | 1675 | CC0-1.0 |
+| B1 | The Dog at Number Nineteen | `the-dog-at-number-nineteen` | 1728 | CC0-1.0 |
+| B1 | The Ninth of March | `the-ninth-of-march` | 1789 | CC0-1.0 |
 | B1 | The Night Train to Da Nang | `the-night-train-to-da-nang` | 1852 | CC0-1.0 |
-| B1 | The Funicular That Lost Its Voice | `the-funicular-that-lost-its-voice` | 1930 | CC0-1.0 |
+| B1 | The Funicular That Lost Its Voice | `the-funicular-that-lost-its-voice` | 1931 | CC0-1.0 |
 | B2 | Room Twelve | `room-twelve` | 2404 | CC0-1.0 |
 | B2 | The Goalkeeper's Notebook | `the-goalkeepers-notebook` | 2520 | CC0-1.0 |
-| B2 | The Lamps of Dunga Road | `the-lamps-of-dunga-road` | 2594 | CC0-1.0 |
-| B2 | A Very Large Package | `a-very-large-package` | 2822 | CC0-1.0 |
-| B2 | The Color of Thursdays | `the-color-of-thursdays` | 2914 | CC0-1.0 |
-| C1 | The Lining | `the-lining` | 4020 | CC0-1.0 |
+| B2 | The Lamps of Dunga Road | `the-lamps-of-dunga-road` | 2598 | CC0-1.0 |
+| B2 | A Very Large Package | `a-very-large-package` | 2830 | CC0-1.0 |
+| B2 | The Color of Thursdays | `the-color-of-thursdays` | 2913 | CC0-1.0 |
+| C1 | The Lining | `the-lining` | 4014 | CC0-1.0 |
 | C1 | The Empty Bus | `the-empty-bus` | 4066 | CC0-1.0 |
-| C2 | Desk Three | `desk-three` | 4392 | CC0-1.0 |
+| C2 | Desk Three | `desk-three` | 4393 | CC0-1.0 |
 
 Notes:
 
@@ -82,8 +86,9 @@ below apply here too: a clean result is evidence, not proof.
 | The Empty Bus | None with this plot | Clear |
 | Desk Three | Its first title, "The Page Turner", is a novel by David Leavitt (another plot): renamed | Clear |
 
-Seven of them bring back people of the 18 (Notes on the Fridge, Three in the Morning, The Presentation in Kisumu, Lane Four,
-An Apartment Full of Notes, The Second Violin) or of The Lighthouse Keeper; each can be read alone.
+Ten of them bring back people of the 18 (A Very Important Visitor, The Beat on the Hill, The Chess Table by the Lake, Notes
+on the Fridge, Three in the Morning, The Presentation in Kisumu, Lane Four, An Apartment Full of Notes, The Second Violin)
+or of The Lighthouse Keeper; each can be read alone.
 
 ---
 

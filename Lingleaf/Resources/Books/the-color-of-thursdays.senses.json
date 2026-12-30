@@ -221,9 +221,9 @@
    "kind": "word"
   },
   "acid": {
-   "lemma": "acid",
+   "lemma": "acidic",
    "pos": "adjective",
-   "ipa": "ˈæsəd",
+   "ipa": "əˈsɪdɪk",
    "es": "ácido",
    "kind": "word"
   },
@@ -790,6 +790,497 @@
    "es": "que queda, que falta",
    "kind": "word",
    "en": "that remains"
+  },
+  "by_the_end_of": {
+   "lemma": "by the end of",
+   "pos": "phrase",
+   "ipa": "baɪ ðə ɛnd əv",
+   "es": "para finales de",
+   "kind": "chunk"
+  },
+  "stop": {
+   "lemma": "stop",
+   "pos": "verb",
+   "ipa": "stɑp",
+   "es": "dejar de",
+   "kind": "word"
+  },
+  "the_same": {
+   "lemma": "the same",
+   "pos": "phrase",
+   "ipa": "ðə seɪm",
+   "es": "igual",
+   "kind": "chunk"
+  },
+  "sure_of": {
+   "lemma": "sure of",
+   "pos": "phrase",
+   "ipa": "ʃʊr əv",
+   "es": "seguro de",
+   "kind": "chunk"
+  },
+  "close_to": {
+   "lemma": "close to",
+   "pos": "phrase",
+   "ipa": "kloʊz tu",
+   "es": "cerca de",
+   "kind": "chunk"
+  },
+  "a_lot_of": {
+   "lemma": "a lot of",
+   "pos": "phrase",
+   "ipa": "ə lɑt əv",
+   "es": "muchos",
+   "kind": "chunk"
+  },
+  "come_from": {
+   "lemma": "come from",
+   "pos": "phrasal verb",
+   "ipa": "kʌm frʌm",
+   "es": "venir de",
+   "kind": "chunk"
+  },
+  "much_too": {
+   "lemma": "much too",
+   "pos": "phrase",
+   "ipa": "mʌtʃ tu",
+   "es": "demasiado",
+   "kind": "chunk"
+  },
+  "look_up": {
+   "lemma": "look up",
+   "pos": "phrasal verb",
+   "ipa": "lʊk ʌp",
+   "es": "levantar la vista",
+   "kind": "chunk"
+  },
+  "i_d_say": {
+   "lemma": "I'd say",
+   "pos": "phrase",
+   "ipa": "aɪd seɪ",
+   "es": "diría yo",
+   "kind": "chunk"
+  },
+  "come_out": {
+   "lemma": "come out",
+   "pos": "phrasal verb",
+   "ipa": "kʌm aʊt",
+   "es": "salir",
+   "kind": "chunk"
+  },
+  "as_wide_as": {
+   "lemma": "as wide as",
+   "pos": "phrase",
+   "ipa": "æz waɪd æz",
+   "es": "tan ancho como",
+   "kind": "chunk"
+  },
+  "run_out_of": {
+   "lemma": "run out of",
+   "pos": "phrasal verb",
+   "ipa": "rʌn aʊt əv",
+   "es": "salir de, correr desde",
+   "kind": "chunk"
+  },
+  "there_you_are": {
+   "lemma": "there you are",
+   "pos": "phrase",
+   "ipa": "ðɛr ju ɑr",
+   "es": "ahí estás, aquí estás",
+   "kind": "chunk"
+  },
+  "get_down": {
+   "lemma": "get down",
+   "pos": "phrasal verb",
+   "ipa": "ɡɛt daʊn",
+   "es": "agacharse, tirarse al suelo",
+   "kind": "chunk"
+  },
+  "a_good_point": {
+   "lemma": "a good point",
+   "pos": "phrase",
+   "ipa": "ə ɡʊd pɔɪnt",
+   "es": "una buena observación",
+   "kind": "chunk"
+  },
+  "find_out_2": {
+   "lemma": "find out",
+   "pos": "phrasal verb",
+   "ipa": "faɪnd aʊt",
+   "es": "averiguar",
+   "kind": "chunk"
+  },
+  "be_going_to": {
+   "lemma": "be going to",
+   "pos": "phrase",
+   "ipa": "bi ˈɡoʊɪŋ tu",
+   "es": "ir a",
+   "kind": "chunk"
+  },
+  "take": {
+   "lemma": "take",
+   "pos": "verb",
+   "ipa": "teɪk",
+   "es": "tardar, llevar (tiempo)",
+   "kind": "word",
+   "en": "to need an amount of time"
+  },
+  "made_of": {
+   "lemma": "made of",
+   "pos": "phrase",
+   "ipa": "meɪd əv",
+   "es": "hecho de",
+   "kind": "chunk"
+  },
+  "a_long_time_ago": {
+   "lemma": "a long time ago",
+   "pos": "phrase",
+   "ipa": "ə lɔŋ taɪm əˈɡoʊ",
+   "es": "hace mucho tiempo",
+   "kind": "chunk"
+  },
+  "try_to": {
+   "lemma": "try to",
+   "pos": "phrase",
+   "ipa": "traɪ tu",
+   "es": "tratar de",
+   "kind": "chunk"
+  },
+  "look_for": {
+   "lemma": "look for",
+   "pos": "phrasal verb",
+   "ipa": "lʊk fɔr",
+   "es": "buscar",
+   "kind": "chunk"
+  },
+  "mark_as": {
+   "lemma": "mark as",
+   "pos": "phrase",
+   "ipa": "mɑrk æz",
+   "es": "marcar como",
+   "kind": "chunk"
+  },
+  "against_the_law": {
+   "lemma": "against the law",
+   "pos": "phrase",
+   "ipa": "əˈɡɛnst ðə lɔ",
+   "es": "contra la ley, ilegal",
+   "kind": "chunk"
+  },
+  "can_t_help_it": {
+   "lemma": "can't help it",
+   "pos": "phrase",
+   "ipa": "kænt hɛlp ɪt",
+   "es": "no poder evitarlo",
+   "kind": "chunk"
+  },
+  "at_last": {
+   "lemma": "at last",
+   "pos": "phrase",
+   "ipa": "æt læst",
+   "es": "por fin",
+   "kind": "chunk"
+  },
+  "in_the_end": {
+   "lemma": "in the end",
+   "pos": "phrase",
+   "ipa": "ɪn ði ɛnd",
+   "es": "al final",
+   "kind": "chunk"
+  },
+  "belong_to": {
+   "lemma": "belong to",
+   "pos": "phrasal verb",
+   "ipa": "bɪˈlɔŋ tu",
+   "es": "pertenecer a, ser de",
+   "kind": "chunk"
+  },
+  "hear_of": {
+   "lemma": "hear of",
+   "pos": "phrasal verb",
+   "ipa": "hir əv",
+   "es": "oír hablar de",
+   "kind": "chunk"
+  },
+  "shaped_like": {
+   "lemma": "shaped like",
+   "pos": "phrase",
+   "ipa": "ʃeɪpt laɪk",
+   "es": "con forma de",
+   "kind": "chunk"
+  },
+  "come_about": {
+   "lemma": "come about",
+   "pos": "phrasal verb",
+   "ipa": "kʌm əˈbaʊt",
+   "es": "venir por",
+   "kind": "chunk"
+  },
+  "not_exactly": {
+   "lemma": "not exactly",
+   "pos": "phrase",
+   "ipa": "nɑt ɪɡˈzæktli",
+   "es": "no exactamente",
+   "kind": "chunk"
+  },
+  "roll_up": {
+   "lemma": "roll up",
+   "pos": "phrasal verb",
+   "ipa": "roʊl ʌp",
+   "es": "arremangar, enrollar",
+   "kind": "chunk"
+  },
+  "might_have_been": {
+   "lemma": "might have been",
+   "pos": "phrase",
+   "ipa": "maɪt hæv bɪn",
+   "es": "podría haber sido",
+   "kind": "chunk"
+  },
+  "in_a_hurry": {
+   "lemma": "in a hurry",
+   "pos": "phrase",
+   "ipa": "ɪn ə ˈhɝi",
+   "es": "con prisa",
+   "kind": "chunk"
+  },
+  "go_into": {
+   "lemma": "go into",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ ˈɪntu",
+   "es": "ir a parar a",
+   "kind": "chunk"
+  },
+  "must_have": {
+   "lemma": "must have",
+   "pos": "phrase",
+   "ipa": "mʌst hæv",
+   "es": "debe de haber",
+   "kind": "chunk"
+  },
+  "couldn_t_have": {
+   "lemma": "couldn't have",
+   "pos": "phrase",
+   "ipa": "ˈkʊdənt hæv",
+   "es": "no podría haber",
+   "kind": "chunk"
+  },
+  "as_though": {
+   "lemma": "as though",
+   "pos": "phrase",
+   "ipa": "æz ðoʊ",
+   "es": "como si",
+   "kind": "chunk"
+  },
+  "think_about": {
+   "lemma": "think about",
+   "pos": "phrasal verb",
+   "ipa": "θɪŋk əˈbaʊt",
+   "es": "pensar en",
+   "kind": "chunk"
+  },
+  "too_much": {
+   "lemma": "too much",
+   "pos": "phrase",
+   "ipa": "tu mʌtʃ",
+   "es": "demasiado",
+   "kind": "chunk"
+  },
+  "go_on": {
+   "lemma": "go on",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ ɑn",
+   "es": "seguir, continuar",
+   "kind": "chunk"
+  },
+  "all_right": {
+   "lemma": "all right",
+   "pos": "phrase",
+   "ipa": "ɔl raɪt",
+   "es": "bien",
+   "kind": "chunk"
+  },
+  "close": {
+   "lemma": "close",
+   "pos": "verb",
+   "ipa": "kloʊz",
+   "es": "cerrar",
+   "kind": "word"
+  },
+  "more_than": {
+   "lemma": "more than",
+   "pos": "phrase",
+   "ipa": "mɔr ðæn",
+   "es": "más de lo que",
+   "kind": "chunk"
+  },
+  "what_if": {
+   "lemma": "what if",
+   "pos": "phrase",
+   "ipa": "wʌt ɪf",
+   "es": "¿y si…?",
+   "kind": "chunk"
+  },
+  "go_down": {
+   "lemma": "go down",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ daʊn",
+   "es": "ponerse (el sol)",
+   "kind": "chunk"
+  },
+  "sit_up": {
+   "lemma": "sit up",
+   "pos": "phrasal verb",
+   "ipa": "sɪt ʌp",
+   "es": "incorporarse",
+   "kind": "chunk"
+  },
+  "by_the_time": {
+   "lemma": "by the time",
+   "pos": "phrase",
+   "ipa": "baɪ ðə taɪm",
+   "es": "para cuando",
+   "kind": "chunk"
+  },
+  "laugh_out_loud": {
+   "lemma": "laugh out loud",
+   "pos": "phrase",
+   "ipa": "læf aʊt laʊd",
+   "es": "reírse a carcajadas",
+   "kind": "chunk"
+  },
+  "until_then": {
+   "lemma": "until then",
+   "pos": "phrase",
+   "ipa": "ənˈtɪl ðɛn",
+   "es": "hasta entonces",
+   "kind": "chunk"
+  },
+  "of_course": {
+   "lemma": "of course",
+   "pos": "phrase",
+   "ipa": "əv kɔrs",
+   "es": "por supuesto",
+   "kind": "chunk"
+  },
+  "throw_away": {
+   "lemma": "throw away",
+   "pos": "phrasal verb",
+   "ipa": "θroʊ əˈweɪ",
+   "es": "botar, tirar a la basura",
+   "kind": "chunk"
+  },
+  "carry_up": {
+   "lemma": "carry up",
+   "pos": "phrasal verb",
+   "ipa": "ˈkɛri ʌp",
+   "es": "subir (cargando)",
+   "kind": "chunk"
+  },
+  "every_time": {
+   "lemma": "every time",
+   "pos": "phrase",
+   "ipa": "ˈɛvəri taɪm",
+   "es": "cada vez que",
+   "kind": "chunk"
+  },
+  "covered_in": {
+   "lemma": "covered in",
+   "pos": "phrase",
+   "ipa": "ˈkʌvərd ɪn",
+   "es": "cubierto de",
+   "kind": "chunk"
+  },
+  "at_no_cost": {
+   "lemma": "at no cost",
+   "pos": "phrase",
+   "ipa": "æt noʊ kɔst",
+   "es": "sin costo",
+   "kind": "chunk"
+  },
+  "look_up_2": {
+   "lemma": "look up",
+   "pos": "phrasal verb",
+   "ipa": "lʊk ʌp",
+   "es": "buscar (información)",
+   "kind": "chunk"
+  },
+  "all_the_way": {
+   "lemma": "all the way",
+   "pos": "phrase",
+   "ipa": "ɔl ðə weɪ",
+   "es": "todo el camino",
+   "kind": "chunk"
+  },
+  "in_front_of": {
+   "lemma": "in front of",
+   "pos": "phrase",
+   "ipa": "ɪn frʌnt əv",
+   "es": "delante de",
+   "kind": "chunk"
+  },
+  "at_the_back_of": {
+   "lemma": "at the back of",
+   "pos": "phrase",
+   "ipa": "æt ðə bæk əv",
+   "es": "al fondo de",
+   "kind": "chunk"
+  },
+  "have_no_idea": {
+   "lemma": "have no idea",
+   "pos": "phrase",
+   "ipa": "hæv noʊ aɪˈdiə",
+   "es": "no tener ni idea",
+   "kind": "chunk"
+  },
+  "come_up_to": {
+   "lemma": "come up to",
+   "pos": "phrasal verb",
+   "ipa": "kʌm ʌp tu",
+   "es": "acercarse a",
+   "kind": "chunk"
+  },
+  "put_on": {
+   "lemma": "put on",
+   "pos": "phrasal verb",
+   "ipa": "pʊt ɑn",
+   "es": "ponerse (ropa)",
+   "kind": "chunk"
+  },
+  "for_the_occasion": {
+   "lemma": "for the occasion",
+   "pos": "phrase",
+   "ipa": "fɔr ði əˈkeɪʒən",
+   "es": "para la ocasión",
+   "kind": "chunk"
+  },
+  "come_back": {
+   "lemma": "come back",
+   "pos": "phrasal verb",
+   "ipa": "kʌm bæk",
+   "es": "volver",
+   "kind": "chunk"
+  },
+  "one_by_one": {
+   "lemma": "one by one",
+   "pos": "phrase",
+   "ipa": "wʌn baɪ wʌn",
+   "es": "uno por uno",
+   "kind": "chunk"
+  },
+  "stand_up_straight": {
+   "lemma": "stand up straight",
+   "pos": "phrase",
+   "ipa": "stænd ʌp streɪt",
+   "es": "enderezarse",
+   "kind": "chunk"
+  },
+  "would_you_mind_if": {
+   "lemma": "would you mind if",
+   "pos": "phrase",
+   "ipa": "wʊd ju maɪnd ɪf",
+   "es": "¿te molestaría si…?",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -799,6 +1290,32 @@
    "end": 25,
    "text": "Jars",
    "sense": "jar"
+  },
+  {
+   "p": 1,
+   "start": 0,
+   "end": 2,
+   "text": "By",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 0,
+    "end": 19,
+    "text": "By the end of April",
+    "es": "para finales de"
+   }
+  },
+  {
+   "p": 1,
+   "start": 7,
+   "end": 10,
+   "text": "end",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 0,
+    "end": 19,
+    "text": "By the end of April",
+    "es": "para finales de"
+   }
   },
   {
    "p": 1,
@@ -815,6 +1332,13 @@
    "sense": "windowsill"
   },
   {
+   "p": 1,
+   "start": 129,
+   "end": 136,
+   "text": "stopped",
+   "sense": "stop"
+  },
+  {
    "p": 2,
    "start": 5,
    "end": 8,
@@ -827,6 +1351,32 @@
    "end": 20,
    "text": "label",
    "sense": "label_noun"
+  },
+  {
+   "p": 2,
+   "start": 65,
+   "end": 72,
+   "text": "exactly",
+   "sense": "the_same",
+   "chunk": {
+    "start": 65,
+    "end": 81,
+    "text": "exactly the same",
+    "es": "igual"
+   }
+  },
+  {
+   "p": 2,
+   "start": 77,
+   "end": 81,
+   "text": "same",
+   "sense": "the_same",
+   "chunk": {
+    "start": 65,
+    "end": 81,
+    "text": "exactly the same",
+    "es": "igual"
+   }
   },
   {
    "p": 2,
@@ -866,7 +1416,20 @@
     "start": 183,
     "end": 193,
     "text": "stood back",
-    "es": "alejarse un poco (para ver mejor)"
+    "es": "te alejabas un poco"
+   }
+  },
+  {
+   "p": 2,
+   "start": 189,
+   "end": 193,
+   "text": "back",
+   "sense": "stand_back",
+   "chunk": {
+    "start": 183,
+    "end": 193,
+    "text": "stood back",
+    "es": "te alejabas un poco"
    }
   },
   {
@@ -874,6 +1437,19 @@
    "start": 261,
    "end": 263,
    "text": "at",
+   "sense": "at_once",
+   "chunk": {
+    "start": 261,
+    "end": 268,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 2,
+   "start": 264,
+   "end": 268,
+   "text": "once",
    "sense": "at_once",
    "chunk": {
     "start": 261,
@@ -898,8 +1474,34 @@
   },
   {
    "p": 4,
-   "start": 356,
-   "end": 364,
+   "start": 313,
+   "end": 319,
+   "text": "wasn't",
+   "sense": "sure_of",
+   "chunk": {
+    "start": 313,
+    "end": 327,
+    "text": "wasn't sure of",
+    "es": "no estaba segura de"
+   }
+  },
+  {
+   "p": 4,
+   "start": 320,
+   "end": 324,
+   "text": "sure",
+   "sense": "sure_of",
+   "chunk": {
+    "start": 313,
+    "end": 327,
+    "text": "wasn't sure of",
+    "es": "no estaba segura de"
+   }
+  },
+  {
+   "p": 4,
+   "start": 347,
+   "end": 355,
    "text": "measured",
    "sense": "measure"
   },
@@ -916,6 +1518,32 @@
    "end": 117,
    "text": "appeared",
    "sense": "appear"
+  },
+  {
+   "p": 5,
+   "start": 161,
+   "end": 167,
+   "text": "stayed",
+   "sense": "close_to",
+   "chunk": {
+    "start": 161,
+    "end": 176,
+    "text": "stayed close to",
+    "es": "se quedaba cerca de"
+   }
+  },
+  {
+   "p": 5,
+   "start": 168,
+   "end": 173,
+   "text": "close",
+   "sense": "close_to",
+   "chunk": {
+    "start": 161,
+    "end": 176,
+    "text": "stayed close to",
+    "es": "se quedaba cerca de"
+   }
   },
   {
    "p": 5,
@@ -944,6 +1572,19 @@
    "end": 19,
    "text": "poison",
    "sense": "poison"
+  },
+  {
+   "p": 7,
+   "start": 15,
+   "end": 18,
+   "text": "lot",
+   "sense": "a_lot_of",
+   "chunk": {
+    "start": 13,
+    "end": 21,
+    "text": "a lot of",
+    "es": "muchos"
+   }
   },
   {
    "p": 7,
@@ -981,6 +1622,45 @@
   },
   {
    "p": 10,
+   "start": 102,
+   "end": 105,
+   "text": "had",
+   "sense": "come_from",
+   "chunk": {
+    "start": 102,
+    "end": 118,
+    "text": "had to come from",
+    "es": "venir de"
+   }
+  },
+  {
+   "p": 10,
+   "start": 109,
+   "end": 113,
+   "text": "come",
+   "sense": "come_from",
+   "chunk": {
+    "start": 102,
+    "end": 118,
+    "text": "had to come from",
+    "es": "venir de"
+   }
+  },
+  {
+   "p": 10,
+   "start": 114,
+   "end": 118,
+   "text": "from",
+   "sense": "come_from",
+   "chunk": {
+    "start": 102,
+    "end": 118,
+    "text": "had to come from",
+    "es": "venir de"
+   }
+  },
+  {
+   "p": 10,
    "start": 257,
    "end": 263,
    "text": "bucket",
@@ -992,6 +1672,19 @@
    "end": 326,
    "text": "jars",
    "sense": "jar"
+  },
+  {
+   "p": 10,
+   "start": 341,
+   "end": 347,
+   "text": "rubber",
+   "sense": "rubber_gloves",
+   "chunk": {
+    "start": 341,
+    "end": 354,
+    "text": "rubber gloves",
+    "es": "guantes de hule"
+   }
   },
   {
    "p": 10,
@@ -1007,6 +1700,32 @@
    }
   },
   {
+   "p": 10,
+   "start": 365,
+   "end": 369,
+   "text": "much",
+   "sense": "much_too",
+   "chunk": {
+    "start": 365,
+    "end": 381,
+    "text": "much too big for",
+    "es": "demasiado grandes para"
+   }
+  },
+  {
+   "p": 10,
+   "start": 370,
+   "end": 373,
+   "text": "too",
+   "sense": "much_too",
+   "chunk": {
+    "start": 365,
+    "end": 381,
+    "text": "much too big for",
+    "es": "demasiado grandes para"
+   }
+  },
+  {
    "p": 11,
    "start": 16,
    "end": 22,
@@ -1014,11 +1733,63 @@
    "sense": "rowing"
   },
   {
+   "p": 13,
+   "start": 30,
+   "end": 37,
+   "text": "without",
+   "sense": "look_up",
+   "chunk": {
+    "start": 30,
+    "end": 48,
+    "text": "without looking up",
+    "es": "sin levantar la vista"
+   }
+  },
+  {
+   "p": 13,
+   "start": 38,
+   "end": 45,
+   "text": "looking",
+   "sense": "look_up",
+   "chunk": {
+    "start": 30,
+    "end": 48,
+    "text": "without looking up",
+    "es": "sin levantar la vista"
+   }
+  },
+  {
+   "p": 13,
+   "start": 46,
+   "end": 48,
+   "text": "up",
+   "sense": "look_up",
+   "chunk": {
+    "start": 30,
+    "end": 48,
+    "text": "without looking up",
+    "es": "sin levantar la vista"
+   }
+  },
+  {
    "p": 14,
    "start": 5,
    "end": 11,
    "text": "stared",
    "sense": "stare"
+  },
+  {
+   "p": 15,
+   "start": 1,
+   "end": 4,
+   "text": "How",
+   "sense": "how_long",
+   "chunk": {
+    "start": 1,
+    "end": 9,
+    "text": "How long",
+    "es": "cuánto tiempo"
+   }
   },
   {
    "p": 15,
@@ -1035,9 +1806,61 @@
   },
   {
    "p": 16,
+   "start": 20,
+   "end": 23,
+   "text": "I'd",
+   "sense": "i_d_say",
+   "chunk": {
+    "start": 20,
+    "end": 27,
+    "text": "I'd say",
+    "es": "diría yo"
+   }
+  },
+  {
+   "p": 16,
+   "start": 24,
+   "end": 27,
+   "text": "say",
+   "sense": "i_d_say",
+   "chunk": {
+    "start": 20,
+    "end": 27,
+    "text": "I'd say",
+    "es": "diría yo"
+   }
+  },
+  {
+   "p": 16,
+   "start": 119,
+   "end": 124,
+   "text": "makes",
+   "sense": "make_difference",
+   "chunk": {
+    "start": 119,
+    "end": 139,
+    "text": "makes any difference",
+    "es": "me cambie nada"
+   }
+  },
+  {
+   "p": 16,
    "start": 125,
    "end": 128,
    "text": "any",
+   "sense": "make_difference",
+   "chunk": {
+    "start": 119,
+    "end": 139,
+    "text": "makes any difference",
+    "es": "me cambie nada"
+   }
+  },
+  {
+   "p": 16,
+   "start": 129,
+   "end": 139,
+   "text": "difference",
    "sense": "make_difference",
    "chunk": {
     "start": 119,
@@ -1069,6 +1892,32 @@
   },
   {
    "p": 17,
+   "start": 177,
+   "end": 183,
+   "text": "coming",
+   "sense": "come_out",
+   "chunk": {
+    "start": 177,
+    "end": 198,
+    "text": "coming out from under",
+    "es": "saliendo de abajo de"
+   }
+  },
+  {
+   "p": 17,
+   "start": 184,
+   "end": 187,
+   "text": "out",
+   "sense": "come_out",
+   "chunk": {
+    "start": 177,
+    "end": 198,
+    "text": "coming out from under",
+    "es": "saliendo de abajo de"
+   }
+  },
+  {
+   "p": 17,
    "start": 223,
    "end": 232,
    "text": "unrolling",
@@ -1097,10 +1946,62 @@
   },
   {
    "p": 18,
+   "start": 78,
+   "end": 82,
+   "text": "wide",
+   "sense": "as_wide_as",
+   "chunk": {
+    "start": 75,
+    "end": 85,
+    "text": "as wide as",
+    "es": "tan ancho como"
+   }
+  },
+  {
+   "p": 18,
    "start": 109,
    "end": 115,
    "text": "stream",
    "sense": "stream"
+  },
+  {
+   "p": 18,
+   "start": 136,
+   "end": 143,
+   "text": "running",
+   "sense": "run_out_of",
+   "chunk": {
+    "start": 136,
+    "end": 150,
+    "text": "running out of",
+    "es": "saliendo de"
+   }
+  },
+  {
+   "p": 18,
+   "start": 144,
+   "end": 147,
+   "text": "out",
+   "sense": "run_out_of",
+   "chunk": {
+    "start": 136,
+    "end": 150,
+    "text": "running out of",
+    "es": "saliendo de"
+   }
+  },
+  {
+   "p": 19,
+   "start": 1,
+   "end": 6,
+   "text": "There",
+   "sense": "there_you_are",
+   "chunk": {
+    "start": 1,
+    "end": 14,
+    "text": "There you are",
+    "es": "ahí estás, aquí estás"
+   }
   },
   {
    "p": 20,
@@ -1115,6 +2016,32 @@
    "end": 57,
    "text": "pipe",
    "sense": "pipe_tube"
+  },
+  {
+   "p": 20,
+   "start": 83,
+   "end": 86,
+   "text": "got",
+   "sense": "get_down",
+   "chunk": {
+    "start": 83,
+    "end": 91,
+    "text": "got down",
+    "es": "se tiró al suelo"
+   }
+  },
+  {
+   "p": 20,
+   "start": 87,
+   "end": 91,
+   "text": "down",
+   "sense": "get_down",
+   "chunk": {
+    "start": 83,
+    "end": 91,
+    "text": "got down",
+    "es": "se tiró al suelo"
+   }
   },
   {
    "p": 20,
@@ -1145,6 +2072,32 @@
    "sense": "poison"
   },
   {
+   "p": 24,
+   "start": 52,
+   "end": 56,
+   "text": "good",
+   "sense": "a_good_point",
+   "chunk": {
+    "start": 45,
+    "end": 62,
+    "text": "a very good point",
+    "es": "una buena observación"
+   }
+  },
+  {
+   "p": 24,
+   "start": 57,
+   "end": 62,
+   "text": "point",
+   "sense": "a_good_point",
+   "chunk": {
+    "start": 45,
+    "end": 62,
+    "text": "a very good point",
+    "es": "una buena observación"
+   }
+  },
+  {
    "p": 26,
    "start": 60,
    "end": 64,
@@ -1164,6 +2117,52 @@
    "end": 4,
    "text": "Dye",
    "sense": "dye"
+  },
+  {
+   "p": 30,
+   "start": 19,
+   "end": 23,
+   "text": "find",
+   "sense": "find_out_2",
+   "chunk": {
+    "start": 19,
+    "end": 27,
+    "text": "find out",
+    "es": "averiguar"
+   }
+  },
+  {
+   "p": 30,
+   "start": 24,
+   "end": 27,
+   "text": "out",
+   "sense": "find_out_2",
+   "chunk": {
+    "start": 19,
+    "end": 27,
+    "text": "find out",
+    "es": "averiguar"
+   }
+  },
+  {
+   "p": 31,
+   "start": 88,
+   "end": 93,
+   "text": "going",
+   "sense": "be_going_to",
+   "chunk": {
+    "start": 88,
+    "end": 103,
+    "text": "going to answer",
+    "es": "iba a responder"
+   }
+  },
+  {
+   "p": 32,
+   "start": 3,
+   "end": 7,
+   "text": "took",
+   "sense": "take"
   },
   {
    "p": 32,
@@ -1224,23 +2223,36 @@
   {
    "p": 33,
    "start": 131,
-   "end": 135,
-   "text": "acid",
+   "end": 137,
+   "text": "acidic",
    "sense": "acid"
   },
   {
    "p": 33,
-   "start": 185,
-   "end": 190,
+   "start": 187,
+   "end": 192,
    "text": "dried",
    "sense": "dry"
   },
   {
    "p": 33,
-   "start": 193,
-   "end": 201,
+   "start": 195,
+   "end": 203,
    "text": "spoonful",
    "sense": "spoonful"
+  },
+  {
+   "p": 33,
+   "start": 284,
+   "end": 288,
+   "text": "made",
+   "sense": "made_of",
+   "chunk": {
+    "start": 284,
+    "end": 291,
+    "text": "made of",
+    "es": "hecho de"
+   }
   },
   {
    "p": 34,
@@ -1262,6 +2274,58 @@
    "end": 66,
    "text": "silky",
    "sense": "silky"
+  },
+  {
+   "p": 35,
+   "start": 130,
+   "end": 134,
+   "text": "long",
+   "sense": "a_long_time_ago",
+   "chunk": {
+    "start": 128,
+    "end": 143,
+    "text": "a long time ago",
+    "es": "hace mucho tiempo"
+   }
+  },
+  {
+   "p": 35,
+   "start": 135,
+   "end": 139,
+   "text": "time",
+   "sense": "a_long_time_ago",
+   "chunk": {
+    "start": 128,
+    "end": 143,
+    "text": "a long time ago",
+    "es": "hace mucho tiempo"
+   }
+  },
+  {
+   "p": 35,
+   "start": 140,
+   "end": 143,
+   "text": "ago",
+   "sense": "a_long_time_ago",
+   "chunk": {
+    "start": 128,
+    "end": 143,
+    "text": "a long time ago",
+    "es": "hace mucho tiempo"
+   }
+  },
+  {
+   "p": 35,
+   "start": 169,
+   "end": 174,
+   "text": "tried",
+   "sense": "try_to",
+   "chunk": {
+    "start": 169,
+    "end": 177,
+    "text": "tried to",
+    "es": "trató de"
+   }
   },
   {
    "p": 35,
@@ -1300,6 +2364,32 @@
   },
   {
    "p": 39,
+   "start": 26,
+   "end": 33,
+   "text": "looking",
+   "sense": "look_for",
+   "chunk": {
+    "start": 26,
+    "end": 37,
+    "text": "looking for",
+    "es": "buscando"
+   }
+  },
+  {
+   "p": 39,
+   "start": 34,
+   "end": 37,
+   "text": "for",
+   "sense": "look_for",
+   "chunk": {
+    "start": 26,
+    "end": 37,
+    "text": "looking for",
+    "es": "buscando"
+   }
+  },
+  {
+   "p": 39,
    "start": 38,
    "end": 42,
    "text": "clay",
@@ -1328,6 +2418,19 @@
   },
   {
    "p": 40,
+   "start": 181,
+   "end": 185,
+   "text": "roof",
+   "sense": "roof_tile",
+   "chunk": {
+    "start": 181,
+    "end": 191,
+    "text": "roof tiles",
+    "es": "teja"
+   }
+  },
+  {
+   "p": 40,
    "start": 186,
    "end": 191,
    "text": "tiles",
@@ -1341,10 +2444,49 @@
   },
   {
    "p": 40,
+   "start": 207,
+   "end": 213,
+   "text": "marked",
+   "sense": "mark_as",
+   "chunk": {
+    "start": 207,
+    "end": 221,
+    "text": "marked only as",
+    "es": "marcado solo como"
+   }
+  },
+  {
+   "p": 40,
    "start": 233,
    "end": 241,
    "text": "ceramics",
    "sense": "ceramics"
+  },
+  {
+   "p": 41,
+   "start": 126,
+   "end": 133,
+   "text": "against",
+   "sense": "against_the_law",
+   "chunk": {
+    "start": 126,
+    "end": 141,
+    "text": "against the law",
+    "es": "contra la ley, ilegal"
+   }
+  },
+  {
+   "p": 41,
+   "start": 138,
+   "end": 141,
+   "text": "law",
+   "sense": "against_the_law",
+   "chunk": {
+    "start": 126,
+    "end": 141,
+    "text": "against the law",
+    "es": "contra la ley, ilegal"
+   }
   },
   {
    "p": 43,
@@ -1376,10 +2518,62 @@
   },
   {
    "p": 44,
+   "start": 141,
+   "end": 149,
+   "text": "couldn't",
+   "sense": "can_t_help_it",
+   "chunk": {
+    "start": 141,
+    "end": 157,
+    "text": "couldn't help it",
+    "es": "no podía evitarlo"
+   }
+  },
+  {
+   "p": 44,
+   "start": 150,
+   "end": 154,
+   "text": "help",
+   "sense": "can_t_help_it",
+   "chunk": {
+    "start": 141,
+    "end": 157,
+    "text": "couldn't help it",
+    "es": "no podía evitarlo"
+   }
+  },
+  {
+   "p": 44,
    "start": 160,
    "end": 167,
    "text": "Suppose",
    "sense": "suppose"
+  },
+  {
+   "p": 45,
+   "start": 147,
+   "end": 149,
+   "text": "at",
+   "sense": "at_last",
+   "chunk": {
+    "start": 147,
+    "end": 154,
+    "text": "at last",
+    "es": "por fin"
+   }
+  },
+  {
+   "p": 45,
+   "start": 150,
+   "end": 154,
+   "text": "last",
+   "sense": "at_last",
+   "chunk": {
+    "start": 147,
+    "end": 154,
+    "text": "at last",
+    "es": "por fin"
+   }
   },
   {
    "p": 45,
@@ -1397,10 +2591,49 @@
   },
   {
    "p": 45,
+   "start": 245,
+   "end": 247,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 245,
+    "end": 255,
+    "text": "In the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 45,
+   "start": 252,
+   "end": 255,
+   "text": "end",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 245,
+    "end": 255,
+    "text": "In the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 45,
    "start": 272,
    "end": 277,
    "text": "sewer",
    "sense": "sewer"
+  },
+  {
+   "p": 45,
+   "start": 283,
+   "end": 291,
+   "text": "belonged",
+   "sense": "belong_to",
+   "chunk": {
+    "start": 283,
+    "end": 294,
+    "text": "belonged to",
+    "es": "era de, pertenecía a"
+   }
   },
   {
    "p": 46,
@@ -1415,6 +2648,19 @@
    "end": 32,
    "text": "pipe",
    "sense": "pipe_tube"
+  },
+  {
+   "p": 49,
+   "start": 82,
+   "end": 87,
+   "text": "heard",
+   "sense": "hear_of",
+   "chunk": {
+    "start": 82,
+    "end": 90,
+    "text": "heard of",
+    "es": "he oído hablar de"
+   }
   },
   {
    "p": 50,
@@ -1436,6 +2682,32 @@
    "end": 42,
    "text": "courtyard",
    "sense": "courtyard"
+  },
+  {
+   "p": 52,
+   "start": 74,
+   "end": 80,
+   "text": "shaped",
+   "sense": "shaped_like",
+   "chunk": {
+    "start": 74,
+    "end": 85,
+    "text": "shaped like",
+    "es": "con forma de"
+   }
+  },
+  {
+   "p": 52,
+   "start": 81,
+   "end": 85,
+   "text": "like",
+   "sense": "shaped_like",
+   "chunk": {
+    "start": 74,
+    "end": 85,
+    "text": "shaped like",
+    "es": "con forma de"
+   }
   },
   {
    "p": 52,
@@ -1467,6 +2739,19 @@
   },
   {
    "p": 53,
+   "start": 195,
+   "end": 198,
+   "text": "lit",
+   "sense": "light_up",
+   "chunk": {
+    "start": 195,
+    "end": 201,
+    "text": "lit up",
+    "es": "se iluminó"
+   }
+  },
+  {
+   "p": 53,
    "start": 199,
    "end": 201,
    "text": "up",
@@ -1475,7 +2760,59 @@
     "start": 195,
     "end": 201,
     "text": "lit up",
-    "es": "iluminarse"
+    "es": "se iluminó"
+   }
+  },
+  {
+   "p": 54,
+   "start": 8,
+   "end": 12,
+   "text": "come",
+   "sense": "come_about",
+   "chunk": {
+    "start": 8,
+    "end": 18,
+    "text": "come about",
+    "es": "venir por"
+   }
+  },
+  {
+   "p": 54,
+   "start": 13,
+   "end": 18,
+   "text": "about",
+   "sense": "come_about",
+   "chunk": {
+    "start": 8,
+    "end": 18,
+    "text": "come about",
+    "es": "venir por"
+   }
+  },
+  {
+   "p": 55,
+   "start": 1,
+   "end": 4,
+   "text": "Not",
+   "sense": "not_exactly",
+   "chunk": {
+    "start": 1,
+    "end": 12,
+    "text": "Not exactly",
+    "es": "no exactamente"
+   }
+  },
+  {
+   "p": 55,
+   "start": 5,
+   "end": 12,
+   "text": "exactly",
+   "sense": "not_exactly",
+   "chunk": {
+    "start": 1,
+    "end": 12,
+    "text": "Not exactly",
+    "es": "no exactamente"
    }
   },
   {
@@ -1501,6 +2838,32 @@
   },
   {
    "p": 56,
+   "start": 198,
+   "end": 204,
+   "text": "rolled",
+   "sense": "roll_up",
+   "chunk": {
+    "start": 198,
+    "end": 207,
+    "text": "rolled up",
+    "es": "arremangadas"
+   }
+  },
+  {
+   "p": 56,
+   "start": 205,
+   "end": 207,
+   "text": "up",
+   "sense": "roll_up",
+   "chunk": {
+    "start": 198,
+    "end": 207,
+    "text": "rolled up",
+    "es": "arremangadas"
+   }
+  },
+  {
+   "p": 56,
    "start": 265,
    "end": 275,
    "text": "wheelchair",
@@ -1512,6 +2875,58 @@
    "end": 291,
    "text": "shaping",
    "sense": "shape_verb"
+  },
+  {
+   "p": 56,
+   "start": 307,
+   "end": 312,
+   "text": "might",
+   "sense": "might_have_been",
+   "chunk": {
+    "start": 307,
+    "end": 322,
+    "text": "might have been",
+    "es": "podría haber sido"
+   }
+  },
+  {
+   "p": 56,
+   "start": 313,
+   "end": 317,
+   "text": "have",
+   "sense": "might_have_been",
+   "chunk": {
+    "start": 307,
+    "end": 322,
+    "text": "might have been",
+    "es": "podría haber sido"
+   }
+  },
+  {
+   "p": 56,
+   "start": 446,
+   "end": 448,
+   "text": "in",
+   "sense": "in_a_hurry",
+   "chunk": {
+    "start": 446,
+    "end": 456,
+    "text": "in a hurry",
+    "es": "con prisa"
+   }
+  },
+  {
+   "p": 56,
+   "start": 451,
+   "end": 456,
+   "text": "hurry",
+   "sense": "in_a_hurry",
+   "chunk": {
+    "start": 446,
+    "end": 456,
+    "text": "in a hurry",
+    "es": "con prisa"
+   }
   },
   {
    "p": 57,
@@ -1555,6 +2970,19 @@
    }
   },
   {
+   "p": 59,
+   "start": 81,
+   "end": 85,
+   "text": "once",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 78,
+    "end": 85,
+    "text": "at once",
+    "es": "de una sola vez"
+   }
+  },
+  {
    "p": 60,
    "start": 13,
    "end": 16,
@@ -1574,6 +3002,32 @@
    "end": 166,
    "text": "glowed",
    "sense": "glow"
+  },
+  {
+   "p": 61,
+   "start": 12,
+   "end": 16,
+   "text": "goes",
+   "sense": "go_into",
+   "chunk": {
+    "start": 12,
+    "end": 31,
+    "text": "goes into the river",
+    "es": "va a parar al río"
+   }
+  },
+  {
+   "p": 61,
+   "start": 17,
+   "end": 21,
+   "text": "into",
+   "sense": "go_into",
+   "chunk": {
+    "start": 12,
+    "end": 31,
+    "text": "goes into the river",
+    "es": "va a parar al río"
+   }
   },
   {
    "p": 62,
@@ -1633,6 +3087,32 @@
   },
   {
    "p": 65,
+   "start": 4,
+   "end": 8,
+   "text": "must",
+   "sense": "must_have",
+   "chunk": {
+    "start": 4,
+    "end": 23,
+    "text": "must have connected",
+    "es": "debe de haberlo conectado"
+   }
+  },
+  {
+   "p": 65,
+   "start": 9,
+   "end": 13,
+   "text": "have",
+   "sense": "must_have",
+   "chunk": {
+    "start": 4,
+    "end": 23,
+    "text": "must have connected",
+    "es": "debe de haberlo conectado"
+   }
+  },
+  {
+   "p": 65,
    "start": 34,
    "end": 43,
    "text": "rainwater",
@@ -1646,6 +3126,32 @@
    "sense": "pipe_tube"
   },
   {
+   "p": 65,
+   "start": 99,
+   "end": 107,
+   "text": "couldn't",
+   "sense": "couldn_t_have",
+   "chunk": {
+    "start": 99,
+    "end": 118,
+    "text": "couldn't have known",
+    "es": "no podría haberlo sabido"
+   }
+  },
+  {
+   "p": 65,
+   "start": 108,
+   "end": 112,
+   "text": "have",
+   "sense": "couldn_t_have",
+   "chunk": {
+    "start": 99,
+    "end": 118,
+    "text": "couldn't have known",
+    "es": "no podría haberlo sabido"
+   }
+  },
+  {
    "p": 66,
    "start": 42,
    "end": 45,
@@ -1654,10 +3160,49 @@
   },
   {
    "p": 66,
+   "start": 70,
+   "end": 76,
+   "text": "though",
+   "sense": "as_though",
+   "chunk": {
+    "start": 67,
+    "end": 76,
+    "text": "as though",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 66,
    "start": 127,
    "end": 134,
    "text": "harming",
    "sense": "harm"
+  },
+  {
+   "p": 67,
+   "start": 42,
+   "end": 50,
+   "text": "thinking",
+   "sense": "think_about",
+   "chunk": {
+    "start": 42,
+    "end": 60,
+    "text": "thinking about all",
+    "es": "pensando en"
+   }
+  },
+  {
+   "p": 67,
+   "start": 51,
+   "end": 56,
+   "text": "about",
+   "sense": "think_about",
+   "chunk": {
+    "start": 42,
+    "end": 60,
+    "text": "thinking about all",
+    "es": "pensando en"
+   }
   },
   {
    "p": 67,
@@ -1675,10 +3220,88 @@
   },
   {
    "p": 67,
+   "start": 209,
+   "end": 212,
+   "text": "too",
+   "sense": "too_much",
+   "chunk": {
+    "start": 209,
+    "end": 220,
+    "text": "too much of",
+    "es": "demasiado"
+   }
+  },
+  {
+   "p": 67,
+   "start": 213,
+   "end": 217,
+   "text": "much",
+   "sense": "too_much",
+   "chunk": {
+    "start": 209,
+    "end": 220,
+    "text": "too much of",
+    "es": "demasiado"
+   }
+  },
+  {
+   "p": 67,
+   "start": 333,
+   "end": 337,
+   "text": "went",
+   "sense": "go_on",
+   "chunk": {
+    "start": 333,
+    "end": 344,
+    "text": "went on for",
+    "es": "seguía durante"
+   }
+  },
+  {
+   "p": 67,
+   "start": 338,
+   "end": 340,
+   "text": "on",
+   "sense": "go_on",
+   "chunk": {
+    "start": 333,
+    "end": 344,
+    "text": "went on for",
+    "es": "seguía durante"
+   }
+  },
+  {
+   "p": 67,
    "start": 388,
    "end": 395,
    "text": "emptier",
    "sense": "empty_lifeless"
+  },
+  {
+   "p": 67,
+   "start": 458,
+   "end": 461,
+   "text": "all",
+   "sense": "all_right",
+   "chunk": {
+    "start": 458,
+    "end": 467,
+    "text": "all right",
+    "es": "bien"
+   }
+  },
+  {
+   "p": 67,
+   "start": 462,
+   "end": 467,
+   "text": "right",
+   "sense": "all_right",
+   "chunk": {
+    "start": 458,
+    "end": 467,
+    "text": "all right",
+    "es": "bien"
+   }
   },
   {
    "p": 68,
@@ -1696,6 +3319,19 @@
   },
   {
    "p": 70,
+   "start": 62,
+   "end": 66,
+   "text": "find",
+   "sense": "find_out",
+   "chunk": {
+    "start": 62,
+    "end": 70,
+    "text": "find out",
+    "es": "enterarse, averiguar"
+   }
+  },
+  {
+   "p": 70,
    "start": 67,
    "end": 70,
    "text": "out",
@@ -1705,6 +3341,19 @@
     "end": 70,
     "text": "find out",
     "es": "enterarse, averiguar"
+   }
+  },
+  {
+   "p": 70,
+   "start": 82,
+   "end": 87,
+   "text": "close",
+   "sense": "close",
+   "chunk": {
+    "start": 82,
+    "end": 90,
+    "text": "close us",
+    "es": "cerrarnos"
    }
   },
   {
@@ -1729,6 +3378,32 @@
    "sense": "pipe_tube"
   },
   {
+   "p": 73,
+   "start": 29,
+   "end": 33,
+   "text": "more",
+   "sense": "more_than",
+   "chunk": {
+    "start": 29,
+    "end": 51,
+    "text": "more than the workshop",
+    "es": "más de lo que"
+   }
+  },
+  {
+   "p": 73,
+   "start": 34,
+   "end": 38,
+   "text": "than",
+   "sense": "more_than",
+   "chunk": {
+    "start": 29,
+    "end": 51,
+    "text": "more than the workshop",
+    "es": "más de lo que"
+   }
+  },
+  {
    "p": 74,
    "start": 17,
    "end": 24,
@@ -1741,6 +3416,32 @@
    "end": 63,
    "text": "buzzing",
    "sense": "buzz"
+  },
+  {
+   "p": 76,
+   "start": 1,
+   "end": 5,
+   "text": "What",
+   "sense": "what_if",
+   "chunk": {
+    "start": 1,
+    "end": 8,
+    "text": "What if",
+    "es": "¿y si…?"
+   }
+  },
+  {
+   "p": 76,
+   "start": 6,
+   "end": 8,
+   "text": "if",
+   "sense": "what_if",
+   "chunk": {
+    "start": 1,
+    "end": 8,
+    "text": "What if",
+    "es": "¿y si…?"
+   }
   },
   {
    "p": 79,
@@ -1758,6 +3459,32 @@
   },
   {
    "p": 79,
+   "start": 112,
+   "end": 116,
+   "text": "gone",
+   "sense": "go_down",
+   "chunk": {
+    "start": 112,
+    "end": 127,
+    "text": "gone down hours",
+    "es": "se había puesto (el sol)"
+   }
+  },
+  {
+   "p": 79,
+   "start": 117,
+   "end": 121,
+   "text": "down",
+   "sense": "go_down",
+   "chunk": {
+    "start": 112,
+    "end": 127,
+    "text": "gone down hours",
+    "es": "se había puesto (el sol)"
+   }
+  },
+  {
+   "p": 79,
    "start": 220,
    "end": 223,
    "text": "jar",
@@ -1765,17 +3492,56 @@
   },
   {
    "p": 79,
-   "start": 370,
-   "end": 375,
+   "start": 367,
+   "end": 372,
    "text": "label",
    "sense": "label_noun"
   },
   {
    "p": 79,
-   "start": 395,
-   "end": 403,
+   "start": 392,
+   "end": 400,
    "text": "backward",
    "sense": "backward"
+  },
+  {
+   "p": 80,
+   "start": 4,
+   "end": 7,
+   "text": "sat",
+   "sense": "sit_up",
+   "chunk": {
+    "start": 4,
+    "end": 13,
+    "text": "sat up so",
+    "es": "se incorporó"
+   }
+  },
+  {
+   "p": 80,
+   "start": 8,
+   "end": 10,
+   "text": "up",
+   "sense": "sit_up",
+   "chunk": {
+    "start": 4,
+    "end": 13,
+    "text": "sat up so",
+    "es": "se incorporó"
+   }
+  },
+  {
+   "p": 80,
+   "start": 31,
+   "end": 38,
+   "text": "knocked",
+   "sense": "knock_over",
+   "chunk": {
+    "start": 31,
+    "end": 43,
+    "text": "knocked over",
+    "es": "tiró, volcó"
+   }
   },
   {
    "p": 80,
@@ -1787,7 +3553,7 @@
     "start": 31,
     "end": 43,
     "text": "knocked over",
-    "es": "tirar, volcar"
+    "es": "tiró, volcó"
    }
   },
   {
@@ -1803,6 +3569,19 @@
    "end": 9,
    "text": "clay",
    "sense": "clay"
+  },
+  {
+   "p": 83,
+   "start": 20,
+   "end": 22,
+   "text": "by",
+   "sense": "by_itself",
+   "chunk": {
+    "start": 20,
+    "end": 29,
+    "text": "by itself",
+    "es": "por sí solo"
+   }
   },
   {
    "p": 83,
@@ -1830,6 +3609,19 @@
    "end": 77,
    "text": "buckets",
    "sense": "bucket"
+  },
+  {
+   "p": 84,
+   "start": 99,
+   "end": 105,
+   "text": "garden",
+   "sense": "garden_hose",
+   "chunk": {
+    "start": 99,
+    "end": 110,
+    "text": "garden hose",
+    "es": "manguera"
+   }
   },
   {
    "p": 84,
@@ -1867,6 +3659,32 @@
   },
   {
    "p": 85,
+   "start": 225,
+   "end": 227,
+   "text": "By",
+   "sense": "by_the_time",
+   "chunk": {
+    "start": 225,
+    "end": 236,
+    "text": "By the time",
+    "es": "para cuando"
+   }
+  },
+  {
+   "p": 85,
+   "start": 232,
+   "end": 236,
+   "text": "time",
+   "sense": "by_the_time",
+   "chunk": {
+    "start": 225,
+    "end": 236,
+    "text": "By the time",
+    "es": "para cuando"
+   }
+  },
+  {
+   "p": 85,
    "start": 379,
    "end": 387,
    "text": "patience",
@@ -1880,11 +3698,115 @@
    "sense": "clay"
   },
   {
+   "p": 87,
+   "start": 67,
+   "end": 74,
+   "text": "laughed",
+   "sense": "laugh_out_loud",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "laughed out loud",
+    "es": "se rio a carcajadas"
+   }
+  },
+  {
+   "p": 87,
+   "start": 75,
+   "end": 78,
+   "text": "out",
+   "sense": "laugh_out_loud",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "laughed out loud",
+    "es": "se rio a carcajadas"
+   }
+  },
+  {
+   "p": 87,
+   "start": 79,
+   "end": 83,
+   "text": "loud",
+   "sense": "laugh_out_loud",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "laughed out loud",
+    "es": "se rio a carcajadas"
+   }
+  },
+  {
+   "p": 87,
+   "start": 158,
+   "end": 163,
+   "text": "until",
+   "sense": "until_then",
+   "chunk": {
+    "start": 158,
+    "end": 168,
+    "text": "until then",
+    "es": "hasta entonces"
+   }
+  },
+  {
+   "p": 87,
+   "start": 164,
+   "end": 168,
+   "text": "then",
+   "sense": "until_then",
+   "chunk": {
+    "start": 158,
+    "end": 168,
+    "text": "until then",
+    "es": "hasta entonces"
+   }
+  },
+  {
    "p": 88,
    "start": 10,
    "end": 14,
    "text": "cups",
    "sense": "cup"
+  },
+  {
+   "p": 88,
+   "start": 27,
+   "end": 33,
+   "text": "course",
+   "sense": "of_course",
+   "chunk": {
+    "start": 24,
+    "end": 33,
+    "text": "of course",
+    "es": "por supuesto"
+   }
+  },
+  {
+   "p": 88,
+   "start": 101,
+   "end": 106,
+   "text": "threw",
+   "sense": "throw_away",
+   "chunk": {
+    "start": 101,
+    "end": 111,
+    "text": "threw away",
+    "es": "tirábamos, botábamos"
+   }
+  },
+  {
+   "p": 88,
+   "start": 107,
+   "end": 111,
+   "text": "away",
+   "sense": "throw_away",
+   "chunk": {
+    "start": 101,
+    "end": 111,
+    "text": "threw away",
+    "es": "tirábamos, botábamos"
+   }
   },
   {
    "p": 88,
@@ -1909,9 +3831,9 @@
   },
   {
    "p": 89,
-   "start": 93,
-   "end": 95,
-   "text": "of",
+   "start": 88,
+   "end": 92,
+   "text": "bags",
    "sense": "bag_of",
    "chunk": {
     "start": 88,
@@ -1926,6 +3848,32 @@
    "end": 100,
    "text": "clay",
    "sense": "clay"
+  },
+  {
+   "p": 89,
+   "start": 137,
+   "end": 144,
+   "text": "carried",
+   "sense": "carry_up",
+   "chunk": {
+    "start": 137,
+    "end": 152,
+    "text": "carried up from",
+    "es": "subidas (cargando) desde"
+   }
+  },
+  {
+   "p": 89,
+   "start": 145,
+   "end": 147,
+   "text": "up",
+   "sense": "carry_up",
+   "chunk": {
+    "start": 137,
+    "end": 152,
+    "text": "carried up from",
+    "es": "subidas (cargando) desde"
+   }
   },
   {
    "p": 92,
@@ -1947,6 +3895,32 @@
    "end": 237,
    "text": "replied",
    "sense": "reply"
+  },
+  {
+   "p": 93,
+   "start": 265,
+   "end": 270,
+   "text": "every",
+   "sense": "every_time",
+   "chunk": {
+    "start": 265,
+    "end": 275,
+    "text": "every time",
+    "es": "cada vez que"
+   }
+  },
+  {
+   "p": 93,
+   "start": 271,
+   "end": 275,
+   "text": "time",
+   "sense": "every_time",
+   "chunk": {
+    "start": 265,
+    "end": 275,
+    "text": "every time",
+    "es": "cada vez que"
+   }
   },
   {
    "p": 94,
@@ -1971,8 +3945,34 @@
   },
   {
    "p": 95,
-   "start": 153,
-   "end": 157,
+   "start": 146,
+   "end": 153,
+   "text": "covered",
+   "sense": "covered_in",
+   "chunk": {
+    "start": 146,
+    "end": 156,
+    "text": "covered in",
+    "es": "cubierto de"
+   }
+  },
+  {
+   "p": 95,
+   "start": 154,
+   "end": 156,
+   "text": "in",
+   "sense": "covered_in",
+   "chunk": {
+    "start": 146,
+    "end": 156,
+    "text": "covered in",
+    "es": "cubierto de"
+   }
+  },
+  {
+   "p": 95,
+   "start": 157,
+   "end": 161,
    "text": "clay",
    "sense": "clay"
   },
@@ -2013,6 +4013,45 @@
   },
   {
    "p": 96,
+   "start": 173,
+   "end": 175,
+   "text": "at",
+   "sense": "at_no_cost",
+   "chunk": {
+    "start": 173,
+    "end": 186,
+    "text": "at no cost to",
+    "es": "sin costo"
+   }
+  },
+  {
+   "p": 96,
+   "start": 176,
+   "end": 178,
+   "text": "no",
+   "sense": "at_no_cost",
+   "chunk": {
+    "start": 173,
+    "end": 186,
+    "text": "at no cost to",
+    "es": "sin costo"
+   }
+  },
+  {
+   "p": 96,
+   "start": 179,
+   "end": 183,
+   "text": "cost",
+   "sense": "at_no_cost",
+   "chunk": {
+    "start": 173,
+    "end": 186,
+    "text": "at no cost to",
+    "es": "sin costo"
+   }
+  },
+  {
+   "p": 96,
    "start": 228,
    "end": 237,
    "text": "paragraph",
@@ -2040,9 +4079,61 @@
    "sense": "filter"
   },
   {
+   "p": 97,
+   "start": 103,
+   "end": 109,
+   "text": "looked",
+   "sense": "look_up_2",
+   "chunk": {
+    "start": 103,
+    "end": 115,
+    "text": "looked it up",
+    "es": "lo busqué"
+   }
+  },
+  {
+   "p": 97,
+   "start": 113,
+   "end": 115,
+   "text": "up",
+   "sense": "look_up_2",
+   "chunk": {
+    "start": 103,
+    "end": 115,
+    "text": "looked it up",
+    "es": "lo busqué"
+   }
+  },
+  {
+   "p": 102,
+   "start": 67,
+   "end": 70,
+   "text": "all",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "all the way home",
+    "es": "todo el camino"
+   }
+  },
+  {
+   "p": 102,
+   "start": 75,
+   "end": 78,
+   "text": "way",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "all the way home",
+    "es": "todo el camino"
+   }
+  },
+  {
    "p": 103,
-   "start": 28,
-   "end": 31,
+   "start": 20,
+   "end": 23,
    "text": "Jar",
    "sense": "jar"
   },
@@ -2059,6 +4150,58 @@
    "end": 106,
    "text": "crowd",
    "sense": "crowd"
+  },
+  {
+   "p": 104,
+   "start": 107,
+   "end": 109,
+   "text": "in",
+   "sense": "in_front_of",
+   "chunk": {
+    "start": 107,
+    "end": 118,
+    "text": "in front of",
+    "es": "delante de"
+   }
+  },
+  {
+   "p": 104,
+   "start": 110,
+   "end": 115,
+   "text": "front",
+   "sense": "in_front_of",
+   "chunk": {
+    "start": 107,
+    "end": 118,
+    "text": "in front of",
+    "es": "delante de"
+   }
+  },
+  {
+   "p": 105,
+   "start": 0,
+   "end": 2,
+   "text": "At",
+   "sense": "at_the_back_of",
+   "chunk": {
+    "start": 0,
+    "end": 14,
+    "text": "At the back of",
+    "es": "al fondo de"
+   }
+  },
+  {
+   "p": 105,
+   "start": 7,
+   "end": 11,
+   "text": "back",
+   "sense": "at_the_back_of",
+   "chunk": {
+    "start": 0,
+    "end": 14,
+    "text": "At the back of",
+    "es": "al fondo de"
+   }
   },
   {
    "p": 105,
@@ -2132,10 +4275,88 @@
   },
   {
    "p": 111,
+   "start": 3,
+   "end": 7,
+   "text": "have",
+   "sense": "have_no_idea",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "have no idea",
+    "es": "no tener ni idea"
+   }
+  },
+  {
+   "p": 111,
+   "start": 8,
+   "end": 10,
+   "text": "no",
+   "sense": "have_no_idea",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "have no idea",
+    "es": "no tener ni idea"
+   }
+  },
+  {
+   "p": 111,
+   "start": 11,
+   "end": 15,
+   "text": "idea",
+   "sense": "have_no_idea",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "have no idea",
+    "es": "no tener ni idea"
+   }
+  },
+  {
+   "p": 111,
    "start": 47,
    "end": 56,
    "text": "delighted",
    "sense": "delighted"
+  },
+  {
+   "p": 112,
+   "start": 36,
+   "end": 40,
+   "text": "came",
+   "sense": "come_up_to",
+   "chunk": {
+    "start": 36,
+    "end": 46,
+    "text": "came up to",
+    "es": "se acercó a"
+   }
+  },
+  {
+   "p": 112,
+   "start": 41,
+   "end": 43,
+   "text": "up",
+   "sense": "come_up_to",
+   "chunk": {
+    "start": 36,
+    "end": 46,
+    "text": "came up to",
+    "es": "se acercó a"
+   }
+  },
+  {
+   "p": 112,
+   "start": 110,
+   "end": 117,
+   "text": "fishing",
+   "sense": "fishing_rod",
+   "chunk": {
+    "start": 110,
+    "end": 121,
+    "text": "fishing rod",
+    "es": "caña de pescar"
+   }
   },
   {
    "p": 112,
@@ -2148,6 +4369,84 @@
     "end": 121,
     "text": "fishing rod",
     "es": "caña de pescar"
+   }
+  },
+  {
+   "p": 112,
+   "start": 130,
+   "end": 133,
+   "text": "put",
+   "sense": "put_on",
+   "chunk": {
+    "start": 130,
+    "end": 145,
+    "text": "put on a jacket",
+    "es": "se había puesto una chaqueta"
+   }
+  },
+  {
+   "p": 112,
+   "start": 134,
+   "end": 136,
+   "text": "on",
+   "sense": "put_on",
+   "chunk": {
+    "start": 130,
+    "end": 145,
+    "text": "put on a jacket",
+    "es": "se había puesto una chaqueta"
+   }
+  },
+  {
+   "p": 112,
+   "start": 146,
+   "end": 149,
+   "text": "for",
+   "sense": "for_the_occasion",
+   "chunk": {
+    "start": 146,
+    "end": 162,
+    "text": "for the occasion",
+    "es": "para la ocasión"
+   }
+  },
+  {
+   "p": 112,
+   "start": 154,
+   "end": 162,
+   "text": "occasion",
+   "sense": "for_the_occasion",
+   "chunk": {
+    "start": 146,
+    "end": 162,
+    "text": "for the occasion",
+    "es": "para la ocasión"
+   }
+  },
+  {
+   "p": 113,
+   "start": 86,
+   "end": 90,
+   "text": "come",
+   "sense": "come_back",
+   "chunk": {
+    "start": 86,
+    "end": 106,
+    "text": "come back to my side",
+    "es": "han vuelto a mi lado"
+   }
+  },
+  {
+   "p": 113,
+   "start": 91,
+   "end": 95,
+   "text": "back",
+   "sense": "come_back",
+   "chunk": {
+    "start": 86,
+    "end": 106,
+    "text": "come back to my side",
+    "es": "han vuelto a mi lado"
    }
   },
   {
@@ -2167,7 +4466,20 @@
     "start": 57,
     "end": 66,
     "text": "bent down",
-    "es": "agacharse"
+    "es": "se agachó"
+   }
+  },
+  {
+   "p": 115,
+   "start": 62,
+   "end": 66,
+   "text": "down",
+   "sense": "bend_down",
+   "chunk": {
+    "start": 57,
+    "end": 66,
+    "text": "bent down",
+    "es": "se agachó"
    }
   },
   {
@@ -2176,6 +4488,58 @@
    "end": 99,
    "text": "jars",
    "sense": "jar"
+  },
+  {
+   "p": 115,
+   "start": 105,
+   "end": 107,
+   "text": "by",
+   "sense": "one_by_one",
+   "chunk": {
+    "start": 101,
+    "end": 111,
+    "text": "one by one",
+    "es": "uno por uno"
+   }
+  },
+  {
+   "p": 115,
+   "start": 177,
+   "end": 182,
+   "text": "stood",
+   "sense": "stand_up_straight",
+   "chunk": {
+    "start": 177,
+    "end": 194,
+    "text": "stood up straight",
+    "es": "se enderezó"
+   }
+  },
+  {
+   "p": 115,
+   "start": 183,
+   "end": 185,
+   "text": "up",
+   "sense": "stand_up_straight",
+   "chunk": {
+    "start": 177,
+    "end": 194,
+    "text": "stood up straight",
+    "es": "se enderezó"
+   }
+  },
+  {
+   "p": 115,
+   "start": 186,
+   "end": 194,
+   "text": "straight",
+   "sense": "stand_up_straight",
+   "chunk": {
+    "start": 177,
+    "end": 194,
+    "text": "stood up straight",
+    "es": "se enderezó"
+   }
   },
   {
    "p": 117,
@@ -2197,6 +4561,45 @@
    "end": 157,
    "text": "habit",
    "sense": "habit"
+  },
+  {
+   "p": 118,
+   "start": 34,
+   "end": 39,
+   "text": "Would",
+   "sense": "would_you_mind_if",
+   "chunk": {
+    "start": 34,
+    "end": 51,
+    "text": "Would you mind if",
+    "es": "¿te molestaría si…?"
+   }
+  },
+  {
+   "p": 118,
+   "start": 44,
+   "end": 48,
+   "text": "mind",
+   "sense": "would_you_mind_if",
+   "chunk": {
+    "start": 34,
+    "end": 51,
+    "text": "Would you mind if",
+    "es": "¿te molestaría si…?"
+   }
+  },
+  {
+   "p": 118,
+   "start": 49,
+   "end": 51,
+   "text": "if",
+   "sense": "would_you_mind_if",
+   "chunk": {
+    "start": 34,
+    "end": 51,
+    "text": "Would you mind if",
+    "es": "¿te molestaría si…?"
+   }
   }
  ]
 }

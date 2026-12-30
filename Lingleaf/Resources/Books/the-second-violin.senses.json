@@ -1796,6 +1796,19 @@
   },
   {
    "p": 19,
+   "start": 37,
+   "end": 42,
+   "text": "taken",
+   "sense": "take_down",
+   "chunk": {
+    "start": 37,
+    "end": 50,
+    "text": "taken it down",
+    "es": "lo había bajado"
+   }
+  },
+  {
+   "p": 19,
    "start": 46,
    "end": 50,
    "text": "down",
@@ -1918,6 +1931,19 @@
   },
   {
    "p": 23,
+   "start": 421,
+   "end": 426,
+   "text": "taken",
+   "sense": "take_down",
+   "chunk": {
+    "start": 421,
+    "end": 448,
+    "text": "taken the stupid thing down",
+    "es": "bajado aquel cacharro"
+   }
+  },
+  {
+   "p": 23,
    "start": 444,
    "end": 448,
    "text": "down",
@@ -1963,6 +1989,19 @@
    "end": 70,
    "text": "case",
    "sense": "case_violin"
+  },
+  {
+   "p": 25,
+   "start": 210,
+   "end": 215,
+   "text": "taken",
+   "sense": "take_down",
+   "chunk": {
+    "start": 210,
+    "end": 223,
+    "text": "taken it down",
+    "es": "lo había bajado"
+   }
   },
   {
    "p": 25,

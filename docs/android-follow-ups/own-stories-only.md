@@ -14,4 +14,5 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
 - [ ] The daily goal card at the largest text sizes: text across the card and a bar.
 - [ ] The 13 new stories and the senses files of the 34 (the first three have one now), byte for byte, `LICENSE`, and the
       shelf in the order of SPEC. Where the verb rule is unsure in a story, the story has a sense: port the test.
+- [ ] A group answers on every word of its expression, never only on an empty one ("hung" and "up"): port `StoryGroupsTests`.
 - [ ] Texts EN/ES as in SPEC; PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.

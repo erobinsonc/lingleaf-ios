@@ -591,6 +591,19 @@
   },
   {
    "p": 0,
+   "start": 286,
+   "end": 289,
+   "text": "out",
+   "sense": "put_out",
+   "chunk": {
+    "start": 279,
+    "end": 289,
+    "text": "put it out",
+    "es": "apagarla"
+   }
+  },
+  {
+   "p": 0,
    "start": 304,
    "end": 310,
    "text": "missed",
@@ -608,6 +621,19 @@
    "start": 32,
    "end": 37,
    "text": "Apart",
+   "sense": "apart_from",
+   "chunk": {
+    "start": 32,
+    "end": 42,
+    "text": "Apart from",
+    "es": "aparte de"
+   }
+  },
+  {
+   "p": 1,
+   "start": 38,
+   "end": 42,
+   "text": "from",
    "sense": "apart_from",
    "chunk": {
     "start": 32,
@@ -694,9 +720,35 @@
   },
   {
    "p": 2,
+   "start": 154,
+   "end": 156,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 149,
+    "end": 156,
+    "text": "turn on",
+    "es": "encenderse"
+   }
+  },
+  {
+   "p": 2,
    "start": 165,
    "end": 167,
    "text": "by",
+   "sense": "by_itself",
+   "chunk": {
+    "start": 165,
+    "end": 174,
+    "text": "by itself",
+    "es": "por sí solo"
+   }
+  },
+  {
+   "p": 2,
+   "start": 168,
+   "end": 174,
+   "text": "itself",
    "sense": "by_itself",
    "chunk": {
     "start": 165,
@@ -717,6 +769,19 @@
    "start": 244,
    "end": 246,
    "text": "by",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 251,
+   "end": 254,
+   "text": "end",
    "sense": "by_the_end_of",
    "chunk": {
     "start": 244,
@@ -837,6 +902,19 @@
    }
   },
   {
+   "p": 5,
+   "start": 238,
+   "end": 242,
+   "text": "dark",
+   "sense": "go_dark",
+   "chunk": {
+    "start": 233,
+    "end": 242,
+    "text": "went dark",
+    "es": "se apagó"
+   }
+  },
+  {
    "p": 6,
    "start": 14,
    "end": 22,
@@ -855,6 +933,19 @@
    "start": 60,
    "end": 67,
    "text": "storage",
+   "sense": "storage_room",
+   "chunk": {
+    "start": 60,
+    "end": 72,
+    "text": "storage room",
+    "es": "bodega, cuarto de guardar cosas"
+   }
+  },
+  {
+   "p": 6,
+   "start": 68,
+   "end": 72,
+   "text": "room",
    "sense": "storage_room",
    "chunk": {
     "start": 60,
@@ -906,6 +997,19 @@
   },
   {
    "p": 7,
+   "start": 4,
+   "end": 8,
+   "text": "away",
+   "sense": "far_away",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "Far away",
+    "es": "muy lejos"
+   }
+  },
+  {
+   "p": 7,
    "start": 35,
    "end": 43,
    "text": "fighting",
@@ -930,6 +1034,19 @@
    "start": 79,
    "end": 83,
    "text": "lost",
+   "sense": "lose_one_s_way",
+   "chunk": {
+    "start": 79,
+    "end": 91,
+    "text": "lost his way",
+    "es": "se había perdido"
+   }
+  },
+  {
+   "p": 7,
+   "start": 88,
+   "end": 91,
+   "text": "way",
    "sense": "lose_one_s_way",
    "chunk": {
     "start": 79,
@@ -971,6 +1088,32 @@
    "start": 195,
    "end": 199,
    "text": "just",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 7,
+   "start": 200,
+   "end": 202,
+   "text": "in",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 7,
+   "start": 203,
+   "end": 207,
+   "text": "time",
    "sense": "just_in_time",
    "chunk": {
     "start": 195,
@@ -1026,6 +1169,32 @@
    "start": 13,
    "end": 16,
    "text": "for",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 21,
+   "end": 26,
+   "text": "first",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 27,
+   "end": 31,
+   "text": "time",
    "sense": "for_the_first_time",
    "chunk": {
     "start": 13,

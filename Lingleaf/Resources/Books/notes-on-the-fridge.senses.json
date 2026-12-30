@@ -1490,6 +1490,19 @@
   },
   {
    "p": 26,
+   "start": 231,
+   "end": 236,
+   "text": "hands",
+   "sense": "hands_out",
+   "chunk": {
+    "start": 222,
+    "end": 240,
+    "text": "with her hands out",
+    "es": "con las manos extendidas"
+   }
+  },
+  {
+   "p": 26,
    "start": 237,
    "end": 240,
    "text": "out",
@@ -2153,6 +2166,19 @@
     "end": 40,
     "text": "ever since",
     "es": "desde entonces"
+   }
+  },
+  {
+   "p": 71,
+   "start": 114,
+   "end": 121,
+   "text": "changed",
+   "sense": "change_back",
+   "chunk": {
+    "start": 114,
+    "end": 126,
+    "text": "changed back",
+    "es": "ha vuelto a ser como antes"
    }
   },
   {

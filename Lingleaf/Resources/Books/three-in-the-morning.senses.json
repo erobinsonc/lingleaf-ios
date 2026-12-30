@@ -1649,6 +1649,19 @@
   },
   {
    "p": 71,
+   "start": 33,
+   "end": 37,
+   "text": "room",
+   "sense": "back_room",
+   "chunk": {
+    "start": 28,
+    "end": 37,
+    "text": "back room",
+    "es": "trastienda"
+   }
+  },
+  {
+   "p": 71,
    "start": 134,
    "end": 140,
    "text": "charge",

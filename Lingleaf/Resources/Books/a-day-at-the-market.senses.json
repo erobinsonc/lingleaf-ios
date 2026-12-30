@@ -301,6 +301,19 @@
   },
   {
    "p": 0,
+   "start": 32,
+   "end": 34,
+   "text": "up",
+   "sense": "wake_up",
+   "chunk": {
+    "start": 27,
+    "end": 34,
+    "text": "woke up",
+    "es": "se despertó"
+   }
+  },
+  {
+   "p": 0,
    "start": 35,
    "end": 40,
    "text": "early",
@@ -325,6 +338,19 @@
    "start": 168,
    "end": 174,
    "text": "center",
+   "sense": "center_of_town",
+   "chunk": {
+    "start": 168,
+    "end": 182,
+    "text": "center of town",
+    "es": "centro de la ciudad"
+   }
+  },
+  {
+   "p": 0,
+   "start": 178,
+   "end": 182,
+   "text": "town",
    "sense": "center_of_town",
    "chunk": {
     "start": 168,
@@ -507,6 +533,19 @@
    }
   },
   {
+   "p": 6,
+   "start": 142,
+   "end": 146,
+   "text": "wait",
+   "sense": "can_t_wait",
+   "chunk": {
+    "start": 132,
+    "end": 146,
+    "text": "could not wait",
+    "es": "tenía muchas ganas de"
+   }
+  },
+  {
    "p": 7,
    "start": 0,
    "end": 8,
@@ -573,6 +612,19 @@
    "start": 48,
    "end": 52,
    "text": "came",
+   "sense": "come_out",
+   "chunk": {
+    "start": 48,
+    "end": 56,
+    "text": "came out",
+    "es": "salió"
+   }
+  },
+  {
+   "p": 10,
+   "start": 53,
+   "end": 56,
+   "text": "out",
    "sense": "come_out",
    "chunk": {
     "start": 48,
