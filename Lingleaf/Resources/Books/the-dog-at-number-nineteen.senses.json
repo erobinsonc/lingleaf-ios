@@ -1,0 +1,1001 @@
+{
+ "schemaVersion": 1,
+ "story": "the-dog-at-number-nineteen",
+ "senses": {
+  "mail_carrier": {
+   "lemma": "mail carrier",
+   "pos": "noun",
+   "ipa": "meɪl ˈkæriər",
+   "es": "cartero, cartera",
+   "kind": "chunk",
+   "variety": "AmE"
+  },
+  "leaf": {
+   "lemma": "leaf",
+   "pos": "noun",
+   "ipa": "lif",
+   "es": "hoja (de árbol)",
+   "kind": "word"
+  },
+  "shoe": {
+   "lemma": "shoe",
+   "pos": "noun",
+   "ipa": "ʃu",
+   "es": "zapato",
+   "kind": "word"
+  },
+  "whistle": {
+   "lemma": "whistle",
+   "pos": "noun",
+   "ipa": "ˈwɪsəl",
+   "es": "silbato",
+   "kind": "word"
+  },
+  "lunch": {
+   "lemma": "lunch",
+   "pos": "noun",
+   "ipa": "lʌntʃ",
+   "es": "almuerzo",
+   "kind": "word"
+  },
+  "toast": {
+   "lemma": "toast",
+   "pos": "noun",
+   "ipa": "toʊst",
+   "es": "pan tostado",
+   "kind": "word"
+  },
+  "deliver": {
+   "lemma": "deliver",
+   "pos": "verb",
+   "ipa": "dɪˈlɪvər",
+   "es": "entregar, repartir",
+   "kind": "word"
+  },
+  "bill_invoice": {
+   "lemma": "bill",
+   "pos": "noun",
+   "ipa": "bɪl",
+   "es": "factura, cuenta (por pagar)",
+   "kind": "word"
+  },
+  "postcard": {
+   "lemma": "postcard",
+   "pos": "noun",
+   "ipa": "ˈpoʊstˌkɑrd",
+   "es": "postal",
+   "kind": "word"
+  },
+  "balcony": {
+   "lemma": "balcony",
+   "pos": "noun",
+   "ipa": "ˈbælkəni",
+   "es": "balcón",
+   "kind": "word"
+  },
+  "gate": {
+   "lemma": "gate",
+   "pos": "noun",
+   "ipa": "ɡeɪt",
+   "es": "portón, reja",
+   "kind": "word"
+  },
+  "beware": {
+   "lemma": "beware",
+   "pos": "verb",
+   "ipa": "bɪˈwɛr",
+   "es": "tener cuidado",
+   "kind": "word"
+  },
+  "weed": {
+   "lemma": "weed",
+   "pos": "noun",
+   "ipa": "wid",
+   "es": "maleza, mala hierba",
+   "kind": "word"
+  },
+  "about_the_size": {
+   "lemma": "about the size of",
+   "pos": "phrase",
+   "ipa": "əˈbaʊt ðə saɪz əv",
+   "es": "más o menos del tamaño de",
+   "kind": "chunk"
+  },
+  "washing_machine": {
+   "lemma": "washing machine",
+   "pos": "noun",
+   "ipa": "ˈwɑʃɪŋ məˈʃin",
+   "es": "lavadora",
+   "kind": "chunk"
+  },
+  "bark": {
+   "lemma": "bark",
+   "pos": "verb",
+   "ipa": "bɑrk",
+   "es": "ladrar",
+   "kind": "word"
+  },
+  "strange": {
+   "lemma": "strange",
+   "pos": "adjective",
+   "ipa": "streɪndʒ",
+   "es": "extraño, raro",
+   "kind": "word"
+  },
+  "pumpkin": {
+   "lemma": "pumpkin",
+   "pos": "noun",
+   "ipa": "ˈpʌmpkɪn",
+   "es": "calabaza, zapallo",
+   "kind": "word"
+  },
+  "rob": {
+   "lemma": "rob",
+   "pos": "verb",
+   "ipa": "rɑb",
+   "es": "robar (a alguien)",
+   "kind": "word"
+  },
+  "as_far_as_i_know": {
+   "lemma": "as far as I know",
+   "pos": "phrase",
+   "ipa": "æz fɑr æz aɪ noʊ",
+   "es": "que yo sepa",
+   "kind": "chunk"
+  },
+  "bite": {
+   "lemma": "bite",
+   "pos": "verb",
+   "ipa": "baɪt",
+   "es": "morder",
+   "kind": "word"
+  },
+  "somehow": {
+   "lemma": "somehow",
+   "pos": "adverb",
+   "ipa": "ˈsʌmˌhaʊ",
+   "es": "de alguna manera",
+   "kind": "word"
+  },
+  "complain": {
+   "lemma": "complain",
+   "pos": "verb",
+   "ipa": "kəmˈpleɪn",
+   "es": "quejarse",
+   "kind": "word"
+  },
+  "scroll": {
+   "lemma": "scroll",
+   "pos": "verb",
+   "ipa": "skroʊl",
+   "es": "deslizar (la pantalla)",
+   "kind": "word"
+  },
+  "cheese": {
+   "lemma": "cheese",
+   "pos": "noun",
+   "ipa": "tʃiz",
+   "es": "queso",
+   "kind": "word"
+  },
+  "meter": {
+   "lemma": "meter",
+   "pos": "noun",
+   "ipa": "ˈmitər",
+   "es": "metro (medida)",
+   "kind": "word"
+  },
+  "blister": {
+   "lemma": "blister",
+   "pos": "noun",
+   "ipa": "ˈblɪstər",
+   "es": "ampolla",
+   "kind": "word"
+  },
+  "sidewalk": {
+   "lemma": "sidewalk",
+   "pos": "noun",
+   "ipa": "ˈsaɪdwɔk",
+   "es": "acera, vereda",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "bar_metal": {
+   "lemma": "bar",
+   "pos": "noun",
+   "ipa": "bɑr",
+   "es": "barrote (de una reja)",
+   "kind": "word"
+  },
+  "paw": {
+   "lemma": "paw",
+   "pos": "noun",
+   "ipa": "pɔ",
+   "es": "pata (de un animal)",
+   "kind": "word"
+  },
+  "collar_dog": {
+   "lemma": "collar",
+   "pos": "noun",
+   "ipa": "ˈkɑlər",
+   "es": "collar (de perro)",
+   "kind": "word"
+  },
+  "tube": {
+   "lemma": "tube",
+   "pos": "noun",
+   "ipa": "tub",
+   "es": "tubo",
+   "kind": "word"
+  },
+  "once_formerly": {
+   "lemma": "once",
+   "pos": "adverb",
+   "ipa": "wʌns",
+   "es": "en otro tiempo, antes",
+   "kind": "word"
+  },
+  "neat": {
+   "lemma": "neat",
+   "pos": "adjective",
+   "ipa": "nit",
+   "es": "ordenado",
+   "kind": "word"
+  },
+  "torn": {
+   "lemma": "torn",
+   "pos": "adjective",
+   "ipa": "tɔrn",
+   "es": "roto, rasgado",
+   "kind": "word"
+  },
+  "look_after": {
+   "lemma": "look after",
+   "pos": "phrasal verb",
+   "ipa": "lʊk ˈæftər",
+   "es": "cuidar",
+   "kind": "chunk"
+  },
+  "day_off": {
+   "lemma": "day off",
+   "pos": "phrase",
+   "ipa": "deɪ ɔf",
+   "es": "día libre",
+   "kind": "chunk"
+  },
+  "loud": {
+   "lemma": "loud",
+   "pos": "adverb",
+   "ipa": "laʊd",
+   "es": "fuerte, alto (el sonido)",
+   "kind": "word"
+  },
+  "thief": {
+   "lemma": "thief",
+   "pos": "noun",
+   "ipa": "θif",
+   "es": "ladrón",
+   "kind": "word"
+  },
+  "blanket": {
+   "lemma": "blanket",
+   "pos": "noun",
+   "ipa": "ˈblæŋkət",
+   "es": "cobija, manta",
+   "kind": "word"
+  },
+  "teach": {
+   "lemma": "teach",
+   "pos": "verb",
+   "ipa": "titʃ",
+   "es": "enseñar",
+   "kind": "word"
+  },
+  "colleague": {
+   "lemma": "colleague",
+   "pos": "noun",
+   "ipa": "ˈkɑliɡ",
+   "es": "compañero de trabajo",
+   "kind": "word"
+  },
+  "retire": {
+   "lemma": "retire",
+   "pos": "verb",
+   "ipa": "rɪˈtaɪər",
+   "es": "jubilarse",
+   "kind": "word"
+  },
+  "bookcase": {
+   "lemma": "bookcase",
+   "pos": "noun",
+   "ipa": "ˈbʊkˌkeɪs",
+   "es": "librero, estante para libros",
+   "kind": "word"
+  },
+  "nephew": {
+   "lemma": "nephew",
+   "pos": "noun",
+   "ipa": "ˈnɛfju",
+   "es": "sobrino",
+   "kind": "word"
+  },
+  "sister": {
+   "lemma": "sister",
+   "pos": "noun",
+   "ipa": "ˈsɪstər",
+   "es": "hermana",
+   "kind": "word"
+  },
+  "rest_remaining": {
+   "lemma": "rest",
+   "pos": "noun",
+   "ipa": "rɛst",
+   "es": "resto",
+   "kind": "word"
+  },
+  "hip": {
+   "lemma": "hip",
+   "pos": "noun",
+   "ipa": "hɪp",
+   "es": "cadera",
+   "kind": "word"
+  },
+  "stubborn": {
+   "lemma": "stubborn",
+   "pos": "adjective",
+   "ipa": "ˈstʌbərn",
+   "es": "terco, obstinado",
+   "kind": "word"
+  },
+  "zoo": {
+   "lemma": "zoo",
+   "pos": "noun",
+   "ipa": "zu",
+   "es": "zoológico",
+   "kind": "word"
+  },
+  "sometimes": {
+   "lemma": "sometimes",
+   "pos": "adverb",
+   "ipa": "səmˈtaɪmz",
+   "es": "a veces",
+   "kind": "word"
+  },
+  "difference": {
+   "lemma": "difference",
+   "pos": "noun",
+   "ipa": "ˈdɪfərəns",
+   "es": "diferencia",
+   "kind": "word"
+  },
+  "fall": {
+   "lemma": "fall",
+   "pos": "verb",
+   "ipa": "fɔl",
+   "es": "caer",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 1,
+   "start": 29,
+   "end": 36,
+   "text": "carrier",
+   "sense": "mail_carrier",
+   "chunk": {
+    "start": 24,
+    "end": 36,
+    "text": "mail carrier",
+    "es": "cartero, cartera"
+   }
+  },
+  {
+   "p": 1,
+   "start": 111,
+   "end": 117,
+   "text": "leaves",
+   "sense": "leaf"
+  },
+  {
+   "p": 2,
+   "start": 131,
+   "end": 136,
+   "text": "shoes",
+   "sense": "shoe"
+  },
+  {
+   "p": 5,
+   "start": 217,
+   "end": 224,
+   "text": "whistle",
+   "sense": "whistle"
+  },
+  {
+   "p": 6,
+   "start": 5,
+   "end": 10,
+   "text": "lunch",
+   "sense": "lunch"
+  },
+  {
+   "p": 9,
+   "start": 126,
+   "end": 131,
+   "text": "toast",
+   "sense": "toast"
+  },
+  {
+   "p": 9,
+   "start": 138,
+   "end": 147,
+   "text": "delivered",
+   "sense": "deliver"
+  },
+  {
+   "p": 9,
+   "start": 171,
+   "end": 176,
+   "text": "bills",
+   "sense": "bill_invoice"
+  },
+  {
+   "p": 9,
+   "start": 183,
+   "end": 191,
+   "text": "postcard",
+   "sense": "postcard"
+  },
+  {
+   "p": 9,
+   "start": 247,
+   "end": 256,
+   "text": "balconies",
+   "sense": "balcony"
+  },
+  {
+   "p": 10,
+   "start": 113,
+   "end": 117,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 10,
+   "start": 126,
+   "end": 130,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 10,
+   "start": 158,
+   "end": 164,
+   "text": "Beware",
+   "sense": "beware"
+  },
+  {
+   "p": 11,
+   "start": 21,
+   "end": 25,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 11,
+   "start": 50,
+   "end": 55,
+   "text": "weeds",
+   "sense": "weed"
+  },
+  {
+   "p": 11,
+   "start": 151,
+   "end": 155,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 12,
+   "start": 64,
+   "end": 69,
+   "text": "about",
+   "sense": "about_the_size",
+   "chunk": {
+    "start": 64,
+    "end": 81,
+    "text": "about the size of",
+    "es": "más o menos del tamaño de"
+   }
+  },
+  {
+   "p": 12,
+   "start": 92,
+   "end": 99,
+   "text": "machine",
+   "sense": "washing_machine",
+   "chunk": {
+    "start": 84,
+    "end": 99,
+    "text": "washing machine",
+    "es": "lavadora"
+   }
+  },
+  {
+   "p": 13,
+   "start": 10,
+   "end": 14,
+   "text": "bark",
+   "sense": "bark"
+  },
+  {
+   "p": 13,
+   "start": 29,
+   "end": 36,
+   "text": "strange",
+   "sense": "strange"
+  },
+  {
+   "p": 13,
+   "start": 116,
+   "end": 120,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 13,
+   "start": 169,
+   "end": 176,
+   "text": "pumpkin",
+   "sense": "pumpkin"
+  },
+  {
+   "p": 16,
+   "start": 42,
+   "end": 46,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 17,
+   "start": 66,
+   "end": 70,
+   "text": "mail",
+   "sense": "mail_carrier",
+   "chunk": {
+    "start": 66,
+    "end": 78,
+    "text": "mail carrier",
+    "es": "cartero, cartera"
+   }
+  },
+  {
+   "p": 17,
+   "start": 118,
+   "end": 124,
+   "text": "robbed",
+   "sense": "rob"
+  },
+  {
+   "p": 21,
+   "start": 92,
+   "end": 96,
+   "text": "mail",
+   "sense": "mail_carrier",
+   "chunk": {
+    "start": 92,
+    "end": 105,
+    "text": "mail carriers",
+    "es": "cartero, cartera"
+   }
+  },
+  {
+   "p": 23,
+   "start": 31,
+   "end": 34,
+   "text": "far",
+   "sense": "as_far_as_i_know",
+   "chunk": {
+    "start": 28,
+    "end": 44,
+    "text": "As far as I know",
+    "es": "Que yo sepa"
+   }
+  },
+  {
+   "p": 23,
+   "start": 59,
+   "end": 65,
+   "text": "bitten",
+   "sense": "bite"
+  },
+  {
+   "p": 23,
+   "start": 119,
+   "end": 126,
+   "text": "somehow",
+   "sense": "somehow"
+  },
+  {
+   "p": 27,
+   "start": 113,
+   "end": 123,
+   "text": "complained",
+   "sense": "complain"
+  },
+  {
+   "p": 27,
+   "start": 145,
+   "end": 153,
+   "text": "scrolled",
+   "sense": "scroll"
+  },
+  {
+   "p": 29,
+   "start": 11,
+   "end": 17,
+   "text": "Cheese",
+   "sense": "cheese"
+  },
+  {
+   "p": 30,
+   "start": 27,
+   "end": 33,
+   "text": "cheese",
+   "sense": "cheese"
+  },
+  {
+   "p": 31,
+   "start": 42,
+   "end": 48,
+   "text": "cheese",
+   "sense": "cheese"
+  },
+  {
+   "p": 31,
+   "start": 125,
+   "end": 131,
+   "text": "meters",
+   "sense": "meter"
+  },
+  {
+   "p": 31,
+   "start": 141,
+   "end": 145,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 32,
+   "start": 15,
+   "end": 21,
+   "text": "cheese",
+   "sense": "cheese"
+  },
+  {
+   "p": 34,
+   "start": 135,
+   "end": 142,
+   "text": "whistle",
+   "sense": "whistle"
+  },
+  {
+   "p": 34,
+   "start": 222,
+   "end": 229,
+   "text": "blister",
+   "sense": "blister"
+  },
+  {
+   "p": 34,
+   "start": 264,
+   "end": 272,
+   "text": "sidewalk",
+   "sense": "sidewalk"
+  },
+  {
+   "p": 35,
+   "start": 77,
+   "end": 84,
+   "text": "deliver",
+   "sense": "deliver"
+  },
+  {
+   "p": 36,
+   "start": 42,
+   "end": 46,
+   "text": "bars",
+   "sense": "bar_metal"
+  },
+  {
+   "p": 36,
+   "start": 54,
+   "end": 58,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 36,
+   "start": 96,
+   "end": 99,
+   "text": "paw",
+   "sense": "paw"
+  },
+  {
+   "p": 37,
+   "start": 208,
+   "end": 214,
+   "text": "collar",
+   "sense": "collar_dog"
+  },
+  {
+   "p": 37,
+   "start": 239,
+   "end": 243,
+   "text": "tube",
+   "sense": "tube"
+  },
+  {
+   "p": 37,
+   "start": 256,
+   "end": 260,
+   "text": "tube",
+   "sense": "tube"
+  },
+  {
+   "p": 39,
+   "start": 21,
+   "end": 25,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 40,
+   "start": 90,
+   "end": 94,
+   "text": "Once",
+   "sense": "once_formerly"
+  },
+  {
+   "p": 42,
+   "start": 15,
+   "end": 19,
+   "text": "neat",
+   "sense": "neat"
+  },
+  {
+   "p": 42,
+   "start": 181,
+   "end": 185,
+   "text": "torn",
+   "sense": "torn"
+  },
+  {
+   "p": 43,
+   "start": 54,
+   "end": 59,
+   "text": "after",
+   "sense": "look_after",
+   "chunk": {
+    "start": 46,
+    "end": 59,
+    "text": "looking after",
+    "es": "cuidándolas"
+   }
+  },
+  {
+   "p": 44,
+   "start": 65,
+   "end": 69,
+   "text": "paws",
+   "sense": "paw"
+  },
+  {
+   "p": 44,
+   "start": 145,
+   "end": 148,
+   "text": "off",
+   "sense": "day_off",
+   "chunk": {
+    "start": 141,
+    "end": 148,
+    "text": "day off",
+    "es": "día libre"
+   }
+  },
+  {
+   "p": 46,
+   "start": 36,
+   "end": 42,
+   "text": "louder",
+   "sense": "loud"
+  },
+  {
+   "p": 46,
+   "start": 146,
+   "end": 151,
+   "text": "thief",
+   "sense": "thief"
+  },
+  {
+   "p": 48,
+   "start": 61,
+   "end": 68,
+   "text": "blanket",
+   "sense": "blanket"
+  },
+  {
+   "p": 50,
+   "start": 32,
+   "end": 36,
+   "text": "mail",
+   "sense": "mail_carrier",
+   "chunk": {
+    "start": 32,
+    "end": 44,
+    "text": "mail carrier",
+    "es": "cartero, cartera"
+   }
+  },
+  {
+   "p": 51,
+   "start": 16,
+   "end": 20,
+   "text": "mail",
+   "sense": "mail_carrier",
+   "chunk": {
+    "start": 16,
+    "end": 28,
+    "text": "mail carrier",
+    "es": "cartero, cartera"
+   }
+  },
+  {
+   "p": 53,
+   "start": 124,
+   "end": 130,
+   "text": "taught",
+   "sense": "teach"
+  },
+  {
+   "p": 53,
+   "start": 317,
+   "end": 326,
+   "text": "colleague",
+   "sense": "colleague"
+  },
+  {
+   "p": 53,
+   "start": 384,
+   "end": 391,
+   "text": "retired",
+   "sense": "retire"
+  },
+  {
+   "p": 55,
+   "start": 129,
+   "end": 137,
+   "text": "bookcase",
+   "sense": "bookcase"
+  },
+  {
+   "p": 56,
+   "start": 4,
+   "end": 10,
+   "text": "nephew",
+   "sense": "nephew"
+  },
+  {
+   "p": 57,
+   "start": 52,
+   "end": 59,
+   "text": "blanket",
+   "sense": "blanket"
+  },
+  {
+   "p": 57,
+   "start": 107,
+   "end": 111,
+   "text": "fell",
+   "sense": "fall"
+  },
+  {
+   "p": 58,
+   "start": 88,
+   "end": 94,
+   "text": "sister",
+   "sense": "sister"
+  },
+  {
+   "p": 59,
+   "start": 20,
+   "end": 29,
+   "text": "Colleague",
+   "sense": "colleague"
+  },
+  {
+   "p": 60,
+   "start": 28,
+   "end": 32,
+   "text": "rest",
+   "sense": "rest_remaining"
+  },
+  {
+   "p": 60,
+   "start": 62,
+   "end": 70,
+   "text": "bookcase",
+   "sense": "bookcase"
+  },
+  {
+   "p": 60,
+   "start": 103,
+   "end": 107,
+   "text": "rest",
+   "sense": "rest_remaining"
+  },
+  {
+   "p": 61,
+   "start": 30,
+   "end": 33,
+   "text": "hip",
+   "sense": "hip"
+  },
+  {
+   "p": 62,
+   "start": 16,
+   "end": 24,
+   "text": "stubborn",
+   "sense": "stubborn"
+  },
+  {
+   "p": 63,
+   "start": 89,
+   "end": 95,
+   "text": "leaves",
+   "sense": "leaf"
+  },
+  {
+   "p": 64,
+   "start": 59,
+   "end": 62,
+   "text": "zoo",
+   "sense": "zoo"
+  },
+  {
+   "p": 67,
+   "start": 54,
+   "end": 58,
+   "text": "gate",
+   "sense": "gate"
+  },
+  {
+   "p": 67,
+   "start": 216,
+   "end": 225,
+   "text": "colleague",
+   "sense": "colleague"
+  },
+  {
+   "p": 68,
+   "start": 0,
+   "end": 9,
+   "text": "Sometimes",
+   "sense": "sometimes"
+  },
+  {
+   "p": 68,
+   "start": 39,
+   "end": 43,
+   "text": "bill",
+   "sense": "bill_invoice"
+  },
+  {
+   "p": 69,
+   "start": 21,
+   "end": 31,
+   "text": "difference",
+   "sense": "difference"
+  }
+ ]
+}

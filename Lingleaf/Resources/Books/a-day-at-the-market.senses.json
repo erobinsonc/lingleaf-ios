@@ -1,0 +1,606 @@
+{
+ "schemaVersion": 1,
+ "story": "a-day-at-the-market",
+ "senses": {
+  "wake_up": {
+   "lemma": "wake up",
+   "pos": "phrasal verb",
+   "ipa": "weɪk ʌp",
+   "es": "despertarse",
+   "kind": "chunk"
+  },
+  "early": {
+   "lemma": "early",
+   "pos": "adverb",
+   "ipa": "ˈɝli",
+   "es": "temprano",
+   "kind": "word"
+  },
+  "list": {
+   "lemma": "list",
+   "pos": "noun",
+   "ipa": "lɪst",
+   "es": "lista (de cosas)",
+   "kind": "word"
+  },
+  "bag": {
+   "lemma": "bag",
+   "pos": "noun",
+   "ipa": "bæɡ",
+   "es": "bolsa",
+   "kind": "word"
+  },
+  "center_of_town": {
+   "lemma": "center of town",
+   "pos": "phrase",
+   "ipa": "ˈsɛntər əv taʊn",
+   "es": "centro de la ciudad",
+   "kind": "chunk"
+  },
+  "busy": {
+   "lemma": "busy",
+   "pos": "adjective",
+   "ipa": "ˈbɪzi",
+   "es": "lleno de gente, con mucho movimiento",
+   "kind": "word"
+  },
+  "shout": {
+   "lemma": "shout",
+   "pos": "verb",
+   "ipa": "ʃaʊt",
+   "es": "gritar",
+   "kind": "word"
+  },
+  "price": {
+   "lemma": "price",
+   "pos": "noun",
+   "ipa": "praɪs",
+   "es": "precio",
+   "kind": "word"
+  },
+  "everywhere": {
+   "lemma": "everywhere",
+   "pos": "adverb",
+   "ipa": "ˈɛvriˌwɛr",
+   "es": "por todas partes",
+   "kind": "word"
+  },
+  "strawberry": {
+   "lemma": "strawberry",
+   "pos": "noun",
+   "ipa": "ˈstrɔˌbɛri",
+   "es": "fresa, frutilla",
+   "kind": "word"
+  },
+  "smell_of": {
+   "lemma": "smell of",
+   "pos": "phrasal verb",
+   "ipa": "smɛl əv",
+   "es": "oler a",
+   "kind": "chunk"
+  },
+  "fresh": {
+   "lemma": "fresh",
+   "pos": "adjective",
+   "ipa": "frɛʃ",
+   "es": "recién hecho, fresco",
+   "kind": "word"
+  },
+  "stall": {
+   "lemma": "stall",
+   "pos": "noun",
+   "ipa": "stɔl",
+   "es": "puesto (de mercado)",
+   "kind": "word"
+  },
+  "friendly": {
+   "lemma": "friendly",
+   "pos": "adjective",
+   "ipa": "ˈfrɛndli",
+   "es": "amable, simpático",
+   "kind": "word"
+  },
+  "onion": {
+   "lemma": "onion",
+   "pos": "noun",
+   "ipa": "ˈʌnjən",
+   "es": "cebolla",
+   "kind": "word"
+  },
+  "proud": {
+   "lemma": "proud",
+   "pos": "adjective",
+   "ipa": "praʊd",
+   "es": "orgulloso",
+   "kind": "word"
+  },
+  "remember": {
+   "lemma": "remember",
+   "pos": "verb",
+   "ipa": "rɪˈmɛmbər",
+   "es": "recordar, acordarse de",
+   "kind": "word"
+  },
+  "bill": {
+   "lemma": "bill",
+   "pos": "noun",
+   "ipa": "bɪl",
+   "es": "billete",
+   "kind": "word",
+   "variety": "AmE",
+   "en": "paper money"
+  },
+  "give": {
+   "lemma": "give",
+   "pos": "verb",
+   "ipa": "ɡɪv",
+   "es": "dar",
+   "kind": "word"
+  },
+  "back": {
+   "lemma": "back",
+   "pos": "adverb",
+   "ipa": "bæk",
+   "es": "de vuelta",
+   "kind": "word"
+  },
+  "gift": {
+   "lemma": "gift",
+   "pos": "noun",
+   "ipa": "ɡɪft",
+   "es": "regalo",
+   "kind": "word"
+  },
+  "customer": {
+   "lemma": "customer",
+   "pos": "noun",
+   "ipa": "ˈkʌstəmər",
+   "es": "cliente",
+   "kind": "word"
+  },
+  "bakery": {
+   "lemma": "bakery",
+   "pos": "noun",
+   "ipa": "ˈbeɪkəri",
+   "es": "panadería",
+   "kind": "word"
+  },
+  "still": {
+   "lemma": "still",
+   "pos": "adverb",
+   "ipa": "stɪl",
+   "es": "todavía",
+   "kind": "word"
+  },
+  "loaf": {
+   "lemma": "loaf",
+   "pos": "noun",
+   "ipa": "loʊf",
+   "es": "pan (una pieza entera)",
+   "kind": "word"
+  },
+  "roll": {
+   "lemma": "roll",
+   "pos": "noun",
+   "ipa": "roʊl",
+   "es": "panecillo",
+   "kind": "word"
+  },
+  "can_t_wait": {
+   "lemma": "can't wait",
+   "pos": "phrase",
+   "ipa": "kænt weɪt",
+   "es": "tener muchas ganas",
+   "kind": "chunk"
+  },
+  "suddenly": {
+   "lemma": "suddenly",
+   "pos": "adverb",
+   "ipa": "ˈsʌdənli",
+   "es": "de repente",
+   "kind": "word"
+  },
+  "start": {
+   "lemma": "start",
+   "pos": "verb",
+   "ipa": "stɑrt",
+   "es": "empezar",
+   "kind": "word"
+  },
+  "roof": {
+   "lemma": "roof",
+   "pos": "noun",
+   "ipa": "ruf",
+   "es": "techo",
+   "kind": "word"
+  },
+  "next_to": {
+   "lemma": "next to",
+   "pos": "preposition",
+   "ipa": "nɛkst tu",
+   "es": "al lado de",
+   "kind": "chunk"
+  },
+  "business": {
+   "lemma": "business",
+   "pos": "noun",
+   "ipa": "ˈbɪznəs",
+   "es": "las ventas, el negocio",
+   "kind": "word"
+  },
+  "laugh": {
+   "lemma": "laugh",
+   "pos": "verb",
+   "ipa": "læf",
+   "es": "reírse",
+   "kind": "word"
+  },
+  "while": {
+   "lemma": "while",
+   "pos": "adverb",
+   "ipa": "waɪl",
+   "es": "mientras",
+   "kind": "word"
+  },
+  "bunch": {
+   "lemma": "bunch",
+   "pos": "noun",
+   "ipa": "bʌntʃ",
+   "es": "ramo (de flores)",
+   "kind": "word"
+  },
+  "come_out": {
+   "lemma": "come out",
+   "pos": "phrasal verb",
+   "ipa": "kʌm aʊt",
+   "es": "salir",
+   "kind": "chunk"
+  },
+  "heavy": {
+   "lemma": "heavy",
+   "pos": "adjective",
+   "ipa": "ˈhɛvi",
+   "es": "pesado",
+   "kind": "word"
+  },
+  "complain": {
+   "lemma": "complain",
+   "pos": "verb",
+   "ipa": "kəmˈpleɪn",
+   "es": "quejarse",
+   "kind": "word"
+  },
+  "glass": {
+   "lemma": "glass",
+   "pos": "noun",
+   "ipa": "ɡlæs",
+   "es": "vaso",
+   "kind": "word"
+  },
+  "smile": {
+   "lemma": "smile",
+   "pos": "verb",
+   "ipa": "smaɪl",
+   "es": "sonreír",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 27,
+   "end": 31,
+   "text": "woke",
+   "sense": "wake_up",
+   "chunk": {
+    "start": 27,
+    "end": 34,
+    "text": "woke up",
+    "es": "se despertó"
+   }
+  },
+  {
+   "p": 0,
+   "start": 35,
+   "end": 40,
+   "text": "early",
+   "sense": "early"
+  },
+  {
+   "p": 0,
+   "start": 64,
+   "end": 68,
+   "text": "list",
+   "sense": "list"
+  },
+  {
+   "p": 0,
+   "start": 131,
+   "end": 135,
+   "text": "bags",
+   "sense": "bag"
+  },
+  {
+   "p": 0,
+   "start": 168,
+   "end": 174,
+   "text": "center",
+   "sense": "center_of_town",
+   "chunk": {
+    "start": 168,
+    "end": 182,
+    "text": "center of town",
+    "es": "centro de la ciudad"
+   }
+  },
+  {
+   "p": 1,
+   "start": 23,
+   "end": 27,
+   "text": "busy",
+   "sense": "busy"
+  },
+  {
+   "p": 1,
+   "start": 63,
+   "end": 71,
+   "text": "shouting",
+   "sense": "shout"
+  },
+  {
+   "p": 1,
+   "start": 72,
+   "end": 78,
+   "text": "prices",
+   "sense": "price"
+  },
+  {
+   "p": 1,
+   "start": 107,
+   "end": 117,
+   "text": "everywhere",
+   "sense": "everywhere"
+  },
+  {
+   "p": 1,
+   "start": 153,
+   "end": 165,
+   "text": "strawberries",
+   "sense": "strawberry"
+  },
+  {
+   "p": 1,
+   "start": 198,
+   "end": 205,
+   "text": "smelled",
+   "sense": "smell_of",
+   "chunk": {
+    "start": 198,
+    "end": 208,
+    "text": "smelled of",
+    "es": "olía a"
+   }
+  },
+  {
+   "p": 1,
+   "start": 209,
+   "end": 214,
+   "text": "fresh",
+   "sense": "fresh"
+  },
+  {
+   "p": 2,
+   "start": 70,
+   "end": 75,
+   "text": "stall",
+   "sense": "stall"
+  },
+  {
+   "p": 2,
+   "start": 95,
+   "end": 103,
+   "text": "friendly",
+   "sense": "friendly"
+  },
+  {
+   "p": 2,
+   "start": 131,
+   "end": 137,
+   "text": "onions",
+   "sense": "onion"
+  },
+  {
+   "p": 4,
+   "start": 76,
+   "end": 81,
+   "text": "proud",
+   "sense": "proud"
+  },
+  {
+   "p": 4,
+   "start": 94,
+   "end": 104,
+   "text": "remembered",
+   "sense": "remember"
+  },
+  {
+   "p": 5,
+   "start": 42,
+   "end": 46,
+   "text": "gave",
+   "sense": "give"
+  },
+  {
+   "p": 5,
+   "start": 64,
+   "end": 68,
+   "text": "bill",
+   "sense": "bill"
+  },
+  {
+   "p": 5,
+   "start": 99,
+   "end": 103,
+   "text": "back",
+   "sense": "back"
+  },
+  {
+   "p": 5,
+   "start": 113,
+   "end": 119,
+   "text": "smiled",
+   "sense": "smile"
+  },
+  {
+   "p": 5,
+   "start": 158,
+   "end": 162,
+   "text": "gift",
+   "sense": "gift"
+  },
+  {
+   "p": 5,
+   "start": 175,
+   "end": 183,
+   "text": "customer",
+   "sense": "customer"
+  },
+  {
+   "p": 6,
+   "start": 23,
+   "end": 29,
+   "text": "bakery",
+   "sense": "bakery"
+  },
+  {
+   "p": 6,
+   "start": 45,
+   "end": 50,
+   "text": "still",
+   "sense": "still"
+  },
+  {
+   "p": 6,
+   "start": 85,
+   "end": 89,
+   "text": "loaf",
+   "sense": "loaf"
+  },
+  {
+   "p": 6,
+   "start": 105,
+   "end": 110,
+   "text": "rolls",
+   "sense": "roll"
+  },
+  {
+   "p": 6,
+   "start": 132,
+   "end": 137,
+   "text": "could",
+   "sense": "can_t_wait",
+   "chunk": {
+    "start": 132,
+    "end": 146,
+    "text": "could not wait",
+    "es": "tenía muchas ganas de"
+   }
+  },
+  {
+   "p": 7,
+   "start": 0,
+   "end": 8,
+   "text": "Suddenly",
+   "sense": "suddenly"
+  },
+  {
+   "p": 7,
+   "start": 13,
+   "end": 20,
+   "text": "started",
+   "sense": "start"
+  },
+  {
+   "p": 7,
+   "start": 53,
+   "end": 58,
+   "text": "roofs",
+   "sense": "roof"
+  },
+  {
+   "p": 7,
+   "start": 102,
+   "end": 106,
+   "text": "next",
+   "sense": "next_to",
+   "chunk": {
+    "start": 102,
+    "end": 109,
+    "text": "next to",
+    "es": "al lado de"
+   }
+  },
+  {
+   "p": 8,
+   "start": 66,
+   "end": 74,
+   "text": "business",
+   "sense": "business"
+  },
+  {
+   "p": 9,
+   "start": 6,
+   "end": 13,
+   "text": "laughed",
+   "sense": "laugh"
+  },
+  {
+   "p": 9,
+   "start": 15,
+   "end": 20,
+   "text": "While",
+   "sense": "while"
+  },
+  {
+   "p": 9,
+   "start": 60,
+   "end": 65,
+   "text": "bunch",
+   "sense": "bunch"
+  },
+  {
+   "p": 10,
+   "start": 48,
+   "end": 52,
+   "text": "came",
+   "sense": "come_out",
+   "chunk": {
+    "start": 48,
+    "end": 56,
+    "text": "came out",
+    "es": "salió"
+   }
+  },
+  {
+   "p": 10,
+   "start": 119,
+   "end": 124,
+   "text": "heavy",
+   "sense": "heavy"
+  },
+  {
+   "p": 10,
+   "start": 144,
+   "end": 152,
+   "text": "complain",
+   "sense": "complain"
+  },
+  {
+   "p": 11,
+   "start": 34,
+   "end": 39,
+   "text": "glass",
+   "sense": "glass"
+  }
+ ]
+}

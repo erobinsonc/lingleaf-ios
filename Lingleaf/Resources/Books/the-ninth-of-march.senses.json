@@ -1,0 +1,1163 @@
+{
+ "schemaVersion": 1,
+ "story": "the-ninth-of-march",
+ "senses": {
+  "keep_lighthouse": {
+   "lemma": "keep",
+   "pos": "verb",
+   "ipa": "kip",
+   "es": "cuidar, atender (un faro)",
+   "kind": "word",
+   "en": "to look after a place or a machine"
+  },
+  "lighthouse": {
+   "lemma": "lighthouse",
+   "pos": "noun",
+   "ipa": "ˈlaɪtˌhaʊs",
+   "es": "faro",
+   "kind": "word"
+  },
+  "look_forward_to": {
+   "lemma": "look forward to",
+   "pos": "phrasal verb",
+   "ipa": "lʊk ˈfɔrwərd tu",
+   "es": "esperar con ilusión",
+   "kind": "chunk"
+  },
+  "storm": {
+   "lemma": "storm",
+   "pos": "noun",
+   "ipa": "stɔrm",
+   "es": "tormenta",
+   "kind": "word"
+  },
+  "whale": {
+   "lemma": "whale",
+   "pos": "noun",
+   "ipa": "weɪl",
+   "es": "ballena",
+   "kind": "word"
+  },
+  "heavy": {
+   "lemma": "heavy",
+   "pos": "adjective",
+   "ipa": "ˈhɛvi",
+   "es": "pesado",
+   "kind": "word"
+  },
+  "cover_book": {
+   "lemma": "cover",
+   "pos": "noun",
+   "ipa": "ˈkʌvər",
+   "es": "tapa (de un libro)",
+   "kind": "word"
+  },
+  "logbook": {
+   "lemma": "logbook",
+   "pos": "noun",
+   "ipa": "ˈlɔɡˌbʊk",
+   "es": "cuaderno de registro, bitácora",
+   "kind": "word"
+  },
+  "pass_go_by": {
+   "lemma": "pass",
+   "pos": "verb",
+   "ipa": "pæs",
+   "es": "pasar",
+   "kind": "word"
+  },
+  "turn_page": {
+   "lemma": "turn the page",
+   "pos": "phrase",
+   "ipa": "tɝn ðə peɪdʒ",
+   "es": "pasar la página",
+   "kind": "chunk"
+  },
+  "handwriting": {
+   "lemma": "handwriting",
+   "pos": "noun",
+   "ipa": "ˈhænˌdraɪtɪŋ",
+   "es": "letra (a mano), escritura",
+   "kind": "word"
+  },
+  "tidy": {
+   "lemma": "tidy",
+   "pos": "adjective",
+   "ipa": "ˈtaɪdi",
+   "es": "ordenado, prolijo",
+   "kind": "word"
+  },
+  "newspaper": {
+   "lemma": "newspaper",
+   "pos": "noun",
+   "ipa": "ˈnuzˌpeɪpər",
+   "es": "periódico",
+   "kind": "word"
+  },
+  "single": {
+   "lemma": "single",
+   "pos": "adjective",
+   "ipa": "ˈsɪŋɡəl",
+   "es": "solo, único",
+   "kind": "word"
+  },
+  "move_house": {
+   "lemma": "move",
+   "pos": "verb",
+   "ipa": "muv",
+   "es": "mudarse",
+   "kind": "word"
+  },
+  "snow": {
+   "lemma": "snow",
+   "pos": "noun",
+   "ipa": "snoʊ",
+   "es": "nieve",
+   "kind": "word"
+  },
+  "forward": {
+   "lemma": "forward",
+   "pos": "adverb",
+   "ipa": "ˈfɔrwərd",
+   "es": "hacia adelante",
+   "kind": "word"
+  },
+  "blank": {
+   "lemma": "blank",
+   "pos": "adjective",
+   "ipa": "blæŋk",
+   "es": "en blanco",
+   "kind": "word"
+  },
+  "begin": {
+   "lemma": "begin",
+   "pos": "verb",
+   "ipa": "bɪˈɡɪn",
+   "es": "empezar",
+   "kind": "word"
+  },
+  "take_time": {
+   "lemma": "take",
+   "pos": "verb",
+   "ipa": "teɪk",
+   "es": "tardar (+ tiempo)",
+   "kind": "word"
+  },
+  "ashamed": {
+   "lemma": "ashamed",
+   "pos": "adjective",
+   "ipa": "əˈʃeɪmd",
+   "es": "avergonzado",
+   "kind": "word"
+  },
+  "lamp": {
+   "lemma": "lamp",
+   "pos": "noun",
+   "ipa": "læmp",
+   "es": "lámpara",
+   "kind": "word"
+  },
+  "fever": {
+   "lemma": "fever",
+   "pos": "noun",
+   "ipa": "ˈfivər",
+   "es": "fiebre",
+   "kind": "word"
+  },
+  "think_believe": {
+   "lemma": "think",
+   "pos": "verb",
+   "ipa": "θɪŋk",
+   "es": "pensar, creer",
+   "kind": "word"
+  },
+  "run": {
+   "lemma": "run",
+   "pos": "verb",
+   "ipa": "rʌn",
+   "es": "correr",
+   "kind": "word"
+  },
+  "sure": {
+   "lemma": "sure",
+   "pos": "adjective",
+   "ipa": "ʃʊr",
+   "es": "seguro (de algo)",
+   "kind": "word"
+  },
+  "shake_head": {
+   "lemma": "shake one's head",
+   "pos": "phrase",
+   "ipa": "ʃeɪk wʌnz hɛd",
+   "es": "negar con la cabeza",
+   "kind": "chunk"
+  },
+  "still_yet": {
+   "lemma": "still",
+   "pos": "adverb",
+   "ipa": "stɪl",
+   "es": "todavía",
+   "kind": "word"
+  },
+  "light_ignite": {
+   "lemma": "light",
+   "pos": "verb",
+   "ipa": "laɪt",
+   "es": "encender (con fuego)",
+   "kind": "word"
+  },
+  "sleep": {
+   "lemma": "sleep",
+   "pos": "noun",
+   "ipa": "slip",
+   "es": "sueño (al dormir)",
+   "kind": "word"
+  },
+  "dream": {
+   "lemma": "dream",
+   "pos": "verb",
+   "ipa": "drim",
+   "es": "soñar",
+   "kind": "word"
+  },
+  "lie_untruth": {
+   "lemma": "lie",
+   "pos": "noun",
+   "ipa": "laɪ",
+   "es": "mentira",
+   "kind": "word"
+  },
+  "stand_up": {
+   "lemma": "stand up",
+   "pos": "phrasal verb",
+   "ipa": "stænd ʌp",
+   "es": "ponerse de pie",
+   "kind": "chunk"
+  },
+  "shy": {
+   "lemma": "shy",
+   "pos": "adjective",
+   "ipa": "ʃaɪ",
+   "es": "tímido",
+   "kind": "word"
+  },
+  "shake_tremble": {
+   "lemma": "shake",
+   "pos": "verb",
+   "ipa": "ʃeɪk",
+   "es": "temblar",
+   "kind": "word"
+  },
+  "last_continue": {
+   "lemma": "last",
+   "pos": "verb",
+   "ipa": "læst",
+   "es": "durar",
+   "kind": "word"
+  },
+  "fisherman": {
+   "lemma": "fisherman",
+   "pos": "noun",
+   "ipa": "ˈfɪʃərˌmæn",
+   "es": "pescador",
+   "kind": "word"
+  },
+  "send": {
+   "lemma": "send",
+   "pos": "verb",
+   "ipa": "sɛnd",
+   "es": "mandar, enviar",
+   "kind": "word"
+  },
+  "baker": {
+   "lemma": "baker",
+   "pos": "noun",
+   "ipa": "ˈbeɪkər",
+   "es": "panadero",
+   "kind": "word"
+  },
+  "harbor": {
+   "lemma": "harbor",
+   "pos": "noun",
+   "ipa": "ˈhɑrbər",
+   "es": "puerto",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "curtain": {
+   "lemma": "curtain",
+   "pos": "noun",
+   "ipa": "ˈkɝtən",
+   "es": "cortina",
+   "kind": "word"
+  },
+  "net": {
+   "lemma": "net",
+   "pos": "noun",
+   "ipa": "nɛt",
+   "es": "red (de pescar)",
+   "kind": "word"
+  },
+  "sit_down": {
+   "lemma": "sit down",
+   "pos": "phrasal verb",
+   "ipa": "sɪt daʊn",
+   "es": "sentarse",
+   "kind": "chunk"
+  },
+  "have_a_fight": {
+   "lemma": "have a fight",
+   "pos": "phrase",
+   "ipa": "hæv ə faɪt",
+   "es": "pelearse",
+   "kind": "chunk",
+   "variety": "AmE"
+  },
+  "rowing_boat": {
+   "lemma": "rowing boat",
+   "pos": "noun",
+   "ipa": "ˈroʊɪŋ boʊt",
+   "es": "bote de remos",
+   "kind": "chunk"
+  },
+  "oar": {
+   "lemma": "oar",
+   "pos": "noun",
+   "ipa": "ɔr",
+   "es": "remo",
+   "kind": "word"
+  },
+  "horrible": {
+   "lemma": "horrible",
+   "pos": "adjective",
+   "ipa": "ˈhɔrəbəl",
+   "es": "horrible",
+   "kind": "word"
+  },
+  "cold": {
+   "lemma": "cold",
+   "pos": "adjective",
+   "ipa": "koʊld",
+   "es": "con frío, frío",
+   "kind": "word"
+  },
+  "burning_hot": {
+   "lemma": "burning hot",
+   "pos": "phrase",
+   "ipa": "ˈbɝnɪŋ hɑt",
+   "es": "ardiendo (de fiebre)",
+   "kind": "chunk"
+  },
+  "horn_ship": {
+   "lemma": "horn",
+   "pos": "noun",
+   "ipa": "hɔrn",
+   "es": "sirena, bocina (de un barco)",
+   "kind": "word"
+  },
+  "instructions": {
+   "lemma": "instructions",
+   "pos": "noun",
+   "ipa": "ɪnˈstrʌkʃənz",
+   "es": "instrucciones",
+   "kind": "word"
+  },
+  "one_by_one": {
+   "lemma": "one by one",
+   "pos": "phrase",
+   "ipa": "wʌn baɪ wʌn",
+   "es": "uno por uno",
+   "kind": "chunk"
+  },
+  "match_fire": {
+   "lemma": "match",
+   "pos": "noun",
+   "ipa": "mætʃ",
+   "es": "fósforo, cerillo",
+   "kind": "word"
+  },
+  "hug_hold": {
+   "lemma": "hold",
+   "pos": "verb",
+   "ipa": "hoʊld",
+   "es": "abrazar",
+   "kind": "word"
+  },
+  "breathe": {
+   "lemma": "breathe",
+   "pos": "verb",
+   "ipa": "brið",
+   "es": "respirar",
+   "kind": "word"
+  },
+  "along": {
+   "lemma": "along",
+   "pos": "preposition",
+   "ipa": "əˈlɔŋ",
+   "es": "a lo largo de",
+   "kind": "word"
+  },
+  "need": {
+   "lemma": "need",
+   "pos": "verb",
+   "ipa": "nid",
+   "es": "necesitar",
+   "kind": "word"
+  },
+  "fail": {
+   "lemma": "fail",
+   "pos": "verb",
+   "ipa": "feɪl",
+   "es": "fallar, fracasar",
+   "kind": "word"
+  },
+  "lucky": {
+   "lemma": "lucky",
+   "pos": "adjective",
+   "ipa": "ˈlʌki",
+   "es": "con suerte, afortunado",
+   "kind": "word"
+  },
+  "frightened": {
+   "lemma": "frightened",
+   "pos": "adjective",
+   "ipa": "ˈfraɪtənd",
+   "es": "asustado",
+   "kind": "word"
+  },
+  "luck": {
+   "lemma": "luck",
+   "pos": "noun",
+   "ipa": "lʌk",
+   "es": "suerte",
+   "kind": "word"
+  },
+  "ill": {
+   "lemma": "ill",
+   "pos": "adjective",
+   "ipa": "ɪl",
+   "es": "enfermo",
+   "kind": "word"
+  },
+  "come_down_wall": {
+   "lemma": "come down",
+   "pos": "phrasal verb",
+   "ipa": "kʌm daʊn",
+   "es": "quitarse (de una pared)",
+   "kind": "chunk"
+  },
+  "knot": {
+   "lemma": "knot",
+   "pos": "noun",
+   "ipa": "nɑt",
+   "es": "nudo",
+   "kind": "word"
+  },
+  "wind": {
+   "lemma": "wind",
+   "pos": "noun",
+   "ipa": "waɪnd",
+   "es": "viento",
+   "kind": "word",
+   "en": "air that moves outside"
+  }
+ },
+ "entries": [
+  {
+   "p": 1,
+   "start": 143,
+   "end": 147,
+   "text": "kept",
+   "sense": "keep_lighthouse"
+  },
+  {
+   "p": 1,
+   "start": 152,
+   "end": 162,
+   "text": "lighthouse",
+   "sense": "lighthouse"
+  },
+  {
+   "p": 1,
+   "start": 353,
+   "end": 360,
+   "text": "forward",
+   "sense": "look_forward_to",
+   "chunk": {
+    "start": 346,
+    "end": 363,
+    "text": "looked forward to",
+    "es": "esperaba con ilusión"
+   }
+  },
+  {
+   "p": 2,
+   "start": 85,
+   "end": 91,
+   "text": "storms",
+   "sense": "storm"
+  },
+  {
+   "p": 2,
+   "start": 96,
+   "end": 102,
+   "text": "whales",
+   "sense": "whale"
+  },
+  {
+   "p": 3,
+   "start": 42,
+   "end": 47,
+   "text": "heavy",
+   "sense": "heavy"
+  },
+  {
+   "p": 3,
+   "start": 94,
+   "end": 99,
+   "text": "cover",
+   "sense": "cover_book"
+  },
+  {
+   "p": 4,
+   "start": 11,
+   "end": 18,
+   "text": "logbook",
+   "sense": "logbook"
+  },
+  {
+   "p": 4,
+   "start": 99,
+   "end": 105,
+   "text": "passed",
+   "sense": "pass_go_by"
+  },
+  {
+   "p": 5,
+   "start": 17,
+   "end": 20,
+   "text": "the",
+   "sense": "turn_page",
+   "chunk": {
+    "start": 12,
+    "end": 26,
+    "text": "turn the pages",
+    "es": "pasar la página"
+   }
+  },
+  {
+   "p": 5,
+   "start": 32,
+   "end": 43,
+   "text": "handwriting",
+   "sense": "handwriting"
+  },
+  {
+   "p": 5,
+   "start": 58,
+   "end": 62,
+   "text": "tidy",
+   "sense": "tidy"
+  },
+  {
+   "p": 6,
+   "start": 77,
+   "end": 86,
+   "text": "newspaper",
+   "sense": "newspaper"
+  },
+  {
+   "p": 6,
+   "start": 155,
+   "end": 161,
+   "text": "single",
+   "sense": "single"
+  },
+  {
+   "p": 9,
+   "start": 74,
+   "end": 81,
+   "text": "logbook",
+   "sense": "logbook"
+  },
+  {
+   "p": 9,
+   "start": 148,
+   "end": 153,
+   "text": "moved",
+   "sense": "move_house"
+  },
+  {
+   "p": 10,
+   "start": 60,
+   "end": 64,
+   "text": "Wind",
+   "sense": "wind"
+  },
+  {
+   "p": 10,
+   "start": 108,
+   "end": 112,
+   "text": "Snow",
+   "sense": "snow"
+  },
+  {
+   "p": 11,
+   "start": 53,
+   "end": 60,
+   "text": "forward",
+   "sense": "forward"
+  },
+  {
+   "p": 13,
+   "start": 42,
+   "end": 47,
+   "text": "blank",
+   "sense": "blank"
+  },
+  {
+   "p": 14,
+   "start": 47,
+   "end": 58,
+   "text": "handwriting",
+   "sense": "handwriting"
+  },
+  {
+   "p": 14,
+   "start": 205,
+   "end": 210,
+   "text": "began",
+   "sense": "begin"
+  },
+  {
+   "p": 15,
+   "start": 146,
+   "end": 151,
+   "text": "taken",
+   "sense": "take_time"
+  },
+  {
+   "p": 17,
+   "start": 93,
+   "end": 100,
+   "text": "ashamed",
+   "sense": "ashamed"
+  },
+  {
+   "p": 17,
+   "start": 160,
+   "end": 169,
+   "text": "newspaper",
+   "sense": "newspaper"
+  },
+  {
+   "p": 17,
+   "start": 219,
+   "end": 223,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 20,
+   "start": 58,
+   "end": 63,
+   "text": "fever",
+   "sense": "fever"
+  },
+  {
+   "p": 20,
+   "start": 210,
+   "end": 217,
+   "text": "thought",
+   "sense": "think_believe"
+  },
+  {
+   "p": 22,
+   "start": 65,
+   "end": 68,
+   "text": "ran",
+   "sense": "run"
+  },
+  {
+   "p": 22,
+   "start": 126,
+   "end": 130,
+   "text": "sure",
+   "sense": "sure"
+  },
+  {
+   "p": 24,
+   "start": 32,
+   "end": 36,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 24,
+   "start": 50,
+   "end": 53,
+   "text": "his",
+   "sense": "shake_head",
+   "chunk": {
+    "start": 44,
+    "end": 58,
+    "text": "shook his head",
+    "es": "negó con la cabeza"
+   }
+  },
+  {
+   "p": 24,
+   "start": 112,
+   "end": 116,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 24,
+   "start": 121,
+   "end": 126,
+   "text": "still",
+   "sense": "still_yet",
+   "chunk": {
+    "start": 121,
+    "end": 131,
+    "text": "still warm",
+    "es": "todavía estaba tibia"
+   }
+  },
+  {
+   "p": 25,
+   "start": 33,
+   "end": 36,
+   "text": "lit",
+   "sense": "light_ignite"
+  },
+  {
+   "p": 26,
+   "start": 120,
+   "end": 125,
+   "text": "sleep",
+   "sense": "sleep"
+  },
+  {
+   "p": 26,
+   "start": 137,
+   "end": 142,
+   "text": "fever",
+   "sense": "fever"
+  },
+  {
+   "p": 26,
+   "start": 151,
+   "end": 156,
+   "text": "dream",
+   "sense": "dream"
+  },
+  {
+   "p": 26,
+   "start": 166,
+   "end": 170,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 26,
+   "start": 239,
+   "end": 242,
+   "text": "lie",
+   "sense": "lie_untruth"
+  },
+  {
+   "p": 26,
+   "start": 263,
+   "end": 268,
+   "text": "blank",
+   "sense": "blank"
+  },
+  {
+   "p": 27,
+   "start": 34,
+   "end": 36,
+   "text": "up",
+   "sense": "stand_up",
+   "chunk": {
+    "start": 28,
+    "end": 36,
+    "text": "stood up",
+    "es": "ponerse de pie"
+   }
+  },
+  {
+   "p": 31,
+   "start": 112,
+   "end": 115,
+   "text": "shy",
+   "sense": "shy"
+  },
+  {
+   "p": 31,
+   "start": 140,
+   "end": 145,
+   "text": "shook",
+   "sense": "shake_tremble"
+  },
+  {
+   "p": 32,
+   "start": 73,
+   "end": 79,
+   "text": "lasted",
+   "sense": "last_continue"
+  },
+  {
+   "p": 32,
+   "start": 98,
+   "end": 107,
+   "text": "fisherman",
+   "sense": "fisherman"
+  },
+  {
+   "p": 32,
+   "start": 148,
+   "end": 153,
+   "text": "storm",
+   "sense": "storm"
+  },
+  {
+   "p": 32,
+   "start": 239,
+   "end": 243,
+   "text": "sent",
+   "sense": "send"
+  },
+  {
+   "p": 32,
+   "start": 255,
+   "end": 260,
+   "text": "baker",
+   "sense": "baker"
+  },
+  {
+   "p": 32,
+   "start": 266,
+   "end": 271,
+   "text": "baker",
+   "sense": "baker"
+  },
+  {
+   "p": 37,
+   "start": 61,
+   "end": 67,
+   "text": "harbor",
+   "sense": "harbor"
+  },
+  {
+   "p": 37,
+   "start": 107,
+   "end": 115,
+   "text": "curtains",
+   "sense": "curtain"
+  },
+  {
+   "p": 37,
+   "start": 205,
+   "end": 209,
+   "text": "nets",
+   "sense": "net"
+  },
+  {
+   "p": 38,
+   "start": 76,
+   "end": 80,
+   "text": "down",
+   "sense": "sit_down",
+   "chunk": {
+    "start": 72,
+    "end": 80,
+    "text": "sit down",
+    "es": "sentarse"
+   }
+  },
+  {
+   "p": 40,
+   "start": 41,
+   "end": 42,
+   "text": "a",
+   "sense": "have_a_fight",
+   "chunk": {
+    "start": 37,
+    "end": 48,
+    "text": "had a fight",
+    "es": "me había peleado"
+   }
+  },
+  {
+   "p": 40,
+   "start": 83,
+   "end": 87,
+   "text": "boat",
+   "sense": "rowing_boat",
+   "chunk": {
+    "start": 76,
+    "end": 87,
+    "text": "rowing boat",
+    "es": "bote de remos"
+   }
+  },
+  {
+   "p": 42,
+   "start": 43,
+   "end": 47,
+   "text": "oars",
+   "sense": "oar"
+  },
+  {
+   "p": 42,
+   "start": 147,
+   "end": 155,
+   "text": "horrible",
+   "sense": "horrible"
+  },
+  {
+   "p": 42,
+   "start": 222,
+   "end": 226,
+   "text": "cold",
+   "sense": "cold"
+  },
+  {
+   "p": 44,
+   "start": 80,
+   "end": 83,
+   "text": "hot",
+   "sense": "burning_hot",
+   "chunk": {
+    "start": 72,
+    "end": 83,
+    "text": "burning hot",
+    "es": "ardiendo (de fiebre)"
+   }
+  },
+  {
+   "p": 44,
+   "start": 187,
+   "end": 191,
+   "text": "horn",
+   "sense": "horn_ship"
+  },
+  {
+   "p": 46,
+   "start": 37,
+   "end": 49,
+   "text": "instructions",
+   "sense": "instructions"
+  },
+  {
+   "p": 46,
+   "start": 75,
+   "end": 79,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 46,
+   "start": 94,
+   "end": 105,
+   "text": "handwriting",
+   "sense": "handwriting"
+  },
+  {
+   "p": 46,
+   "start": 170,
+   "end": 172,
+   "text": "by",
+   "sense": "one_by_one",
+   "chunk": {
+    "start": 166,
+    "end": 176,
+    "text": "one by one",
+    "es": "uno por uno"
+   }
+  },
+  {
+   "p": 46,
+   "start": 221,
+   "end": 228,
+   "text": "matches",
+   "sense": "match_fire"
+  },
+  {
+   "p": 47,
+   "start": 14,
+   "end": 26,
+   "text": "instructions",
+   "sense": "instructions"
+  },
+  {
+   "p": 48,
+   "start": 161,
+   "end": 164,
+   "text": "oar",
+   "sense": "oar"
+  },
+  {
+   "p": 48,
+   "start": 237,
+   "end": 241,
+   "text": "held",
+   "sense": "hug_hold"
+  },
+  {
+   "p": 48,
+   "start": 262,
+   "end": 269,
+   "text": "breathe",
+   "sense": "breathe"
+  },
+  {
+   "p": 50,
+   "start": 82,
+   "end": 86,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 50,
+   "start": 311,
+   "end": 316,
+   "text": "begin",
+   "sense": "begin"
+  },
+  {
+   "p": 53,
+   "start": 144,
+   "end": 149,
+   "text": "along",
+   "sense": "along"
+  },
+  {
+   "p": 54,
+   "start": 48,
+   "end": 52,
+   "text": "nets",
+   "sense": "net"
+  },
+  {
+   "p": 57,
+   "start": 19,
+   "end": 25,
+   "text": "needed",
+   "sense": "need"
+  },
+  {
+   "p": 58,
+   "start": 137,
+   "end": 143,
+   "text": "failed",
+   "sense": "fail"
+  },
+  {
+   "p": 58,
+   "start": 207,
+   "end": 212,
+   "text": "lucky",
+   "sense": "lucky"
+  },
+  {
+   "p": 59,
+   "start": 15,
+   "end": 27,
+   "text": "instructions",
+   "sense": "instructions"
+  },
+  {
+   "p": 59,
+   "start": 76,
+   "end": 86,
+   "text": "frightened",
+   "sense": "frightened"
+  },
+  {
+   "p": 59,
+   "start": 134,
+   "end": 138,
+   "text": "luck",
+   "sense": "luck"
+  },
+  {
+   "p": 63,
+   "start": 29,
+   "end": 33,
+   "text": "wind",
+   "sense": "wind"
+  },
+  {
+   "p": 63,
+   "start": 86,
+   "end": 89,
+   "text": "ill",
+   "sense": "ill"
+  },
+  {
+   "p": 63,
+   "start": 91,
+   "end": 95,
+   "text": "Lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 65,
+   "start": 4,
+   "end": 13,
+   "text": "newspaper",
+   "sense": "newspaper"
+  },
+  {
+   "p": 65,
+   "start": 71,
+   "end": 75,
+   "text": "down",
+   "sense": "come_down_wall",
+   "chunk": {
+    "start": 66,
+    "end": 75,
+    "text": "came down",
+    "es": "se retiró"
+   }
+  },
+  {
+   "p": 67,
+   "start": 68,
+   "end": 73,
+   "text": "knots",
+   "sense": "knot"
+  },
+  {
+   "p": 68,
+   "start": 25,
+   "end": 32,
+   "text": "logbook",
+   "sense": "logbook"
+  },
+  {
+   "p": 68,
+   "start": 117,
+   "end": 121,
+   "text": "lamp",
+   "sense": "lamp"
+  },
+  {
+   "p": 70,
+   "start": 1,
+   "end": 5,
+   "text": "Wind",
+   "sense": "wind"
+  },
+  {
+   "p": 70,
+   "start": 34,
+   "end": 40,
+   "text": "harbor",
+   "sense": "harbor"
+  }
+ ]
+}

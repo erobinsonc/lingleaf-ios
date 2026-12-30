@@ -99,7 +99,7 @@ final class OwnStoriesTests: XCTestCase {
     }
 
     func testAnInstallFromBeforeTheStoriesWithSensesGetsAllButTheFirstThree() {
-        oldInstall(BundledStory.shelf.filter { !$0.hasSenses }, v2: false, without: ["The Lighthouse Keeper"])
+        oldInstall(BundledStory.shelf.filter { BundledStory.firstThree.contains($0.resource) }, v2: false, without: ["The Lighthouse Keeper"])
         let updated = library()
         updated.addNewStories { _ in "Text." }
         XCTAssertEqual(updated.state.removedStories.map(\.title), ["The Lighthouse Keeper"])

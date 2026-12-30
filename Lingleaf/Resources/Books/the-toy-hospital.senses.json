@@ -1,0 +1,1260 @@
+{
+ "schemaVersion": 1,
+ "story": "the-toy-hospital",
+ "senses": {
+  "bored": {
+   "lemma": "bored",
+   "pos": "adjective",
+   "ipa": "bɔrd",
+   "es": "aburrido",
+   "kind": "word"
+  },
+  "try": {
+   "lemma": "try",
+   "pos": "verb",
+   "ipa": "traɪ",
+   "es": "intentar",
+   "kind": "word"
+  },
+  "sick": {
+   "lemma": "sick",
+   "pos": "adjective",
+   "ipa": "sɪk",
+   "es": "enfermo",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "examine": {
+   "lemma": "examine",
+   "pos": "verb",
+   "ipa": "ɪɡˈzæmɪn",
+   "es": "examinar, revisar",
+   "kind": "word"
+  },
+  "fix_repair": {
+   "lemma": "fix",
+   "pos": "verb",
+   "ipa": "fɪks",
+   "es": "arreglar, reparar",
+   "kind": "word"
+  },
+  "tail": {
+   "lemma": "tail",
+   "pos": "noun",
+   "ipa": "teɪl",
+   "es": "cola (de un animal)",
+   "kind": "word"
+  },
+  "thread": {
+   "lemma": "thread",
+   "pos": "noun",
+   "ipa": "θrɛd",
+   "es": "hilo",
+   "kind": "word"
+  },
+  "needle": {
+   "lemma": "needle",
+   "pos": "noun",
+   "ipa": "ˈnidəl",
+   "es": "aguja",
+   "kind": "word"
+  },
+  "crooked": {
+   "lemma": "crooked",
+   "pos": "adjective",
+   "ipa": "ˈkrʊkəd",
+   "es": "torcido",
+   "kind": "word"
+  },
+  "make_sure": {
+   "lemma": "make sure",
+   "pos": "phrase",
+   "ipa": "meɪk ʃʊr",
+   "es": "asegurarse",
+   "kind": "chunk"
+  },
+  "lion": {
+   "lemma": "lion",
+   "pos": "noun",
+   "ipa": "ˈlaɪən",
+   "es": "león",
+   "kind": "word"
+  },
+  "elevator": {
+   "lemma": "elevator",
+   "pos": "noun",
+   "ipa": "ˈɛləˌveɪtər",
+   "es": "ascensor, elevador",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "fish": {
+   "lemma": "fish",
+   "pos": "noun",
+   "ipa": "fɪʃ",
+   "es": "pez, pescado",
+   "kind": "word"
+  },
+  "hallway": {
+   "lemma": "hallway",
+   "pos": "noun",
+   "ipa": "ˈhɔlˌweɪ",
+   "es": "pasillo",
+   "kind": "word"
+  },
+  "cushion": {
+   "lemma": "cushion",
+   "pos": "noun",
+   "ipa": "ˈkʊʃən",
+   "es": "cojín",
+   "kind": "word"
+  },
+  "patient": {
+   "lemma": "patient",
+   "pos": "noun",
+   "ipa": "ˈpeɪʃənt",
+   "es": "paciente (persona enferma)",
+   "kind": "word",
+   "en": "a sick person that a doctor looks after"
+  },
+  "borrow": {
+   "lemma": "borrow",
+   "pos": "verb",
+   "ipa": "ˈbɑroʊ",
+   "es": "pedir prestado",
+   "kind": "word"
+  },
+  "eye": {
+   "lemma": "eye",
+   "pos": "noun",
+   "ipa": "aɪ",
+   "es": "ojo",
+   "kind": "word"
+  },
+  "wooden": {
+   "lemma": "wooden",
+   "pos": "adjective",
+   "ipa": "ˈwʊdən",
+   "es": "de madera",
+   "kind": "word"
+  },
+  "roll": {
+   "lemma": "roll",
+   "pos": "verb",
+   "ipa": "roʊl",
+   "es": "rodar",
+   "kind": "word"
+  },
+  "start_begin": {
+   "lemma": "start",
+   "pos": "verb",
+   "ipa": "stɑrt",
+   "es": "empezar",
+   "kind": "word"
+  },
+  "giggle": {
+   "lemma": "giggle",
+   "pos": "verb",
+   "ipa": "ˈɡɪɡəl",
+   "es": "reírse (con risita)",
+   "kind": "word"
+  },
+  "afternoon": {
+   "lemma": "afternoon",
+   "pos": "noun",
+   "ipa": "ˌæftərˈnun",
+   "es": "tarde",
+   "kind": "word"
+  },
+  "toothbrush": {
+   "lemma": "toothbrush",
+   "pos": "noun",
+   "ipa": "ˈtuθbrəʃ",
+   "es": "cepillo de dientes",
+   "kind": "word"
+  },
+  "drum": {
+   "lemma": "drum",
+   "pos": "noun",
+   "ipa": "drʌm",
+   "es": "tambor",
+   "kind": "word"
+  },
+  "kite": {
+   "lemma": "kite",
+   "pos": "noun",
+   "ipa": "kaɪt",
+   "es": "cometa, papalote",
+   "kind": "word"
+  },
+  "string_kite": {
+   "lemma": "string",
+   "pos": "noun",
+   "ipa": "strɪŋ",
+   "es": "cuerda, hilo",
+   "kind": "word"
+  },
+  "backward": {
+   "lemma": "backward",
+   "pos": "adverb",
+   "ipa": "ˈbækwərd",
+   "es": "hacia atrás",
+   "kind": "word"
+  },
+  "bear": {
+   "lemma": "bear",
+   "pos": "noun",
+   "ipa": "bɛr",
+   "es": "oso (de peluche)",
+   "kind": "word"
+  },
+  "dance": {
+   "lemma": "dance",
+   "pos": "verb",
+   "ipa": "dæns",
+   "es": "bailar",
+   "kind": "word"
+  },
+  "neighbor": {
+   "lemma": "neighbor",
+   "pos": "noun",
+   "ipa": "ˈneɪbər",
+   "es": "vecino",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "dont_have_to": {
+   "lemma": "don't have to",
+   "pos": "phrase",
+   "ipa": "doʊnt hæv tu",
+   "es": "no tener que (no es obligatorio)",
+   "kind": "chunk"
+  },
+  "one_legged": {
+   "lemma": "legged",
+   "pos": "adjective",
+   "ipa": "ˈlɛɡɪd",
+   "es": "de una pata (de una sola pierna)",
+   "kind": "word"
+  },
+  "footstep": {
+   "lemma": "footstep",
+   "pos": "noun",
+   "ipa": "ˈfʊtˌstɛp",
+   "es": "paso (el ruido)",
+   "kind": "word"
+  },
+  "walking_stick": {
+   "lemma": "walking stick",
+   "pos": "noun",
+   "ipa": "ˈwɔkɪŋ stɪk",
+   "es": "bastón",
+   "kind": "chunk"
+  },
+  "row_line": {
+   "lemma": "row",
+   "pos": "noun",
+   "ipa": "roʊ",
+   "es": "fila",
+   "kind": "word"
+  },
+  "in_charge": {
+   "lemma": "in charge",
+   "pos": "phrase",
+   "ipa": "ɪn tʃɑrdʒ",
+   "es": "al mando, a cargo",
+   "kind": "chunk"
+  },
+  "tape": {
+   "lemma": "tape",
+   "pos": "noun",
+   "ipa": "teɪp",
+   "es": "cinta adhesiva",
+   "kind": "word"
+  },
+  "leather": {
+   "lemma": "leather",
+   "pos": "noun",
+   "ipa": "ˈlɛðər",
+   "es": "cuero",
+   "kind": "word"
+  },
+  "glue": {
+   "lemma": "glue",
+   "pos": "noun",
+   "ipa": "ɡlu",
+   "es": "pegamento",
+   "kind": "word"
+  },
+  "sorry_apology": {
+   "lemma": "sorry",
+   "pos": "adjective",
+   "ipa": "ˈsɑri",
+   "es": "apenado (pide perdón)",
+   "kind": "word"
+  },
+  "patient_calm": {
+   "lemma": "patient",
+   "pos": "adjective",
+   "ipa": "ˈpeɪʃənt",
+   "es": "tranquilo, paciente",
+   "kind": "word",
+   "en": "able to wait calmly"
+  },
+  "railway": {
+   "lemma": "railway",
+   "pos": "noun",
+   "ipa": "ˈreɪlˌweɪ",
+   "es": "ferrocarril",
+   "kind": "word"
+  },
+  "screwdriver": {
+   "lemma": "screwdriver",
+   "pos": "noun",
+   "ipa": "ˈskruˌdraɪvər",
+   "es": "destornillador",
+   "kind": "word"
+  },
+  "butter_knife": {
+   "lemma": "butter knife",
+   "pos": "noun",
+   "ipa": "ˈbʌtər naɪf",
+   "es": "cuchillo para la mantequilla",
+   "kind": "chunk"
+  },
+  "tool": {
+   "lemma": "tool",
+   "pos": "noun",
+   "ipa": "tul",
+   "es": "herramienta",
+   "kind": "word"
+  },
+  "hold": {
+   "lemma": "hold",
+   "pos": "verb",
+   "ipa": "hoʊld",
+   "es": "sostener, agarrar",
+   "kind": "word"
+  },
+  "hurt_ache": {
+   "lemma": "hurt",
+   "pos": "verb",
+   "ipa": "hɝt",
+   "es": "doler",
+   "kind": "word"
+  },
+  "sewing_machine": {
+   "lemma": "sewing machine",
+   "pos": "noun",
+   "ipa": "ˈsoʊɪŋ məˈʃin",
+   "es": "máquina de coser",
+   "kind": "chunk"
+  },
+  "watch_look": {
+   "lemma": "watch",
+   "pos": "verb",
+   "ipa": "wɑtʃ",
+   "es": "mirar, observar",
+   "kind": "word"
+  },
+  "sideways": {
+   "lemma": "sideways",
+   "pos": "adverb",
+   "ipa": "ˈsaɪˌdweɪz",
+   "es": "de lado",
+   "kind": "word"
+  },
+  "violin": {
+   "lemma": "violin",
+   "pos": "noun",
+   "ipa": "vaɪəˈlɪn",
+   "es": "violín",
+   "kind": "word"
+  },
+  "cook_person": {
+   "lemma": "cook",
+   "pos": "noun",
+   "ipa": "kʊk",
+   "es": "cocinero",
+   "kind": "word"
+  },
+  "screw": {
+   "lemma": "screw",
+   "pos": "noun",
+   "ipa": "skru",
+   "es": "tornillo",
+   "kind": "word"
+  },
+  "secret": {
+   "lemma": "secret",
+   "pos": "noun",
+   "ipa": "ˈsikrət",
+   "es": "secreto",
+   "kind": "word"
+  },
+  "pocket": {
+   "lemma": "pocket",
+   "pos": "noun",
+   "ipa": "ˈpɑkət",
+   "es": "bolsillo",
+   "kind": "word"
+  },
+  "tin_metal": {
+   "lemma": "tin",
+   "pos": "noun",
+   "ipa": "tɪn",
+   "es": "hojalata",
+   "kind": "word"
+  },
+  "key_windup": {
+   "lemma": "key",
+   "pos": "noun",
+   "ipa": "ki",
+   "es": "llave (para dar cuerda)",
+   "kind": "word"
+  },
+  "sing": {
+   "lemma": "sing",
+   "pos": "verb",
+   "ipa": "sɪŋ",
+   "es": "cantar",
+   "kind": "word"
+  },
+  "really_broken": {
+   "lemma": "really",
+   "pos": "adverb",
+   "ipa": "ˈrɪli",
+   "es": "de verdad",
+   "kind": "word"
+  },
+  "drawer": {
+   "lemma": "drawer",
+   "pos": "noun",
+   "ipa": "drɔr",
+   "es": "cajón",
+   "kind": "word"
+  },
+  "scared": {
+   "lemma": "scared",
+   "pos": "adjective",
+   "ipa": "skɛrd",
+   "es": "asustado",
+   "kind": "word"
+  },
+  "quiet": {
+   "lemma": "quiet",
+   "pos": "adjective",
+   "ipa": "ˈkwaɪət",
+   "es": "en silencio, callado",
+   "kind": "word"
+  },
+  "grain_of_rice": {
+   "lemma": "grain of rice",
+   "pos": "noun",
+   "ipa": "ɡreɪn əv raɪs",
+   "es": "grano de arroz",
+   "kind": "chunk"
+  },
+  "feed": {
+   "lemma": "feed",
+   "pos": "verb",
+   "ipa": "fid",
+   "es": "dar de comer",
+   "kind": "word"
+  },
+  "beak": {
+   "lemma": "beak",
+   "pos": "noun",
+   "ipa": "bik",
+   "es": "pico (de un ave)",
+   "kind": "word"
+  },
+  "clap": {
+   "lemma": "clap",
+   "pos": "verb",
+   "ipa": "klæp",
+   "es": "aplaudir",
+   "kind": "word"
+  },
+  "need_to": {
+   "lemma": "need to",
+   "pos": "phrase",
+   "ipa": "nid tu",
+   "es": "necesitar, hacer falta",
+   "kind": "chunk"
+  },
+  "whose": {
+   "lemma": "whose",
+   "pos": "adjective",
+   "ipa": "huz",
+   "es": "de quién",
+   "kind": "word"
+  },
+  "miss_feel": {
+   "lemma": "miss",
+   "pos": "verb",
+   "ipa": "mɪs",
+   "es": "extrañar, echar de menos",
+   "kind": "word"
+  },
+  "wire": {
+   "lemma": "wire",
+   "pos": "noun",
+   "ipa": "ˈwaɪər",
+   "es": "cable, alambre",
+   "kind": "word"
+  },
+  "neat": {
+   "lemma": "neat",
+   "pos": "adjective",
+   "ipa": "nit",
+   "es": "ordenado, prolijo",
+   "kind": "word"
+  },
+  "head_doctor": {
+   "lemma": "head",
+   "pos": "adjective",
+   "ipa": "hɛd",
+   "es": "jefe, principal",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 13,
+   "end": 17,
+   "text": "Tail",
+   "sense": "tail"
+  },
+  {
+   "p": 1,
+   "start": 81,
+   "end": 86,
+   "text": "bored",
+   "sense": "bored"
+  },
+  {
+   "p": 1,
+   "start": 194,
+   "end": 200,
+   "text": "trying",
+   "sense": "try"
+  },
+  {
+   "p": 2,
+   "start": 54,
+   "end": 58,
+   "text": "sick",
+   "sense": "sick"
+  },
+  {
+   "p": 3,
+   "start": 5,
+   "end": 13,
+   "text": "examines",
+   "sense": "examine"
+  },
+  {
+   "p": 4,
+   "start": 14,
+   "end": 19,
+   "text": "fixes",
+   "sense": "fix_repair"
+  },
+  {
+   "p": 6,
+   "start": 58,
+   "end": 62,
+   "text": "tail",
+   "sense": "tail"
+  },
+  {
+   "p": 6,
+   "start": 82,
+   "end": 88,
+   "text": "thread",
+   "sense": "thread"
+  },
+  {
+   "p": 6,
+   "start": 105,
+   "end": 111,
+   "text": "needle",
+   "sense": "needle"
+  },
+  {
+   "p": 7,
+   "start": 28,
+   "end": 35,
+   "text": "needles",
+   "sense": "needle"
+  },
+  {
+   "p": 7,
+   "start": 166,
+   "end": 170,
+   "text": "tail",
+   "sense": "tail"
+  },
+  {
+   "p": 7,
+   "start": 184,
+   "end": 191,
+   "text": "crooked",
+   "sense": "crooked"
+  },
+  {
+   "p": 7,
+   "start": 246,
+   "end": 250,
+   "text": "sure",
+   "sense": "make_sure",
+   "chunk": {
+    "start": 241,
+    "end": 250,
+    "text": "make sure",
+    "es": "asegurarse"
+   }
+  },
+  {
+   "p": 8,
+   "start": 152,
+   "end": 158,
+   "text": "needle",
+   "sense": "needle"
+  },
+  {
+   "p": 9,
+   "start": 14,
+   "end": 18,
+   "text": "lion",
+   "sense": "lion"
+  },
+  {
+   "p": 11,
+   "start": 52,
+   "end": 60,
+   "text": "elevator",
+   "sense": "elevator"
+  },
+  {
+   "p": 12,
+   "start": 46,
+   "end": 50,
+   "text": "FISH",
+   "sense": "fish"
+  },
+  {
+   "p": 15,
+   "start": 35,
+   "end": 42,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 15,
+   "start": 123,
+   "end": 131,
+   "text": "cushions",
+   "sense": "cushion"
+  },
+  {
+   "p": 15,
+   "start": 154,
+   "end": 162,
+   "text": "patients",
+   "sense": "patient"
+  },
+  {
+   "p": 15,
+   "start": 172,
+   "end": 180,
+   "text": "borrowed",
+   "sense": "borrow"
+  },
+  {
+   "p": 16,
+   "start": 72,
+   "end": 75,
+   "text": "eye",
+   "sense": "eye"
+  },
+  {
+   "p": 16,
+   "start": 136,
+   "end": 142,
+   "text": "wooden",
+   "sense": "wooden"
+  },
+  {
+   "p": 16,
+   "start": 156,
+   "end": 160,
+   "text": "roll",
+   "sense": "roll"
+  },
+  {
+   "p": 19,
+   "start": 104,
+   "end": 108,
+   "text": "When",
+   "sense": "start_begin",
+   "chunk": {
+    "start": 104,
+    "end": 121,
+    "text": "When did it start",
+    "es": "¿Cuándo empezó?"
+   }
+  },
+  {
+   "p": 19,
+   "start": 195,
+   "end": 202,
+   "text": "giggled",
+   "sense": "giggle"
+  },
+  {
+   "p": 20,
+   "start": 7,
+   "end": 16,
+   "text": "afternoon",
+   "sense": "afternoon"
+  },
+  {
+   "p": 20,
+   "start": 87,
+   "end": 97,
+   "text": "toothbrush",
+   "sense": "toothbrush"
+  },
+  {
+   "p": 25,
+   "start": 56,
+   "end": 60,
+   "text": "drum",
+   "sense": "drum"
+  },
+  {
+   "p": 25,
+   "start": 82,
+   "end": 86,
+   "text": "kite",
+   "sense": "kite"
+  },
+  {
+   "p": 25,
+   "start": 97,
+   "end": 103,
+   "text": "string",
+   "sense": "string_kite"
+  },
+  {
+   "p": 25,
+   "start": 138,
+   "end": 146,
+   "text": "backward",
+   "sense": "backward",
+   "chunk": {
+    "start": 133,
+    "end": 146,
+    "text": "walk backward",
+    "es": "caminar hacia atrás"
+   }
+  },
+  {
+   "p": 25,
+   "start": 190,
+   "end": 194,
+   "text": "bear",
+   "sense": "bear"
+  },
+  {
+   "p": 26,
+   "start": 265,
+   "end": 270,
+   "text": "dance",
+   "sense": "dance"
+  },
+  {
+   "p": 30,
+   "start": 142,
+   "end": 150,
+   "text": "neighbor",
+   "sense": "neighbor"
+  },
+  {
+   "p": 30,
+   "start": 218,
+   "end": 226,
+   "text": "elevator",
+   "sense": "elevator"
+  },
+  {
+   "p": 31,
+   "start": 102,
+   "end": 107,
+   "text": "don't",
+   "sense": "dont_have_to",
+   "chunk": {
+    "start": 98,
+    "end": 115,
+    "text": "You don't have to",
+    "es": "No tienes que"
+   }
+  },
+  {
+   "p": 33,
+   "start": 82,
+   "end": 89,
+   "text": "cushion",
+   "sense": "cushion"
+  },
+  {
+   "p": 33,
+   "start": 97,
+   "end": 100,
+   "text": "one",
+   "sense": "one_legged",
+   "chunk": {
+    "start": 97,
+    "end": 107,
+    "text": "one-legged",
+    "es": "de una pata (de una sola pierna)"
+   }
+  },
+  {
+   "p": 33,
+   "start": 137,
+   "end": 146,
+   "text": "footsteps",
+   "sense": "footstep"
+  },
+  {
+   "p": 34,
+   "start": 160,
+   "end": 165,
+   "text": "stick",
+   "sense": "walking_stick",
+   "chunk": {
+    "start": 152,
+    "end": 165,
+    "text": "walking stick",
+    "es": "bastón"
+   }
+  },
+  {
+   "p": 35,
+   "start": 61,
+   "end": 64,
+   "text": "row",
+   "sense": "row_line"
+  },
+  {
+   "p": 36,
+   "start": 11,
+   "end": 17,
+   "text": "charge",
+   "sense": "in_charge"
+  },
+  {
+   "p": 38,
+   "start": 25,
+   "end": 29,
+   "text": "drum",
+   "sense": "drum"
+  },
+  {
+   "p": 38,
+   "start": 72,
+   "end": 76,
+   "text": "tape",
+   "sense": "tape"
+  },
+  {
+   "p": 38,
+   "start": 87,
+   "end": 94,
+   "text": "leather",
+   "sense": "leather"
+  },
+  {
+   "p": 38,
+   "start": 109,
+   "end": 113,
+   "text": "glue",
+   "sense": "glue"
+  },
+  {
+   "p": 38,
+   "start": 141,
+   "end": 145,
+   "text": "tape",
+   "sense": "tape"
+  },
+  {
+   "p": 40,
+   "start": 10,
+   "end": 15,
+   "text": "sorry",
+   "sense": "sorry_apology"
+  },
+  {
+   "p": 40,
+   "start": 20,
+   "end": 27,
+   "text": "patient",
+   "sense": "patient_calm"
+  },
+  {
+   "p": 40,
+   "start": 90,
+   "end": 97,
+   "text": "cushion",
+   "sense": "cushion"
+  },
+  {
+   "p": 40,
+   "start": 172,
+   "end": 179,
+   "text": "railway",
+   "sense": "railway"
+  },
+  {
+   "p": 40,
+   "start": 289,
+   "end": 300,
+   "text": "screwdriver",
+   "sense": "screwdriver"
+  },
+  {
+   "p": 41,
+   "start": 17,
+   "end": 22,
+   "text": "knife",
+   "sense": "butter_knife",
+   "chunk": {
+    "start": 10,
+    "end": 22,
+    "text": "butter knife",
+    "es": "cuchillo para la mantequilla"
+   }
+  },
+  {
+   "p": 45,
+   "start": 88,
+   "end": 93,
+   "text": "tools",
+   "sense": "tool"
+  },
+  {
+   "p": 45,
+   "start": 154,
+   "end": 158,
+   "text": "hold",
+   "sense": "hold"
+  },
+  {
+   "p": 45,
+   "start": 161,
+   "end": 172,
+   "text": "screwdriver",
+   "sense": "screwdriver"
+  },
+  {
+   "p": 45,
+   "start": 259,
+   "end": 264,
+   "text": "hurts",
+   "sense": "hurt_ache",
+   "chunk": {
+    "start": 250,
+    "end": 264,
+    "text": "where it hurts",
+    "es": "dónde le duele"
+   }
+  },
+  {
+   "p": 46,
+   "start": 46,
+   "end": 53,
+   "text": "machine",
+   "sense": "sewing_machine",
+   "chunk": {
+    "start": 39,
+    "end": 53,
+    "text": "sewing machine",
+    "es": "máquina de coser"
+   }
+  },
+  {
+   "p": 47,
+   "start": 45,
+   "end": 50,
+   "text": "watch",
+   "sense": "watch_look"
+  },
+  {
+   "p": 47,
+   "start": 101,
+   "end": 109,
+   "text": "cushions",
+   "sense": "cushion"
+  },
+  {
+   "p": 47,
+   "start": 126,
+   "end": 133,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 47,
+   "start": 171,
+   "end": 179,
+   "text": "sideways",
+   "sense": "sideways"
+  },
+  {
+   "p": 48,
+   "start": 99,
+   "end": 108,
+   "text": "neighbors",
+   "sense": "neighbor"
+  },
+  {
+   "p": 48,
+   "start": 132,
+   "end": 138,
+   "text": "violin",
+   "sense": "violin"
+  },
+  {
+   "p": 50,
+   "start": 52,
+   "end": 56,
+   "text": "cook",
+   "sense": "cook_person"
+  },
+  {
+   "p": 51,
+   "start": 68,
+   "end": 73,
+   "text": "drums",
+   "sense": "drum"
+  },
+  {
+   "p": 53,
+   "start": 29,
+   "end": 34,
+   "text": "screw",
+   "sense": "screw"
+  },
+  {
+   "p": 54,
+   "start": 69,
+   "end": 73,
+   "text": "bear",
+   "sense": "bear"
+  },
+  {
+   "p": 54,
+   "start": 82,
+   "end": 88,
+   "text": "secret",
+   "sense": "secret"
+  },
+  {
+   "p": 56,
+   "start": 100,
+   "end": 106,
+   "text": "pocket",
+   "sense": "pocket"
+  },
+  {
+   "p": 57,
+   "start": 22,
+   "end": 25,
+   "text": "tin",
+   "sense": "tin_metal"
+  },
+  {
+   "p": 57,
+   "start": 99,
+   "end": 102,
+   "text": "key",
+   "sense": "key_windup"
+  },
+  {
+   "p": 58,
+   "start": 61,
+   "end": 64,
+   "text": "key",
+   "sense": "key_windup"
+  },
+  {
+   "p": 58,
+   "start": 90,
+   "end": 94,
+   "text": "sung",
+   "sense": "sing"
+  },
+  {
+   "p": 60,
+   "start": 141,
+   "end": 147,
+   "text": "really",
+   "sense": "really_broken",
+   "chunk": {
+    "start": 141,
+    "end": 154,
+    "text": "really broken",
+    "es": "está roto de verdad"
+   }
+  },
+  {
+   "p": 61,
+   "start": 41,
+   "end": 47,
+   "text": "drawer",
+   "sense": "drawer"
+  },
+  {
+   "p": 62,
+   "start": 86,
+   "end": 92,
+   "text": "scared",
+   "sense": "scared"
+  },
+  {
+   "p": 63,
+   "start": 49,
+   "end": 60,
+   "text": "screwdriver",
+   "sense": "screwdriver"
+  },
+  {
+   "p": 65,
+   "start": 28,
+   "end": 35,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 65,
+   "start": 51,
+   "end": 56,
+   "text": "quiet",
+   "sense": "quiet"
+  },
+  {
+   "p": 65,
+   "start": 140,
+   "end": 142,
+   "text": "of",
+   "sense": "grain_of_rice",
+   "chunk": {
+    "start": 134,
+    "end": 147,
+    "text": "grain of rice",
+    "es": "grano de arroz"
+   }
+  },
+  {
+   "p": 67,
+   "start": 50,
+   "end": 54,
+   "text": "feed",
+   "sense": "feed"
+  },
+  {
+   "p": 68,
+   "start": 14,
+   "end": 17,
+   "text": "key",
+   "sense": "key_windup"
+  },
+  {
+   "p": 68,
+   "start": 99,
+   "end": 103,
+   "text": "beak",
+   "sense": "beak"
+  },
+  {
+   "p": 68,
+   "start": 238,
+   "end": 242,
+   "text": "clap",
+   "sense": "clap"
+  },
+  {
+   "p": 68,
+   "start": 368,
+   "end": 370,
+   "text": "to",
+   "sense": "need_to",
+   "chunk": {
+    "start": 361,
+    "end": 370,
+    "text": "needed to",
+    "es": "necesitar, hacer falta"
+   }
+  },
+  {
+   "p": 70,
+   "start": 171,
+   "end": 176,
+   "text": "whose",
+   "sense": "whose"
+  },
+  {
+   "p": 71,
+   "start": 14,
+   "end": 18,
+   "text": "miss",
+   "sense": "miss_feel"
+  },
+  {
+   "p": 73,
+   "start": 22,
+   "end": 29,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 73,
+   "start": 78,
+   "end": 86,
+   "text": "cushions",
+   "sense": "cushion"
+  },
+  {
+   "p": 73,
+   "start": 178,
+   "end": 183,
+   "text": "wires",
+   "sense": "wire"
+  },
+  {
+   "p": 73,
+   "start": 295,
+   "end": 299,
+   "text": "neat",
+   "sense": "neat"
+  },
+  {
+   "p": 74,
+   "start": 87,
+   "end": 93,
+   "text": "DOCTOR",
+   "sense": "head_doctor",
+   "chunk": {
+    "start": 82,
+    "end": 93,
+    "text": "HEAD DOCTOR",
+    "es": "MÉDICA JEFA"
+   }
+  }
+ ]
+}

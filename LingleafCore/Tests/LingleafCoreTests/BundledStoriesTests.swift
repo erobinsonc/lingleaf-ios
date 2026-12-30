@@ -41,10 +41,12 @@ final class BundledStoriesTests: XCTestCase {
         }
     }
 
-    func testTheShelfHoldsThreeStoriesAtEveryLevelWithSensesAndNoStrayFiles() throws {
-        for level in ["A1", "A2", "B1", "B2", "C1", "C2"] {
-            XCTAssertEqual(BundledStory.shelf(level: level).filter(\.hasSenses).count, 3, level)
+    func testTheShelfHoldsItsStoriesAtEveryLevelWithSensesAndNoStrayFiles() throws {
+        let counts = ["A1": 4, "A2": 4, "B1": 9, "B2": 8, "C1": 5, "C2": 4]
+        for level in BundledStory.levels {
+            XCTAssertEqual(BundledStory.shelf(level: level).count, counts[level], level)
         }
+        XCTAssertEqual(BundledStory.shelf.filter { !$0.hasSenses }.map(\.resource), [], "every story has its senses file")
         let names = try FileManager.default.contentsOfDirectory(atPath: Self.books.path)
         var expected: Set<String> = ["LICENSE"]
         for story in BundledStory.shelf {

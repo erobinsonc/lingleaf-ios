@@ -1,0 +1,451 @@
+{
+ "schemaVersion": 1,
+ "story": "the-red-boat",
+ "senses": {
+  "years_old": {
+   "lemma": "years old",
+   "pos": "phrase",
+   "ipa": "jɪrz oʊld",
+   "es": "años (de edad)",
+   "kind": "chunk"
+  },
+  "every": {
+   "lemma": "every",
+   "pos": "adjective",
+   "ipa": "ˈɛvəri",
+   "es": "cada, todos los",
+   "kind": "word"
+  },
+  "sound": {
+   "lemma": "sound",
+   "pos": "noun",
+   "ipa": "saʊnd",
+   "es": "sonido",
+   "kind": "word"
+  },
+  "wave": {
+   "lemma": "wave",
+   "pos": "noun",
+   "ipa": "weɪv",
+   "es": "ola",
+   "kind": "word",
+   "en": "a line of water that moves on the sea"
+  },
+  "hole": {
+   "lemma": "hole",
+   "pos": "noun",
+   "ipa": "hoʊl",
+   "es": "agujero",
+   "kind": "word"
+  },
+  "fix": {
+   "lemma": "fix",
+   "pos": "verb",
+   "ipa": "fɪks",
+   "es": "arreglar",
+   "kind": "word"
+  },
+  "bark": {
+   "lemma": "bark",
+   "pos": "verb",
+   "ipa": "bɑrk",
+   "es": "ladrar",
+   "kind": "word"
+  },
+  "run_home": {
+   "lemma": "run home",
+   "pos": "phrase",
+   "ipa": "rʌn hoʊm",
+   "es": "correr a casa",
+   "kind": "chunk"
+  },
+  "ask_for": {
+   "lemma": "ask for",
+   "pos": "phrasal verb",
+   "ipa": "æsk fɔr",
+   "es": "pedir",
+   "kind": "chunk"
+  },
+  "fisherman": {
+   "lemma": "fisherman",
+   "pos": "noun",
+   "ipa": "ˈfɪʃərˌmæn",
+   "es": "pescador",
+   "kind": "word"
+  },
+  "wood": {
+   "lemma": "wood",
+   "pos": "noun",
+   "ipa": "wʊd",
+   "es": "madera",
+   "kind": "word"
+  },
+  "paint": {
+   "lemma": "paint",
+   "pos": "noun",
+   "ipa": "peɪnt",
+   "es": "pintura",
+   "kind": "word",
+   "en": "the color you put on walls or boats"
+  },
+  "a_lot_of": {
+   "lemma": "a lot of",
+   "pos": "phrase",
+   "ipa": "ə lɑt əv",
+   "es": "mucho",
+   "kind": "chunk"
+  },
+  "work_on": {
+   "lemma": "work on",
+   "pos": "phrasal verb",
+   "ipa": "wɝk ɑn",
+   "es": "trabajar en",
+   "kind": "chunk"
+  },
+  "paint_2": {
+   "lemma": "paint",
+   "pos": "verb",
+   "ipa": "peɪnt",
+   "es": "pintar",
+   "kind": "word",
+   "en": "to put color on something"
+  },
+  "ready": {
+   "lemma": "ready",
+   "pos": "adjective",
+   "ipa": "ˈrɛdi",
+   "es": "listo, terminado",
+   "kind": "word"
+  },
+  "look": {
+   "lemma": "look",
+   "pos": "verb",
+   "ipa": "lʊk",
+   "es": "verse, parecer",
+   "kind": "word",
+   "en": "to seem, to have the appearance of"
+  },
+  "push": {
+   "lemma": "push",
+   "pos": "verb",
+   "ipa": "pʊʃ",
+   "es": "empujar",
+   "kind": "word"
+  },
+  "jump_in": {
+   "lemma": "jump in",
+   "pos": "phrasal verb",
+   "ipa": "dʒʌmp ɪn",
+   "es": "saltar adentro",
+   "kind": "chunk"
+  },
+  "calm": {
+   "lemma": "calm",
+   "pos": "adjective",
+   "ipa": "kɑm",
+   "es": "tranquilo",
+   "kind": "word"
+  },
+  "work": {
+   "lemma": "work",
+   "pos": "verb",
+   "ipa": "wɝk",
+   "es": "funcionar",
+   "kind": "word",
+   "en": "to do what it should do"
+  },
+  "of_course": {
+   "lemma": "of course",
+   "pos": "phrase",
+   "ipa": "əv kɔrs",
+   "es": "claro, por supuesto",
+   "kind": "chunk"
+  },
+  "together": {
+   "lemma": "together",
+   "pos": "adverb",
+   "ipa": "təˈɡɛðər",
+   "es": "juntos",
+   "kind": "word"
+  },
+  "look_at": {
+   "lemma": "look at",
+   "pos": "phrasal verb",
+   "ipa": "lʊk æt",
+   "es": "mirar",
+   "kind": "chunk"
+  },
+  "think_about": {
+   "lemma": "think about",
+   "pos": "phrasal verb",
+   "ipa": "θɪŋk əˈbaʊt",
+   "es": "pensar en",
+   "kind": "chunk"
+  },
+  "tomorrow": {
+   "lemma": "tomorrow",
+   "pos": "noun",
+   "ipa": "təˈmɑˌroʊ",
+   "es": "mañana (el día siguiente)",
+   "kind": "word"
+  },
+  "go_fishing": {
+   "lemma": "go fishing",
+   "pos": "phrase",
+   "ipa": "ɡoʊ ˈfɪʃɪŋ",
+   "es": "ir a pescar",
+   "kind": "chunk"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 45,
+   "end": 48,
+   "text": "ten",
+   "sense": "years_old",
+   "chunk": {
+    "start": 45,
+    "end": 58,
+    "text": "ten years old",
+    "es": "diez años (de edad)"
+   }
+  },
+  {
+   "p": 1,
+   "start": 0,
+   "end": 5,
+   "text": "Every",
+   "sense": "every"
+  },
+  {
+   "p": 1,
+   "start": 97,
+   "end": 102,
+   "text": "sound",
+   "sense": "sound"
+  },
+  {
+   "p": 1,
+   "start": 110,
+   "end": 115,
+   "text": "waves",
+   "sense": "wave"
+  },
+  {
+   "p": 2,
+   "start": 86,
+   "end": 90,
+   "text": "hole",
+   "sense": "hole"
+  },
+  {
+   "p": 3,
+   "start": 39,
+   "end": 42,
+   "text": "fix",
+   "sense": "fix"
+  },
+  {
+   "p": 4,
+   "start": 4,
+   "end": 9,
+   "text": "barks",
+   "sense": "bark"
+  },
+  {
+   "p": 5,
+   "start": 4,
+   "end": 8,
+   "text": "runs",
+   "sense": "run_home",
+   "chunk": {
+    "start": 4,
+    "end": 13,
+    "text": "runs home",
+    "es": "corre a casa"
+   }
+  },
+  {
+   "p": 5,
+   "start": 18,
+   "end": 22,
+   "text": "asks",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 18,
+    "end": 42,
+    "text": "asks his grandfather for",
+    "es": "le pide a su abuelo"
+   }
+  },
+  {
+   "p": 5,
+   "start": 70,
+   "end": 79,
+   "text": "fisherman",
+   "sense": "fisherman"
+  },
+  {
+   "p": 6,
+   "start": 53,
+   "end": 57,
+   "text": "wood",
+   "sense": "wood"
+  },
+  {
+   "p": 6,
+   "start": 59,
+   "end": 64,
+   "text": "paint",
+   "sense": "paint"
+  },
+  {
+   "p": 6,
+   "start": 70,
+   "end": 71,
+   "text": "a",
+   "sense": "a_lot_of",
+   "chunk": {
+    "start": 70,
+    "end": 78,
+    "text": "a lot of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 7,
+   "start": 39,
+   "end": 43,
+   "text": "work",
+   "sense": "work_on",
+   "chunk": {
+    "start": 39,
+    "end": 46,
+    "text": "work on",
+    "es": "trabajar en"
+   }
+  },
+  {
+   "p": 7,
+   "start": 118,
+   "end": 123,
+   "text": "paint",
+   "sense": "paint_2"
+  },
+  {
+   "p": 8,
+   "start": 23,
+   "end": 28,
+   "text": "ready",
+   "sense": "ready"
+  },
+  {
+   "p": 8,
+   "start": 33,
+   "end": 38,
+   "text": "looks",
+   "sense": "look"
+  },
+  {
+   "p": 9,
+   "start": 12,
+   "end": 18,
+   "text": "pushes",
+   "sense": "push"
+  },
+  {
+   "p": 9,
+   "start": 70,
+   "end": 75,
+   "text": "jumps",
+   "sense": "jump_in",
+   "chunk": {
+    "start": 70,
+    "end": 78,
+    "text": "jumps in",
+    "es": "salta adentro"
+   }
+  },
+  {
+   "p": 9,
+   "start": 113,
+   "end": 117,
+   "text": "calm",
+   "sense": "calm"
+  },
+  {
+   "p": 10,
+   "start": 4,
+   "end": 9,
+   "text": "works",
+   "sense": "work"
+  },
+  {
+   "p": 11,
+   "start": 1,
+   "end": 3,
+   "text": "Of",
+   "sense": "of_course",
+   "chunk": {
+    "start": 1,
+    "end": 10,
+    "text": "Of course",
+    "es": "claro, por supuesto"
+   }
+  },
+  {
+   "p": 11,
+   "start": 52,
+   "end": 60,
+   "text": "together",
+   "sense": "together"
+  },
+  {
+   "p": 12,
+   "start": 33,
+   "end": 38,
+   "text": "looks",
+   "sense": "look_at",
+   "chunk": {
+    "start": 33,
+    "end": 41,
+    "text": "looks at",
+    "es": "mira"
+   }
+  },
+  {
+   "p": 12,
+   "start": 70,
+   "end": 76,
+   "text": "thinks",
+   "sense": "think_about",
+   "chunk": {
+    "start": 70,
+    "end": 82,
+    "text": "thinks about",
+    "es": "piensa en"
+   }
+  },
+  {
+   "p": 12,
+   "start": 83,
+   "end": 91,
+   "text": "tomorrow",
+   "sense": "tomorrow"
+  },
+  {
+   "p": 12,
+   "start": 115,
+   "end": 117,
+   "text": "go",
+   "sense": "go_fishing",
+   "chunk": {
+    "start": 115,
+    "end": 125,
+    "text": "go fishing",
+    "es": "ir a pescar"
+   }
+  }
+ ]
+}

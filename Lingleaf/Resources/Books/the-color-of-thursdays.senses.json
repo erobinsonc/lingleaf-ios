@@ -1,0 +1,2202 @@
+{
+ "schemaVersion": 1,
+ "story": "the-color-of-thursdays",
+ "senses": {
+  "jar": {
+   "lemma": "jar",
+   "pos": "noun",
+   "ipa": "dʒɑr",
+   "es": "frasco",
+   "kind": "word"
+  },
+  "windowsill": {
+   "lemma": "windowsill",
+   "pos": "noun",
+   "ipa": "ˈwɪndoʊsɪl",
+   "es": "alféizar, repisa de la ventana",
+   "kind": "word"
+  },
+  "label_noun": {
+   "lemma": "label",
+   "pos": "noun",
+   "ipa": "ˈleɪbəl",
+   "es": "etiqueta",
+   "kind": "word"
+  },
+  "pale": {
+   "lemma": "pale",
+   "pos": "adjective",
+   "ipa": "peɪl",
+   "es": "pálido, claro",
+   "kind": "word"
+  },
+  "at_once": {
+   "lemma": "at once",
+   "pos": "phrase",
+   "ipa": "æt wʌns",
+   "es": "enseguida",
+   "kind": "chunk"
+  },
+  "tap_touch": {
+   "lemma": "tap",
+   "pos": "verb",
+   "ipa": "tæp",
+   "es": "dar golpecitos",
+   "kind": "word"
+  },
+  "measure": {
+   "lemma": "measure",
+   "pos": "verb",
+   "ipa": "ˈmɛʒər",
+   "es": "medir",
+   "kind": "word"
+  },
+  "faint": {
+   "lemma": "faint",
+   "pos": "adjective",
+   "ipa": "feɪnt",
+   "es": "tenue, débil",
+   "kind": "word"
+  },
+  "bank_river": {
+   "lemma": "bank",
+   "pos": "noun",
+   "ipa": "bæŋk",
+   "es": "orilla (del río; no «banco»)",
+   "kind": "word",
+   "en": "the land along the side of a river"
+  },
+  "downstream": {
+   "lemma": "downstream",
+   "pos": "adverb",
+   "ipa": "ˈdaʊnˈstrim",
+   "es": "río abajo",
+   "kind": "word"
+  },
+  "vanish": {
+   "lemma": "vanish",
+   "pos": "verb",
+   "ipa": "ˈvænɪʃ",
+   "es": "desaparecer",
+   "kind": "word"
+  },
+  "poison": {
+   "lemma": "poison",
+   "pos": "noun",
+   "ipa": "ˈpɔɪzən",
+   "es": "veneno",
+   "kind": "word"
+  },
+  "weather_face": {
+   "lemma": "weather",
+   "pos": "noun",
+   "ipa": "ˈwɛðər",
+   "es": "tiempo (el clima)",
+   "kind": "word"
+  },
+  "upstream": {
+   "lemma": "upstream",
+   "pos": "adverb",
+   "ipa": "ˈʌpˈstrim",
+   "es": "río arriba",
+   "kind": "word"
+  },
+  "bucket": {
+   "lemma": "bucket",
+   "pos": "noun",
+   "ipa": "ˈbʌkət",
+   "es": "balde, cubeta",
+   "kind": "word"
+  },
+  "rubber_gloves": {
+   "lemma": "rubber gloves",
+   "pos": "noun",
+   "ipa": "ˈrʌbər ɡlʌvz",
+   "es": "guantes de hule",
+   "kind": "chunk"
+  },
+  "rowing": {
+   "lemma": "rowing",
+   "pos": "noun",
+   "ipa": "ˈroʊɪŋ",
+   "es": "remo (el deporte)",
+   "kind": "word"
+  },
+  "stare": {
+   "lemma": "stare",
+   "pos": "verb",
+   "ipa": "stɛr",
+   "es": "mirar fijamente",
+   "kind": "word"
+  },
+  "how_long": {
+   "lemma": "how long",
+   "pos": "phrase",
+   "ipa": "haʊ lɔŋ",
+   "es": "cuánto tiempo",
+   "kind": "chunk"
+  },
+  "make_difference": {
+   "lemma": "make a difference",
+   "pos": "phrase",
+   "ipa": "meɪk ə ˈdɪfərəns",
+   "es": "cambiar algo, importar",
+   "kind": "chunk"
+  },
+  "footbridge": {
+   "lemma": "footbridge",
+   "pos": "noun",
+   "ipa": "ˈfʊtbrɪdʒ",
+   "es": "puente peatonal",
+   "kind": "word"
+  },
+  "ribbon": {
+   "lemma": "ribbon",
+   "pos": "noun",
+   "ipa": "ˈrɪbən",
+   "es": "cinta, listón",
+   "kind": "word"
+  },
+  "unroll": {
+   "lemma": "unroll",
+   "pos": "verb",
+   "ipa": "ˌʌnˈroʊl",
+   "es": "desenrollarse",
+   "kind": "word"
+  },
+  "scarf": {
+   "lemma": "scarf",
+   "pos": "noun",
+   "ipa": "skɑrf",
+   "es": "bufanda",
+   "kind": "word"
+  },
+  "pipe_tube": {
+   "lemma": "pipe",
+   "pos": "noun",
+   "ipa": "paɪp",
+   "es": "tubo, tubería",
+   "kind": "word"
+  },
+  "sniff": {
+   "lemma": "sniff",
+   "pos": "verb",
+   "ipa": "snɪf",
+   "es": "olfatear",
+   "kind": "word"
+  },
+  "garden": {
+   "lemma": "garden",
+   "pos": "noun",
+   "ipa": "ˈɡɑrdən",
+   "es": "jardín",
+   "kind": "word"
+  },
+  "rust": {
+   "lemma": "rust",
+   "pos": "noun",
+   "ipa": "rʌst",
+   "es": "óxido",
+   "kind": "word"
+  },
+  "dye": {
+   "lemma": "dye",
+   "pos": "noun",
+   "ipa": "daɪ",
+   "es": "tinte",
+   "kind": "word"
+  },
+  "layer": {
+   "lemma": "layer",
+   "pos": "noun",
+   "ipa": "ˈleɪər",
+   "es": "capa",
+   "kind": "word"
+  },
+  "magnet": {
+   "lemma": "magnet",
+   "pos": "noun",
+   "ipa": "ˈmæɡnət",
+   "es": "imán",
+   "kind": "word"
+  },
+  "acid": {
+   "lemma": "acid",
+   "pos": "adjective",
+   "ipa": "ˈæsəd",
+   "es": "ácido",
+   "kind": "word"
+  },
+  "dry": {
+   "lemma": "dry",
+   "pos": "verb",
+   "ipa": "draɪ",
+   "es": "secar",
+   "kind": "word"
+  },
+  "rock": {
+   "lemma": "rock",
+   "pos": "noun",
+   "ipa": "rɑk",
+   "es": "roca",
+   "kind": "word"
+  },
+  "silky": {
+   "lemma": "silky",
+   "pos": "adjective",
+   "ipa": "ˈsɪlki",
+   "es": "sedoso",
+   "kind": "word"
+  },
+  "apron": {
+   "lemma": "apron",
+   "pos": "noun",
+   "ipa": "ˈeɪprən",
+   "es": "delantal",
+   "kind": "word"
+  },
+  "oven": {
+   "lemma": "oven",
+   "pos": "noun",
+   "ipa": "ˈʌvən",
+   "es": "horno (de cocina)",
+   "kind": "word"
+  },
+  "clay": {
+   "lemma": "clay",
+   "pos": "noun",
+   "ipa": "kleɪ",
+   "es": "arcilla, barro",
+   "kind": "word"
+  },
+  "once_as_soon": {
+   "lemma": "once",
+   "pos": "adverb",
+   "ipa": "wʌns",
+   "es": "una vez que, en cuanto",
+   "kind": "word"
+  },
+  "spread_out": {
+   "lemma": "spread",
+   "pos": "verb",
+   "ipa": "sprɛd",
+   "es": "extender",
+   "kind": "word"
+  },
+  "roof_tile": {
+   "lemma": "roof tile",
+   "pos": "noun",
+   "ipa": "ruf taɪl",
+   "es": "teja",
+   "kind": "chunk"
+  },
+  "ceramics": {
+   "lemma": "ceramics",
+   "pos": "noun",
+   "ipa": "sərˈæmɪks",
+   "es": "cerámica",
+   "kind": "word"
+  },
+  "suppose": {
+   "lemma": "suppose",
+   "pos": "verb",
+   "ipa": "səˈpoʊz",
+   "es": "suponer, imaginar",
+   "kind": "word"
+  },
+  "blame": {
+   "lemma": "blame",
+   "pos": "verb",
+   "ipa": "bleɪm",
+   "es": "culpar",
+   "kind": "word"
+  },
+  "laundry": {
+   "lemma": "laundry",
+   "pos": "noun",
+   "ipa": "ˈlɔndri",
+   "es": "lavandería",
+   "kind": "word"
+  },
+  "sewer": {
+   "lemma": "sewer",
+   "pos": "noun",
+   "ipa": "ˈsuər",
+   "es": "alcantarilla, drenaje",
+   "kind": "word"
+  },
+  "ask": {
+   "lemma": "ask",
+   "pos": "verb",
+   "ipa": "æsk",
+   "es": "preguntar",
+   "kind": "word"
+  },
+  "politely": {
+   "lemma": "politely",
+   "pos": "adverb",
+   "ipa": "pəˈlaɪtli",
+   "es": "con educación",
+   "kind": "word"
+  },
+  "courtyard": {
+   "lemma": "courtyard",
+   "pos": "noun",
+   "ipa": "ˈkɔrtˌjɑrd",
+   "es": "patio",
+   "kind": "word"
+  },
+  "handwritten": {
+   "lemma": "handwritten",
+   "pos": "adjective",
+   "ipa": "ˈhænˌdrɪtən",
+   "es": "escrito a mano",
+   "kind": "word"
+  },
+  "kiln": {
+   "lemma": "kiln",
+   "pos": "noun",
+   "ipa": "kɪln",
+   "es": "horno (para cerámica)",
+   "kind": "word"
+  },
+  "braid": {
+   "lemma": "braid",
+   "pos": "noun",
+   "ipa": "breɪd",
+   "es": "trenza",
+   "kind": "word"
+  },
+  "light_up": {
+   "lemma": "light up",
+   "pos": "phrasal verb",
+   "ipa": "laɪt ʌp",
+   "es": "iluminarse",
+   "kind": "chunk"
+  },
+  "lovely": {
+   "lemma": "lovely",
+   "pos": "adjective",
+   "ipa": "ˈlʌvli",
+   "es": "encantador",
+   "kind": "word"
+  },
+  "sleeve": {
+   "lemma": "sleeve",
+   "pos": "noun",
+   "ipa": "sliv",
+   "es": "manga",
+   "kind": "word"
+  },
+  "wheelchair": {
+   "lemma": "wheelchair",
+   "pos": "noun",
+   "ipa": "ˈwilˌtʃɛr",
+   "es": "silla de ruedas",
+   "kind": "word"
+  },
+  "shape_verb": {
+   "lemma": "shape",
+   "pos": "verb",
+   "ipa": "ʃeɪp",
+   "es": "moldear, dar forma",
+   "kind": "word"
+  },
+  "sink_noun": {
+   "lemma": "sink",
+   "pos": "noun",
+   "ipa": "sɪŋk",
+   "es": "fregadero, pileta",
+   "kind": "word",
+   "en": "the basin where you wash things"
+  },
+  "drain": {
+   "lemma": "drain",
+   "pos": "noun",
+   "ipa": "dreɪn",
+   "es": "desagüe",
+   "kind": "word"
+  },
+  "stain": {
+   "lemma": "stain",
+   "pos": "noun",
+   "ipa": "steɪn",
+   "es": "mancha",
+   "kind": "word"
+  },
+  "at_same_time": {
+   "lemma": "all at once",
+   "pos": "phrase",
+   "ipa": "ɔl æt wʌns",
+   "es": "de una sola vez",
+   "kind": "chunk"
+  },
+  "glow": {
+   "lemma": "glow",
+   "pos": "verb",
+   "ipa": "ɡloʊ",
+   "es": "brillar",
+   "kind": "word"
+  },
+  "plumber": {
+   "lemma": "plumber",
+   "pos": "noun",
+   "ipa": "ˈplʌmər",
+   "es": "plomero",
+   "kind": "word"
+  },
+  "blocked": {
+   "lemma": "blocked",
+   "pos": "adjective",
+   "ipa": "blɑkt",
+   "es": "tapado, obstruido",
+   "kind": "word"
+  },
+  "rainwater": {
+   "lemma": "rainwater",
+   "pos": "noun",
+   "ipa": "ˈreɪnˌwɔtər",
+   "es": "agua de lluvia",
+   "kind": "word"
+  },
+  "harm": {
+   "lemma": "harm",
+   "pos": "verb",
+   "ipa": "hɑrm",
+   "es": "hacer daño a",
+   "kind": "word"
+  },
+  "empty_lifeless": {
+   "lemma": "empty",
+   "pos": "adjective",
+   "ipa": "ˈɛmpti",
+   "es": "vacío (sin vida)",
+   "kind": "word"
+  },
+  "probably": {
+   "lemma": "probably",
+   "pos": "adverb",
+   "ipa": "ˈprɑbəˌbli",
+   "es": "probablemente",
+   "kind": "word"
+  },
+  "find_out": {
+   "lemma": "find out",
+   "pos": "phrasal verb",
+   "ipa": "faɪnd aʊt",
+   "es": "enterarse, averiguar",
+   "kind": "chunk"
+  },
+  "fine_penalty": {
+   "lemma": "fine",
+   "pos": "noun",
+   "ipa": "faɪn",
+   "es": "multa",
+   "kind": "word",
+   "en": "money you pay as a punishment"
+  },
+  "buzz": {
+   "lemma": "buzz",
+   "pos": "verb",
+   "ipa": "bʌz",
+   "es": "vibrar, zumbar",
+   "kind": "word"
+  },
+  "backward": {
+   "lemma": "backward",
+   "pos": "adverb",
+   "ipa": "ˈbækwərd",
+   "es": "al revés",
+   "kind": "word"
+  },
+  "knock_over": {
+   "lemma": "knock over",
+   "pos": "phrasal verb",
+   "ipa": "nɑk ˈoʊvər",
+   "es": "tirar, volcar",
+   "kind": "chunk"
+  },
+  "sink_verb": {
+   "lemma": "sink",
+   "pos": "verb",
+   "ipa": "sɪŋk",
+   "es": "hundirse",
+   "kind": "word",
+   "en": "to go down to the bottom of the water"
+  },
+  "by_itself": {
+   "lemma": "by itself",
+   "pos": "phrase",
+   "ipa": "baɪ ɪtˈsɛlf",
+   "es": "por sí solo",
+   "kind": "chunk"
+  },
+  "garden_hose": {
+   "lemma": "garden hose",
+   "pos": "noun",
+   "ipa": "ˈɡɑrdən hoʊz",
+   "es": "manguera",
+   "kind": "chunk"
+  },
+  "patience": {
+   "lemma": "patience",
+   "pos": "noun",
+   "ipa": "ˈpeɪʃəns",
+   "es": "paciencia",
+   "kind": "word"
+  },
+  "cup": {
+   "lemma": "cup",
+   "pos": "noun",
+   "ipa": "kʌp",
+   "es": "taza",
+   "kind": "word"
+  },
+  "supper": {
+   "lemma": "supper",
+   "pos": "noun",
+   "ipa": "ˈsʌpər",
+   "es": "cena",
+   "kind": "word"
+  },
+  "bag_of": {
+   "lemma": "bag",
+   "pos": "noun",
+   "ipa": "bæɡ",
+   "es": "bolsa",
+   "kind": "word"
+  },
+  "trace": {
+   "lemma": "trace",
+   "pos": "noun",
+   "ipa": "treɪs",
+   "es": "rastro",
+   "kind": "word"
+  },
+  "honesty": {
+   "lemma": "honesty",
+   "pos": "noun",
+   "ipa": "ˈɑnəsti",
+   "es": "honestidad",
+   "kind": "word"
+  },
+  "fault_blame": {
+   "lemma": "fault",
+   "pos": "noun",
+   "ipa": "fɔlt",
+   "es": "culpa",
+   "kind": "word"
+  },
+  "paragraph": {
+   "lemma": "paragraph",
+   "pos": "noun",
+   "ipa": "ˈpærəˌɡræf",
+   "es": "párrafo",
+   "kind": "word"
+  },
+  "filter": {
+   "lemma": "filter",
+   "pos": "noun",
+   "ipa": "ˈfɪltər",
+   "es": "filtro",
+   "kind": "word"
+  },
+  "dull": {
+   "lemma": "dull",
+   "pos": "adjective",
+   "ipa": "dʌl",
+   "es": "aburrido",
+   "kind": "word"
+  },
+  "uneven": {
+   "lemma": "uneven",
+   "pos": "adjective",
+   "ipa": "əˈnivən",
+   "es": "desigual, irregular",
+   "kind": "word"
+  },
+  "roughly": {
+   "lemma": "roughly",
+   "pos": "adverb",
+   "ipa": "ˈrʌfli",
+   "es": "más o menos",
+   "kind": "word"
+  },
+  "fishing_rod": {
+   "lemma": "fishing rod",
+   "pos": "noun",
+   "ipa": "ˈfɪʃɪŋ rɑd",
+   "es": "caña de pescar",
+   "kind": "chunk"
+  },
+  "offended": {
+   "lemma": "offended",
+   "pos": "adjective",
+   "ipa": "əˈfɛndəd",
+   "es": "ofendido",
+   "kind": "word"
+  },
+  "habit": {
+   "lemma": "habit",
+   "pos": "noun",
+   "ipa": "ˈhæbət",
+   "es": "costumbre",
+   "kind": "word"
+  },
+  "greenish": {
+   "lemma": "greenish",
+   "pos": "adjective",
+   "ipa": "ˈɡrinɪʃ",
+   "es": "verdoso",
+   "kind": "word"
+  },
+  "sand": {
+   "lemma": "sand",
+   "pos": "noun",
+   "ipa": "sænd",
+   "es": "arena",
+   "kind": "word"
+  },
+  "stand_back": {
+   "lemma": "stand back",
+   "pos": "phrasal verb",
+   "ipa": "stænd bæk",
+   "es": "alejarse un poco (para ver mejor)",
+   "kind": "chunk"
+  },
+  "fingernail": {
+   "lemma": "fingernail",
+   "pos": "noun",
+   "ipa": "ˈfɪŋɡərˌneɪl",
+   "es": "uña",
+   "kind": "word"
+  },
+  "appear": {
+   "lemma": "appear",
+   "pos": "verb",
+   "ipa": "əˈpɪr",
+   "es": "aparecer",
+   "kind": "word"
+  },
+  "branch": {
+   "lemma": "branch",
+   "pos": "noun",
+   "ipa": "bræntʃ",
+   "es": "rama",
+   "kind": "word"
+  },
+  "stream": {
+   "lemma": "stream",
+   "pos": "noun",
+   "ipa": "strim",
+   "es": "chorro, hilo de agua",
+   "kind": "word"
+  },
+  "smooth": {
+   "lemma": "smooth",
+   "pos": "adjective",
+   "ipa": "smuð",
+   "es": "liso, suave",
+   "kind": "word"
+  },
+  "float": {
+   "lemma": "float",
+   "pos": "verb",
+   "ipa": "floʊt",
+   "es": "flotar",
+   "kind": "word"
+  },
+  "spoonful": {
+   "lemma": "spoonful",
+   "pos": "noun",
+   "ipa": "ˈspunˌfʊl",
+   "es": "cucharada",
+   "kind": "word"
+  },
+  "thick": {
+   "lemma": "thick",
+   "pos": "adjective",
+   "ipa": "θɪk",
+   "es": "grueso",
+   "kind": "word"
+  },
+  "annoying": {
+   "lemma": "annoying",
+   "pos": "adjective",
+   "ipa": "əˈnɔɪɪŋ",
+   "es": "molesto, pesado",
+   "kind": "word"
+  },
+  "tremble": {
+   "lemma": "tremble",
+   "pos": "verb",
+   "ipa": "ˈtrɛmbəl",
+   "es": "temblar",
+   "kind": "word"
+  },
+  "insist": {
+   "lemma": "insist",
+   "pos": "verb",
+   "ipa": "ɪnˈsɪst",
+   "es": "insistir",
+   "kind": "word"
+  },
+  "reply": {
+   "lemma": "reply",
+   "pos": "verb",
+   "ipa": "rɪˈplaɪ",
+   "es": "responder",
+   "kind": "word"
+  },
+  "correct": {
+   "lemma": "correct",
+   "pos": "verb",
+   "ipa": "kərˈɛkt",
+   "es": "corregir",
+   "kind": "word"
+  },
+  "ashamed": {
+   "lemma": "ashamed",
+   "pos": "adjective",
+   "ipa": "əˈʃeɪmd",
+   "es": "avergonzado",
+   "kind": "word"
+  },
+  "crowd": {
+   "lemma": "crowd",
+   "pos": "noun",
+   "ipa": "kraʊd",
+   "es": "multitud",
+   "kind": "word"
+  },
+  "delighted": {
+   "lemma": "delighted",
+   "pos": "adjective",
+   "ipa": "dɪˈlaɪtəd",
+   "es": "encantado",
+   "kind": "word"
+  },
+  "bend_down": {
+   "lemma": "bend down",
+   "pos": "phrasal verb",
+   "ipa": "bɛnd daʊn",
+   "es": "agacharse",
+   "kind": "chunk"
+  },
+  "left": {
+   "lemma": "left",
+   "pos": "adjective",
+   "ipa": "lɛft",
+   "es": "que queda, que falta",
+   "kind": "word",
+   "en": "that remains"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 21,
+   "end": 25,
+   "text": "Jars",
+   "sense": "jar"
+  },
+  {
+   "p": 1,
+   "start": 42,
+   "end": 46,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 1,
+   "start": 69,
+   "end": 79,
+   "text": "windowsill",
+   "sense": "windowsill"
+  },
+  {
+   "p": 2,
+   "start": 5,
+   "end": 8,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 2,
+   "start": 15,
+   "end": 20,
+   "text": "label",
+   "sense": "label_noun"
+  },
+  {
+   "p": 2,
+   "start": 85,
+   "end": 89,
+   "text": "pale",
+   "sense": "pale"
+  },
+  {
+   "p": 2,
+   "start": 90,
+   "end": 98,
+   "text": "greenish",
+   "sense": "greenish"
+  },
+  {
+   "p": 2,
+   "start": 119,
+   "end": 123,
+   "text": "sand",
+   "sense": "sand"
+  },
+  {
+   "p": 2,
+   "start": 157,
+   "end": 160,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 2,
+   "start": 183,
+   "end": 188,
+   "text": "stood",
+   "sense": "stand_back",
+   "chunk": {
+    "start": 183,
+    "end": 193,
+    "text": "stood back",
+    "es": "alejarse un poco (para ver mejor)"
+   }
+  },
+  {
+   "p": 2,
+   "start": 261,
+   "end": 263,
+   "text": "at",
+   "sense": "at_once",
+   "chunk": {
+    "start": 261,
+    "end": 268,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 3,
+   "start": 30,
+   "end": 37,
+   "text": "tapping",
+   "sense": "tap_touch"
+  },
+  {
+   "p": 3,
+   "start": 70,
+   "end": 80,
+   "text": "fingernail",
+   "sense": "fingernail"
+  },
+  {
+   "p": 4,
+   "start": 356,
+   "end": 364,
+   "text": "measured",
+   "sense": "measure"
+  },
+  {
+   "p": 5,
+   "start": 90,
+   "end": 95,
+   "text": "faint",
+   "sense": "faint"
+  },
+  {
+   "p": 5,
+   "start": 109,
+   "end": 117,
+   "text": "appeared",
+   "sense": "appear"
+  },
+  {
+   "p": 5,
+   "start": 181,
+   "end": 185,
+   "text": "bank",
+   "sense": "bank_river"
+  },
+  {
+   "p": 5,
+   "start": 204,
+   "end": 214,
+   "text": "downstream",
+   "sense": "downstream"
+  },
+  {
+   "p": 5,
+   "start": 239,
+   "end": 247,
+   "text": "vanished",
+   "sense": "vanish"
+  },
+  {
+   "p": 6,
+   "start": 13,
+   "end": 19,
+   "text": "poison",
+   "sense": "poison"
+  },
+  {
+   "p": 7,
+   "start": 66,
+   "end": 70,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 7,
+   "start": 119,
+   "end": 126,
+   "text": "weather",
+   "sense": "weather_face",
+   "chunk": {
+    "start": 119,
+    "end": 131,
+    "text": "weather face",
+    "es": "cara de meteoróloga"
+   }
+  },
+  {
+   "p": 10,
+   "start": 46,
+   "end": 54,
+   "text": "upstream",
+   "sense": "upstream"
+  },
+  {
+   "p": 10,
+   "start": 65,
+   "end": 69,
+   "text": "bank",
+   "sense": "bank_river"
+  },
+  {
+   "p": 10,
+   "start": 257,
+   "end": 263,
+   "text": "bucket",
+   "sense": "bucket"
+  },
+  {
+   "p": 10,
+   "start": 322,
+   "end": 326,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 10,
+   "start": 348,
+   "end": 354,
+   "text": "gloves",
+   "sense": "rubber_gloves",
+   "chunk": {
+    "start": 341,
+    "end": 354,
+    "text": "rubber gloves",
+    "es": "guantes de hule"
+   }
+  },
+  {
+   "p": 11,
+   "start": 16,
+   "end": 22,
+   "text": "rowing",
+   "sense": "rowing"
+  },
+  {
+   "p": 14,
+   "start": 5,
+   "end": 11,
+   "text": "stared",
+   "sense": "stare"
+  },
+  {
+   "p": 15,
+   "start": 5,
+   "end": 9,
+   "text": "long",
+   "sense": "how_long",
+   "chunk": {
+    "start": 1,
+    "end": 9,
+    "text": "How long",
+    "es": "cuánto tiempo"
+   }
+  },
+  {
+   "p": 16,
+   "start": 125,
+   "end": 128,
+   "text": "any",
+   "sense": "make_difference",
+   "chunk": {
+    "start": 119,
+    "end": 139,
+    "text": "makes any difference",
+    "es": "me cambie nada"
+   }
+  },
+  {
+   "p": 17,
+   "start": 40,
+   "end": 50,
+   "text": "footbridge",
+   "sense": "footbridge"
+  },
+  {
+   "p": 17,
+   "start": 92,
+   "end": 102,
+   "text": "footbridge",
+   "sense": "footbridge"
+  },
+  {
+   "p": 17,
+   "start": 166,
+   "end": 172,
+   "text": "ribbon",
+   "sense": "ribbon"
+  },
+  {
+   "p": 17,
+   "start": 223,
+   "end": 232,
+   "text": "unrolling",
+   "sense": "unroll"
+  },
+  {
+   "p": 17,
+   "start": 255,
+   "end": 260,
+   "text": "scarf",
+   "sense": "scarf"
+  },
+  {
+   "p": 18,
+   "start": 15,
+   "end": 23,
+   "text": "branches",
+   "sense": "branch"
+  },
+  {
+   "p": 18,
+   "start": 63,
+   "end": 67,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 18,
+   "start": 109,
+   "end": 115,
+   "text": "stream",
+   "sense": "stream"
+  },
+  {
+   "p": 20,
+   "start": 17,
+   "end": 21,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 20,
+   "start": 53,
+   "end": 57,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 20,
+   "start": 143,
+   "end": 150,
+   "text": "sniffed",
+   "sense": "sniff"
+  },
+  {
+   "p": 22,
+   "start": 18,
+   "end": 24,
+   "text": "garden",
+   "sense": "garden"
+  },
+  {
+   "p": 22,
+   "start": 70,
+   "end": 76,
+   "text": "poison",
+   "sense": "poison"
+  },
+  {
+   "p": 23,
+   "start": 21,
+   "end": 27,
+   "text": "poison",
+   "sense": "poison"
+  },
+  {
+   "p": 26,
+   "start": 60,
+   "end": 64,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 28,
+   "start": 1,
+   "end": 5,
+   "text": "Rust",
+   "sense": "rust"
+  },
+  {
+   "p": 29,
+   "start": 1,
+   "end": 4,
+   "text": "Dye",
+   "sense": "dye"
+  },
+  {
+   "p": 32,
+   "start": 38,
+   "end": 41,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 32,
+   "start": 112,
+   "end": 115,
+   "text": "dye",
+   "sense": "dye"
+  },
+  {
+   "p": 32,
+   "start": 240,
+   "end": 245,
+   "text": "layer",
+   "sense": "layer"
+  },
+  {
+   "p": 32,
+   "start": 264,
+   "end": 270,
+   "text": "smooth",
+   "sense": "smooth"
+  },
+  {
+   "p": 32,
+   "start": 294,
+   "end": 297,
+   "text": "dye",
+   "sense": "dye"
+  },
+  {
+   "p": 32,
+   "start": 327,
+   "end": 335,
+   "text": "floating",
+   "sense": "float"
+  },
+  {
+   "p": 33,
+   "start": 27,
+   "end": 33,
+   "text": "magnet",
+   "sense": "magnet"
+  },
+  {
+   "p": 33,
+   "start": 77,
+   "end": 81,
+   "text": "rust",
+   "sense": "rust"
+  },
+  {
+   "p": 33,
+   "start": 131,
+   "end": 135,
+   "text": "acid",
+   "sense": "acid"
+  },
+  {
+   "p": 33,
+   "start": 185,
+   "end": 190,
+   "text": "dried",
+   "sense": "dry"
+  },
+  {
+   "p": 33,
+   "start": 193,
+   "end": 201,
+   "text": "spoonful",
+   "sense": "spoonful"
+  },
+  {
+   "p": 34,
+   "start": 6,
+   "end": 10,
+   "text": "rock",
+   "sense": "rock"
+  },
+  {
+   "p": 34,
+   "start": 47,
+   "end": 51,
+   "text": "rock",
+   "sense": "rock"
+  },
+  {
+   "p": 35,
+   "start": 61,
+   "end": 66,
+   "text": "silky",
+   "sense": "silky"
+  },
+  {
+   "p": 35,
+   "start": 206,
+   "end": 211,
+   "text": "apron",
+   "sense": "apron"
+  },
+  {
+   "p": 35,
+   "start": 304,
+   "end": 311,
+   "text": "thicker",
+   "sense": "thick"
+  },
+  {
+   "p": 35,
+   "start": 340,
+   "end": 344,
+   "text": "oven",
+   "sense": "oven"
+  },
+  {
+   "p": 37,
+   "start": 6,
+   "end": 10,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 39,
+   "start": 0,
+   "end": 4,
+   "text": "Once",
+   "sense": "once_as_soon"
+  },
+  {
+   "p": 39,
+   "start": 38,
+   "end": 42,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 40,
+   "start": 5,
+   "end": 11,
+   "text": "spread",
+   "sense": "spread_out"
+  },
+  {
+   "p": 40,
+   "start": 99,
+   "end": 103,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 40,
+   "start": 110,
+   "end": 114,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 40,
+   "start": 186,
+   "end": 191,
+   "text": "tiles",
+   "sense": "roof_tile",
+   "chunk": {
+    "start": 181,
+    "end": 191,
+    "text": "roof tiles",
+    "es": "teja"
+   }
+  },
+  {
+   "p": 40,
+   "start": 233,
+   "end": 241,
+   "text": "ceramics",
+   "sense": "ceramics"
+  },
+  {
+   "p": 43,
+   "start": 20,
+   "end": 24,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 44,
+   "start": 20,
+   "end": 24,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 44,
+   "start": 39,
+   "end": 43,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 44,
+   "start": 111,
+   "end": 119,
+   "text": "annoying",
+   "sense": "annoying"
+  },
+  {
+   "p": 44,
+   "start": 160,
+   "end": 167,
+   "text": "Suppose",
+   "sense": "suppose"
+  },
+  {
+   "p": 45,
+   "start": 166,
+   "end": 172,
+   "text": "blamed",
+   "sense": "blame"
+  },
+  {
+   "p": 45,
+   "start": 175,
+   "end": 182,
+   "text": "laundry",
+   "sense": "laundry"
+  },
+  {
+   "p": 45,
+   "start": 272,
+   "end": 277,
+   "text": "sewer",
+   "sense": "sewer"
+  },
+  {
+   "p": 46,
+   "start": 22,
+   "end": 29,
+   "text": "laundry",
+   "sense": "laundry"
+  },
+  {
+   "p": 49,
+   "start": 28,
+   "end": 32,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 50,
+   "start": 19,
+   "end": 22,
+   "text": "ask",
+   "sense": "ask"
+  },
+  {
+   "p": 50,
+   "start": 38,
+   "end": 46,
+   "text": "Politely",
+   "sense": "politely"
+  },
+  {
+   "p": 52,
+   "start": 33,
+   "end": 42,
+   "text": "courtyard",
+   "sense": "courtyard"
+  },
+  {
+   "p": 52,
+   "start": 96,
+   "end": 107,
+   "text": "handwritten",
+   "sense": "handwritten"
+  },
+  {
+   "p": 52,
+   "start": 196,
+   "end": 200,
+   "text": "kiln",
+   "sense": "kiln"
+  },
+  {
+   "p": 53,
+   "start": 60,
+   "end": 66,
+   "text": "braids",
+   "sense": "braid"
+  },
+  {
+   "p": 53,
+   "start": 82,
+   "end": 86,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 53,
+   "start": 199,
+   "end": 201,
+   "text": "up",
+   "sense": "light_up",
+   "chunk": {
+    "start": 195,
+    "end": 201,
+    "text": "lit up",
+    "es": "iluminarse"
+   }
+  },
+  {
+   "p": 56,
+   "start": 9,
+   "end": 15,
+   "text": "lovely",
+   "sense": "lovely"
+  },
+  {
+   "p": 56,
+   "start": 100,
+   "end": 104,
+   "text": "cups",
+   "sense": "cup"
+  },
+  {
+   "p": 56,
+   "start": 190,
+   "end": 197,
+   "text": "sleeves",
+   "sense": "sleeve"
+  },
+  {
+   "p": 56,
+   "start": 265,
+   "end": 275,
+   "text": "wheelchair",
+   "sense": "wheelchair"
+  },
+  {
+   "p": 56,
+   "start": 284,
+   "end": 291,
+   "text": "shaping",
+   "sense": "shape_verb"
+  },
+  {
+   "p": 57,
+   "start": 127,
+   "end": 131,
+   "text": "sink",
+   "sense": "sink_noun"
+  },
+  {
+   "p": 57,
+   "start": 196,
+   "end": 201,
+   "text": "drain",
+   "sense": "drain"
+  },
+  {
+   "p": 57,
+   "start": 228,
+   "end": 233,
+   "text": "stain",
+   "sense": "stain"
+  },
+  {
+   "p": 59,
+   "start": 70,
+   "end": 77,
+   "text": "buckets",
+   "sense": "bucket"
+  },
+  {
+   "p": 59,
+   "start": 78,
+   "end": 80,
+   "text": "at",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 78,
+    "end": 85,
+    "text": "at once",
+    "es": "de una sola vez"
+   }
+  },
+  {
+   "p": 60,
+   "start": 13,
+   "end": 16,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 60,
+   "start": 156,
+   "end": 159,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 60,
+   "start": 160,
+   "end": 166,
+   "text": "glowed",
+   "sense": "glow"
+  },
+  {
+   "p": 62,
+   "start": 15,
+   "end": 19,
+   "text": "Pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 63,
+   "start": 77,
+   "end": 80,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 63,
+   "start": 128,
+   "end": 137,
+   "text": "trembling",
+   "sense": "tremble"
+  },
+  {
+   "p": 64,
+   "start": 27,
+   "end": 32,
+   "text": "sewer",
+   "sense": "sewer"
+  },
+  {
+   "p": 64,
+   "start": 72,
+   "end": 77,
+   "text": "sewer",
+   "sense": "sewer"
+  },
+  {
+   "p": 64,
+   "start": 87,
+   "end": 94,
+   "text": "plumber",
+   "sense": "plumber"
+  },
+  {
+   "p": 64,
+   "start": 134,
+   "end": 138,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 64,
+   "start": 143,
+   "end": 150,
+   "text": "blocked",
+   "sense": "blocked"
+  },
+  {
+   "p": 65,
+   "start": 34,
+   "end": 43,
+   "text": "rainwater",
+   "sense": "rainwater"
+  },
+  {
+   "p": 65,
+   "start": 44,
+   "end": 48,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 66,
+   "start": 42,
+   "end": 45,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 66,
+   "start": 127,
+   "end": 134,
+   "text": "harming",
+   "sense": "harm"
+  },
+  {
+   "p": 67,
+   "start": 136,
+   "end": 140,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 67,
+   "start": 183,
+   "end": 187,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 67,
+   "start": 388,
+   "end": 395,
+   "text": "emptier",
+   "sense": "empty_lifeless"
+  },
+  {
+   "p": 68,
+   "start": 1,
+   "end": 9,
+   "text": "Probably",
+   "sense": "probably"
+  },
+  {
+   "p": 69,
+   "start": 71,
+   "end": 78,
+   "text": "measure",
+   "sense": "measure"
+  },
+  {
+   "p": 70,
+   "start": 67,
+   "end": 70,
+   "text": "out",
+   "sense": "find_out",
+   "chunk": {
+    "start": 62,
+    "end": 70,
+    "text": "find out",
+    "es": "enterarse, averiguar"
+   }
+  },
+  {
+   "p": 70,
+   "start": 196,
+   "end": 200,
+   "text": "fine",
+   "sense": "fine_penalty"
+  },
+  {
+   "p": 71,
+   "start": 126,
+   "end": 130,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 72,
+   "start": 50,
+   "end": 54,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 74,
+   "start": 17,
+   "end": 24,
+   "text": "Buckets",
+   "sense": "bucket"
+  },
+  {
+   "p": 75,
+   "start": 56,
+   "end": 63,
+   "text": "buzzing",
+   "sense": "buzz"
+  },
+  {
+   "p": 79,
+   "start": 76,
+   "end": 80,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 79,
+   "start": 88,
+   "end": 98,
+   "text": "windowsill",
+   "sense": "windowsill"
+  },
+  {
+   "p": 79,
+   "start": 220,
+   "end": 223,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 79,
+   "start": 370,
+   "end": 375,
+   "text": "label",
+   "sense": "label_noun"
+  },
+  {
+   "p": 79,
+   "start": 395,
+   "end": 403,
+   "text": "backward",
+   "sense": "backward"
+  },
+  {
+   "p": 80,
+   "start": 39,
+   "end": 43,
+   "text": "over",
+   "sense": "knock_over",
+   "chunk": {
+    "start": 31,
+    "end": 43,
+    "text": "knocked over",
+    "es": "tirar, volcar"
+   }
+  },
+  {
+   "p": 81,
+   "start": 24,
+   "end": 29,
+   "text": "sinks",
+   "sense": "sink_verb"
+  },
+  {
+   "p": 83,
+   "start": 5,
+   "end": 9,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 83,
+   "start": 23,
+   "end": 29,
+   "text": "itself",
+   "sense": "by_itself",
+   "chunk": {
+    "start": 20,
+    "end": 29,
+    "text": "by itself",
+    "es": "por sí solo"
+   }
+  },
+  {
+   "p": 83,
+   "start": 47,
+   "end": 54,
+   "text": "plumber",
+   "sense": "plumber"
+  },
+  {
+   "p": 84,
+   "start": 70,
+   "end": 77,
+   "text": "buckets",
+   "sense": "bucket"
+  },
+  {
+   "p": 84,
+   "start": 106,
+   "end": 110,
+   "text": "hose",
+   "sense": "garden_hose",
+   "chunk": {
+    "start": 99,
+    "end": 110,
+    "text": "garden hose",
+    "es": "manguera"
+   }
+  },
+  {
+   "p": 85,
+   "start": 61,
+   "end": 67,
+   "text": "bucket",
+   "sense": "bucket"
+  },
+  {
+   "p": 85,
+   "start": 108,
+   "end": 112,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 85,
+   "start": 192,
+   "end": 198,
+   "text": "bucket",
+   "sense": "bucket"
+  },
+  {
+   "p": 85,
+   "start": 379,
+   "end": 387,
+   "text": "patience",
+   "sense": "patience"
+  },
+  {
+   "p": 86,
+   "start": 27,
+   "end": 31,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 88,
+   "start": 10,
+   "end": 14,
+   "text": "cups",
+   "sense": "cup"
+  },
+  {
+   "p": 88,
+   "start": 112,
+   "end": 116,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 88,
+   "start": 157,
+   "end": 163,
+   "text": "supper",
+   "sense": "supper"
+  },
+  {
+   "p": 89,
+   "start": 31,
+   "end": 38,
+   "text": "buckets",
+   "sense": "bucket"
+  },
+  {
+   "p": 89,
+   "start": 93,
+   "end": 95,
+   "text": "of",
+   "sense": "bag_of",
+   "chunk": {
+    "start": 88,
+    "end": 100,
+    "text": "bags of clay",
+    "es": "bolsas de arcilla"
+   }
+  },
+  {
+   "p": 89,
+   "start": 96,
+   "end": 100,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 92,
+   "start": 26,
+   "end": 30,
+   "text": "left",
+   "sense": "left"
+  },
+  {
+   "p": 92,
+   "start": 64,
+   "end": 72,
+   "text": "insisted",
+   "sense": "insist"
+  },
+  {
+   "p": 93,
+   "start": 230,
+   "end": 237,
+   "text": "replied",
+   "sense": "reply"
+  },
+  {
+   "p": 94,
+   "start": 121,
+   "end": 126,
+   "text": "trace",
+   "sense": "trace"
+  },
+  {
+   "p": 94,
+   "start": 146,
+   "end": 150,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 94,
+   "start": 203,
+   "end": 206,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 95,
+   "start": 153,
+   "end": 157,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 96,
+   "start": 42,
+   "end": 49,
+   "text": "honesty",
+   "sense": "honesty"
+  },
+  {
+   "p": 96,
+   "start": 79,
+   "end": 86,
+   "text": "plumber",
+   "sense": "plumber"
+  },
+  {
+   "p": 96,
+   "start": 99,
+   "end": 104,
+   "text": "fault",
+   "sense": "fault_blame"
+  },
+  {
+   "p": 96,
+   "start": 135,
+   "end": 139,
+   "text": "pipe",
+   "sense": "pipe_tube"
+  },
+  {
+   "p": 96,
+   "start": 149,
+   "end": 158,
+   "text": "corrected",
+   "sense": "correct"
+  },
+  {
+   "p": 96,
+   "start": 228,
+   "end": 237,
+   "text": "paragraph",
+   "sense": "paragraph"
+  },
+  {
+   "p": 96,
+   "start": 342,
+   "end": 349,
+   "text": "buckets",
+   "sense": "bucket"
+  },
+  {
+   "p": 97,
+   "start": 50,
+   "end": 57,
+   "text": "ashamed",
+   "sense": "ashamed"
+  },
+  {
+   "p": 97,
+   "start": 82,
+   "end": 88,
+   "text": "filter",
+   "sense": "filter"
+  },
+  {
+   "p": 103,
+   "start": 28,
+   "end": 31,
+   "text": "Jar",
+   "sense": "jar"
+  },
+  {
+   "p": 104,
+   "start": 64,
+   "end": 68,
+   "text": "dull",
+   "sense": "dull"
+  },
+  {
+   "p": 104,
+   "start": 101,
+   "end": 106,
+   "text": "crowd",
+   "sense": "crowd"
+  },
+  {
+   "p": 105,
+   "start": 40,
+   "end": 44,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 106,
+   "start": 90,
+   "end": 94,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 107,
+   "start": 16,
+   "end": 20,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 107,
+   "start": 41,
+   "end": 45,
+   "text": "cups",
+   "sense": "cup"
+  },
+  {
+   "p": 107,
+   "start": 83,
+   "end": 89,
+   "text": "uneven",
+   "sense": "uneven"
+  },
+  {
+   "p": 107,
+   "start": 173,
+   "end": 177,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 107,
+   "start": 193,
+   "end": 199,
+   "text": "bucket",
+   "sense": "bucket"
+  },
+  {
+   "p": 107,
+   "start": 229,
+   "end": 232,
+   "text": "cup",
+   "sense": "cup"
+  },
+  {
+   "p": 107,
+   "start": 243,
+   "end": 250,
+   "text": "roughly",
+   "sense": "roughly"
+  },
+  {
+   "p": 109,
+   "start": 50,
+   "end": 54,
+   "text": "clay",
+   "sense": "clay"
+  },
+  {
+   "p": 111,
+   "start": 47,
+   "end": 56,
+   "text": "delighted",
+   "sense": "delighted"
+  },
+  {
+   "p": 112,
+   "start": 118,
+   "end": 121,
+   "text": "rod",
+   "sense": "fishing_rod",
+   "chunk": {
+    "start": 110,
+    "end": 121,
+    "text": "fishing rod",
+    "es": "caña de pescar"
+   }
+  },
+  {
+   "p": 115,
+   "start": 39,
+   "end": 47,
+   "text": "offended",
+   "sense": "offended"
+  },
+  {
+   "p": 115,
+   "start": 57,
+   "end": 61,
+   "text": "bent",
+   "sense": "bend_down",
+   "chunk": {
+    "start": 57,
+    "end": 66,
+    "text": "bent down",
+    "es": "agacharse"
+   }
+  },
+  {
+   "p": 115,
+   "start": 95,
+   "end": 99,
+   "text": "jars",
+   "sense": "jar"
+  },
+  {
+   "p": 117,
+   "start": 82,
+   "end": 85,
+   "text": "jar",
+   "sense": "jar"
+  },
+  {
+   "p": 117,
+   "start": 93,
+   "end": 98,
+   "text": "label",
+   "sense": "label_noun"
+  },
+  {
+   "p": 117,
+   "start": 152,
+   "end": 157,
+   "text": "habit",
+   "sense": "habit"
+  }
+ ]
+}

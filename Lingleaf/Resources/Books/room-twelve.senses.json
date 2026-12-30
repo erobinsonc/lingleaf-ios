@@ -1,0 +1,2002 @@
+{
+ "schemaVersion": 1,
+ "story": "room-twelve",
+ "senses": {
+  "night_shift": {
+   "lemma": "night shift",
+   "pos": "noun",
+   "ipa": "naɪt ʃɪft",
+   "es": "turno de noche",
+   "kind": "chunk"
+  },
+  "suitcase": {
+   "lemma": "suitcase",
+   "pos": "noun",
+   "ipa": "ˈsutˌkeɪs",
+   "es": "maleta",
+   "kind": "word"
+  },
+  "lobby": {
+   "lemma": "lobby",
+   "pos": "noun",
+   "ipa": "ˈlɑbi",
+   "es": "vestíbulo, recepción",
+   "kind": "word"
+  },
+  "sigh": {
+   "lemma": "sigh",
+   "pos": "verb",
+   "ipa": "saɪ",
+   "es": "suspirar",
+   "kind": "word"
+  },
+  "throat": {
+   "lemma": "throat",
+   "pos": "noun",
+   "ipa": "θroʊt",
+   "es": "garganta",
+   "kind": "word"
+  },
+  "ladder": {
+   "lemma": "ladder",
+   "pos": "noun",
+   "ipa": "ˈlædər",
+   "es": "escalera (de mano)",
+   "kind": "word"
+  },
+  "reception_desk": {
+   "lemma": "reception desk",
+   "pos": "noun",
+   "ipa": "rɪˈsɛpʃən dɛsk",
+   "es": "mostrador de recepción",
+   "kind": "chunk"
+  },
+  "reservation": {
+   "lemma": "reservation",
+   "pos": "noun",
+   "ipa": "ˌrɛzərˈveɪʃən",
+   "es": "reservación, reserva",
+   "kind": "word"
+  },
+  "anger": {
+   "lemma": "anger",
+   "pos": "noun",
+   "ipa": "ˈæŋɡər",
+   "es": "enojo, ira",
+   "kind": "word"
+  },
+  "guest": {
+   "lemma": "guest",
+   "pos": "noun",
+   "ipa": "ɡɛst",
+   "es": "huésped",
+   "kind": "word"
+  },
+  "reasonable": {
+   "lemma": "reasonable",
+   "pos": "adjective",
+   "ipa": "ˈrizənəbəl",
+   "es": "razonable",
+   "kind": "word"
+  },
+  "hallway": {
+   "lemma": "hallway",
+   "pos": "noun",
+   "ipa": "ˈhɔlˌweɪ",
+   "es": "pasillo",
+   "kind": "word"
+  },
+  "whistle_verb": {
+   "lemma": "whistle",
+   "pos": "verb",
+   "ipa": "ˈwɪsəl",
+   "es": "silbar",
+   "kind": "word"
+  },
+  "threshold": {
+   "lemma": "threshold",
+   "pos": "noun",
+   "ipa": "ˈθrɛˌʃoʊld",
+   "es": "umbral",
+   "kind": "word"
+  },
+  "spread_out": {
+   "lemma": "spread out",
+   "pos": "phrasal verb",
+   "ipa": "sprɛd aʊt",
+   "es": "extender",
+   "kind": "chunk"
+  },
+  "square_shape": {
+   "lemma": "square",
+   "pos": "noun",
+   "ipa": "skwɛr",
+   "es": "cuadrado",
+   "kind": "word"
+  },
+  "linen": {
+   "lemma": "linen",
+   "pos": "noun",
+   "ipa": "ˈlɪnən",
+   "es": "ropa de cama, blancos",
+   "kind": "word"
+  },
+  "closet": {
+   "lemma": "closet",
+   "pos": "noun",
+   "ipa": "ˈklɑzət",
+   "es": "armario, clóset",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "sheet_bed": {
+   "lemma": "sheet",
+   "pos": "noun",
+   "ipa": "ʃit",
+   "es": "sábana",
+   "kind": "word",
+   "en": "a large cloth for a bed"
+  },
+  "flashlight": {
+   "lemma": "flashlight",
+   "pos": "noun",
+   "ipa": "ˈflæʃˌlaɪt",
+   "es": "linterna",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "breath": {
+   "lemma": "breath",
+   "pos": "noun",
+   "ipa": "brɛθ",
+   "es": "aliento, respiración",
+   "kind": "word"
+  },
+  "leak": {
+   "lemma": "leak",
+   "pos": "noun",
+   "ipa": "lik",
+   "es": "fuga, gotera",
+   "kind": "word"
+  },
+  "screw": {
+   "lemma": "screw",
+   "pos": "noun",
+   "ipa": "skru",
+   "es": "tornillo",
+   "kind": "word"
+  },
+  "roof": {
+   "lemma": "roof",
+   "pos": "noun",
+   "ipa": "ruf",
+   "es": "techo",
+   "kind": "word"
+  },
+  "basement": {
+   "lemma": "basement",
+   "pos": "noun",
+   "ipa": "ˈbeɪsmənt",
+   "es": "sótano",
+   "kind": "word"
+  },
+  "screwdriver": {
+   "lemma": "screwdriver",
+   "pos": "noun",
+   "ipa": "ˈskruˌdraɪvər",
+   "es": "destornillador",
+   "kind": "word"
+  },
+  "wipe": {
+   "lemma": "wipe",
+   "pos": "verb",
+   "ipa": "waɪp",
+   "es": "limpiar (con un paño)",
+   "kind": "word"
+  },
+  "shake_tremble": {
+   "lemma": "shake",
+   "pos": "verb",
+   "ipa": "ʃeɪk",
+   "es": "temblar",
+   "kind": "word"
+  },
+  "arrest": {
+   "lemma": "arrest",
+   "pos": "verb",
+   "ipa": "ərˈɛst",
+   "es": "arrestar",
+   "kind": "word"
+  },
+  "headboard": {
+   "lemma": "headboard",
+   "pos": "noun",
+   "ipa": "ˈhɛdbɔrd",
+   "es": "cabecera (de la cama)",
+   "kind": "word"
+  },
+  "iron_verb": {
+   "lemma": "iron",
+   "pos": "verb",
+   "ipa": "ˈaɪərn",
+   "es": "planchar",
+   "kind": "word"
+  },
+  "limp": {
+   "lemma": "limp",
+   "pos": "noun",
+   "ipa": "lɪmp",
+   "es": "cojera",
+   "kind": "word"
+  },
+  "desert_leave": {
+   "lemma": "desert",
+   "pos": "verb",
+   "ipa": "dɪˈzɝt",
+   "es": "abandonar",
+   "kind": "word"
+  },
+  "register_book": {
+   "lemma": "register",
+   "pos": "noun",
+   "ipa": "ˈrɛdʒɪstər",
+   "es": "registro",
+   "kind": "word"
+  },
+  "damp": {
+   "lemma": "damp",
+   "pos": "noun",
+   "ipa": "dæmp",
+   "es": "humedad",
+   "kind": "word"
+  },
+  "bread": {
+   "lemma": "bread",
+   "pos": "noun",
+   "ipa": "brɛd",
+   "es": "pan",
+   "kind": "word"
+  },
+  "scratch_verb": {
+   "lemma": "scratch",
+   "pos": "verb",
+   "ipa": "skrætʃ",
+   "es": "raspar, rascar",
+   "kind": "word"
+  },
+  "plaster": {
+   "lemma": "plaster",
+   "pos": "noun",
+   "ipa": "ˈplæstər",
+   "es": "yeso",
+   "kind": "word"
+  },
+  "initials": {
+   "lemma": "initials",
+   "pos": "noun",
+   "ipa": "ɪˈnɪʃəlz",
+   "es": "iniciales",
+   "kind": "word"
+  },
+  "depend": {
+   "lemma": "depend",
+   "pos": "verb",
+   "ipa": "dɪˈpɛnd",
+   "es": "depender",
+   "kind": "word"
+  },
+  "porter_night": {
+   "lemma": "porter",
+   "pos": "noun",
+   "ipa": "ˈpɔrtər",
+   "es": "portero, conserje",
+   "kind": "word"
+  },
+  "pen": {
+   "lemma": "pen",
+   "pos": "noun",
+   "ipa": "pɛn",
+   "es": "pluma, bolígrafo",
+   "kind": "word"
+  },
+  "truth": {
+   "lemma": "truth",
+   "pos": "noun",
+   "ipa": "truθ",
+   "es": "verdad",
+   "kind": "word"
+  },
+  "elevator": {
+   "lemma": "elevator",
+   "pos": "noun",
+   "ipa": "ˈɛləˌveɪtər",
+   "es": "elevador, ascensor",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "priest": {
+   "lemma": "priest",
+   "pos": "noun",
+   "ipa": "prist",
+   "es": "sacerdote",
+   "kind": "word"
+  },
+  "toothpaste": {
+   "lemma": "toothpaste",
+   "pos": "noun",
+   "ipa": "ˈtuθˌpeɪst",
+   "es": "pasta de dientes",
+   "kind": "word"
+  },
+  "wet": {
+   "lemma": "wet",
+   "pos": "adjective",
+   "ipa": "wɛt",
+   "es": "lluvioso, mojado",
+   "kind": "word"
+  },
+  "leather": {
+   "lemma": "leather",
+   "pos": "noun",
+   "ipa": "ˈlɛðər",
+   "es": "cuero, piel",
+   "kind": "word"
+  },
+  "mirror": {
+   "lemma": "mirror",
+   "pos": "noun",
+   "ipa": "ˈmɪrər",
+   "es": "espejo",
+   "kind": "word"
+  },
+  "flat": {
+   "lemma": "flat",
+   "pos": "adverb",
+   "ipa": "flæt",
+   "es": "plano, extendido",
+   "kind": "word"
+  },
+  "experienced": {
+   "lemma": "experienced",
+   "pos": "adjective",
+   "ipa": "ɪkˈspɪriənst",
+   "es": "con experiencia",
+   "kind": "word"
+  },
+  "rule": {
+   "lemma": "rule",
+   "pos": "noun",
+   "ipa": "rul",
+   "es": "regla",
+   "kind": "word"
+  },
+  "argue": {
+   "lemma": "argue",
+   "pos": "verb",
+   "ipa": "ˈɑrɡju",
+   "es": "discutir",
+   "kind": "word",
+   "en": "to disagree with angry words"
+  },
+  "carpet": {
+   "lemma": "carpet",
+   "pos": "noun",
+   "ipa": "ˈkɑrpət",
+   "es": "alfombra",
+   "kind": "word"
+  },
+  "properly": {
+   "lemma": "properly",
+   "pos": "adverb",
+   "ipa": "ˈprɑpərli",
+   "es": "bien, como es debido",
+   "kind": "word"
+  },
+  "kindly": {
+   "lemma": "kindly",
+   "pos": "adverb",
+   "ipa": "ˈkaɪndli",
+   "es": "amablemente",
+   "kind": "word"
+  },
+  "sit_still": {
+   "lemma": "sit still",
+   "pos": "phrase",
+   "ipa": "sɪt stɪl",
+   "es": "quedarse quieto",
+   "kind": "chunk"
+  },
+  "emergency": {
+   "lemma": "emergency",
+   "pos": "noun",
+   "ipa": "ɪˈmɝdʒənsi",
+   "es": "emergencia",
+   "kind": "word"
+  },
+  "hundred": {
+   "lemma": "hundred",
+   "pos": "noun",
+   "ipa": "ˈhʌndrəd",
+   "es": "cien, centenar",
+   "kind": "word"
+  },
+  "shelf": {
+   "lemma": "shelf",
+   "pos": "noun",
+   "ipa": "ʃɛlf",
+   "es": "estante, repisa",
+   "kind": "word"
+  },
+  "bare": {
+   "lemma": "bare",
+   "pos": "adjective",
+   "ipa": "bɛr",
+   "es": "desnudo, sin adorno",
+   "kind": "word"
+  },
+  "light_bulb": {
+   "lemma": "light bulb",
+   "pos": "noun",
+   "ipa": "laɪt bʌlb",
+   "es": "foco, bombilla",
+   "kind": "chunk"
+  },
+  "suppose": {
+   "lemma": "suppose",
+   "pos": "verb",
+   "ipa": "səˈpoʊz",
+   "es": "suponer",
+   "kind": "word"
+  },
+  "pipe": {
+   "lemma": "pipe",
+   "pos": "noun",
+   "ipa": "paɪp",
+   "es": "tubería",
+   "kind": "word"
+  },
+  "asleep": {
+   "lemma": "asleep",
+   "pos": "adjective",
+   "ipa": "əˈslip",
+   "es": "dormido",
+   "kind": "word"
+  },
+  "among": {
+   "lemma": "among",
+   "pos": "preposition",
+   "ipa": "əˈmʌŋ",
+   "es": "entre (varias cosas)",
+   "kind": "word"
+  },
+  "get_up": {
+   "lemma": "get up",
+   "pos": "phrasal verb",
+   "ipa": "ɡɛt ʌp",
+   "es": "levantarse (el viento)",
+   "kind": "chunk"
+  },
+  "pile": {
+   "lemma": "pile",
+   "pos": "noun",
+   "ipa": "paɪl",
+   "es": "montón",
+   "kind": "word"
+  },
+  "dull": {
+   "lemma": "dull",
+   "pos": "adjective",
+   "ipa": "dʌl",
+   "es": "apagado, sin brillo",
+   "kind": "word"
+  },
+  "cold": {
+   "lemma": "cold",
+   "pos": "adjective",
+   "ipa": "koʊld",
+   "es": "frío",
+   "kind": "word"
+  },
+  "fairly": {
+   "lemma": "fairly",
+   "pos": "adverb",
+   "ipa": "ˈfɛrli",
+   "es": "bastante",
+   "kind": "word"
+  },
+  "lose": {
+   "lemma": "lose",
+   "pos": "verb",
+   "ipa": "luz",
+   "es": "perder",
+   "kind": "word"
+  },
+  "let_in": {
+   "lemma": "let in",
+   "pos": "phrasal verb",
+   "ipa": "lɛt ɪn",
+   "es": "dejar entrar",
+   "kind": "chunk"
+  },
+  "come_away": {
+   "lemma": "come away",
+   "pos": "phrasal verb",
+   "ipa": "kʌm əˈweɪ",
+   "es": "desprenderse",
+   "kind": "chunk"
+  },
+  "sleeve": {
+   "lemma": "sleeve",
+   "pos": "noun",
+   "ipa": "sliv",
+   "es": "manga",
+   "kind": "word"
+  },
+  "uniform": {
+   "lemma": "uniform",
+   "pos": "noun",
+   "ipa": "ˈjunəˌfɔrm",
+   "es": "uniforme",
+   "kind": "word"
+  },
+  "rooftop": {
+   "lemma": "rooftop",
+   "pos": "noun",
+   "ipa": "ˈrufˌtɑp",
+   "es": "azotea, tejado",
+   "kind": "word"
+  },
+  "chimney": {
+   "lemma": "chimney",
+   "pos": "noun",
+   "ipa": "ˈtʃɪmni",
+   "es": "chimenea",
+   "kind": "word"
+  },
+  "shining": {
+   "lemma": "shining",
+   "pos": "adjective",
+   "ipa": "ˈʃaɪnɪŋ",
+   "es": "brillante",
+   "kind": "word"
+  },
+  "pleasure": {
+   "lemma": "pleasure",
+   "pos": "noun",
+   "ipa": "ˈplɛʒər",
+   "es": "placer, gusto",
+   "kind": "word"
+  },
+  "dust": {
+   "lemma": "dust",
+   "pos": "noun",
+   "ipa": "dʌst",
+   "es": "polvo",
+   "kind": "word"
+  },
+  "stir": {
+   "lemma": "stir",
+   "pos": "verb",
+   "ipa": "stɝ",
+   "es": "revolver (con cuchara)",
+   "kind": "word"
+  },
+  "be_married": {
+   "lemma": "be married",
+   "pos": "phrase",
+   "ipa": "bi ˈmɛrid",
+   "es": "estar casado",
+   "kind": "chunk"
+  },
+  "newspaper": {
+   "lemma": "newspaper",
+   "pos": "noun",
+   "ipa": "ˈnuzˌpeɪpər",
+   "es": "periódico",
+   "kind": "word"
+  },
+  "mustache": {
+   "lemma": "mustache",
+   "pos": "noun",
+   "ipa": "ˈmʌˌstæʃ",
+   "es": "bigote",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "softly": {
+   "lemma": "softly",
+   "pos": "adverb",
+   "ipa": "ˈsɔftli",
+   "es": "en voz baja",
+   "kind": "word"
+  },
+  "thank": {
+   "lemma": "thank",
+   "pos": "verb",
+   "ipa": "θæŋk",
+   "es": "dar las gracias",
+   "kind": "word"
+  },
+  "promise": {
+   "lemma": "promise",
+   "pos": "verb",
+   "ipa": "ˈprɑməs",
+   "es": "prometer",
+   "kind": "word"
+  },
+  "mysterious": {
+   "lemma": "mysterious",
+   "pos": "adjective",
+   "ipa": "mɪˈstɪriəs",
+   "es": "misterioso",
+   "kind": "word"
+  },
+  "worst": {
+   "lemma": "worst",
+   "pos": "adjective",
+   "ipa": "wɝst",
+   "es": "el peor",
+   "kind": "word"
+  },
+  "silly": {
+   "lemma": "silly",
+   "pos": "adjective",
+   "ipa": "ˈsɪli",
+   "es": "tonto",
+   "kind": "word"
+  },
+  "dozen": {
+   "lemma": "dozen",
+   "pos": "noun",
+   "ipa": "ˈdʌzən",
+   "es": "docena",
+   "kind": "word"
+  },
+  "naturally": {
+   "lemma": "naturally",
+   "pos": "adverb",
+   "ipa": "ˈnætʃərəli",
+   "es": "naturalmente, claro",
+   "kind": "word"
+  },
+  "follow": {
+   "lemma": "follow",
+   "pos": "verb",
+   "ipa": "ˈfɑloʊ",
+   "es": "seguir",
+   "kind": "word"
+  },
+  "trail": {
+   "lemma": "trail",
+   "pos": "noun",
+   "ipa": "treɪl",
+   "es": "rastro",
+   "kind": "word"
+  },
+  "doubt": {
+   "lemma": "doubt",
+   "pos": "verb",
+   "ipa": "daʊt",
+   "es": "dudar",
+   "kind": "word"
+  },
+  "handkerchief": {
+   "lemma": "handkerchief",
+   "pos": "noun",
+   "ipa": "ˈhæŋkərtʃɪf",
+   "es": "pañuelo",
+   "kind": "word"
+  },
+  "interrupt": {
+   "lemma": "interrupt",
+   "pos": "verb",
+   "ipa": "ˌɪntərˈʌpt",
+   "es": "interrumpir",
+   "kind": "word"
+  },
+  "laundry_basket": {
+   "lemma": "laundry basket",
+   "pos": "noun",
+   "ipa": "ˈlɔndri ˈbæskət",
+   "es": "cesto de la ropa",
+   "kind": "chunk"
+  },
+  "stairs": {
+   "lemma": "stairs",
+   "pos": "noun",
+   "ipa": "stɛrz",
+   "es": "escaleras",
+   "kind": "word"
+  },
+  "fold": {
+   "lemma": "fold",
+   "pos": "verb",
+   "ipa": "foʊld",
+   "es": "doblar, cruzar (las manos)",
+   "kind": "word"
+  },
+  "complain": {
+   "lemma": "complain",
+   "pos": "verb",
+   "ipa": "kəmˈpleɪn",
+   "es": "quejarse",
+   "kind": "word"
+  },
+  "get_around_to": {
+   "lemma": "get around to",
+   "pos": "phrasal verb",
+   "ipa": "ɡɛt ərˈaʊnd tu",
+   "es": "encontrar tiempo para",
+   "kind": "chunk"
+  },
+  "layer": {
+   "lemma": "layer",
+   "pos": "noun",
+   "ipa": "ˈleɪər",
+   "es": "capa",
+   "kind": "word"
+  },
+  "sharp": {
+   "lemma": "sharp",
+   "pos": "adjective",
+   "ipa": "ʃɑrp",
+   "es": "afilado, filoso",
+   "kind": "word"
+  },
+  "lower": {
+   "lemma": "lower",
+   "pos": "adjective",
+   "ipa": "ˈloʊər",
+   "es": "más bajo",
+   "kind": "word"
+  },
+  "uneven": {
+   "lemma": "uneven",
+   "pos": "adjective",
+   "ipa": "əˈnivən",
+   "es": "irregular, disparejo",
+   "kind": "word"
+  },
+  "hide": {
+   "lemma": "hide",
+   "pos": "verb",
+   "ipa": "haɪd",
+   "es": "esconder",
+   "kind": "word"
+  },
+  "steady": {
+   "lemma": "steady",
+   "pos": "adjective",
+   "ipa": "ˈstɛdi",
+   "es": "firme",
+   "kind": "word"
+  },
+  "knee": {
+   "lemma": "knee",
+   "pos": "noun",
+   "ipa": "ni",
+   "es": "rodilla",
+   "kind": "word"
+  },
+  "sentimental": {
+   "lemma": "sentimental",
+   "pos": "adjective",
+   "ipa": "ˌsɛntəˈmɛntəl",
+   "es": "sentimental",
+   "kind": "word"
+  },
+  "frightened": {
+   "lemma": "frightened",
+   "pos": "adjective",
+   "ipa": "ˈfraɪtənd",
+   "es": "asustado",
+   "kind": "word"
+  },
+  "architect": {
+   "lemma": "architect",
+   "pos": "noun",
+   "ipa": "ˈɑrkəˌtɛkt",
+   "es": "arquitecto",
+   "kind": "word"
+  },
+  "go_wrong": {
+   "lemma": "go wrong",
+   "pos": "phrase",
+   "ipa": "ɡoʊ rɔŋ",
+   "es": "salir mal",
+   "kind": "chunk"
+  },
+  "not_miss_it_for_the_world": {
+   "lemma": "not miss it for the world",
+   "pos": "phrase",
+   "ipa": "nɑt mɪs ɪt fɔr ðə wɝld",
+   "es": "no perdérselo por nada del mundo",
+   "kind": "chunk"
+  }
+ },
+ "entries": [
+  {
+   "p": 1,
+   "start": 30,
+   "end": 35,
+   "text": "shift",
+   "sense": "night_shift",
+   "chunk": {
+    "start": 24,
+    "end": 35,
+    "text": "night shift",
+    "es": "turno de noche"
+   }
+  },
+  {
+   "p": 1,
+   "start": 60,
+   "end": 65,
+   "text": "truth",
+   "sense": "truth"
+  },
+  {
+   "p": 2,
+   "start": 50,
+   "end": 59,
+   "text": "suitcases",
+   "sense": "suitcase"
+  },
+  {
+   "p": 2,
+   "start": 91,
+   "end": 96,
+   "text": "lobby",
+   "sense": "lobby"
+  },
+  {
+   "p": 2,
+   "start": 191,
+   "end": 197,
+   "text": "sighed",
+   "sense": "sigh"
+  },
+  {
+   "p": 2,
+   "start": 203,
+   "end": 211,
+   "text": "elevator",
+   "sense": "elevator"
+  },
+  {
+   "p": 2,
+   "start": 296,
+   "end": 302,
+   "text": "throat",
+   "sense": "throat"
+  },
+  {
+   "p": 2,
+   "start": 384,
+   "end": 394,
+   "text": "toothpaste",
+   "sense": "toothpaste"
+  },
+  {
+   "p": 2,
+   "start": 402,
+   "end": 408,
+   "text": "priest",
+   "sense": "priest"
+  },
+  {
+   "p": 2,
+   "start": 450,
+   "end": 456,
+   "text": "ladder",
+   "sense": "ladder"
+  },
+  {
+   "p": 3,
+   "start": 22,
+   "end": 25,
+   "text": "wet",
+   "sense": "wet"
+  },
+  {
+   "p": 4,
+   "start": 107,
+   "end": 114,
+   "text": "leather",
+   "sense": "leather"
+  },
+  {
+   "p": 4,
+   "start": 115,
+   "end": 123,
+   "text": "suitcase",
+   "sense": "suitcase"
+  },
+  {
+   "p": 4,
+   "start": 177,
+   "end": 182,
+   "text": "lobby",
+   "sense": "lobby"
+  },
+  {
+   "p": 4,
+   "start": 229,
+   "end": 235,
+   "text": "mirror",
+   "sense": "mirror"
+  },
+  {
+   "p": 4,
+   "start": 273,
+   "end": 277,
+   "text": "flat",
+   "sense": "flat"
+  },
+  {
+   "p": 4,
+   "start": 295,
+   "end": 299,
+   "text": "desk",
+   "sense": "reception_desk",
+   "chunk": {
+    "start": 285,
+    "end": 299,
+    "text": "reception desk",
+    "es": "mostrador de recepción"
+   }
+  },
+  {
+   "p": 6,
+   "start": 53,
+   "end": 64,
+   "text": "reservation",
+   "sense": "reservation"
+  },
+  {
+   "p": 12,
+   "start": 64,
+   "end": 70,
+   "text": "guests",
+   "sense": "guest"
+  },
+  {
+   "p": 14,
+   "start": 24,
+   "end": 29,
+   "text": "anger",
+   "sense": "anger"
+  },
+  {
+   "p": 15,
+   "start": 7,
+   "end": 18,
+   "text": "experienced",
+   "sense": "experienced"
+  },
+  {
+   "p": 15,
+   "start": 141,
+   "end": 145,
+   "text": "rule",
+   "sense": "rule"
+  },
+  {
+   "p": 15,
+   "start": 157,
+   "end": 163,
+   "text": "Guests",
+   "sense": "guest"
+  },
+  {
+   "p": 15,
+   "start": 235,
+   "end": 245,
+   "text": "reasonable",
+   "sense": "reasonable"
+  },
+  {
+   "p": 15,
+   "start": 272,
+   "end": 277,
+   "text": "guest",
+   "sense": "guest"
+  },
+  {
+   "p": 15,
+   "start": 285,
+   "end": 292,
+   "text": "arguing",
+   "sense": "argue"
+  },
+  {
+   "p": 15,
+   "start": 349,
+   "end": 355,
+   "text": "carpet",
+   "sense": "carpet"
+  },
+  {
+   "p": 15,
+   "start": 376,
+   "end": 382,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 18,
+   "start": 22,
+   "end": 25,
+   "text": "the",
+   "sense": "hallway",
+   "chunk": {
+    "start": 15,
+    "end": 33,
+    "text": "end of the hallway",
+    "es": "al final del pasillo"
+   }
+  },
+  {
+   "p": 18,
+   "start": 26,
+   "end": 33,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 18,
+   "start": 165,
+   "end": 173,
+   "text": "properly",
+   "sense": "properly"
+  },
+  {
+   "p": 18,
+   "start": 197,
+   "end": 205,
+   "text": "whistled",
+   "sense": "whistle_verb"
+  },
+  {
+   "p": 19,
+   "start": 58,
+   "end": 65,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 19,
+   "start": 173,
+   "end": 181,
+   "text": "suitcase",
+   "sense": "suitcase"
+  },
+  {
+   "p": 19,
+   "start": 225,
+   "end": 234,
+   "text": "threshold",
+   "sense": "threshold"
+  },
+  {
+   "p": 20,
+   "start": 31,
+   "end": 37,
+   "text": "kindly",
+   "sense": "kindly"
+  },
+  {
+   "p": 22,
+   "start": 62,
+   "end": 67,
+   "text": "lobby",
+   "sense": "lobby"
+  },
+  {
+   "p": 22,
+   "start": 81,
+   "end": 84,
+   "text": "sit",
+   "sense": "sit_still",
+   "chunk": {
+    "start": 81,
+    "end": 90,
+    "text": "sit still",
+    "es": "quedarse quieto"
+   }
+  },
+  {
+   "p": 23,
+   "start": 16,
+   "end": 25,
+   "text": "emergency",
+   "sense": "emergency"
+  },
+  {
+   "p": 23,
+   "start": 76,
+   "end": 78,
+   "text": "it",
+   "sense": "spread_out",
+   "chunk": {
+    "start": 69,
+    "end": 82,
+    "text": "spread it out",
+    "es": "extender"
+   }
+  },
+  {
+   "p": 23,
+   "start": 205,
+   "end": 212,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 23,
+   "start": 262,
+   "end": 268,
+   "text": "square",
+   "sense": "square_shape"
+  },
+  {
+   "p": 23,
+   "start": 284,
+   "end": 289,
+   "text": "Linen",
+   "sense": "linen"
+  },
+  {
+   "p": 24,
+   "start": 20,
+   "end": 25,
+   "text": "linen",
+   "sense": "linen"
+  },
+  {
+   "p": 24,
+   "start": 26,
+   "end": 32,
+   "text": "closet",
+   "sense": "closet"
+  },
+  {
+   "p": 24,
+   "start": 33,
+   "end": 41,
+   "text": "hundreds",
+   "sense": "hundred"
+  },
+  {
+   "p": 24,
+   "start": 79,
+   "end": 85,
+   "text": "sheets",
+   "sense": "sheet_bed"
+  },
+  {
+   "p": 24,
+   "start": 94,
+   "end": 101,
+   "text": "shelves",
+   "sense": "shelf"
+  },
+  {
+   "p": 24,
+   "start": 127,
+   "end": 131,
+   "text": "bare",
+   "sense": "bare"
+  },
+  {
+   "p": 24,
+   "start": 132,
+   "end": 137,
+   "text": "light",
+   "sense": "light_bulb",
+   "chunk": {
+    "start": 132,
+    "end": 142,
+    "text": "light bulb",
+    "es": "foco, bombilla"
+   }
+  },
+  {
+   "p": 25,
+   "start": 15,
+   "end": 23,
+   "text": "supposed",
+   "sense": "suppose"
+  },
+  {
+   "p": 25,
+   "start": 53,
+   "end": 58,
+   "text": "pipes",
+   "sense": "pipe"
+  },
+  {
+   "p": 26,
+   "start": 45,
+   "end": 51,
+   "text": "asleep",
+   "sense": "asleep"
+  },
+  {
+   "p": 26,
+   "start": 68,
+   "end": 78,
+   "text": "flashlight",
+   "sense": "flashlight"
+  },
+  {
+   "p": 26,
+   "start": 125,
+   "end": 130,
+   "text": "linen",
+   "sense": "linen"
+  },
+  {
+   "p": 26,
+   "start": 131,
+   "end": 137,
+   "text": "closet",
+   "sense": "closet"
+  },
+  {
+   "p": 26,
+   "start": 173,
+   "end": 178,
+   "text": "among",
+   "sense": "among"
+  },
+  {
+   "p": 26,
+   "start": 215,
+   "end": 221,
+   "text": "breath",
+   "sense": "breath"
+  },
+  {
+   "p": 27,
+   "start": 44,
+   "end": 47,
+   "text": "got",
+   "sense": "get_up",
+   "chunk": {
+    "start": 44,
+    "end": 50,
+    "text": "got up",
+    "es": "levantarse (el viento)"
+   }
+  },
+  {
+   "p": 30,
+   "start": 65,
+   "end": 72,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 30,
+   "start": 81,
+   "end": 86,
+   "text": "piles",
+   "sense": "pile"
+  },
+  {
+   "p": 30,
+   "start": 141,
+   "end": 145,
+   "text": "leak",
+   "sense": "leak"
+  },
+  {
+   "p": 31,
+   "start": 53,
+   "end": 59,
+   "text": "screws",
+   "sense": "screw"
+  },
+  {
+   "p": 31,
+   "start": 116,
+   "end": 120,
+   "text": "dull",
+   "sense": "dull"
+  },
+  {
+   "p": 31,
+   "start": 195,
+   "end": 199,
+   "text": "cold",
+   "sense": "cold"
+  },
+  {
+   "p": 32,
+   "start": 95,
+   "end": 101,
+   "text": "fairly",
+   "sense": "fairly"
+  },
+  {
+   "p": 32,
+   "start": 202,
+   "end": 206,
+   "text": "lost",
+   "sense": "lose"
+  },
+  {
+   "p": 32,
+   "start": 277,
+   "end": 281,
+   "text": "roof",
+   "sense": "roof"
+  },
+  {
+   "p": 32,
+   "start": 287,
+   "end": 290,
+   "text": "let",
+   "sense": "let_in",
+   "chunk": {
+    "start": 287,
+    "end": 293,
+    "text": "let in",
+    "es": "dejar entrar"
+   }
+  },
+  {
+   "p": 33,
+   "start": 69,
+   "end": 77,
+   "text": "basement",
+   "sense": "basement"
+  },
+  {
+   "p": 33,
+   "start": 90,
+   "end": 96,
+   "text": "ladder",
+   "sense": "ladder"
+  },
+  {
+   "p": 33,
+   "start": 103,
+   "end": 114,
+   "text": "screwdriver",
+   "sense": "screwdriver"
+  },
+  {
+   "p": 34,
+   "start": 9,
+   "end": 13,
+   "text": "came",
+   "sense": "come_away",
+   "chunk": {
+    "start": 9,
+    "end": 18,
+    "text": "came away",
+    "es": "desprenderse"
+   }
+  },
+  {
+   "p": 34,
+   "start": 83,
+   "end": 88,
+   "text": "wiped",
+   "sense": "wipe"
+  },
+  {
+   "p": 34,
+   "start": 101,
+   "end": 107,
+   "text": "sleeve",
+   "sense": "sleeve"
+  },
+  {
+   "p": 34,
+   "start": 115,
+   "end": 122,
+   "text": "uniform",
+   "sense": "uniform"
+  },
+  {
+   "p": 34,
+   "start": 249,
+   "end": 257,
+   "text": "rooftops",
+   "sense": "rooftop"
+  },
+  {
+   "p": 35,
+   "start": 28,
+   "end": 34,
+   "text": "ladder",
+   "sense": "ladder"
+  },
+  {
+   "p": 36,
+   "start": 23,
+   "end": 31,
+   "text": "chimneys",
+   "sense": "chimney"
+  },
+  {
+   "p": 36,
+   "start": 43,
+   "end": 50,
+   "text": "shining",
+   "sense": "shining"
+  },
+  {
+   "p": 38,
+   "start": 73,
+   "end": 81,
+   "text": "pleasure",
+   "sense": "pleasure"
+  },
+  {
+   "p": 39,
+   "start": 74,
+   "end": 78,
+   "text": "dust",
+   "sense": "dust"
+  },
+  {
+   "p": 39,
+   "start": 145,
+   "end": 152,
+   "text": "shaking",
+   "sense": "shake_tremble"
+  },
+  {
+   "p": 41,
+   "start": 55,
+   "end": 62,
+   "text": "stirred",
+   "sense": "stir"
+  },
+  {
+   "p": 42,
+   "start": 48,
+   "end": 51,
+   "text": "was",
+   "sense": "be_married",
+   "chunk": {
+    "start": 48,
+    "end": 62,
+    "text": "was married to",
+    "es": "estar casado"
+   }
+  },
+  {
+   "p": 42,
+   "start": 98,
+   "end": 107,
+   "text": "newspaper",
+   "sense": "newspaper"
+  },
+  {
+   "p": 42,
+   "start": 212,
+   "end": 218,
+   "text": "arrest",
+   "sense": "arrest"
+  },
+  {
+   "p": 42,
+   "start": 271,
+   "end": 279,
+   "text": "suitcase",
+   "sense": "suitcase"
+  },
+  {
+   "p": 44,
+   "start": 11,
+   "end": 17,
+   "text": "porter",
+   "sense": "porter_night"
+  },
+  {
+   "p": 44,
+   "start": 47,
+   "end": 55,
+   "text": "mustache",
+   "sense": "mustache"
+  },
+  {
+   "p": 44,
+   "start": 96,
+   "end": 105,
+   "text": "suitcases",
+   "sense": "suitcase"
+  },
+  {
+   "p": 44,
+   "start": 182,
+   "end": 185,
+   "text": "pen",
+   "sense": "pen"
+  },
+  {
+   "p": 44,
+   "start": 245,
+   "end": 248,
+   "text": "pen",
+   "sense": "pen"
+  },
+  {
+   "p": 44,
+   "start": 275,
+   "end": 281,
+   "text": "softly",
+   "sense": "softly"
+  },
+  {
+   "p": 44,
+   "start": 332,
+   "end": 337,
+   "text": "bread",
+   "sense": "bread"
+  },
+  {
+   "p": 44,
+   "start": 392,
+   "end": 397,
+   "text": "bread",
+   "sense": "bread"
+  },
+  {
+   "p": 46,
+   "start": 40,
+   "end": 45,
+   "text": "thank",
+   "sense": "thank"
+  },
+  {
+   "p": 46,
+   "start": 285,
+   "end": 292,
+   "text": "promise",
+   "sense": "promise"
+  },
+  {
+   "p": 46,
+   "start": 341,
+   "end": 350,
+   "text": "headboard",
+   "sense": "headboard"
+  },
+  {
+   "p": 46,
+   "start": 393,
+   "end": 403,
+   "text": "mysterious",
+   "sense": "mysterious"
+  },
+  {
+   "p": 46,
+   "start": 416,
+   "end": 421,
+   "text": "worst",
+   "sense": "worst"
+  },
+  {
+   "p": 47,
+   "start": 5,
+   "end": 14,
+   "text": "headboard",
+   "sense": "headboard"
+  },
+  {
+   "p": 48,
+   "start": 35,
+   "end": 40,
+   "text": "silly",
+   "sense": "silly"
+  },
+  {
+   "p": 48,
+   "start": 78,
+   "end": 83,
+   "text": "dozen",
+   "sense": "dozen"
+  },
+  {
+   "p": 49,
+   "start": 49,
+   "end": 56,
+   "text": "ladders",
+   "sense": "ladder"
+  },
+  {
+   "p": 51,
+   "start": 18,
+   "end": 27,
+   "text": "naturally",
+   "sense": "naturally"
+  },
+  {
+   "p": 52,
+   "start": 91,
+   "end": 98,
+   "text": "hallway",
+   "sense": "hallway"
+  },
+  {
+   "p": 52,
+   "start": 103,
+   "end": 111,
+   "text": "followed",
+   "sense": "follow"
+  },
+  {
+   "p": 52,
+   "start": 116,
+   "end": 121,
+   "text": "trail",
+   "sense": "trail"
+  },
+  {
+   "p": 52,
+   "start": 139,
+   "end": 144,
+   "text": "linen",
+   "sense": "linen"
+  },
+  {
+   "p": 52,
+   "start": 145,
+   "end": 151,
+   "text": "closet",
+   "sense": "closet"
+  },
+  {
+   "p": 52,
+   "start": 199,
+   "end": 204,
+   "text": "guest",
+   "sense": "guest"
+  },
+  {
+   "p": 54,
+   "start": 3,
+   "end": 8,
+   "text": "doubt",
+   "sense": "doubt"
+  },
+  {
+   "p": 55,
+   "start": 30,
+   "end": 36,
+   "text": "ironed",
+   "sense": "iron_verb"
+  },
+  {
+   "p": 55,
+   "start": 45,
+   "end": 58,
+   "text": "handkerchiefs",
+   "sense": "handkerchief"
+  },
+  {
+   "p": 57,
+   "start": 98,
+   "end": 104,
+   "text": "porter",
+   "sense": "porter_night"
+  },
+  {
+   "p": 58,
+   "start": 48,
+   "end": 55,
+   "text": "laundry",
+   "sense": "laundry_basket",
+   "chunk": {
+    "start": 48,
+    "end": 62,
+    "text": "laundry basket",
+    "es": "cesto de la ropa"
+   }
+  },
+  {
+   "p": 58,
+   "start": 93,
+   "end": 99,
+   "text": "folded",
+   "sense": "fold"
+  },
+  {
+   "p": 58,
+   "start": 151,
+   "end": 160,
+   "text": "interrupt",
+   "sense": "interrupt"
+  },
+  {
+   "p": 59,
+   "start": 61,
+   "end": 65,
+   "text": "limp",
+   "sense": "limp"
+  },
+  {
+   "p": 61,
+   "start": 50,
+   "end": 56,
+   "text": "porter",
+   "sense": "porter_night"
+  },
+  {
+   "p": 61,
+   "start": 141,
+   "end": 147,
+   "text": "ladder",
+   "sense": "ladder"
+  },
+  {
+   "p": 61,
+   "start": 182,
+   "end": 190,
+   "text": "deserted",
+   "sense": "desert_leave"
+  },
+  {
+   "p": 61,
+   "start": 248,
+   "end": 256,
+   "text": "register",
+   "sense": "register_book"
+  },
+  {
+   "p": 61,
+   "start": 293,
+   "end": 297,
+   "text": "damp",
+   "sense": "damp"
+  },
+  {
+   "p": 61,
+   "start": 480,
+   "end": 485,
+   "text": "never",
+   "sense": "get_around_to",
+   "chunk": {
+    "start": 480,
+    "end": 499,
+    "text": "never got around to",
+    "es": "nunca encontró el momento de"
+   }
+  },
+  {
+   "p": 61,
+   "start": 544,
+   "end": 550,
+   "text": "closet",
+   "sense": "closet"
+  },
+  {
+   "p": 63,
+   "start": 39,
+   "end": 47,
+   "text": "complain",
+   "sense": "complain"
+  },
+  {
+   "p": 63,
+   "start": 70,
+   "end": 75,
+   "text": "bread",
+   "sense": "bread"
+  },
+  {
+   "p": 65,
+   "start": 171,
+   "end": 178,
+   "text": "scratch",
+   "sense": "scratch_verb"
+  },
+  {
+   "p": 67,
+   "start": 24,
+   "end": 30,
+   "text": "layers",
+   "sense": "layer"
+  },
+  {
+   "p": 67,
+   "start": 144,
+   "end": 151,
+   "text": "plaster",
+   "sense": "plaster"
+  },
+  {
+   "p": 67,
+   "start": 167,
+   "end": 172,
+   "text": "sharp",
+   "sense": "sharp"
+  },
+  {
+   "p": 69,
+   "start": 59,
+   "end": 64,
+   "text": "bread",
+   "sense": "bread"
+  },
+  {
+   "p": 70,
+   "start": 42,
+   "end": 47,
+   "text": "lower",
+   "sense": "lower"
+  },
+  {
+   "p": 70,
+   "start": 181,
+   "end": 184,
+   "text": "pen",
+   "sense": "pen"
+  },
+  {
+   "p": 70,
+   "start": 202,
+   "end": 210,
+   "text": "initials",
+   "sense": "initials"
+  },
+  {
+   "p": 70,
+   "start": 281,
+   "end": 287,
+   "text": "uneven",
+   "sense": "uneven"
+  },
+  {
+   "p": 71,
+   "start": 56,
+   "end": 62,
+   "text": "hidden",
+   "sense": "hide"
+  },
+  {
+   "p": 71,
+   "start": 111,
+   "end": 120,
+   "text": "headboard",
+   "sense": "headboard"
+  },
+  {
+   "p": 72,
+   "start": 60,
+   "end": 66,
+   "text": "steady",
+   "sense": "steady"
+  },
+  {
+   "p": 73,
+   "start": 31,
+   "end": 36,
+   "text": "knees",
+   "sense": "knee"
+  },
+  {
+   "p": 75,
+   "start": 56,
+   "end": 67,
+   "text": "sentimental",
+   "sense": "sentimental"
+  },
+  {
+   "p": 77,
+   "start": 26,
+   "end": 34,
+   "text": "whistles",
+   "sense": "whistle_verb"
+  },
+  {
+   "p": 77,
+   "start": 57,
+   "end": 67,
+   "text": "frightened",
+   "sense": "frightened"
+  },
+  {
+   "p": 80,
+   "start": 67,
+   "end": 72,
+   "text": "linen",
+   "sense": "linen"
+  },
+  {
+   "p": 80,
+   "start": 73,
+   "end": 79,
+   "text": "closet",
+   "sense": "closet"
+  },
+  {
+   "p": 80,
+   "start": 84,
+   "end": 93,
+   "text": "architect",
+   "sense": "architect"
+  },
+  {
+   "p": 81,
+   "start": 286,
+   "end": 292,
+   "text": "guests",
+   "sense": "guest"
+  },
+  {
+   "p": 82,
+   "start": 126,
+   "end": 130,
+   "text": "gone",
+   "sense": "go_wrong",
+   "chunk": {
+    "start": 126,
+    "end": 142,
+    "text": "gone badly wrong",
+    "es": "ha salido muy mal"
+   }
+  },
+  {
+   "p": 82,
+   "start": 152,
+   "end": 159,
+   "text": "depends",
+   "sense": "depend"
+  },
+  {
+   "p": 82,
+   "start": 319,
+   "end": 325,
+   "text": "ladder",
+   "sense": "ladder"
+  },
+  {
+   "p": 83,
+   "start": 53,
+   "end": 56,
+   "text": "pen",
+   "sense": "pen"
+  },
+  {
+   "p": 84,
+   "start": 41,
+   "end": 46,
+   "text": "bread",
+   "sense": "bread"
+  },
+  {
+   "p": 84,
+   "start": 110,
+   "end": 115,
+   "text": "guest",
+   "sense": "guest"
+  },
+  {
+   "p": 84,
+   "start": 231,
+   "end": 239,
+   "text": "suitcase",
+   "sense": "suitcase"
+  },
+  {
+   "p": 85,
+   "start": 55,
+   "end": 63,
+   "text": "wouldn't",
+   "sense": "not_miss_it_for_the_world",
+   "chunk": {
+    "start": 55,
+    "end": 85,
+    "text": "wouldn't miss it for the world",
+    "es": "no perdérselo por nada del mundo"
+   }
+  }
+ ]
+}

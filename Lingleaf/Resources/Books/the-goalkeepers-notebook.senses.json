@@ -1,0 +1,1992 @@
+{
+ "schemaVersion": 1,
+ "story": "the-goalkeepers-notebook",
+ "senses": {
+  "penalty": {
+   "lemma": "penalty",
+   "pos": "noun",
+   "ipa": "ˈpɛnəlti",
+   "es": "penal, penalti",
+   "kind": "word"
+  },
+  "glove": {
+   "lemma": "glove",
+   "pos": "noun",
+   "ipa": "ɡlʌv",
+   "es": "guante",
+   "kind": "word"
+  },
+  "fault_blame": {
+   "lemma": "fault",
+   "pos": "noun",
+   "ipa": "fɔlt",
+   "es": "culpa",
+   "kind": "word"
+  },
+  "guess_noun": {
+   "lemma": "guess",
+   "pos": "noun",
+   "ipa": "ɡɛs",
+   "es": "suposición, adivinanza",
+   "kind": "word"
+  },
+  "coin": {
+   "lemma": "coin",
+   "pos": "noun",
+   "ipa": "kɔɪn",
+   "es": "moneda",
+   "kind": "word"
+  },
+  "palm_hand": {
+   "lemma": "palm",
+   "pos": "noun",
+   "ipa": "pɑm",
+   "es": "palma (de la mano)",
+   "kind": "word"
+  },
+  "reflex": {
+   "lemma": "reflex",
+   "pos": "noun",
+   "ipa": "ˈriflɛks",
+   "es": "reflejo (movimiento rápido)",
+   "kind": "word"
+  },
+  "referee": {
+   "lemma": "referee",
+   "pos": "noun",
+   "ipa": "ˌrɛfərˈi",
+   "es": "árbitro",
+   "kind": "word"
+  },
+  "fabric": {
+   "lemma": "fabric",
+   "pos": "noun",
+   "ipa": "ˈfæbrɪk",
+   "es": "tela (no «fábrica»)",
+   "kind": "word",
+   "en": "cloth"
+  },
+  "scoop": {
+   "lemma": "scoop",
+   "pos": "verb",
+   "ipa": "skup",
+   "es": "echar con pala, recoger",
+   "kind": "word"
+  },
+  "pay_attention": {
+   "lemma": "pay attention",
+   "pos": "phrase",
+   "ipa": "peɪ əˈtɛnʃən",
+   "es": "prestar atención",
+   "kind": "chunk"
+  },
+  "spine_book": {
+   "lemma": "spine",
+   "pos": "noun",
+   "ipa": "spaɪn",
+   "es": "lomo (de un libro)",
+   "kind": "word"
+  },
+  "grid": {
+   "lemma": "grid",
+   "pos": "noun",
+   "ipa": "ɡrɪd",
+   "es": "cuadrícula",
+   "kind": "word"
+  },
+  "neighborhood": {
+   "lemma": "neighborhood",
+   "pos": "noun",
+   "ipa": "ˈneɪbərˌhʊd",
+   "es": "barrio",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "mess_disorder": {
+   "lemma": "mess",
+   "pos": "noun",
+   "ipa": "mɛs",
+   "es": "desorden, desastre",
+   "kind": "word"
+  },
+  "statistics": {
+   "lemma": "statistics",
+   "pos": "noun",
+   "ipa": "stəˈtɪstɪks",
+   "es": "estadística",
+   "kind": "word"
+  },
+  "half_and_half": {
+   "lemma": "half and half",
+   "pos": "phrase",
+   "ipa": "hæf ænd hæf",
+   "es": "mitad y mitad",
+   "kind": "chunk"
+  },
+  "shout": {
+   "lemma": "shout",
+   "pos": "verb",
+   "ipa": "ʃaʊt",
+   "es": "gritar",
+   "kind": "word"
+  },
+  "habit": {
+   "lemma": "habit",
+   "pos": "noun",
+   "ipa": "ˈhæbət",
+   "es": "costumbre",
+   "kind": "word"
+  },
+  "cursed": {
+   "lemma": "cursed",
+   "pos": "adjective",
+   "ipa": "kɝst",
+   "es": "maldito, embrujado",
+   "kind": "word"
+  },
+  "true": {
+   "lemma": "true",
+   "pos": "adjective",
+   "ipa": "tru",
+   "es": "verdadero",
+   "kind": "word"
+  },
+  "raise_eyebrow": {
+   "lemma": "raise an eyebrow",
+   "pos": "phrase",
+   "ipa": "reɪz ən ˈaɪbraʊ",
+   "es": "levantar una ceja",
+   "kind": "chunk"
+  },
+  "captain": {
+   "lemma": "captain",
+   "pos": "noun",
+   "ipa": "ˈkæptən",
+   "es": "capitán, capitana",
+   "kind": "word"
+  },
+  "weakness": {
+   "lemma": "weakness",
+   "pos": "noun",
+   "ipa": "ˈwiknəs",
+   "es": "debilidad",
+   "kind": "word"
+  },
+  "diary": {
+   "lemma": "diary",
+   "pos": "noun",
+   "ipa": "ˈdaɪəri",
+   "es": "diario (personal)",
+   "kind": "word"
+  },
+  "apology": {
+   "lemma": "apology",
+   "pos": "noun",
+   "ipa": "əˈpɑləˌdʒi",
+   "es": "disculpa",
+   "kind": "word"
+  },
+  "film": {
+   "lemma": "film",
+   "pos": "verb",
+   "ipa": "fɪlm",
+   "es": "filmar",
+   "kind": "word"
+  },
+  "bus": {
+   "lemma": "bus",
+   "pos": "noun",
+   "ipa": "bʌs",
+   "es": "autobús",
+   "kind": "word"
+  },
+  "bury": {
+   "lemma": "bury",
+   "pos": "verb",
+   "ipa": "ˈbɛri",
+   "es": "enterrar",
+   "kind": "word"
+  },
+  "flame": {
+   "lemma": "flame",
+   "pos": "noun",
+   "ipa": "fleɪm",
+   "es": "llama, fuego",
+   "kind": "word"
+  },
+  "tenth_fraction": {
+   "lemma": "tenth",
+   "pos": "noun",
+   "ipa": "tɛnθ",
+   "es": "décima parte",
+   "kind": "word"
+  },
+  "final_match": {
+   "lemma": "final",
+   "pos": "noun",
+   "ipa": "ˈfaɪnəl",
+   "es": "final (partido)",
+   "kind": "word"
+  },
+  "equalize": {
+   "lemma": "equalize",
+   "pos": "verb",
+   "ipa": "ˈikwəˌlaɪz",
+   "es": "empatar",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "blow_whistle": {
+   "lemma": "blow",
+   "pos": "verb",
+   "ipa": "bloʊ",
+   "es": "soplar, hacer sonar",
+   "kind": "word"
+  },
+  "smack": {
+   "lemma": "smack",
+   "pos": "verb",
+   "ipa": "smæk",
+   "es": "golpear con fuerza",
+   "kind": "word"
+  },
+  "fierce": {
+   "lemma": "fierce",
+   "pos": "adjective",
+   "ipa": "fɪrs",
+   "es": "feroz",
+   "kind": "word"
+  },
+  "homework": {
+   "lemma": "homework",
+   "pos": "noun",
+   "ipa": "ˈhoʊmˌwɝk",
+   "es": "tarea (aquí, preparación)",
+   "kind": "word"
+  },
+  "pitch_field": {
+   "lemma": "pitch",
+   "pos": "noun",
+   "ipa": "pɪtʃ",
+   "es": "cancha",
+   "kind": "word",
+   "variety": "BrE"
+  },
+  "cup_trophy": {
+   "lemma": "cup",
+   "pos": "noun",
+   "ipa": "kʌp",
+   "es": "copa, trofeo",
+   "kind": "word",
+   "en": "a prize for winning a competition"
+  },
+  "suspicion": {
+   "lemma": "suspicion",
+   "pos": "noun",
+   "ipa": "səˈspɪʃən",
+   "es": "desconfianza, sospecha",
+   "kind": "word"
+  },
+  "reasonable": {
+   "lemma": "reasonable",
+   "pos": "adjective",
+   "ipa": "ˈrizənəbəl",
+   "es": "razonable",
+   "kind": "word"
+  },
+  "accident_chance": {
+   "lemma": "accident",
+   "pos": "noun",
+   "ipa": "ˈæksədənt",
+   "es": "casualidad, accidente",
+   "kind": "word"
+  },
+  "cross_out": {
+   "lemma": "cross out",
+   "pos": "phrasal verb",
+   "ipa": "krɔs aʊt",
+   "es": "tachar",
+   "kind": "chunk"
+  },
+  "save_goal": {
+   "lemma": "save",
+   "pos": "verb",
+   "ipa": "seɪv",
+   "es": "atajar (un gol)",
+   "kind": "word",
+   "en": "to stop the ball going into the goal"
+  },
+  "goalkeeper": {
+   "lemma": "goalkeeper",
+   "pos": "noun",
+   "ipa": "ˈɡoʊlˌkipər",
+   "es": "portero, arquero",
+   "kind": "word"
+  },
+  "changing_room": {
+   "lemma": "changing room",
+   "pos": "noun",
+   "ipa": "ˈtʃeɪndʒɪŋ rum",
+   "es": "vestuario",
+   "kind": "chunk",
+   "variety": "BrE"
+  },
+  "in_a_row": {
+   "lemma": "in a row",
+   "pos": "phrase",
+   "ipa": "ɪn ə roʊ",
+   "es": "seguidos, uno tras otro",
+   "kind": "chunk"
+  },
+  "training": {
+   "lemma": "training",
+   "pos": "noun",
+   "ipa": "ˈtreɪnɪŋ",
+   "es": "entrenamiento",
+   "kind": "word"
+  },
+  "count": {
+   "lemma": "count",
+   "pos": "verb",
+   "ipa": "kaʊnt",
+   "es": "contar (tener valor)",
+   "kind": "word"
+  },
+  "hope": {
+   "lemma": "hope",
+   "pos": "verb",
+   "ipa": "hoʊp",
+   "es": "esperar, tener esperanza",
+   "kind": "word"
+  },
+  "tall": {
+   "lemma": "tall",
+   "pos": "adjective",
+   "ipa": "tɔl",
+   "es": "alto",
+   "kind": "word"
+  },
+  "get_past": {
+   "lemma": "get past",
+   "pos": "phrasal verb",
+   "ipa": "ɡɛt pæst",
+   "es": "pasar, superar",
+   "kind": "chunk"
+  },
+  "stomach": {
+   "lemma": "stomach",
+   "pos": "noun",
+   "ipa": "ˈstʌmək",
+   "es": "estómago",
+   "kind": "word"
+  },
+  "stall": {
+   "lemma": "stall",
+   "pos": "noun",
+   "ipa": "stɔl",
+   "es": "puesto (de mercado)",
+   "kind": "word"
+  },
+  "opinion": {
+   "lemma": "opinion",
+   "pos": "noun",
+   "ipa": "əˈpɪnjən",
+   "es": "opinión",
+   "kind": "word"
+  },
+  "row": {
+   "lemma": "row",
+   "pos": "noun",
+   "ipa": "roʊ",
+   "es": "fila, hilera",
+   "kind": "word"
+  },
+  "noisy": {
+   "lemma": "noisy",
+   "pos": "adjective",
+   "ipa": "ˈnɔɪzi",
+   "es": "ruidoso",
+   "kind": "word"
+  },
+  "customer": {
+   "lemma": "customer",
+   "pos": "noun",
+   "ipa": "ˈkʌstəmər",
+   "es": "cliente",
+   "kind": "word"
+  },
+  "decide": {
+   "lemma": "decide",
+   "pos": "verb",
+   "ipa": "dɪˈsaɪd",
+   "es": "decidir",
+   "kind": "word"
+  },
+  "luck": {
+   "lemma": "luck",
+   "pos": "noun",
+   "ipa": "lʌk",
+   "es": "suerte",
+   "kind": "word"
+  },
+  "stranger": {
+   "lemma": "stranger",
+   "pos": "noun",
+   "ipa": "ˈstreɪndʒər",
+   "es": "desconocido (no «extranjero»)",
+   "kind": "word",
+   "en": "a person you do not know"
+  },
+  "offended": {
+   "lemma": "offended",
+   "pos": "adjective",
+   "ipa": "əˈfɛndəd",
+   "es": "ofendido",
+   "kind": "word"
+  },
+  "tap": {
+   "lemma": "tap",
+   "pos": "verb",
+   "ipa": "tæp",
+   "es": "dar golpecitos en",
+   "kind": "word"
+  },
+  "greasy": {
+   "lemma": "greasy",
+   "pos": "adjective",
+   "ipa": "ˈɡrisi",
+   "es": "grasoso",
+   "kind": "word"
+  },
+  "draw": {
+   "lemma": "draw",
+   "pos": "verb",
+   "ipa": "drɔ",
+   "es": "dibujar",
+   "kind": "word"
+  },
+  "step": {
+   "lemma": "step",
+   "pos": "noun",
+   "ipa": "stɛp",
+   "es": "paso",
+   "kind": "word"
+  },
+  "ground": {
+   "lemma": "ground",
+   "pos": "noun",
+   "ipa": "ɡraʊnd",
+   "es": "terreno, suelo",
+   "kind": "word"
+  },
+  "match": {
+   "lemma": "match",
+   "pos": "noun",
+   "ipa": "mætʃ",
+   "es": "partido",
+   "kind": "word"
+  },
+  "spy": {
+   "lemma": "spy",
+   "pos": "noun",
+   "ipa": "spaɪ",
+   "es": "espía",
+   "kind": "word"
+  },
+  "properly": {
+   "lemma": "properly",
+   "pos": "adverb",
+   "ipa": "ˈprɑpərli",
+   "es": "bien, como es debido",
+   "kind": "word"
+  },
+  "stupid": {
+   "lemma": "stupid",
+   "pos": "adjective",
+   "ipa": "ˈstupəd",
+   "es": "tonto",
+   "kind": "word"
+  },
+  "miss": {
+   "lemma": "miss",
+   "pos": "verb",
+   "ipa": "mɪs",
+   "es": "fallar",
+   "kind": "word"
+  },
+  "write_down": {
+   "lemma": "write down",
+   "pos": "phrasal verb",
+   "ipa": "raɪt daʊn",
+   "es": "anotar",
+   "kind": "chunk"
+  },
+  "certain": {
+   "lemma": "certain",
+   "pos": "adjective",
+   "ipa": "ˈsɝtən",
+   "es": "seguro",
+   "kind": "word"
+  },
+  "run_up": {
+   "lemma": "run-up",
+   "pos": "noun",
+   "ipa": "ˈrʌn ʌp",
+   "es": "carrera (antes de patear)",
+   "kind": "word"
+  },
+  "as_though": {
+   "lemma": "as though",
+   "pos": "phrase",
+   "ipa": "æz ðoʊ",
+   "es": "como si",
+   "kind": "chunk"
+  },
+  "lie": {
+   "lemma": "lie",
+   "pos": "verb",
+   "ipa": "laɪ",
+   "es": "mentir",
+   "kind": "word"
+  },
+  "can_t_help": {
+   "lemma": "can't help",
+   "pos": "phrase",
+   "ipa": "kænt hɛlp",
+   "es": "no poder evitar",
+   "kind": "chunk"
+  },
+  "hesitate": {
+   "lemma": "hesitate",
+   "pos": "verb",
+   "ipa": "ˈhɛzəˌteɪt",
+   "es": "dudar, vacilar",
+   "kind": "word"
+  },
+  "for_ages": {
+   "lemma": "for ages",
+   "pos": "phrase",
+   "ipa": "fɔr ˈeɪdʒəz",
+   "es": "durante muchísimo tiempo",
+   "kind": "chunk"
+  },
+  "silence": {
+   "lemma": "silence",
+   "pos": "noun",
+   "ipa": "ˈsaɪləns",
+   "es": "silencio",
+   "kind": "word"
+  },
+  "spy_on": {
+   "lemma": "spy on",
+   "pos": "phrasal verb",
+   "ipa": "spaɪ ɑn",
+   "es": "espiar a",
+   "kind": "chunk"
+  },
+  "downstairs": {
+   "lemma": "downstairs",
+   "pos": "adverb",
+   "ipa": "ˌdaʊnˈstɛrz",
+   "es": "abajo, por la escalera",
+   "kind": "word"
+  },
+  "bang": {
+   "lemma": "bang",
+   "pos": "verb",
+   "ipa": "bæŋ",
+   "es": "golpear, azotarse",
+   "kind": "word"
+  },
+  "grateful": {
+   "lemma": "grateful",
+   "pos": "adjective",
+   "ipa": "ˈɡreɪtfəl",
+   "es": "agradecido",
+   "kind": "word"
+  },
+  "wipe": {
+   "lemma": "wipe",
+   "pos": "verb",
+   "ipa": "waɪp",
+   "es": "limpiarse",
+   "kind": "word"
+  },
+  "enormous": {
+   "lemma": "enormous",
+   "pos": "adjective",
+   "ipa": "ɪˈnɔrməs",
+   "es": "enorme",
+   "kind": "word"
+  },
+  "stand_still": {
+   "lemma": "stand still",
+   "pos": "phrase",
+   "ipa": "stænd stɪl",
+   "es": "quedarse quieto",
+   "kind": "chunk"
+  },
+  "scared": {
+   "lemma": "scared",
+   "pos": "adjective",
+   "ipa": "skɛrd",
+   "es": "asustado",
+   "kind": "word"
+  },
+  "gently": {
+   "lemma": "gently",
+   "pos": "adverb",
+   "ipa": "ˈdʒɛntli",
+   "es": "suavemente",
+   "kind": "word"
+  },
+  "stand": {
+   "lemma": "stand",
+   "pos": "noun",
+   "ipa": "stænd",
+   "es": "tribuna, grada",
+   "kind": "word"
+  },
+  "drum": {
+   "lemma": "drum",
+   "pos": "noun",
+   "ipa": "drʌm",
+   "es": "tambor",
+   "kind": "word"
+  },
+  "score": {
+   "lemma": "score",
+   "pos": "verb",
+   "ipa": "skɔr",
+   "es": "anotar, meter gol",
+   "kind": "word"
+  },
+  "one_all": {
+   "lemma": "one all",
+   "pos": "phrase",
+   "ipa": "wʌn ɔl",
+   "es": "uno a uno (empate)",
+   "kind": "chunk"
+  },
+  "sweat": {
+   "lemma": "sweat",
+   "pos": "verb",
+   "ipa": "swɛt",
+   "es": "sudar",
+   "kind": "word"
+  },
+  "post": {
+   "lemma": "post",
+   "pos": "noun",
+   "ipa": "poʊst",
+   "es": "poste",
+   "kind": "word"
+  },
+  "hide": {
+   "lemma": "hide",
+   "pos": "verb",
+   "ipa": "haɪd",
+   "es": "esconder",
+   "kind": "word"
+  },
+  "hurt": {
+   "lemma": "hurt",
+   "pos": "verb",
+   "ipa": "hɝt",
+   "es": "doler",
+   "kind": "word"
+  },
+  "simply": {
+   "lemma": "simply",
+   "pos": "adverb",
+   "ipa": "ˈsɪmpli",
+   "es": "sencillamente",
+   "kind": "word"
+  },
+  "recognize": {
+   "lemma": "recognize",
+   "pos": "verb",
+   "ipa": "ˈrɛkəɡˌnaɪz",
+   "es": "reconocer",
+   "kind": "word"
+  },
+  "come_down_to": {
+   "lemma": "come down to",
+   "pos": "phrasal verb",
+   "ipa": "kʌm daʊn tu",
+   "es": "depender al final de",
+   "kind": "chunk"
+  },
+  "lean": {
+   "lemma": "lean",
+   "pos": "verb",
+   "ipa": "lin",
+   "es": "inclinarse",
+   "kind": "word"
+  },
+  "weight": {
+   "lemma": "weight",
+   "pos": "noun",
+   "ipa": "weɪt",
+   "es": "peso",
+   "kind": "word"
+  },
+  "exactly": {
+   "lemma": "exactly",
+   "pos": "adverb",
+   "ipa": "ɪɡˈzæktli",
+   "es": "exactamente",
+   "kind": "word"
+  },
+  "agree": {
+   "lemma": "agree",
+   "pos": "verb",
+   "ipa": "əˈɡri",
+   "es": "ponerse de acuerdo",
+   "kind": "word"
+  },
+  "cry": {
+   "lemma": "cry",
+   "pos": "verb",
+   "ipa": "kraɪ",
+   "es": "llorar",
+   "kind": "word"
+  },
+  "expect": {
+   "lemma": "expect",
+   "pos": "verb",
+   "ipa": "ɪkˈspɛkt",
+   "es": "esperar (que pase algo)",
+   "kind": "word"
+  },
+  "light": {
+   "lemma": "light",
+   "pos": "adjective",
+   "ipa": "laɪt",
+   "es": "ligero",
+   "kind": "word"
+  },
+  "useless": {
+   "lemma": "useless",
+   "pos": "adjective",
+   "ipa": "ˈjusləs",
+   "es": "inútil",
+   "kind": "word"
+  },
+  "steal": {
+   "lemma": "steal",
+   "pos": "verb",
+   "ipa": "stil",
+   "es": "robar",
+   "kind": "word"
+  },
+  "roar_with_laughter": {
+   "lemma": "roar with laughter",
+   "pos": "phrase",
+   "ipa": "rɔr wɪð ˈlæftər",
+   "es": "reírse a carcajadas",
+   "kind": "chunk"
+  },
+  "underneath": {
+   "lemma": "underneath",
+   "pos": "adverb",
+   "ipa": "ˌʌndərˈniθ",
+   "es": "debajo",
+   "kind": "word"
+  },
+  "left": {
+   "lemma": "left",
+   "pos": "noun",
+   "ipa": "lɛft",
+   "es": "izquierda",
+   "kind": "word",
+   "en": "the side that is not the right"
+  },
+  "shoot": {
+   "lemma": "shoot",
+   "pos": "verb",
+   "ipa": "ʃut",
+   "es": "tirar, disparar (el balón)",
+   "kind": "word"
+  },
+  "training_ground": {
+   "lemma": "training ground",
+   "pos": "noun",
+   "ipa": "ˈtreɪnɪŋ ɡraʊnd",
+   "es": "campo de entrenamiento",
+   "kind": "chunk"
+  },
+  "feel": {
+   "lemma": "feel",
+   "pos": "verb",
+   "ipa": "fil",
+   "es": "sentirse, dar la sensación",
+   "kind": "word"
+  },
+  "think": {
+   "lemma": "think",
+   "pos": "verb",
+   "ipa": "θɪŋk",
+   "es": "pensar",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 23,
+   "end": 30,
+   "text": "Penalty",
+   "sense": "penalty"
+  },
+  {
+   "p": 1,
+   "start": 33,
+   "end": 42,
+   "text": "penalties",
+   "sense": "penalty"
+  },
+  {
+   "p": 1,
+   "start": 43,
+   "end": 45,
+   "text": "in",
+   "sense": "in_a_row",
+   "chunk": {
+    "start": 43,
+    "end": 51,
+    "text": "in a row",
+    "es": "seguidos, uno tras otro"
+   }
+  },
+  {
+   "p": 2,
+   "start": 27,
+   "end": 35,
+   "text": "training",
+   "sense": "training"
+  },
+  {
+   "p": 2,
+   "start": 59,
+   "end": 64,
+   "text": "count",
+   "sense": "count"
+  },
+  {
+   "p": 2,
+   "start": 219,
+   "end": 225,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 3,
+   "start": 16,
+   "end": 21,
+   "text": "fault",
+   "sense": "fault_blame"
+  },
+  {
+   "p": 3,
+   "start": 49,
+   "end": 56,
+   "text": "captain",
+   "sense": "captain"
+  },
+  {
+   "p": 5,
+   "start": 8,
+   "end": 13,
+   "text": "guess",
+   "sense": "guess_noun"
+  },
+  {
+   "p": 5,
+   "start": 68,
+   "end": 75,
+   "text": "penalty",
+   "sense": "penalty"
+  },
+  {
+   "p": 5,
+   "start": 86,
+   "end": 90,
+   "text": "coin",
+   "sense": "coin"
+  },
+  {
+   "p": 5,
+   "start": 127,
+   "end": 131,
+   "text": "hope",
+   "sense": "hope"
+  },
+  {
+   "p": 6,
+   "start": 49,
+   "end": 54,
+   "text": "palms",
+   "sense": "palm_hand"
+  },
+  {
+   "p": 6,
+   "start": 62,
+   "end": 68,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 6,
+   "start": 99,
+   "end": 106,
+   "text": "tallest",
+   "sense": "tall"
+  },
+  {
+   "p": 6,
+   "start": 180,
+   "end": 188,
+   "text": "reflexes",
+   "sense": "reflex"
+  },
+  {
+   "p": 6,
+   "start": 251,
+   "end": 254,
+   "text": "got",
+   "sense": "get_past",
+   "chunk": {
+    "start": 251,
+    "end": 259,
+    "text": "got past",
+    "es": "pasar, superar"
+   }
+  },
+  {
+   "p": 6,
+   "start": 282,
+   "end": 289,
+   "text": "referee",
+   "sense": "referee"
+  },
+  {
+   "p": 6,
+   "start": 334,
+   "end": 341,
+   "text": "stomach",
+   "sense": "stomach"
+  },
+  {
+   "p": 7,
+   "start": 14,
+   "end": 19,
+   "text": "coins",
+   "sense": "coin"
+  },
+  {
+   "p": 9,
+   "start": 16,
+   "end": 22,
+   "text": "fabric",
+   "sense": "fabric"
+  },
+  {
+   "p": 9,
+   "start": 88,
+   "end": 93,
+   "text": "stall",
+   "sense": "stall"
+  },
+  {
+   "p": 9,
+   "start": 189,
+   "end": 196,
+   "text": "opinion",
+   "sense": "opinion"
+  },
+  {
+   "p": 14,
+   "start": 41,
+   "end": 48,
+   "text": "scooped",
+   "sense": "scoop"
+  },
+  {
+   "p": 14,
+   "start": 72,
+   "end": 75,
+   "text": "row",
+   "sense": "row"
+  },
+  {
+   "p": 14,
+   "start": 135,
+   "end": 143,
+   "text": "changing",
+   "sense": "changing_room",
+   "chunk": {
+    "start": 135,
+    "end": 148,
+    "text": "changing room",
+    "es": "vestuario"
+   }
+  },
+  {
+   "p": 15,
+   "start": 14,
+   "end": 19,
+   "text": "noisy",
+   "sense": "noisy"
+  },
+  {
+   "p": 15,
+   "start": 38,
+   "end": 47,
+   "text": "customers",
+   "sense": "customer"
+  },
+  {
+   "p": 15,
+   "start": 156,
+   "end": 163,
+   "text": "penalty",
+   "sense": "penalty"
+  },
+  {
+   "p": 15,
+   "start": 196,
+   "end": 200,
+   "text": "Left",
+   "sense": "left"
+  },
+  {
+   "p": 15,
+   "start": 202,
+   "end": 206,
+   "text": "Left",
+   "sense": "left"
+  },
+  {
+   "p": 15,
+   "start": 265,
+   "end": 272,
+   "text": "decided",
+   "sense": "decide"
+  },
+  {
+   "p": 16,
+   "start": 92,
+   "end": 96,
+   "text": "luck",
+   "sense": "luck"
+  },
+  {
+   "p": 16,
+   "start": 109,
+   "end": 118,
+   "text": "strangers",
+   "sense": "stranger"
+  },
+  {
+   "p": 18,
+   "start": 10,
+   "end": 18,
+   "text": "offended",
+   "sense": "offended"
+  },
+  {
+   "p": 18,
+   "start": 171,
+   "end": 180,
+   "text": "attention",
+   "sense": "pay_attention",
+   "chunk": {
+    "start": 167,
+    "end": 180,
+    "text": "pay attention",
+    "es": "prestar atención"
+   }
+  },
+  {
+   "p": 18,
+   "start": 207,
+   "end": 213,
+   "text": "tapped",
+   "sense": "tap"
+  },
+  {
+   "p": 18,
+   "start": 251,
+   "end": 257,
+   "text": "greasy",
+   "sense": "greasy"
+  },
+  {
+   "p": 18,
+   "start": 298,
+   "end": 303,
+   "text": "spine",
+   "sense": "spine_book"
+  },
+  {
+   "p": 21,
+   "start": 32,
+   "end": 36,
+   "text": "drew",
+   "sense": "draw"
+  },
+  {
+   "p": 21,
+   "start": 39,
+   "end": 43,
+   "text": "grid",
+   "sense": "grid"
+  },
+  {
+   "p": 22,
+   "start": 46,
+   "end": 51,
+   "text": "steps",
+   "sense": "step"
+  },
+  {
+   "p": 23,
+   "start": 84,
+   "end": 96,
+   "text": "neighborhood",
+   "sense": "neighborhood"
+  },
+  {
+   "p": 23,
+   "start": 141,
+   "end": 146,
+   "text": "match",
+   "sense": "match"
+  },
+  {
+   "p": 23,
+   "start": 170,
+   "end": 176,
+   "text": "ground",
+   "sense": "ground"
+  },
+  {
+   "p": 23,
+   "start": 470,
+   "end": 473,
+   "text": "spy",
+   "sense": "spy"
+  },
+  {
+   "p": 25,
+   "start": 33,
+   "end": 37,
+   "text": "mess",
+   "sense": "mess_disorder",
+   "chunk": {
+    "start": 31,
+    "end": 37,
+    "text": "a mess",
+    "es": "un desastre"
+   }
+  },
+  {
+   "p": 25,
+   "start": 168,
+   "end": 176,
+   "text": "properly",
+   "sense": "properly"
+  },
+  {
+   "p": 25,
+   "start": 232,
+   "end": 242,
+   "text": "statistics",
+   "sense": "statistics"
+  },
+  {
+   "p": 28,
+   "start": 64,
+   "end": 70,
+   "text": "stupid",
+   "sense": "stupid"
+  },
+  {
+   "p": 28,
+   "start": 168,
+   "end": 172,
+   "text": "half",
+   "sense": "half_and_half",
+   "chunk": {
+    "start": 168,
+    "end": 181,
+    "text": "half and half",
+    "es": "mitad y mitad"
+   }
+  },
+  {
+   "p": 30,
+   "start": 46,
+   "end": 52,
+   "text": "missed",
+   "sense": "miss"
+  },
+  {
+   "p": 30,
+   "start": 192,
+   "end": 197,
+   "text": "coins",
+   "sense": "coin"
+  },
+  {
+   "p": 30,
+   "start": 208,
+   "end": 212,
+   "text": "coin",
+   "sense": "coin"
+  },
+  {
+   "p": 31,
+   "start": 30,
+   "end": 37,
+   "text": "written",
+   "sense": "write_down",
+   "chunk": {
+    "start": 30,
+    "end": 42,
+    "text": "written down",
+    "es": "anotar"
+   }
+  },
+  {
+   "p": 33,
+   "start": 10,
+   "end": 15,
+   "text": "shout",
+   "sense": "shout"
+  },
+  {
+   "p": 33,
+   "start": 54,
+   "end": 61,
+   "text": "certain",
+   "sense": "certain"
+  },
+  {
+   "p": 33,
+   "start": 74,
+   "end": 80,
+   "text": "habits",
+   "sense": "habit"
+  },
+  {
+   "p": 34,
+   "start": 20,
+   "end": 23,
+   "text": "run",
+   "sense": "run_up",
+   "chunk": {
+    "start": 20,
+    "end": 26,
+    "text": "run-up",
+    "es": "carrera (antes de patear)"
+   }
+  },
+  {
+   "p": 34,
+   "start": 35,
+   "end": 39,
+   "text": "shot",
+   "sense": "shoot"
+  },
+  {
+   "p": 34,
+   "start": 86,
+   "end": 90,
+   "text": "shot",
+   "sense": "shoot"
+  },
+  {
+   "p": 34,
+   "start": 128,
+   "end": 135,
+   "text": "penalty",
+   "sense": "penalty"
+  },
+  {
+   "p": 34,
+   "start": 191,
+   "end": 193,
+   "text": "as",
+   "sense": "as_though",
+   "chunk": {
+    "start": 191,
+    "end": 200,
+    "text": "as though",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 34,
+   "start": 225,
+   "end": 231,
+   "text": "cursed",
+   "sense": "cursed"
+  },
+  {
+   "p": 34,
+   "start": 318,
+   "end": 322,
+   "text": "shot",
+   "sense": "shoot"
+  },
+  {
+   "p": 34,
+   "start": 340,
+   "end": 345,
+   "text": "lying",
+   "sense": "lie"
+  },
+  {
+   "p": 35,
+   "start": 181,
+   "end": 186,
+   "text": "can't",
+   "sense": "can_t_help",
+   "chunk": {
+    "start": 181,
+    "end": 191,
+    "text": "can't help",
+    "es": "no pueden evitar"
+   }
+  },
+  {
+   "p": 35,
+   "start": 213,
+   "end": 217,
+   "text": "true",
+   "sense": "true"
+  },
+  {
+   "p": 36,
+   "start": 26,
+   "end": 30,
+   "text": "grid",
+   "sense": "grid"
+  },
+  {
+   "p": 36,
+   "start": 36,
+   "end": 39,
+   "text": "one",
+   "sense": "raise_eyebrow",
+   "chunk": {
+    "start": 36,
+    "end": 54,
+    "text": "one eyebrow raised",
+    "es": "una ceja levantada"
+   }
+  },
+  {
+   "p": 37,
+   "start": 9,
+   "end": 18,
+   "text": "hesitated",
+   "sense": "hesitate"
+  },
+  {
+   "p": 38,
+   "start": 62,
+   "end": 65,
+   "text": "for",
+   "sense": "for_ages",
+   "chunk": {
+    "start": 62,
+    "end": 70,
+    "text": "for ages",
+    "es": "durante muchísimo tiempo"
+   }
+  },
+  {
+   "p": 39,
+   "start": 29,
+   "end": 36,
+   "text": "silence",
+   "sense": "silence"
+  },
+  {
+   "p": 42,
+   "start": 10,
+   "end": 17,
+   "text": "captain",
+   "sense": "captain"
+  },
+  {
+   "p": 43,
+   "start": 26,
+   "end": 30,
+   "text": "save",
+   "sense": "save_goal"
+  },
+  {
+   "p": 44,
+   "start": 110,
+   "end": 113,
+   "text": "spy",
+   "sense": "spy_on",
+   "chunk": {
+    "start": 110,
+    "end": 116,
+    "text": "spy on",
+    "es": "espiar a"
+   }
+  },
+  {
+   "p": 44,
+   "start": 161,
+   "end": 171,
+   "text": "goalkeeper",
+   "sense": "goalkeeper"
+  },
+  {
+   "p": 44,
+   "start": 197,
+   "end": 207,
+   "text": "weaknesses",
+   "sense": "weakness"
+  },
+  {
+   "p": 44,
+   "start": 266,
+   "end": 276,
+   "text": "downstairs",
+   "sense": "downstairs"
+  },
+  {
+   "p": 44,
+   "start": 297,
+   "end": 303,
+   "text": "banged",
+   "sense": "bang"
+  },
+  {
+   "p": 45,
+   "start": 98,
+   "end": 106,
+   "text": "changing",
+   "sense": "changing_room",
+   "chunk": {
+    "start": 98,
+    "end": 111,
+    "text": "changing room",
+    "es": "vestuario"
+   }
+  },
+  {
+   "p": 45,
+   "start": 194,
+   "end": 202,
+   "text": "grateful",
+   "sense": "grateful"
+  },
+  {
+   "p": 45,
+   "start": 256,
+   "end": 261,
+   "text": "diary",
+   "sense": "diary"
+  },
+  {
+   "p": 47,
+   "start": 19,
+   "end": 28,
+   "text": "apologies",
+   "sense": "apology"
+  },
+  {
+   "p": 48,
+   "start": 50,
+   "end": 56,
+   "text": "ground",
+   "sense": "training_ground",
+   "chunk": {
+    "start": 41,
+    "end": 56,
+    "text": "training ground",
+    "es": "campo de entrenamiento"
+   }
+  },
+  {
+   "p": 52,
+   "start": 7,
+   "end": 12,
+   "text": "wiped",
+   "sense": "wipe"
+  },
+  {
+   "p": 54,
+   "start": 8,
+   "end": 14,
+   "text": "filmed",
+   "sense": "film"
+  },
+  {
+   "p": 54,
+   "start": 123,
+   "end": 126,
+   "text": "bus",
+   "sense": "bus"
+  },
+  {
+   "p": 55,
+   "start": 194,
+   "end": 202,
+   "text": "enormous",
+   "sense": "enormous"
+  },
+  {
+   "p": 56,
+   "start": 4,
+   "end": 9,
+   "text": "stand",
+   "sense": "stand_still",
+   "chunk": {
+    "start": 4,
+    "end": 15,
+    "text": "stand still",
+    "es": "quedarse quieto"
+   }
+  },
+  {
+   "p": 58,
+   "start": 91,
+   "end": 97,
+   "text": "scared",
+   "sense": "scared"
+  },
+  {
+   "p": 58,
+   "start": 174,
+   "end": 180,
+   "text": "gently",
+   "sense": "gently"
+  },
+  {
+   "p": 58,
+   "start": 265,
+   "end": 269,
+   "text": "bury",
+   "sense": "bury"
+  },
+  {
+   "p": 59,
+   "start": 115,
+   "end": 119,
+   "text": "felt",
+   "sense": "feel"
+  },
+  {
+   "p": 59,
+   "start": 149,
+   "end": 154,
+   "text": "flame",
+   "sense": "flame"
+  },
+  {
+   "p": 59,
+   "start": 361,
+   "end": 366,
+   "text": "tenth",
+   "sense": "tenth_fraction"
+  },
+  {
+   "p": 60,
+   "start": 53,
+   "end": 57,
+   "text": "save",
+   "sense": "save_goal"
+  },
+  {
+   "p": 62,
+   "start": 4,
+   "end": 9,
+   "text": "final",
+   "sense": "final_match"
+  },
+  {
+   "p": 62,
+   "start": 22,
+   "end": 25,
+   "text": "cup",
+   "sense": "cup_trophy"
+  },
+  {
+   "p": 62,
+   "start": 98,
+   "end": 104,
+   "text": "stands",
+   "sense": "stand"
+  },
+  {
+   "p": 63,
+   "start": 52,
+   "end": 56,
+   "text": "drum",
+   "sense": "drum"
+  },
+  {
+   "p": 64,
+   "start": 50,
+   "end": 56,
+   "text": "scored",
+   "sense": "score"
+  },
+  {
+   "p": 64,
+   "start": 87,
+   "end": 96,
+   "text": "equalized",
+   "sense": "equalize"
+  },
+  {
+   "p": 64,
+   "start": 121,
+   "end": 128,
+   "text": "referee",
+   "sense": "referee"
+  },
+  {
+   "p": 64,
+   "start": 129,
+   "end": 133,
+   "text": "blew",
+   "sense": "blow_whistle"
+  },
+  {
+   "p": 64,
+   "start": 166,
+   "end": 169,
+   "text": "one",
+   "sense": "one_all",
+   "chunk": {
+    "start": 166,
+    "end": 173,
+    "text": "one all",
+    "es": "uno a uno (empate)"
+   }
+  },
+  {
+   "p": 65,
+   "start": 82,
+   "end": 90,
+   "text": "sweating",
+   "sense": "sweat"
+  },
+  {
+   "p": 65,
+   "start": 100,
+   "end": 104,
+   "text": "coin",
+   "sense": "coin"
+  },
+  {
+   "p": 66,
+   "start": 12,
+   "end": 16,
+   "text": "coin",
+   "sense": "coin"
+  },
+  {
+   "p": 67,
+   "start": 103,
+   "end": 107,
+   "text": "post",
+   "sense": "post"
+  },
+  {
+   "p": 69,
+   "start": 147,
+   "end": 151,
+   "text": "hide",
+   "sense": "hide"
+  },
+  {
+   "p": 70,
+   "start": 124,
+   "end": 131,
+   "text": "smacked",
+   "sense": "smack"
+  },
+  {
+   "p": 70,
+   "start": 141,
+   "end": 147,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 70,
+   "start": 164,
+   "end": 168,
+   "text": "hurt",
+   "sense": "hurt"
+  },
+  {
+   "p": 72,
+   "start": 11,
+   "end": 15,
+   "text": "save",
+   "sense": "save_goal"
+  },
+  {
+   "p": 72,
+   "start": 39,
+   "end": 45,
+   "text": "simply",
+   "sense": "simply"
+  },
+  {
+   "p": 72,
+   "start": 242,
+   "end": 252,
+   "text": "recognized",
+   "sense": "recognize"
+  },
+  {
+   "p": 72,
+   "start": 275,
+   "end": 282,
+   "text": "penalty",
+   "sense": "penalty"
+  },
+  {
+   "p": 73,
+   "start": 16,
+   "end": 23,
+   "text": "thought",
+   "sense": "think"
+  },
+  {
+   "p": 73,
+   "start": 67,
+   "end": 73,
+   "text": "cursed",
+   "sense": "cursed"
+  },
+  {
+   "p": 76,
+   "start": 6,
+   "end": 10,
+   "text": "came",
+   "sense": "come_down_to",
+   "chunk": {
+    "start": 6,
+    "end": 18,
+    "text": "came down to",
+    "es": "depender al final de"
+   }
+  },
+  {
+   "p": 77,
+   "start": 71,
+   "end": 81,
+   "text": "goalkeeper",
+   "sense": "goalkeeper"
+  },
+  {
+   "p": 77,
+   "start": 92,
+   "end": 98,
+   "text": "fierce",
+   "sense": "fierce"
+  },
+  {
+   "p": 77,
+   "start": 113,
+   "end": 119,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 77,
+   "start": 171,
+   "end": 179,
+   "text": "homework",
+   "sense": "homework"
+  },
+  {
+   "p": 77,
+   "start": 217,
+   "end": 223,
+   "text": "weight",
+   "sense": "weight"
+  },
+  {
+   "p": 77,
+   "start": 228,
+   "end": 235,
+   "text": "leaning",
+   "sense": "lean"
+  },
+  {
+   "p": 79,
+   "start": 49,
+   "end": 55,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 80,
+   "start": 16,
+   "end": 26,
+   "text": "goalkeeper",
+   "sense": "goalkeeper"
+  },
+  {
+   "p": 81,
+   "start": 55,
+   "end": 62,
+   "text": "exactly",
+   "sense": "exactly"
+  },
+  {
+   "p": 82,
+   "start": 23,
+   "end": 28,
+   "text": "agree",
+   "sense": "agree"
+  },
+  {
+   "p": 82,
+   "start": 73,
+   "end": 79,
+   "text": "crying",
+   "sense": "cry"
+  },
+  {
+   "p": 83,
+   "start": 76,
+   "end": 83,
+   "text": "expects",
+   "sense": "expect"
+  },
+  {
+   "p": 85,
+   "start": 22,
+   "end": 28,
+   "text": "gloves",
+   "sense": "glove"
+  },
+  {
+   "p": 85,
+   "start": 66,
+   "end": 71,
+   "text": "pitch",
+   "sense": "pitch_field"
+  },
+  {
+   "p": 86,
+   "start": 112,
+   "end": 115,
+   "text": "cup",
+   "sense": "cup_trophy"
+  },
+  {
+   "p": 86,
+   "start": 130,
+   "end": 137,
+   "text": "lighter",
+   "sense": "light"
+  },
+  {
+   "p": 87,
+   "start": 52,
+   "end": 59,
+   "text": "useless",
+   "sense": "useless"
+  },
+  {
+   "p": 90,
+   "start": 108,
+   "end": 117,
+   "text": "suspicion",
+   "sense": "suspicion"
+  },
+  {
+   "p": 91,
+   "start": 9,
+   "end": 19,
+   "text": "reasonable",
+   "sense": "reasonable"
+  },
+  {
+   "p": 91,
+   "start": 185,
+   "end": 190,
+   "text": "steal",
+   "sense": "steal"
+  },
+  {
+   "p": 91,
+   "start": 238,
+   "end": 244,
+   "text": "roared",
+   "sense": "roar_with_laughter",
+   "chunk": {
+    "start": 238,
+    "end": 258,
+    "text": "roared with laughter",
+    "es": "se había reído a carcajadas"
+   }
+  },
+  {
+   "p": 92,
+   "start": 53,
+   "end": 61,
+   "text": "accident",
+   "sense": "accident_chance"
+  },
+  {
+   "p": 92,
+   "start": 93,
+   "end": 97,
+   "text": "left",
+   "sense": "left"
+  },
+  {
+   "p": 95,
+   "start": 17,
+   "end": 20,
+   "text": "cup",
+   "sense": "cup_trophy"
+  },
+  {
+   "p": 96,
+   "start": 179,
+   "end": 181,
+   "text": "it",
+   "sense": "cross_out",
+   "chunk": {
+    "start": 170,
+    "end": 185,
+    "text": "crossing it out",
+    "es": "tacharlo"
+   }
+  },
+  {
+   "p": 96,
+   "start": 193,
+   "end": 197,
+   "text": "coin",
+   "sense": "coin"
+  },
+  {
+   "p": 97,
+   "start": 44,
+   "end": 54,
+   "text": "underneath",
+   "sense": "underneath"
+  }
+ ]
+}

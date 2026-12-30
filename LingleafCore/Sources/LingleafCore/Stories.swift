@@ -23,30 +23,43 @@ public struct ShelfStory: Hashable, Sendable {
 
 extension BundledStory {
     /// The original stories shipped with the app (resource file name, title, level), in the order the
-    /// Library lists them on a first launch, top to bottom: A1 to C2, the first three at the start of
-    /// their own level.
+    /// Library lists them on a first launch, top to bottom: A1 to C2. A story about people of an earlier one
+    /// comes after it.
     public static let shelf: [ShelfStory] = [
-        ShelfStory(resource: "the-red-boat", title: "The Red Boat", level: "A1", hasSenses: false),
+        ShelfStory(resource: "the-red-boat", title: "The Red Boat", level: "A1"),
         ShelfStory(resource: "a-shoe-in-the-fridge", title: "A Shoe in the Fridge", level: "A1"),
         ShelfStory(resource: "an-empty-apartment", title: "An Empty Apartment", level: "A1"),
         ShelfStory(resource: "nours-long-race", title: "Nour's Long Race", level: "A1"),
-        ShelfStory(resource: "a-day-at-the-market", title: "A Day at the Market", level: "A2", hasSenses: false),
+        ShelfStory(resource: "a-day-at-the-market", title: "A Day at the Market", level: "A2"),
         ShelfStory(resource: "a-part-for-lila", title: "A Part for Lila", level: "A2"),
         ShelfStory(resource: "the-oven-next-door", title: "The Oven Next Door", level: "A2"),
         ShelfStory(resource: "the-tree-in-the-second-row", title: "The Tree in the Second Row", level: "A2"),
-        ShelfStory(resource: "the-lighthouse-keeper", title: "The Lighthouse Keeper", level: "B1", hasSenses: false),
         ShelfStory(resource: "a-very-important-visitor", title: "A Very Important Visitor", level: "B1"),
         ShelfStory(resource: "the-beat-on-the-hill", title: "The Beat on the Hill", level: "B1"),
         ShelfStory(resource: "the-chess-table-by-the-lake", title: "The Chess Table by the Lake", level: "B1"),
+        ShelfStory(resource: "the-lighthouse-keeper", title: "The Lighthouse Keeper", level: "B1"),
+        ShelfStory(resource: "the-toy-hospital", title: "The Toy Hospital", level: "B1"),
+        ShelfStory(resource: "the-dog-at-number-nineteen", title: "The Dog at Number Nineteen", level: "B1"),
+        ShelfStory(resource: "the-ninth-of-march", title: "The Ninth of March", level: "B1"),
+        ShelfStory(resource: "the-night-train-to-da-nang", title: "The Night Train to Da Nang", level: "B1"),
+        ShelfStory(resource: "the-funicular-that-lost-its-voice", title: "The Funicular That Lost Its Voice", level: "B1"),
         ShelfStory(resource: "notes-on-the-fridge", title: "Notes on the Fridge", level: "B2"),
         ShelfStory(resource: "the-presentation-in-kisumu", title: "The Presentation in Kisumu", level: "B2"),
         ShelfStory(resource: "three-in-the-morning", title: "Three in the Morning", level: "B2"),
+        ShelfStory(resource: "room-twelve", title: "Room Twelve", level: "B2"),
+        ShelfStory(resource: "the-goalkeepers-notebook", title: "The Goalkeeper's Notebook", level: "B2"),
+        ShelfStory(resource: "the-lamps-of-dunga-road", title: "The Lamps of Dunga Road", level: "B2"),
+        ShelfStory(resource: "a-very-large-package", title: "A Very Large Package", level: "B2"),
+        ShelfStory(resource: "the-color-of-thursdays", title: "The Color of Thursdays", level: "B2"),
         ShelfStory(resource: "a-number-in-osaka", title: "A Number in Osaka", level: "C1"),
         ShelfStory(resource: "an-apartment-full-of-notes", title: "An Apartment Full of Notes", level: "C1"),
         ShelfStory(resource: "lane-four", title: "Lane Four", level: "C1"),
+        ShelfStory(resource: "the-lining", title: "The Lining", level: "C1"),
+        ShelfStory(resource: "the-empty-bus", title: "The Empty Bus", level: "C1"),
         ShelfStory(resource: "five-minutes-maximum", title: "Five Minutes, Maximum", level: "C2"),
         ShelfStory(resource: "the-exit-interview", title: "The Exit Interview", level: "C2"),
         ShelfStory(resource: "the-second-violin", title: "The Second Violin", level: "C2"),
+        ShelfStory(resource: "desk-three", title: "Desk Three", level: "C2"),
     ]
 
     /// The author the bundled stories are saved with: internal data that finds the library's copy of a shelf

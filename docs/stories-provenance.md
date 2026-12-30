@@ -1,16 +1,18 @@
 # Original stories: provenance and originality
 
 The stories in `Lingleaf/Resources/Books` are original works dedicated to the public domain
-([CC0 1.0](../Lingleaf/Resources/Books/LICENSE)). **All 21 were written with AI assistance (Claude, Anthropic)
-from the maintainer's brief, and reviewed by the maintainer**, the first three (The Red Boat, A Day at the Market,
-The Lighthouse Keeper) included. The 18 below also ship senses files (`<id>.senses.json`).
+([CC0 1.0](../Lingleaf/Resources/Books/LICENSE)). **All 34 were written with AI assistance (Claude, Anthropic)
+from the maintainer's brief**: the first three (The Red Boat, A Day at the Market, The Lighthouse Keeper), the 18 of
+0.4, which the maintainer reviewed too, and the 13 that replaced the Project Gutenberg classics, which are checked by the
+review agents. Each ships a senses file (`<id>.senses.json`).
 
 Spanish policy of the senses: neutral Latin American Spanish, tú/ustedes, no vosotros.
 
 What is and is not verified: the tests check the structure of the senses files and every offset against the
 story text. The IPA (US English) and the Spanish meanings are AI-written and were read by the maintainer's review
-agents; they were not checked against a dictionary. The originality log below covers the 18 stories; **no
-similarity check was done on the first three**.
+agents; they were not checked against a dictionary. In the 13 newest and the first three, most of the IPA comes from the
+CMU Pronouncing Dictionary. The originality log below covers the 18 stories, and the short log after it the 13 newest;
+**no similarity check was done on the first three**.
 
 | Level | Title | Id | Words | License |
 |---|---|---|---|---|
@@ -32,6 +34,19 @@ similarity check was done on the first three**.
 | C2 | Five Minutes, Maximum | `five-minutes-maximum` | 5133 | CC0-1.0 |
 | C2 | The Exit Interview | `the-exit-interview` | 5228 | CC0-1.0 |
 | C2 | The Second Violin | `the-second-violin` | 5258 | CC0-1.0 |
+| B1 | The Toy Hospital | `the-toy-hospital` | 1674 | CC0-1.0 |
+| B1 | The Dog at Number Nineteen | `the-dog-at-number-nineteen` | 1723 | CC0-1.0 |
+| B1 | The Ninth of March | `the-ninth-of-march` | 1790 | CC0-1.0 |
+| B1 | The Night Train to Da Nang | `the-night-train-to-da-nang` | 1852 | CC0-1.0 |
+| B1 | The Funicular That Lost Its Voice | `the-funicular-that-lost-its-voice` | 1930 | CC0-1.0 |
+| B2 | Room Twelve | `room-twelve` | 2404 | CC0-1.0 |
+| B2 | The Goalkeeper's Notebook | `the-goalkeepers-notebook` | 2520 | CC0-1.0 |
+| B2 | The Lamps of Dunga Road | `the-lamps-of-dunga-road` | 2594 | CC0-1.0 |
+| B2 | A Very Large Package | `a-very-large-package` | 2822 | CC0-1.0 |
+| B2 | The Color of Thursdays | `the-color-of-thursdays` | 2914 | CC0-1.0 |
+| C1 | The Lining | `the-lining` | 4020 | CC0-1.0 |
+| C1 | The Empty Bus | `the-empty-bus` | 4066 | CC0-1.0 |
+| C2 | Desk Three | `desk-three` | 4392 | CC0-1.0 |
 
 Notes:
 
@@ -42,6 +57,33 @@ Notes:
 - The log also covers two kids stories that are **not** in this app (kept for a possible future kids app).
 - The log's method and limits are stated at its start: web searches of titles, distinctive phrases and premises;
   a clean result is evidence, not proof, that a text is original. If you find a similarity, open an issue.
+
+---
+
+# Originality log: the 13 stories that replaced the classics
+
+Date: 2026-12-30. Checked by: Claude, with web search (standard mode): one search per story of its title with its premise.
+Only result titles and summaries were read, no full page, and no phrases of the text were searched. The limits of the log
+below apply here too: a clean result is evidence, not proof.
+
+| Story | Nearest result | Verdict |
+|---|---|---|
+| The Toy Hospital | *The Doll Hospital* (Kallie George, picture book): other characters and plot | Clear |
+| The Dog at Number Nineteen | None | Clear |
+| The Ninth of March | Its first title, "The Blank Page", is a story by Isak Dinesen (another plot): renamed | Clear |
+| The Night Train to Da Nang | Travel blogs about that train | Clear |
+| The Funicular That Lost Its Voice | None | Clear |
+| Room Twelve | None with a missing room in Porto; "Room 12" is a common title | Clear |
+| The Goalkeeper's Notebook | None; Handke's novel about a goalkeeper and a penalty has another plot | Clear |
+| The Lamps of Dunga Road | News about real solar lamps for fishing on Lake Victoria, the story's setting; people, company and plot are invented | Clear |
+| A Very Large Package | None with this plot | Clear |
+| The Color of Thursdays | None | Clear |
+| The Lining | None with a ticket in a lining (Gogol's "The Overcoat" has a tailor and a coat, another plot) | Clear |
+| The Empty Bus | None with this plot | Clear |
+| Desk Three | Its first title, "The Page Turner", is a novel by David Leavitt (another plot): renamed | Clear |
+
+Seven of them bring back people of the 18 (Notes on the Fridge, Three in the Morning, The Presentation in Kisumu, Lane Four,
+An Apartment Full of Notes, The Second Violin) or of The Lighthouse Keeper; each can be read alone.
 
 ---
 

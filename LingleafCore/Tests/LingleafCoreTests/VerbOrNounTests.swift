@@ -24,21 +24,27 @@ final class VerbOrNounTests: XCTestCase {
         XCTAssertEqual(reading(word, sentence), Reading(kind: kind, base: base, step: step), "\(sentence) \(why)", file: file, line: line)
     }
 
+    /// Where the rule can't tell in one of our stories, the story's own senses do: the card shows them first (SPEC S19).
     func testTheBundledStoriesLeaveNothingUnsureAndTheLightsAreLights() throws {
         let folder = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appending(path: "../../../Lingleaf/Resources/Books").standardizedFileURL
-        let books = try FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)
-            .filter { $0.pathExtension == "txt" }
-        XCTAssertEqual(books.count, BundledStory.shelf.count, "the bundled stories")
         var unsure: [String] = []
         var lights = 0
-        for book in books {
-            for paragraph in TextTools.splitParagraphs(try String(contentsOf: book, encoding: .utf8)) {
+        for story in BundledStory.shelf {
+            let text = try String(contentsOf: folder.appending(path: "\(story.resource).txt"), encoding: .utf8)
+            let paragraphs = TextTools.splitParagraphs(text)
+            let senses = try StorySenses.load(try Data(contentsOf: folder.appending(path: "\(story.resource).senses.json")),
+                                              story: story.resource, paragraphs: paragraphs)
+            for (number, paragraph) in paragraphs.enumerated() {
+                let told = senses.places.filter { $0.paragraph == number }.map(\.range)
                 let words = Words(paragraph as NSString)
                 for i in words.ranges.indices {
                     guard let reading = table.resolve(words, i) else { continue }
                     let surface = words.surface(i)
-                    if reading.kind == .unsure { unsure.append("\(book.lastPathComponent): \(surface)") }
+                    if reading.kind == .unsure, !told.contains(words.ranges[i]) {
+                        let near = (max(0, i - 4)...min(words.count - 1, i + 3)).map(words.surface).joined(separator: " ")
+                        unsure.append("\(story.resource) \(number): \(surface) (\(near))")
+                    }
                     if surface == "lights" {
                         lights += 1
                         XCTAssertEqual(reading.kind, .word, "the lights that guide")
@@ -46,7 +52,7 @@ final class VerbOrNounTests: XCTestCase {
                 }
             }
         }
-        XCTAssertEqual(unsure, [])
+        XCTAssertEqual(unsure, [], "\n" + unsure.joined(separator: "\n"))
         XCTAssertGreaterThan(lights, 0, "the stories have lights")
     }
 

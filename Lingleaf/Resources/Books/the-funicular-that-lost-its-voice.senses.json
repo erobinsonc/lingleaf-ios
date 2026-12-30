@@ -1,0 +1,1129 @@
+{
+ "schemaVersion": 1,
+ "story": "the-funicular-that-lost-its-voice",
+ "senses": {
+  "stairs": {
+   "lemma": "stairs",
+   "pos": "noun",
+   "ipa": "stɛrz",
+   "es": "escaleras, escalones",
+   "kind": "word"
+  },
+  "funicular": {
+   "lemma": "funicular",
+   "pos": "noun",
+   "ipa": "fjuˈnɪkjələr",
+   "es": "funicular (tren de cerro)",
+   "kind": "word"
+  },
+  "climb": {
+   "lemma": "climb",
+   "pos": "verb",
+   "ipa": "klaɪm",
+   "es": "subir, trepar",
+   "kind": "word"
+  },
+  "fence": {
+   "lemma": "fence",
+   "pos": "noun",
+   "ipa": "fɛns",
+   "es": "cerca, valla",
+   "kind": "word"
+  },
+  "vest": {
+   "lemma": "vest",
+   "pos": "noun",
+   "ipa": "vɛst",
+   "es": "chaleco",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "repair_noun": {
+   "lemma": "repair",
+   "pos": "noun",
+   "ipa": "rɪˈpɛr",
+   "es": "reparación",
+   "kind": "word"
+  },
+  "as_if": {
+   "lemma": "as if",
+   "pos": "phrase",
+   "ipa": "æz ɪf",
+   "es": "como si",
+   "kind": "chunk"
+  },
+  "cable": {
+   "lemma": "cable",
+   "pos": "noun",
+   "ipa": "ˈkeɪbəl",
+   "es": "cable",
+   "kind": "word"
+  },
+  "unkindly": {
+   "lemma": "unkindly",
+   "pos": "adverb",
+   "ipa": "ʌnˈkaɪndli",
+   "es": "con maldad, de mal modo",
+   "kind": "word"
+  },
+  "take_transport": {
+   "lemma": "take",
+   "pos": "verb",
+   "ipa": "teɪk",
+   "es": "tomar (un transporte)",
+   "kind": "word"
+  },
+  "rest_relax": {
+   "lemma": "rest",
+   "pos": "verb",
+   "ipa": "rɛst",
+   "es": "descansar",
+   "kind": "word"
+  },
+  "girlfriend": {
+   "lemma": "girlfriend",
+   "pos": "noun",
+   "ipa": "ˈɡɝlˌfrɛnd",
+   "es": "novia",
+   "kind": "word"
+  },
+  "marry": {
+   "lemma": "marry",
+   "pos": "verb",
+   "ipa": "ˈmɛri",
+   "es": "casarse con",
+   "kind": "word"
+  },
+  "go_down": {
+   "lemma": "go down",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ daʊn",
+   "es": "bajar",
+   "kind": "chunk"
+  },
+  "newsstand": {
+   "lemma": "newsstand",
+   "pos": "noun",
+   "ipa": "ˈnuzˌstænd",
+   "es": "puesto de periódicos",
+   "kind": "word"
+  },
+  "whole": {
+   "lemma": "whole",
+   "pos": "adjective",
+   "ipa": "hoʊl",
+   "es": "entero",
+   "kind": "word"
+  },
+  "worry": {
+   "lemma": "worry",
+   "pos": "verb",
+   "ipa": "ˈwɝi",
+   "es": "preocuparse",
+   "kind": "word"
+  },
+  "dentist": {
+   "lemma": "dentist",
+   "pos": "noun",
+   "ipa": "ˈdɛntəst",
+   "es": "dentista",
+   "kind": "word"
+  },
+  "seagull": {
+   "lemma": "seagull",
+   "pos": "noun",
+   "ipa": "ˈsiˌɡʌl",
+   "es": "gaviota",
+   "kind": "word"
+  },
+  "knock_verb": {
+   "lemma": "knock",
+   "pos": "verb",
+   "ipa": "nɑk",
+   "es": "tocar (a la puerta)",
+   "kind": "word"
+  },
+  "pregnant": {
+   "lemma": "pregnant",
+   "pos": "adjective",
+   "ipa": "ˈprɛɡnənt",
+   "es": "embarazada",
+   "kind": "word"
+  },
+  "twins": {
+   "lemma": "twins",
+   "pos": "noun",
+   "ipa": "twɪnz",
+   "es": "gemelos, mellizos",
+   "kind": "word"
+  },
+  "deaf": {
+   "lemma": "deaf",
+   "pos": "adjective",
+   "ipa": "dɛf",
+   "es": "sordo",
+   "kind": "word"
+  },
+  "empty": {
+   "lemma": "empty",
+   "pos": "adjective",
+   "ipa": "ˈɛmpti",
+   "es": "vacío",
+   "kind": "word"
+  },
+  "folder": {
+   "lemma": "folder",
+   "pos": "noun",
+   "ipa": "ˈfoʊldər",
+   "es": "carpeta",
+   "kind": "word"
+  },
+  "recording": {
+   "lemma": "recording",
+   "pos": "noun",
+   "ipa": "rəˈkɔrdɪŋ",
+   "es": "grabación",
+   "kind": "word"
+  },
+  "speaker_sound": {
+   "lemma": "speaker",
+   "pos": "noun",
+   "ipa": "ˈspikər",
+   "es": "parlante",
+   "kind": "word"
+  },
+  "drums": {
+   "lemma": "drums",
+   "pos": "noun",
+   "ipa": "drʌmz",
+   "es": "batería (instrumento)",
+   "kind": "word"
+  },
+  "carefully": {
+   "lemma": "carefully",
+   "pos": "adverb",
+   "ipa": "ˈkɛrfəli",
+   "es": "con atención, con cuidado",
+   "kind": "word"
+  },
+  "throw": {
+   "lemma": "throw",
+   "pos": "verb",
+   "ipa": "θroʊ",
+   "es": "lanzar, tirar",
+   "kind": "word"
+  },
+  "ding": {
+   "lemma": "ding",
+   "pos": "interjection",
+   "ipa": "dɪŋ",
+   "es": "tin (sonido de campana)",
+   "kind": "word"
+  },
+  "record": {
+   "lemma": "record",
+   "pos": "verb",
+   "ipa": "rɪˈkɔrd",
+   "es": "grabar (no «recordar»)",
+   "kind": "word",
+   "en": "to store sounds on a machine"
+  },
+  "rusty": {
+   "lemma": "rusty",
+   "pos": "adjective",
+   "ipa": "ˈrʌsti",
+   "es": "oxidado (aquí, ronco)",
+   "kind": "word"
+  },
+  "nightgown": {
+   "lemma": "nightgown",
+   "pos": "noun",
+   "ipa": "ˈnaɪtɡaʊn",
+   "es": "camisón",
+   "kind": "word"
+  },
+  "landing": {
+   "lemma": "landing",
+   "pos": "noun",
+   "ipa": "ˈlændɪŋ",
+   "es": "descanso, rellano (de la escalera)",
+   "kind": "word"
+  },
+  "stop_station": {
+   "lemma": "stop",
+   "pos": "noun",
+   "ipa": "stɑp",
+   "es": "parada",
+   "kind": "word"
+  },
+  "hang_up_put": {
+   "lemma": "hang up",
+   "pos": "phrasal verb",
+   "ipa": "hæŋ ʌp",
+   "es": "colgar",
+   "kind": "chunk"
+  },
+  "knee": {
+   "lemma": "knee",
+   "pos": "noun",
+   "ipa": "ni",
+   "es": "rodilla",
+   "kind": "word"
+  },
+  "paint": {
+   "lemma": "paint",
+   "pos": "verb",
+   "ipa": "peɪnt",
+   "es": "pintar",
+   "kind": "word"
+  },
+  "gossip": {
+   "lemma": "gossip",
+   "pos": "noun",
+   "ipa": "ˈɡɑsəp",
+   "es": "chismes",
+   "kind": "word"
+  },
+  "shade": {
+   "lemma": "shade",
+   "pos": "noun",
+   "ipa": "ʃeɪd",
+   "es": "sombra (donde no da el sol)",
+   "kind": "word"
+  },
+  "replacement": {
+   "lemma": "replacement",
+   "pos": "noun",
+   "ipa": "rɪˈpleɪsmənt",
+   "es": "reemplazo, sustitución",
+   "kind": "word"
+  },
+  "quarter_hour": {
+   "lemma": "quarter",
+   "pos": "noun",
+   "ipa": "ˈkwɔrtər",
+   "es": "cuarto (de hora)",
+   "kind": "word"
+  },
+  "out_of_breath": {
+   "lemma": "out of breath",
+   "pos": "phrase",
+   "ipa": "aʊt əv brɛθ",
+   "es": "sin aliento",
+   "kind": "chunk"
+  },
+  "same_time": {
+   "lemma": "same time",
+   "pos": "phrase",
+   "ipa": "seɪm taɪm",
+   "es": "misma hora",
+   "kind": "chunk"
+  },
+  "try": {
+   "lemma": "try",
+   "pos": "verb",
+   "ipa": "traɪ",
+   "es": "intentar",
+   "kind": "word"
+  },
+  "feel_touch": {
+   "lemma": "feel",
+   "pos": "verb",
+   "ipa": "fil",
+   "es": "sentir (al tocar)",
+   "kind": "word"
+  },
+  "mayor": {
+   "lemma": "mayor",
+   "pos": "noun",
+   "ipa": "ˈmeɪər",
+   "es": "alcalde, alcaldesa (no «mayor»)",
+   "kind": "word",
+   "en": "the elected head of a city"
+  },
+  "proud": {
+   "lemma": "proud",
+   "pos": "adjective",
+   "ipa": "praʊd",
+   "es": "orgulloso",
+   "kind": "word"
+  },
+  "cracked": {
+   "lemma": "cracked",
+   "pos": "adjective",
+   "ipa": "krækt",
+   "es": "rajado, agrietado",
+   "kind": "word"
+  },
+  "press_button": {
+   "lemma": "press",
+   "pos": "verb",
+   "ipa": "prɛs",
+   "es": "presionar, apretar",
+   "kind": "word"
+  },
+  "microwave": {
+   "lemma": "microwave",
+   "pos": "noun",
+   "ipa": "ˈmaɪkrəˌweɪv",
+   "es": "microondas",
+   "kind": "word"
+  },
+  "dirty": {
+   "lemma": "dirty",
+   "pos": "adjective",
+   "ipa": "ˈdɝti",
+   "es": "sucio",
+   "kind": "word"
+  },
+  "throw_away": {
+   "lemma": "throw away",
+   "pos": "phrasal verb",
+   "ipa": "θroʊ əˈweɪ",
+   "es": "tirar, botar",
+   "kind": "chunk"
+  },
+  "pat_seat": {
+   "lemma": "pat",
+   "pos": "verb",
+   "ipa": "pæt",
+   "es": "dar palmaditas",
+   "kind": "word"
+  },
+  "sing": {
+   "lemma": "sing",
+   "pos": "verb",
+   "ipa": "sɪŋ",
+   "es": "cantar",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 2,
+   "start": 26,
+   "end": 32,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 2,
+   "start": 200,
+   "end": 209,
+   "text": "funicular",
+   "sense": "funicular"
+  },
+  {
+   "p": 2,
+   "start": 267,
+   "end": 274,
+   "text": "climbed",
+   "sense": "climb"
+  },
+  {
+   "p": 4,
+   "start": 39,
+   "end": 44,
+   "text": "fence",
+   "sense": "fence"
+  },
+  {
+   "p": 4,
+   "start": 98,
+   "end": 102,
+   "text": "vest",
+   "sense": "vest"
+  },
+  {
+   "p": 4,
+   "start": 138,
+   "end": 145,
+   "text": "repairs",
+   "sense": "repair_noun"
+  },
+  {
+   "p": 4,
+   "start": 247,
+   "end": 249,
+   "text": "as",
+   "sense": "as_if",
+   "chunk": {
+    "start": 247,
+    "end": 252,
+    "text": "as if",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 6,
+   "start": 48,
+   "end": 53,
+   "text": "cable",
+   "sense": "cable"
+  },
+  {
+   "p": 6,
+   "start": 107,
+   "end": 112,
+   "text": "cable",
+   "sense": "cable"
+  },
+  {
+   "p": 8,
+   "start": 11,
+   "end": 17,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 8,
+   "start": 55,
+   "end": 63,
+   "text": "unkindly",
+   "sense": "unkindly"
+  },
+  {
+   "p": 9,
+   "start": 180,
+   "end": 185,
+   "text": "taken",
+   "sense": "take_transport",
+   "chunk": {
+    "start": 180,
+    "end": 199,
+    "text": "taken the funicular",
+    "es": "había tomado el funicular"
+   }
+  },
+  {
+   "p": 9,
+   "start": 190,
+   "end": 199,
+   "text": "funicular",
+   "sense": "funicular"
+  },
+  {
+   "p": 9,
+   "start": 269,
+   "end": 275,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 13,
+   "start": 54,
+   "end": 60,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 13,
+   "start": 64,
+   "end": 68,
+   "text": "rest",
+   "sense": "rest_relax"
+  },
+  {
+   "p": 14,
+   "start": 54,
+   "end": 64,
+   "text": "girlfriend",
+   "sense": "girlfriend"
+  },
+  {
+   "p": 16,
+   "start": 3,
+   "end": 10,
+   "text": "married",
+   "sense": "marry"
+  },
+  {
+   "p": 16,
+   "start": 131,
+   "end": 135,
+   "text": "down",
+   "sense": "go_down",
+   "chunk": {
+    "start": 128,
+    "end": 135,
+    "text": "go down",
+    "es": "bajar"
+   }
+  },
+  {
+   "p": 16,
+   "start": 218,
+   "end": 227,
+   "text": "newsstand",
+   "sense": "newsstand"
+  },
+  {
+   "p": 16,
+   "start": 279,
+   "end": 284,
+   "text": "whole",
+   "sense": "whole"
+  },
+  {
+   "p": 18,
+   "start": 67,
+   "end": 73,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 18,
+   "start": 82,
+   "end": 87,
+   "text": "worry",
+   "sense": "worry"
+  },
+  {
+   "p": 19,
+   "start": 82,
+   "end": 89,
+   "text": "dentist",
+   "sense": "dentist"
+  },
+  {
+   "p": 21,
+   "start": 59,
+   "end": 66,
+   "text": "seagull",
+   "sense": "seagull"
+  },
+  {
+   "p": 22,
+   "start": 105,
+   "end": 111,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 24,
+   "start": 62,
+   "end": 69,
+   "text": "knocked",
+   "sense": "knock_verb"
+  },
+  {
+   "p": 24,
+   "start": 162,
+   "end": 168,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 24,
+   "start": 216,
+   "end": 224,
+   "text": "pregnant",
+   "sense": "pregnant"
+  },
+  {
+   "p": 24,
+   "start": 253,
+   "end": 258,
+   "text": "twins",
+   "sense": "twins"
+  },
+  {
+   "p": 24,
+   "start": 319,
+   "end": 323,
+   "text": "deaf",
+   "sense": "deaf"
+  },
+  {
+   "p": 26,
+   "start": 80,
+   "end": 85,
+   "text": "empty",
+   "sense": "empty"
+  },
+  {
+   "p": 27,
+   "start": 57,
+   "end": 63,
+   "text": "folder",
+   "sense": "folder"
+  },
+  {
+   "p": 27,
+   "start": 106,
+   "end": 116,
+   "text": "recordings",
+   "sense": "recording"
+  },
+  {
+   "p": 30,
+   "start": 17,
+   "end": 24,
+   "text": "speaker",
+   "sense": "speaker_sound"
+  },
+  {
+   "p": 31,
+   "start": 37,
+   "end": 42,
+   "text": "drums",
+   "sense": "drums"
+  },
+  {
+   "p": 33,
+   "start": 102,
+   "end": 111,
+   "text": "carefully",
+   "sense": "carefully"
+  },
+  {
+   "p": 33,
+   "start": 113,
+   "end": 115,
+   "text": "as",
+   "sense": "as_if",
+   "chunk": {
+    "start": 113,
+    "end": 118,
+    "text": "as if",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 33,
+   "start": 185,
+   "end": 191,
+   "text": "throws",
+   "sense": "throw"
+  },
+  {
+   "p": 34,
+   "start": 79,
+   "end": 86,
+   "text": "speaker",
+   "sense": "speaker_sound"
+  },
+  {
+   "p": 35,
+   "start": 0,
+   "end": 4,
+   "text": "Ding",
+   "sense": "ding",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "Ding. Ding",
+    "es": "Tin, tin."
+   }
+  },
+  {
+   "p": 36,
+   "start": 23,
+   "end": 32,
+   "text": "funicular",
+   "sense": "funicular"
+  },
+  {
+   "p": 36,
+   "start": 41,
+   "end": 49,
+   "text": "recorded",
+   "sense": "record"
+  },
+  {
+   "p": 36,
+   "start": 157,
+   "end": 162,
+   "text": "rusty",
+   "sense": "rusty"
+  },
+  {
+   "p": 37,
+   "start": 90,
+   "end": 99,
+   "text": "nightgown",
+   "sense": "nightgown"
+  },
+  {
+   "p": 41,
+   "start": 63,
+   "end": 69,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 41,
+   "start": 188,
+   "end": 195,
+   "text": "landing",
+   "sense": "landing"
+  },
+  {
+   "p": 41,
+   "start": 226,
+   "end": 232,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 42,
+   "start": 15,
+   "end": 23,
+   "text": "landings",
+   "sense": "landing"
+  },
+  {
+   "p": 42,
+   "start": 78,
+   "end": 84,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 42,
+   "start": 97,
+   "end": 102,
+   "text": "climb",
+   "sense": "climb"
+  },
+  {
+   "p": 42,
+   "start": 115,
+   "end": 121,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 42,
+   "start": 149,
+   "end": 154,
+   "text": "climb",
+   "sense": "climb"
+  },
+  {
+   "p": 43,
+   "start": 37,
+   "end": 42,
+   "text": "stops",
+   "sense": "stop_station"
+  },
+  {
+   "p": 44,
+   "start": 194,
+   "end": 201,
+   "text": "landing",
+   "sense": "landing"
+  },
+  {
+   "p": 44,
+   "start": 217,
+   "end": 219,
+   "text": "up",
+   "sense": "hang_up_put",
+   "chunk": {
+    "start": 212,
+    "end": 219,
+    "text": "hung up",
+    "es": "colgar"
+   }
+  },
+  {
+   "p": 44,
+   "start": 264,
+   "end": 273,
+   "text": "newsstand",
+   "sense": "newsstand"
+  },
+  {
+   "p": 44,
+   "start": 353,
+   "end": 358,
+   "text": "knees",
+   "sense": "knee"
+  },
+  {
+   "p": 45,
+   "start": 39,
+   "end": 46,
+   "text": "painted",
+   "sense": "paint"
+  },
+  {
+   "p": 45,
+   "start": 96,
+   "end": 102,
+   "text": "Gossip",
+   "sense": "gossip"
+  },
+  {
+   "p": 45,
+   "start": 119,
+   "end": 124,
+   "text": "Shade",
+   "sense": "shade"
+  },
+  {
+   "p": 46,
+   "start": 55,
+   "end": 61,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 49,
+   "start": 10,
+   "end": 21,
+   "text": "replacement",
+   "sense": "replacement"
+  },
+  {
+   "p": 51,
+   "start": 146,
+   "end": 153,
+   "text": "quarter",
+   "sense": "quarter_hour"
+  },
+  {
+   "p": 51,
+   "start": 185,
+   "end": 191,
+   "text": "gossip",
+   "sense": "gossip"
+  },
+  {
+   "p": 52,
+   "start": 121,
+   "end": 130,
+   "text": "newsstand",
+   "sense": "newsstand"
+  },
+  {
+   "p": 52,
+   "start": 201,
+   "end": 207,
+   "text": "breath",
+   "sense": "out_of_breath",
+   "chunk": {
+    "start": 194,
+    "end": 207,
+    "text": "out of breath",
+    "es": "sin aliento"
+   }
+  },
+  {
+   "p": 53,
+   "start": 1,
+   "end": 5,
+   "text": "Same",
+   "sense": "same_time",
+   "chunk": {
+    "start": 1,
+    "end": 10,
+    "text": "Same time",
+    "es": "¿A la misma hora"
+   }
+  },
+  {
+   "p": 54,
+   "start": 48,
+   "end": 53,
+   "text": "tried",
+   "sense": "try"
+  },
+  {
+   "p": 54,
+   "start": 80,
+   "end": 87,
+   "text": "landing",
+   "sense": "landing"
+  },
+  {
+   "p": 54,
+   "start": 208,
+   "end": 215,
+   "text": "landing",
+   "sense": "landing"
+  },
+  {
+   "p": 55,
+   "start": 54,
+   "end": 61,
+   "text": "speaker",
+   "sense": "speaker_sound"
+  },
+  {
+   "p": 56,
+   "start": 37,
+   "end": 41,
+   "text": "feel",
+   "sense": "feel_touch"
+  },
+  {
+   "p": 59,
+   "start": 4,
+   "end": 13,
+   "text": "funicular",
+   "sense": "funicular"
+  },
+  {
+   "p": 60,
+   "start": 13,
+   "end": 18,
+   "text": "cable",
+   "sense": "cable"
+  },
+  {
+   "p": 60,
+   "start": 89,
+   "end": 94,
+   "text": "mayor",
+   "sense": "mayor"
+  },
+  {
+   "p": 60,
+   "start": 141,
+   "end": 145,
+   "text": "vest",
+   "sense": "vest"
+  },
+  {
+   "p": 60,
+   "start": 204,
+   "end": 209,
+   "text": "proud",
+   "sense": "proud"
+  },
+  {
+   "p": 61,
+   "start": 60,
+   "end": 67,
+   "text": "cracked",
+   "sense": "cracked"
+  },
+  {
+   "p": 62,
+   "start": 4,
+   "end": 11,
+   "text": "pressed",
+   "sense": "press_button"
+  },
+  {
+   "p": 65,
+   "start": 85,
+   "end": 90,
+   "text": "cable",
+   "sense": "cable"
+  },
+  {
+   "p": 65,
+   "start": 211,
+   "end": 220,
+   "text": "microwave",
+   "sense": "microwave"
+  },
+  {
+   "p": 66,
+   "start": 4,
+   "end": 9,
+   "text": "mayor",
+   "sense": "mayor"
+  },
+  {
+   "p": 66,
+   "start": 131,
+   "end": 136,
+   "text": "dirty",
+   "sense": "dirty"
+  },
+  {
+   "p": 67,
+   "start": 22,
+   "end": 24,
+   "text": "it",
+   "sense": "throw_away",
+   "chunk": {
+    "start": 16,
+    "end": 29,
+    "text": "throw it away",
+    "es": "tirarla"
+   }
+  },
+  {
+   "p": 68,
+   "start": 164,
+   "end": 170,
+   "text": "patted",
+   "sense": "pat_seat"
+  },
+  {
+   "p": 70,
+   "start": 49,
+   "end": 55,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 71,
+   "start": 57,
+   "end": 64,
+   "text": "cracked",
+   "sense": "cracked"
+  },
+  {
+   "p": 71,
+   "start": 69,
+   "end": 74,
+   "text": "rusty",
+   "sense": "rusty"
+  },
+  {
+   "p": 71,
+   "start": 98,
+   "end": 107,
+   "text": "funicular",
+   "sense": "funicular"
+  },
+  {
+   "p": 71,
+   "start": 117,
+   "end": 122,
+   "text": "climb",
+   "sense": "climb"
+  },
+  {
+   "p": 71,
+   "start": 162,
+   "end": 168,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 71,
+   "start": 182,
+   "end": 190,
+   "text": "landings",
+   "sense": "landing"
+  },
+  {
+   "p": 73,
+   "start": 62,
+   "end": 69,
+   "text": "singing",
+   "sense": "sing"
+  },
+  {
+   "p": 73,
+   "start": 81,
+   "end": 86,
+   "text": "cable",
+   "sense": "cable"
+  },
+  {
+   "p": 77,
+   "start": 28,
+   "end": 34,
+   "text": "Gossip",
+   "sense": "gossip"
+  }
+ ]
+}

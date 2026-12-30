@@ -12,5 +12,6 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
       `seeded-stories-v2`, the 18 of 0.4. Port `OwnStoriesTests` case by case.
 - [ ] Remove and put back a story (`removed-stories.json`), at the same place.
 - [ ] The daily goal card at the largest text sizes: text across the card and a bar.
-- [ ] The new stories and their senses files, byte for byte, and `LICENSE`.
+- [ ] The 13 new stories and the senses files of the 34 (the first three have one now), byte for byte, `LICENSE`, and the
+      shelf in the order of SPEC. Where the verb rule is unsure in a story, the story has a sense: port the test.
 - [ ] Texts EN/ES as in SPEC; PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.
