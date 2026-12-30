@@ -16,13 +16,19 @@ final class WordsReviewButtonUITests: XCTestCase {
         let tab: String
         let seed: String
         let button: String
+        /// From the element's left edge to what the button is drawn on: the page beside it, or the card inside the element (the
+        /// card's title is hidden from a screen reader, so its button's frame is the whole card).
+        let toTheBackground: CGFloat
         /// A button of the session it opens.
         let opens: String
     }
 
-    private static let words = Case(tab: "Words", seed: "-ui-testing-due", button: "words-review", opens: "Show meaning")
+    private static let words = Case(
+        tab: "Words", seed: "-ui-testing-due", button: "words-review", toTheBackground: -8, opens: "Show meaning"
+    )
     private static let rules = Case(
-        tab: "Grammar", seed: "-ui-testing-grammar-review-due", button: "grammar-review-card", opens: "grammar-not-sure"
+        tab: "Grammar", seed: "-ui-testing-grammar-review-due", button: "grammar-review-card", toTheBackground: 8,
+        opens: "grammar-not-sure"
     )
 
     func testTheLabelReadsOnTheButtonInLight() throws {
@@ -52,21 +58,40 @@ final class WordsReviewButtonUITests: XCTestCase {
         XCTAssertTrue(review.waitForExistence(timeout: 10))
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         let pixels = try XCTUnwrap(Pixels(app: app))
-        // Inside the button's rounded ends: only its fill and its label.
-        let inside = review.frame.insetBy(dx: 24, dy: 8)
-        let label = try XCTUnwrap(pixels.textContrast(in: inside), "the label is drawn on one background")
-        print("REVIEWBUTTON \(one.button) \(review.frame) label \(label):1")
+        // It looks like a button: 44 pt or more of a fill that stands out from what is around it (WCAG 1.4.11, 2.5.5).
+        let drawn = drawnButton(in: review.frame, background: review.frame.minX + one.toTheBackground, pixels: pixels)
+        print("REVIEWBUTTON \(one.button) element \(review.frame) drawn \(drawn)")
+        XCTAssertGreaterThanOrEqual(drawn.height, 44, "the height of the button's fill")
+        // And its label reads on that fill.
+        let label = try XCTUnwrap(pixels.textContrast(in: drawn.insetBy(dx: 0, dy: 8)), "the label is drawn on one background")
+        print("REVIEWBUTTON \(one.button) label \(label):1")
         XCTAssertGreaterThanOrEqual(label, Glass.minimumContrast, "the label on the button")
-        // And it looks like a button: its fill stands out from the page beside it (WCAG 1.4.11).
-        func drawn(_ x: CGFloat) -> Double {
-            pixels.luminance(Int((x - pixels.origin.x) * pixels.scale), Int((review.frame.midY - pixels.origin.y) * pixels.scale))
-        }
-        let fill = Pixels.ratio(drawn(review.frame.minX + 24), drawn(review.frame.minX - 8))
-        XCTAssertGreaterThanOrEqual(fill, 3, "the button's fill on the page")
-        XCTAssertGreaterThanOrEqual(review.frame.height, 44)
         review.tap()
         XCTAssertTrue(app.buttons[one.opens].waitForExistence(timeout: 5), "the button opens its session")
         app.navigationBars.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(review.waitForExistence(timeout: 5), "and Back returns to the list")
+    }
+
+    /// The tallest band of `frame` whose fill has 3:1 or more against the colour at `background`, read down a column between the
+    /// button's rounded end and its label; as wide as the button without its ends. Empty when nothing is filled.
+    private func drawnButton(in frame: CGRect, background: CGFloat, pixels: Pixels) -> CGRect {
+        func luminance(_ x: CGFloat, _ y: CGFloat) -> Double {
+            pixels.luminance(Int((x - pixels.origin.x) * pixels.scale), Int((y - pixels.origin.y) * pixels.scale))
+        }
+        let column = frame.minX + 48
+        let around = luminance(background, frame.midY)
+        var best: ClosedRange<CGFloat>?
+        var start: CGFloat?
+        for y in stride(from: frame.minY, to: frame.maxY, by: 1 / pixels.scale) {
+            guard Pixels.ratio(luminance(column, y), around) >= 3 else {
+                start = nil
+                continue
+            }
+            let first = start ?? y
+            start = first
+            if y - first > (best.map { $0.upperBound - $0.lowerBound } ?? 0) { best = first...y }
+        }
+        guard let best else { return .zero }
+        return CGRect(x: column, y: best.lowerBound, width: frame.width - 96, height: best.upperBound - best.lowerBound + 1 / pixels.scale)
     }
 }
