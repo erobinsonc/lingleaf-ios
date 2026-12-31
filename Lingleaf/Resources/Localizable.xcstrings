@@ -3348,16 +3348,6 @@
         }
       }
     },
-    "You have no books of your own. You can import one (.txt) from Library.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No tienes libros propios. Puedes importar uno (.txt) desde Biblioteca."
-          }
-        }
-      }
-    },
     "“%@” and your place in it will be deleted. You can't download it again in Lingleaf. Your saved words stay.": {
       "localizations": {
         "es": {
@@ -3378,26 +3368,6 @@
         }
       }
     },
-    "Some of your saved data can't be opened right now.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Algunos de tus datos guardados no se pueden abrir ahora."
-          }
-        }
-      }
-    },
-    "It is still on your device. If you continue, some of what you do now won't be saved.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siguen en tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
-          }
-        }
-      }
-    },
     "Try again": {
       "localizations": {
         "es": {
@@ -3414,6 +3384,66 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continuar"
+          }
+        }
+      }
+    },
+    "You have no books of your own. You can import one (.txt) from the Library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes libros propios. Puedes importar uno (.txt) desde Biblioteca."
+          }
+        }
+      }
+    },
+    "Some of your data can't be opened": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden abrir algunos de tus datos"
+          }
+        }
+      }
+    },
+    "Nothing was deleted. Try again, or restart your device. If you continue, some of what you do now won't be saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se borró nada. Reintenta o reinicia tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
+          }
+        }
+      }
+    },
+    "Some of your data can't be opened. What you do now may not be saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden abrir algunos de tus datos. Es posible que lo que hagas ahora no se guarde."
+          }
+        }
+      }
+    },
+    "“%@” can't be put back right now. Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede recuperar “%@” ahora. Inténtalo más tarde."
+          }
+        }
+      }
+    },
+    "This book can't be opened right now. Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este libro no se puede abrir ahora. Inténtalo más tarde."
           }
         }
       }

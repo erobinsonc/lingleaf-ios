@@ -110,11 +110,14 @@ final class LibraryStoriesUITests: XCTestCase {
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
     func testALibraryThatCannotBeReadSaysSo() {
         launch(["-ui-testing-locked-books"])
-        let alert = app.alerts["Some of your saved data can't be opened right now."]
+        let alert = app.alerts["Some of your data can't be opened"]
         XCTAssertTrue(alert.waitForExistence(timeout: 10))
         alert.buttons["Try again"].tap()
         XCTAssertTrue(alert.waitForExistence(timeout: 5), "still not readable: it says so again")
         alert.buttons["Continue"].tap()
-        XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5), "the Library keeps saying it")
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "You removed")).firstMatch.exists)
+        app.tabBars.buttons["Words"].tap()
+        XCTAssertTrue(app.staticTexts["No words yet"].waitForExistence(timeout: 5), "the words can be read: nothing to say there")
     }
 }

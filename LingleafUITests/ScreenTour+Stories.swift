@@ -89,6 +89,17 @@ extension ScreenTour {
         delete.tap()
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         snap("11g-library-delete-classic")
+        lockedDataTour(labels, shot: "11h")
+    }
+
+    /// A library that can't be read (SPEC, "Saved files that can't be read"): the alert, and the Library after "Continue".
+    func lockedDataTour(_ labels: Labels, extra: [String] = [], shot: String) {
+        launch(labels, ["-ui-testing", "-ui-testing-locked-books"] + extra)
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "the app says that it can't read it")
+        snap("\(shot)-locked-data-alert")
+        app.alerts.buttons[labels.goOn].firstMatch.tap()
+        XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5), "the Library says it too")
+        snap("\(shot)2-locked-data-library")
     }
 
     /// The Library at the largest text size: its rows without covers, the level menu, own books and a removed story.
@@ -112,6 +123,7 @@ extension ScreenTour {
         app.tapAtRest(removed)
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         snap("48g-library-removed-stories-ax5")
+        lockedDataTour(labels, extra: extra, shot: "48h-ax5")
     }
 
     /// The Phrasal verbs category and its first rule (its title starts the same in English and Spanish).

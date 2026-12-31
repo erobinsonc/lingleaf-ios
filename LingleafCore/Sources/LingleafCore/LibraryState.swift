@@ -50,6 +50,14 @@ public struct LibraryState: Equatable, Sendable {
     /// Words corrected to match their sentences, shown on Words until closed (SPEC S18).
     public var corrections: [Correction] = []
 
+    /// Files that were there and could not be read (`Stored.locked`): what they hold is not here, and isn't lost.
+    public internal(set) var lockedFiles: Set<String> = []
+
+    /// The books here may not be all of them, nor the removed stories.
+    public var booksAreLocked: Bool { !lockedFiles.isDisjoint(with: ["books.json", Library.removedKey, Library.offeredKey]) }
+    /// The words here may not be all of them, nor the corrections that Undo needs.
+    public var wordsAreLocked: Bool { !lockedFiles.isDisjoint(with: ["words.json", Library.correctionsFile]) }
+
     public init() {}
 
     public var words: [VocabWord] = [] {

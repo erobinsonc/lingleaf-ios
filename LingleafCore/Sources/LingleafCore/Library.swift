@@ -239,13 +239,15 @@ public final class Library {
         loaded.readingLog = decode([String: Int].self, "reading-log.json") ?? [:]
         loaded.settings = (decode(Settings.self, "settings.json") ?? Settings()).bounded()
         loaded.corrections = loadCorrections()?.corrections ?? []
+        loaded.lockedFiles = locked
         state = loaded
     }
 
     /// Reads everything again when some file could not be read before: an app that iOS started before the device was
-    /// first unlocked is still running when the learner opens it.
+    /// first unlocked is still running when the learner opens it. Until all of them can be read nothing changes, so what the
+    /// learner does meanwhile stays on screen.
     public func reloadIfLocked(text: (ShelfStory) -> String?) {
-        guard hasLockedFiles else { return }
+        guard hasLockedFiles, !locked.contains(where: { if case .locked = storage.stored($0) { true } else { false } }) else { return }
         load()
         addNewStories(text: text)
     }
@@ -344,9 +346,12 @@ public final class Library {
     /// removed: it keeps its place, and `restoreStory` puts it back (SPEC S9).
     public func deleteBook(_ id: String) {
         guard let book = state.books.first(where: { $0.id == id }) else { return }
+        // A story moves between two files: with one of them locked its place would be lost.
+        let isStory = state.isOwnStory(book)
+        guard !isStory || !state.booksAreLocked else { return }
         var new = state
         new.books.removeAll { $0.id == id }
-        if state.isOwnStory(book) {
+        if isStory {
             new.removedBooks.append(book)
             state = new
             save(state.removedBooks, Self.removedKey)
@@ -359,10 +364,12 @@ public final class Library {
     }
 
     /// Puts a story the learner removed back in the library, at the place where they left it; from the app's `text`,
-    /// at its beginning, when it was deleted before removed stories kept their place. Nil when neither can be read.
+    /// at its beginning, when it was deleted before removed stories kept their place. Nil when neither can be read, or a file of the
+    /// library is locked (see `deleteBook`).
     @discardableResult
     public func restoreStory(_ story: ShelfStory, text: () -> String?) -> Book? {
         if let copy = BundledStory.libraryCopy(of: story.title, in: state.books) { return copy }
+        guard !state.booksAreLocked else { return nil }
         var new = state
         let kept = new.removedBooks.first { $0.title == story.title }
         new.removedBooks.removeAll { $0.title == story.title }
@@ -382,6 +389,11 @@ public final class Library {
         saveBooks()
         save(state.removedBooks, Self.removedKey)
         return book
+    }
+
+    /// Whether the book's text can be read now; one that can't is not an empty book.
+    public func canReadText(_ id: String) -> Bool {
+        state.books.first { $0.id == id }.map { storage.read($0.fileName) != nil } ?? false
     }
 
     /// Marks the book as opened and returns its paragraphs.

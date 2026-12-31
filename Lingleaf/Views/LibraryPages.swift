@@ -15,10 +15,10 @@ struct OwnBooksView: View {
         List {
             ForEach(books) { book in
                 NavigationLink(value: book.id) { BookRow(book: book) }
-                    .deletable(book, isStory: model.state.isOwnStory(book), $question)
+                    .deletable(book, isStory: model.state.isOwnStory(book), isLocked: model.state.booksAreLocked, $question)
             }
             if books.isEmpty {
-                Text("You have no books of your own. You can import one (.txt) from Library.").foregroundStyle(Brand.secondaryText)
+                Text("You have no books of your own. You can import one (.txt) from the Library.").foregroundStyle(Brand.secondaryText)
             }
         }
         .navigationTitle("Your books")
@@ -32,6 +32,9 @@ struct RemovedStoriesView: View {
     /// The row a screen reader goes to when the one it was on is put back (`nothingLeft`: the page's last line).
     @AccessibilityFocusState private var focused: String?
 
+    /// The story whose text could not be read.
+    @State private var failed: String?
+
     private static let nothingLeft = "nothing-left"
 
     var body: some View {
@@ -44,6 +47,10 @@ struct RemovedStoriesView: View {
             }
         }
         .navigationTitle("Removed stories")
+        .alert("“\(failed ?? "")” can't be put back right now. Try again later.",
+               isPresented: Binding(get: { failed != nil }, set: { if !$0 { failed = nil } })) {
+            Button("OK", role: .cancel) {}
+        }
     }
 
     private func row(_ story: ShelfStory) -> some View {
@@ -69,7 +76,10 @@ struct RemovedStoriesView: View {
 
     private func putBack(_ story: ShelfStory) {
         let before = model.state.removedStories
-        guard model.restoreStory(story) != nil else { return }
+        guard model.restoreStory(story) != nil else {
+            failed = story.title
+            return
+        }
         let left = model.state.removedStories
         let index = before.firstIndex { $0.resource == story.resource } ?? 0
         announceNow(String(localized: "“\(story.title)” is back in your library."))
@@ -96,13 +106,16 @@ func announceNow(_ text: String) {
 
 extension View {
     /// Swipe to delete a book of the learner's, or to remove a story of the app: `DeleteBookDialog` asks first.
-    func deletable(_ book: Book, isStory: Bool, _ question: Binding<BookQuestion>) -> some View {
+    func deletable(_ book: Book, isStory: Bool, isLocked: Bool, _ question: Binding<BookQuestion>) -> some View {
         swipeActions {
-            // Not `.destructive`: the list would play the row leaving, and the row stays until the learner says yes.
-            Button { question.wrappedValue = BookQuestion(book: book, isStory: isStory, isAsked: true) } label: {
-                isStory ? Text("Remove") : Text("Delete")
+            // Its place could not be kept (`Library.deleteBook`).
+            if !(isStory && isLocked) {
+                // Not `.destructive`: the list would play the row leaving, and the row stays until the learner says yes.
+                Button { question.wrappedValue = BookQuestion(book: book, isStory: isStory, isAsked: true) } label: {
+                    isStory ? Text("Remove") : Text("Delete")
+                }
+                .tint(.red)
             }
-            .tint(.red)
         }
     }
 }

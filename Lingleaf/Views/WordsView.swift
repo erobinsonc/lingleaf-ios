@@ -16,6 +16,7 @@ struct WordsView: View {
         let fixedIDs = model.library.correctedWordIDs()
         NavigationStack {
             List {
+                if model.state.wordsAreLocked { LockedDataSection() }
                 Section {
                     // A disabled link would be dimmed below readable contrast, so with
                     // nothing due the row is plain text instead.
@@ -31,7 +32,7 @@ struct WordsView: View {
                         .listRowBackground(Color.clear)
                         .listRowInsets(EdgeInsets())
                         .accessibilityIdentifier("words-review")
-                    } else {
+                    } else if !model.state.wordsAreLocked {
                         reviewSummary(due: due)
                     }
                     // Rule exercises have their own session (S25): one secondary row, only when one is due.
@@ -54,7 +55,7 @@ struct WordsView: View {
                     }
                 }
 
-                if !model.state.corrections.isEmpty {
+                if !model.state.corrections.isEmpty, !model.state.wordsAreLocked {
                     Section {
                         CorrectionsCard(corrections: model.state.corrections) {
                             let kept = model.library.undoCorrections()
@@ -74,7 +75,7 @@ struct WordsView: View {
                 .pickerStyle(.segmented)
                 .listRowBackground(Color.clear)
 
-                if words.isEmpty {
+                if words.isEmpty, !model.state.wordsAreLocked {
                     Group {
                         if showLearned {
                             ContentUnavailableView {

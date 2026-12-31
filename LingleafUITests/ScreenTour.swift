@@ -21,6 +21,8 @@ final class ScreenTour: XCTestCase {
         let listen: String
         let remove: String
         let delete: String
+        /// "Continue", a word of the language.
+        let goOn: String
         /// A rule of the Grammar list, by the start of its row's label.
         let grammarRule: String
         let grammarTab: String
@@ -29,12 +31,12 @@ final class ScreenTour: XCTestCase {
     private static let english = Labels(
         language: "en", saveWord: "Save word", undo: "Undo", reviewNow: "Review now", showMeaning: "Show meaning",
         remembered: "I remembered", knowIt: "I know it", privacyPolicy: "Privacy policy",
-        listen: "Listen", remove: "Remove", delete: "Delete", grammarRule: "His, her, its", grammarTab: "Grammar"
+        listen: "Listen", remove: "Remove", delete: "Delete", goOn: "Continue", grammarRule: "His, her, its", grammarTab: "Grammar"
     )
     private static let spanish = Labels(
         language: "es", saveWord: "Guardar palabra", undo: "Deshacer", reviewNow: "Repasar ahora", showMeaning: "Mostrar significado",
         remembered: "Lo recordé", knowIt: "Ya la sé", privacyPolicy: "Política de privacidad",
-        listen: "Escuchar", remove: "Quitar", delete: "Eliminar", grammarRule: "His, her, its", grammarTab: "Gramática"
+        listen: "Escuchar", remove: "Quitar", delete: "Eliminar", goOn: "Continuar", grammarRule: "His, her, its", grammarTab: "Gramática"
     )
     /// The largest accessibility text size (AX5).
     private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]

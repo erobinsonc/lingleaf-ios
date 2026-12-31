@@ -95,6 +95,7 @@ public final class GrammarStore {
     /// Reads the progress again when it could not be read before (see `Library.reloadIfLocked`).
     public func reloadIfLocked() {
         guard isLocked else { return }
+        if case .locked = file.stored() { return }
         load()
         hasUnsavedChanges = false
     }

@@ -23,6 +23,7 @@ struct LibraryView: View {
         let others = ownBooks.filter { $0.id != state.lastOpened?.id }
         NavigationStack(path: $path) {
             List {
+                if state.booksAreLocked { LockedDataSection() }
                 Section { DailyGoalCard() }
                 if let current = state.lastOpened {
                     Section(header: SectionHeader("Continue reading")) {
@@ -75,7 +76,7 @@ struct LibraryView: View {
         .pickerStyle(.menu)
         .accessibilityIdentifier("library-level")
         ForEach(stories) { bookLink($0) }
-        if stories.isEmpty {
+        if stories.isEmpty, !state.booksAreLocked {
             Text(noStories(level))
                 .foregroundStyle(Brand.secondaryText)
         }
@@ -83,7 +84,7 @@ struct LibraryView: View {
             Label("Import your own book (.txt)", systemImage: "square.and.arrow.down")
         }
         .accessibilityIdentifier("library-import")
-        if !state.removedStories.isEmpty {
+        if !state.removedStories.isEmpty, !state.booksAreLocked {
             NavigationLink(value: LibraryPage.removedStories) { Text("Removed stories · \(state.removedStories.count)") }
                 .accessibilityIdentifier("library-removed-stories")
         }
@@ -94,7 +95,8 @@ struct LibraryView: View {
     }
 
     private func bookLink(_ book: Book) -> some View {
-        NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, isStory: model.state.isOwnStory(book), $question)
+        NavigationLink(value: book.id) { BookRow(book: book) }
+            .deletable(book, isStory: model.state.isOwnStory(book), isLocked: model.state.booksAreLocked, $question)
     }
 
     private func noStories(_ level: String?) -> String {
@@ -106,7 +108,7 @@ struct LibraryView: View {
     private func choose(_ level: String?) {
         model.library.updateSettings { $0.storyLevel = level }
         let count = model.state.stories(level: level).count
-        announceNow(count == 0 ? noStories(level) : String(localized: "\(count) stories"))
+        announceNow(count == 0 && !model.state.booksAreLocked ? noStories(level) : String(localized: "\(count) stories"))
     }
 
     private func importFile(_ result: Result<URL, Error>) {

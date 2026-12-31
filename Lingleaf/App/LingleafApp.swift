@@ -7,7 +7,6 @@ struct LingleafApp: App {
     @State private var model = AppModel.make()
     @State private var grammar = GrammarModel.make()
     @Environment(\.scenePhase) private var scenePhase
-    @State private var cannotRead = false
 
     init() {
         // Unselected tabs use the system grey, measured at 2.77:1 on the light tab bar;
@@ -35,27 +34,11 @@ struct LingleafApp: App {
                 .tint(Brand.ink)
                 .preferredColorScheme(Self.forcedColorScheme)
                 // Grammar progress is saved at show and at answer; this catches what a failed save left behind.
-                .onChange(of: scenePhase) { _, phase in
-                    if phase == .active { readLockedFiles() } else { grammar.flush() }
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active { model.readLockedFiles(grammar) } else { grammar.flush() }
                 }
-                .alert("Some of your saved data can't be opened right now.", isPresented: $cannotRead) {
-                    Button("Try again") { readLockedFiles() }
-                    Button("Continue", role: .cancel) {}
-                } message: {
-                    Text("It is still on your device. If you continue, some of what you do now won't be saved.")
-                }
+                .lockedDataAlert(model, grammar)
         }
-    }
-
-    /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
-    /// again when the learner opens it. If they still can't be, the learner is told: an empty library looks like a lost one.
-    private func readLockedFiles() {
-        guard model.library.hasLockedFiles || grammar.isLocked else { return }
-        model.reloadIfLocked()
-        grammar.reloadIfLocked()
-        let isStillLocked = model.library.hasLockedFiles || grammar.isLocked
-        // The next turn: "Try again" is closing this same alert.
-        DispatchQueue.main.async { cannotRead = isStillLocked }
     }
 
     /// Lets UI tests and the screenshot tour render dark mode on any simulator. Release
@@ -76,6 +59,9 @@ final class AppModel {
     private(set) var state: LibraryState
     /// The tab on screen; a screen can send the learner to another one ("Open a story" in Words).
     var selectedTab: AppTab = .library
+    /// The alert that says some files can't be read (`readLockedFiles`).
+    var showsLockedAlert = false
+    private var toldOfLockedFiles = false
     let library: Library
     let dictionary: DictionaryClient
     let speaker: Speaker
@@ -132,7 +118,19 @@ final class AppModel {
         }
     }
 
-    func reloadIfLocked() { library.reloadIfLocked(text: Self.storyText) }
+    /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
+    /// again when the learner opens it. If they still can't be, the learner is told, once unless they ask again: an empty
+    /// library looks like a lost one.
+    func readLockedFiles(_ grammar: GrammarModel, asked: Bool = false) {
+        guard library.hasLockedFiles || grammar.isLocked else { return }
+        library.reloadIfLocked(text: Self.storyText)
+        grammar.reloadIfLocked()
+        translateMissing()
+        guard library.hasLockedFiles || grammar.isLocked, asked || !toldOfLockedFiles else { return }
+        toldOfLockedFiles = true
+        // The next turn: "Try again" is closing this same alert.
+        DispatchQueue.main.async { self.showsLockedAlert = true }
+    }
 
     static func make() -> AppModel {
         #if DEBUG
