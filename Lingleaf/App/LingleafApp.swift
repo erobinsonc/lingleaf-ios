@@ -34,8 +34,13 @@ struct LingleafApp: App {
                 .tint(Brand.ink)
                 .preferredColorScheme(Self.forcedColorScheme)
                 // Grammar progress is saved at show and at answer; this catches what a failed save left behind.
-                .onChange(of: scenePhase) { _, phase in
-                    if phase != .active { grammar.flush() }
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active {
+                        model.reloadIfLocked()
+                        grammar.reloadIfLocked()
+                    } else {
+                        grammar.flush()
+                    }
                 }
         }
     }
@@ -119,6 +124,10 @@ final class AppModel {
             library.applyCorrections(planned)
         }
     }
+
+    /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
+    /// again when the learner opens it.
+    func reloadIfLocked() { library.reloadIfLocked(Self.bundledStories) }
 
     static func make() -> AppModel {
         #if DEBUG

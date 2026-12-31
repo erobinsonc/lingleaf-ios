@@ -21,6 +21,13 @@ final class GrammarModel {
         progress = store.progress
     }
 
+    /// See `AppModel.reloadIfLocked`.
+    func reloadIfLocked() {
+        guard store.isLocked else { return }
+        store.reloadIfLocked()
+        progress = store.progress
+    }
+
     // MARK: Changes
 
     /// The rule page appeared after it was pushed (an opening, S20).
