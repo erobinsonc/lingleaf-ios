@@ -72,8 +72,8 @@ final class StoryGroupsTests: XCTestCase {
     func testNoGroupRunsIntoTheNextSentence() throws {
         for story in try stories() {
             for group in Set(story.places.compactMap { $0.hit.group?.text }) where group != "Ding. Ding" {
-                let runsOn = group.range(of: #"[.?!"“”]\s|,\s(and|but|or|so|then|there|he|she|it|they)$"#, options: .regularExpression) != nil
-                XCTAssertFalse(runsOn, "\(story.title): \(group)")
+                let runsOn = #"[.?!"“”]\s|,\s(and|but|or|so|then|there|he|she|it|they)$"#
+                XCTAssertNil(group.range(of: runsOn, options: .regularExpression), "\(story.title): \(group)")
             }
         }
     }
@@ -88,7 +88,8 @@ final class StoryGroupsTests: XCTestCase {
                 let tapped = TextTools.normalize(TextTools.substring(paragraph, place.range))
                 let forms = Set(TextTools.baseFormCandidates(tapped) + [tapped]).union(TextTools.matchKeys(tapped))
                 // A form that is also another word ("left", "felt") has no sure base form: its first letter has to do.
-                XCTAssertTrue(forms.contains(lemma) || tapped.first == lemma.first, "\(story.title) \(place.paragraph): \(lemma) is on \(tapped)")
+                XCTAssertTrue(forms.contains(lemma) || tapped.first == lemma.first,
+                              "\(story.title) \(place.paragraph): \(lemma) is on \(tapped)")
             }
         }
     }
