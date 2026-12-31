@@ -100,6 +100,7 @@ extension Library {
     public func beginCorrections() -> CorrectionsRun? {
         // Words that can't be read now would count as none left to read again.
         guard !hasLockedFiles else { return nil }
+        if case .locked = storage.stored(Self.correctionsDone) { return nil }
         let flag = storage.read(Self.correctionsDone)
         guard flag != "done", flag != "1", !IrregularVerbs.shared.verbs.isEmpty else { return nil }
         let cursor = flag.flatMap(Self.cursor)

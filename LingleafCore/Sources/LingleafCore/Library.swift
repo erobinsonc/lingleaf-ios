@@ -252,6 +252,15 @@ public final class Library {
         addNewStories(text: text)
     }
 
+    /// Nil when it can't be read now: that is not "never written".
+    private func hasMark(_ name: String) -> Bool? {
+        switch storage.stored(name) {
+        case .none: false
+        case .content, .damaged: true
+        case .locked: nil
+        }
+    }
+
     static let removedKey = "removed-stories.json"
     static let offeredKey = "offered-stories.json"
     private static let seededKey = "seeded"
@@ -265,9 +274,10 @@ public final class Library {
         // What it was given, or has, is not known now: `reloadIfLocked` or the next launch tries again.
         guard locked.isEmpty else { return }
         var offered = state.offeredStories
-        if offered.isEmpty, storage.read(Self.seededKey) != nil {
+        if offered.isEmpty {
             // An install from before the record: what it was given is known by its marks.
-            offered = storage.read(Self.storiesV2Key) != nil ? BundledStory.offeredBefore : Set(BundledStory.firstThree)
+            guard let isSeeded = hasMark(Self.seededKey), let hasV2 = hasMark(Self.storiesV2Key) else { return }
+            if isSeeded { offered = hasV2 ? BundledStory.offeredBefore : Set(BundledStory.firstThree) }
         }
         var added: [Book] = []
         for story in BundledStory.shelf where !offered.contains(story.resource) {

@@ -80,8 +80,11 @@ extension LingleafUITests {
         button(startingWith: "The Red Boat").tap()
         XCTAssertTrue(app.links["beach"].firstMatch.waitForExistence(timeout: 10))
         try visit("Reader", false)
-        app.links["beach"].firstMatch.tap()
-        XCTAssertTrue(app.buttons["Save word"].waitForExistence(timeout: 10))
+        // The audit has just changed the text size and put it back: the page can still be moving (run 52895005228).
+        app.tapAtRest(app.links["beach"].firstMatch)
+        let cardOpened = app.buttons["Save word"].waitForExistence(timeout: 10)
+        if !cardOpened { app.logWhatIsInFront("no word card after tapping \"beach\"") }
+        XCTAssertTrue(cardOpened, "the word card opens")
         // The card as learners first see it: half height, on iOS 26 a glass sheet over the book.
         try visit("Word card (half height)", false)
         // Then at full height, where text clipping is checked too.
