@@ -17,6 +17,8 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
 - [ ] The daily goal card at the largest text sizes: text across the card and a bar.
 - [ ] The 13 new stories and the senses files of the 34 (the first three have one now), byte for byte, `LICENSE`, and the
       shelf in the order of SPEC. Where the verb rule is unsure in a story, the story has a sense: port the test.
-- [ ] A group stays inside its sentence and answers on at least one word that carries its meaning ("hung" in "hung up", not only "up"), and a one-word sense is
+- [ ] A group stays inside its sentence and answers on every word of it that is a form of a word of its expression ("fell" and
+      "asleep" in "fell asleep"; "hung" in "hung up", not only "up"), and a one-word sense is
       on a form of its word: port `StoryGroupsTests`.
-- [ ] Texts EN/ES as in SPEC; PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.
+- [ ] A saved file that can't be read is never written over (SPEC, "Saved files that can't be read"): port `StorageFailureTests`.
+- [ ] Texts EN as in SPEC, ES as in `Lingleaf/Resources/Localizable.xcstrings` (lingleaf-ios); PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.

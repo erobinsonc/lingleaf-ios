@@ -18,7 +18,7 @@ struct OwnBooksView: View {
                     .deletable(book, isStory: model.state.isOwnStory(book), $question)
             }
             if books.isEmpty {
-                Text("You have no books of your own.").foregroundStyle(Brand.secondaryText)
+                Text("You have no books of your own. You can import one (.txt) from Library.").foregroundStyle(Brand.secondaryText)
             }
         }
         .navigationTitle("Your books")
@@ -98,32 +98,38 @@ extension View {
     /// Swipe to delete a book of the learner's, or to remove a story of the app: `DeleteBookDialog` asks first.
     func deletable(_ book: Book, isStory: Bool, _ question: Binding<BookQuestion>) -> some View {
         swipeActions {
-            Button(isStory ? "Remove" : "Delete", role: .destructive) {
-                question.wrappedValue = BookQuestion(book: book, isStory: isStory, isAsked: true)
+            // Not `.destructive`: the list would play the row leaving, and the row stays until the learner says yes.
+            Button { question.wrappedValue = BookQuestion(book: book, isStory: isStory, isAsked: true) } label: {
+                isStory ? Text("Remove") : Text("Delete")
             }
+            .tint(.red)
         }
     }
 }
 
-/// Asks before a book leaves the library, and says what can't be undone.
+/// Asks before a book leaves the library, and says what can't be undone. An alert, not a confirmation dialog: iOS 26
+/// shows that one as a popover pointing at the view it hangs from (here the whole stack), without "Cancel".
 struct DeleteBookDialog: ViewModifier {
     @Environment(AppModel.self) private var model
     @Binding var question: BookQuestion
 
     func body(content: Content) -> some View {
-        content.confirmationDialog(
-            question.isStory ? "Remove story?" : "Delete book?",
+        content.alert(
+            question.isStory ? Text("Remove story?") : Text("Delete book?"),
             isPresented: $question.isAsked,
-            titleVisibility: .visible,
             presenting: question.book
         ) { book in
-            Button(question.isStory ? "Remove" : "Delete", role: .destructive) { remove(book) }
+            Button(role: .destructive) { remove(book) } label: {
+                question.isStory ? Text("Remove") : Text("Delete")
+            }
+            Button("Cancel", role: .cancel) {}
         } message: { book in
             if question.isStory {
                 // swiftlint:disable:next line_length
                 Text("“\(book.title)” will leave your library. You can put it back from “Removed stories”. Your place and your saved words stay.")
             } else if book.gutenbergID != nil {
-                Text("“\(book.title)” will be deleted. You can't download it again in Lingleaf. Your saved words stay.")
+                // swiftlint:disable:next line_length
+                Text("“\(book.title)” and your place in it will be deleted. You can't download it again in Lingleaf. Your saved words stay.")
             } else {
                 Text("“\(book.title)” and your place in it will be deleted. This can't be undone. Your saved words stay.")
             }

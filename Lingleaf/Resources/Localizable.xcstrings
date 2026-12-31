@@ -3221,16 +3221,6 @@
         }
       }
     },
-    "“%@” will be deleted. You can't download it again in Lingleaf. Your saved words stay.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” se eliminará. No podrás volver a descargarlo en Lingleaf. Tus palabras guardadas se conservan."
-          }
-        }
-      }
-    },
     "All our stories are in your library.": {
       "localizations": {
         "es": {
@@ -3337,16 +3327,6 @@
         }
       }
     },
-    "You have no books of your own.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No tienes libros propios."
-          }
-        }
-      }
-    },
     "“%@” removed. You can put it back from “Removed stories”.": {
       "localizations": {
         "es": {
@@ -3358,11 +3338,42 @@
       }
     },
     "“%@” deleted.": {
+      "comment": "A book was deleted from the Library",
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Se eliminó “%@”."
+          }
+        }
+      }
+    },
+    "You have no books of your own. You can import one (.txt) from Library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes libros propios. Puedes importar uno (.txt) desde Biblioteca."
+          }
+        }
+      }
+    },
+    "“%@” and your place in it will be deleted. You can't download it again in Lingleaf. Your saved words stay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” y tu avance en él se eliminarán. No podrás volver a descargarlo en Lingleaf. Tus palabras guardadas se conservan."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
           }
         }
       }
