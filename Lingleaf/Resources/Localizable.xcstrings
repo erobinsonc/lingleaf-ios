@@ -3377,6 +3377,46 @@
           }
         }
       }
+    },
+    "Some of your saved data can't be opened right now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Algunos de tus datos guardados no se pueden abrir ahora."
+          }
+        }
+      }
+    },
+    "It is still on your device. If you continue, some of what you do now won't be saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siguen en tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -106,4 +106,15 @@ final class LibraryStoriesUITests: XCTestCase {
         row("Ozma of Oz").tap()
         XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "a downloaded classic opens")
     }
+
+    /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
+    func testALibraryThatCannotBeReadSaysSo() {
+        launch(["-ui-testing-locked-books"])
+        let alert = app.alerts["Some of your saved data can't be opened right now."]
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        alert.buttons["Try again"].tap()
+        XCTAssertTrue(alert.waitForExistence(timeout: 5), "still not readable: it says so again")
+        alert.buttons["Continue"].tap()
+        XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 5))
+    }
 }

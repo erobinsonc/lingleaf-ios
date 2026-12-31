@@ -20,5 +20,6 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
 - [ ] A group stays inside its sentence and answers on every word of it that is a form of a word of its expression ("fell" and
       "asleep" in "fell asleep"; "hung" in "hung up", not only "up"), and a one-word sense is
       on a form of its word: port `StoryGroupsTests`.
-- [ ] A saved file that can't be read is never written over (SPEC, "Saved files that can't be read"): port `StorageFailureTests`.
+- [ ] A saved file that can't be read is never written over, Grammar progress too, and the app says so (SPEC, "Saved files that
+      can't be read"): port `StorageFailureTests`. One read tells a missing, a damaged and a locked file apart.
 - [ ] Texts EN as in SPEC, ES as in `Lingleaf/Resources/Localizable.xcstrings` (lingleaf-ios); PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.

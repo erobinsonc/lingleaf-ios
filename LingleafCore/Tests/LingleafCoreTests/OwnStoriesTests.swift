@@ -3,13 +3,6 @@ import XCTest
 
 /// The app's own stories in the library: given once, removed and put back (SPEC S1, S9).
 final class OwnStoriesTests: XCTestCase {
-    private final class MemoryStorage: Storage {
-        var files: [String: String] = [:]
-        func read(_ name: String) -> String? { files[name] }
-        func write(_ name: String, _ content: String) { files[name] = content }
-        func delete(_ name: String) { files[name] = nil }
-    }
-
     private let storage = MemoryStorage()
     private var now = Date(timeIntervalSince1970: 1_800_000_000)
     private let titles = BundledStory.shelf.map(\.title)

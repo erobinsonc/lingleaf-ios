@@ -41,27 +41,109 @@ final class StorageFailureTests: XCTestCase {
         XCTAssertNotNil(FileStorage(directory: directory).read("words.json"))
     }
 
-    /// A folder at the name stands for any file that is there and can't be read (permissions don't stop root).
-    func testAFileThatCannotBeReadNowIsNotWrittenOver() throws {
-        let storage = LockedBooks()
+    /// iOS can start the app before the first unlock after a restart, and the learner then opens that same process.
+    func testALockedFileIsNotWrittenOverAndIsReadWhenItCanBe() {
+        let storage = MemoryStorage()
+        let before = Library(storage: storage)
+        before.load()
+        before.addNewStories { _ in "Text." }
+        before.saveWord("sea", learned: false)
+        let mine = before.addBook(title: "Mine", author: "—", text: "Text.")
+        let saved = storage.files
+        storage.files["offered-stories.json"] = #"["the-red-boat"]"#
+
+        storage.locked = ["books.json", "words.json"]
         let library = Library(storage: storage)
         library.load()
         library.addNewStories { _ in "Text." }
+        XCTAssertTrue(library.hasLockedFiles)
         XCTAssertTrue(library.state.books.isEmpty, "no stories while what the library holds is not known")
-        library.addBook(title: "Mine", author: "—", text: "Text.")
-        library.saveWord("sea", learned: false)
-        XCTAssertEqual(storage.files["books.json"], "[]", "left as it was")
-        XCTAssertNotNil(storage.files["words.json"], "the other files are saved")
-        storage.isLocked = false
-        library.load()
-        library.addNewStories { _ in "Text." }
-        XCTAssertEqual(library.state.books.count, BundledStory.shelf.count, "the next launch gives them")
+        XCTAssertNil(library.beginCorrections(), "words that can't be read don't count as none left to correct")
+        library.addBook(title: "Another", author: "—", text: "Text.")
+        library.saveWord("boat", learned: false)
+        library.updateSettings { $0.storyLevel = "B1" }
+        XCTAssertEqual(storage.files["books.json"], saved["books.json"])
+        XCTAssertEqual(storage.files["words.json"], saved["words.json"])
+        XCTAssertNotEqual(storage.files["settings.json"], saved["settings.json"], "the files that can be read are saved")
 
+        library.reloadIfLocked { _ in "Text." }
+        XCTAssertTrue(library.hasLockedFiles, "still locked")
+        storage.locked = []
+        library.reloadIfLocked { _ in "Text." }
+        XCTAssertFalse(library.hasLockedFiles)
+        XCTAssertNotNil(library.state.books.first { $0.id == mine.id })
+        XCTAssertEqual(library.state.books.count, BundledStory.shelf.count + 1)
+        XCTAssertEqual(library.state.words.map(\.word), ["sea"])
+        library.saveWord("boat", learned: false)
+        library.reloadIfLocked { _ in nil }
+        XCTAssertEqual(library.state.words.count, 2, "with nothing locked it changes nothing")
+        XCTAssertNotEqual(storage.files["words.json"], saved["words.json"])
+    }
+
+    func testPutBackWaitsForAStoryWhoseTextIsLocked() throws {
+        let storage = MemoryStorage()
+        let library = Library(storage: storage)
+        library.load()
+        library.addNewStories { _ in "One.\n\nTwo." }
+        let story = try XCTUnwrap(BundledStory.shelf.first)
+        let book = try XCTUnwrap(library.state.books.first { $0.title == story.title })
+        library.updateProgress(book.id, paragraph: 1)
+        library.deleteBook(book.id)
+        storage.locked = [book.fileName]
+        XCTAssertNil(library.restoreStory(story) { "One.\n\nTwo." }, "a new copy would lose the place")
+        storage.locked = []
+        XCTAssertEqual(library.restoreStory(story) { nil }?.progressParagraph, 1)
+    }
+
+    /// A folder at the name stands for a file that is there and can't be read (permissions don't stop root).
+    func testTheFileStorageTellsWhatIsAtAName() throws {
         try FileManager.default.createDirectory(at: url("books.json"), withIntermediateDirectories: false)
         let files = FileStorage(directory: directory)
-        XCTAssertEqual(files.afterFailedRead("books.json"), .occupied)
-        XCTAssertEqual(files.afterFailedRead("missing.json"), .free)
-        XCTAssertEqual(files.afterFailedRead("../books.json"), .free)
+        guard case .locked = files.stored("books.json") else { return XCTFail("there, and can't be read") }
+        guard case .none = files.stored("missing.json") else { return XCTFail("nothing there") }
+        guard case .none = files.stored("../books.json") else { return XCTFail("not one of the app's names") }
+        XCTAssertFalse(files.setAside("missing.json"))
+        XCTAssertFalse(files.setAside("../books.json"))
+    }
+
+    func testAFileThatCannotBeSetAsideIsNotWrittenOver() throws {
+        try Data("not json".utf8).write(to: url("words.json"))
+        try FileManager.default.createDirectory(at: url("words.json.corrupt"), withIntermediateDirectories: false)
+        let library = launch()
+        XCTAssertTrue(library.hasLockedFiles)
+        library.saveWord("sea", learned: false)
+        XCTAssertEqual(try Data(contentsOf: url("words.json")), Data("not json".utf8))
+    }
+
+    // MARK: Grammar progress
+
+    func testGrammarProgressThatCannotBeReadNowIsNotWrittenOver() throws {
+        let rule = try XCTUnwrap(GrammarRules.shared.rule(id: "time-prepositions"))
+        let store = GrammarStore(directory: directory)
+        store.opened(rule)
+        let saved = try Data(contentsOf: url("tips.json"))
+        try FileManager.default.moveItem(at: url("tips.json"), to: url("kept"))
+        try FileManager.default.createDirectory(at: url("tips.json"), withIntermediateDirectories: false)
+        let early = GrammarStore(directory: directory)
+        XCTAssertTrue(early.isLocked)
+        early.opened(rule)
+        XCTAssertFalse(early.save())
+        early.reloadIfLocked()
+        XCTAssertTrue(early.isLocked, "still locked")
+        try FileManager.default.removeItem(at: url("tips.json"))
+        try saved.write(to: url("tips.json"))
+        early.reloadIfLocked()
+        XCTAssertFalse(early.isLocked)
+        XCTAssertEqual(early.progress, store.progress)
+        XCTAssertTrue(early.save())
+    }
+
+    func testDamagedGrammarProgressIsSetAside() throws {
+        try Data("not json".utf8).write(to: url("tips.json"))
+        let store = GrammarStore(directory: directory)
+        XCTAssertFalse(store.isLocked)
+        XCTAssertEqual(try Data(contentsOf: url("tips.json.corrupt")), Data("not json".utf8))
+        XCTAssertTrue(store.save())
     }
 
     func testAHostileBooksFileNeitherCrashesNorDeletesTheWords() {
@@ -76,16 +158,5 @@ final class StorageFailureTests: XCTestCase {
         library.deleteBook("1")
         XCTAssertTrue(library.state.books.isEmpty)
         XCTAssertEqual(storage.files["words.json"], "[]")
-    }
-
-    /// `books.json` is there and can't be read, as before the first unlock after a restart.
-    private final class LockedBooks: Storage {
-        var files = ["books.json": "[]"]
-        var isLocked = true
-
-        func read(_ name: String) -> String? { isLocked && name == "books.json" ? nil : files[name] }
-        func write(_ name: String, _ content: String) { files[name] = content }
-        func delete(_ name: String) { files[name] = nil }
-        func afterFailedRead(_ name: String) -> FailedRead { isLocked && name == "books.json" ? .occupied : .free }
     }
 }

@@ -428,7 +428,8 @@ final class UnicodeWordsTests: XCTestCase {
     func testAnUnwritableBookIsShownStrippedAndItsPlaceIsNotMoved() {
         final class Frozen: Storage {
             let base = MemoryStorage()
-            func read(_ name: String) -> String? { base.read(name) }
+            func stored(_ name: String) -> Stored<String> { base.stored(name) }
+            func setAside(_ name: String) -> Bool { base.setAside(name) }
             func write(_ name: String, _ content: String) {
                 // A book's text can be written once; after that the storage refuses.
                 if !name.hasPrefix("book-") || base.read(name) == nil { base.write(name, content) }

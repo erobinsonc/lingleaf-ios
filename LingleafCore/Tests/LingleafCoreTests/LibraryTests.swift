@@ -4,9 +4,18 @@ import XCTest
 final class MemoryStorage: Storage {
     var files: [String: String] = [:]
 
-    func read(_ name: String) -> String? { files[name] }
+    /// Files that are there and can't be read, as before the first unlock after a restart.
+    var locked: Set<String> = []
+
+    func stored(_ name: String) -> Stored<String> {
+        locked.contains(name) ? .locked : files[name].map { .content($0) } ?? .none
+    }
     func write(_ name: String, _ content: String) { files[name] = content }
     func delete(_ name: String) { files[name] = nil }
+    func setAside(_ name: String) -> Bool {
+        files["\(name).corrupt"] = files.removeValue(forKey: name)
+        return true
+    }
 }
 
 final class LibraryTests: XCTestCase {

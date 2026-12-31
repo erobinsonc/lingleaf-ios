@@ -20,6 +20,10 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     /// When the learner last opened it, or else added it.
     var lastUsedAt: Date { lastOpenedAt ?? addedAt }
 
+    /// A restored file could name another of the app's files ("words.json") as a book's text: that one is never written
+    /// nor deleted.
+    var hasOwnText: Bool { fileName.hasPrefix("book-") }
+
     /// Its place kept inside the book, whatever a restored file says.
     func bounded() -> Book {
         var book = self
@@ -207,8 +211,10 @@ public final class Library {
 
     private static let maxSessionSeconds = 3600
     private var booksMade = 0
-    /// Files that are there and could not be read at launch: never written over (`FailedRead.occupied`).
-    private var occupied: Set<String> = []
+    /// Files that are there and could not be read: never written over (`Stored.locked`).
+    private var locked: Set<String> = []
+    /// Some of what the learner saved can't be read now: what changes meanwhile in those files is not saved.
+    public var hasLockedFiles: Bool { !locked.isEmpty }
 
     public init(storage: Storage, now: @escaping () -> Date = Date.init, calendar: Calendar = .current) {
         self.storage = storage
@@ -217,7 +223,7 @@ public final class Library {
     }
 
     public func load() {
-        occupied = []
+        locked = []
         var loaded = LibraryState()
         loaded.books = (decode([Book].self, "books.json") ?? []).map { $0.bounded() }
         // Only the app's own stories, and only while the library has no copy: a removal or a return that was cut
@@ -236,6 +242,14 @@ public final class Library {
         state = loaded
     }
 
+    /// Reads everything again when some file could not be read before: an app that iOS started before the device was
+    /// first unlocked is still running when the learner opens it.
+    public func reloadIfLocked(text: (ShelfStory) -> String?) {
+        guard hasLockedFiles else { return }
+        load()
+        addNewStories(text: text)
+    }
+
     static let removedKey = "removed-stories.json"
     static let offeredKey = "offered-stories.json"
     private static let seededKey = "seeded"
@@ -246,8 +260,8 @@ public final class Library {
     /// update the ones it was never given, so a story the learner removed never comes back by itself. `text` reads a
     /// story of the app; one that can't be read is tried again at the next launch.
     public func addNewStories(text: (ShelfStory) -> String?) {
-        // What it was given, or has, is not known now: the next launch tries again.
-        guard occupied.isEmpty else { return }
+        // What it was given, or has, is not known now: `reloadIfLocked` or the next launch tries again.
+        guard locked.isEmpty else { return }
         var offered = state.offeredStories
         if offered.isEmpty, storage.read(Self.seededKey) != nil {
             // An install from before the record: what it was given is known by its marks.
@@ -340,8 +354,7 @@ public final class Library {
         } else {
             state = new
             saveBooks()
-            // A restored file could name another of the app's files ("words.json") as a book's text.
-            if book.fileName.hasPrefix("book-") { storage.delete(book.fileName) }
+            if book.hasOwnText { storage.delete(book.fileName) }
         }
     }
 
@@ -354,7 +367,10 @@ public final class Library {
         let kept = new.removedBooks.first { $0.title == story.title }
         new.removedBooks.removeAll { $0.title == story.title }
         let book: Book
-        if let kept, storage.read(kept.fileName) != nil {
+        if let kept, case .locked = storage.stored(kept.fileName) {
+            // Its text is there: a new copy would lose the place.
+            return nil
+        } else if let kept, storage.read(kept.fileName) != nil {
             book = kept
         } else if let text = text() {
             book = makeBook(title: story.title, author: BundledStory.author, text: text, level: story.level)
@@ -379,7 +395,7 @@ public final class Library {
         let paragraphs = TextTools.splitParagraphs(text)
         // A book stored before invisible formatting was stripped: when that changes its text, the
         // text is stored again once, and only if that is confirmed the count and the place follow.
-        if text != stored {
+        if text != stored, state.books[index].hasOwnText {
             storage.write(state.books[index].fileName, text)
             if storage.read(state.books[index].fileName) == text {
                 followStrippedText(index, stored: stored, count: paragraphs.count)
@@ -679,22 +695,25 @@ public final class Library {
     private func saveBooks() { save(state.books, "books.json") }
 
     func save<T: Encodable>(_ value: T, _ name: String) {
-        guard !occupied.contains(name), let data = try? encoder.encode(value) else { return }
+        guard !locked.contains(name), let data = try? encoder.encode(value) else { return }
         storage.write(name, String(decoding: data, as: UTF8.self))
     }
 
     /// A file that exists but can't be read is kept as `<name>.corrupt` before the
     /// next save replaces it, so a damaged library or word list can be recovered. One that can't be read now (locked, a
-    /// disk error) is left as it is, and nothing is saved over it until a launch reads it.
+    /// disk error) is left as it is, and nothing is saved over it until it can be read.
     func decode<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
-        guard let text = storage.read(name) else {
-            if storage.afterFailedRead(name) == .occupied { occupied.insert(name) }
+        switch storage.stored(name) {
+        case .none: return nil
+        case .content(let text):
+            if JSONGuard.isShallow(Data(text.utf8)), let value = try? decoder.decode(type, from: Data(text.utf8)) { return value }
+        case .damaged: break
+        case .locked:
+            locked.insert(name)
             return nil
         }
-        guard JSONGuard.isShallow(Data(text.utf8)), let value = try? decoder.decode(type, from: Data(text.utf8)) else {
-            storage.write("\(name).corrupt", text)
-            return nil
-        }
-        return value
+        // No good: its name is free once the file is set aside.
+        if !storage.setAside(name) { locked.insert(name) }
+        return nil
     }
 }

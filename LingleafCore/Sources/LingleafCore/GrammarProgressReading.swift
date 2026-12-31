@@ -24,6 +24,11 @@ extension GrammarProgress {
     public static func decode(
         _ data: Data, known: [String: Set<String>], now: Date = Date(), in zone: TimeZone = .current
     ) -> GrammarProgress {
+        read(data, known: known, now: now, in: zone) ?? GrammarProgress()
+    }
+
+    /// `decode`, or nil when the file as a whole can't be trusted.
+    static func read(_ data: Data, known: [String: Set<String>], now: Date, in zone: TimeZone) -> GrammarProgress? {
         // The whole file is validated first: on some Foundation versions `JSONDecoder` parses lazily and
         // traps (not throws) on a bad byte inside a part it only reaches while decoding tolerantly.
         let seconds = now.timeIntervalSince1970
@@ -31,7 +36,7 @@ extension GrammarProgress {
               (try? JSONSerialization.jsonObject(with: text)) is [String: Any],
               let clean = GrammarJSON.scrubbed(text, integerKeys: integerKeys, policy: .tolerant),
               let file = try? JSONDecoder().decode(SavedFile.self, from: clean), file.schema == schemaVersion
-        else { return GrammarProgress() }
+        else { return nil }
         let limits = Limits(today: GrammarDay.number(of: now, in: zone), now: Int(min(max(seconds, 0), 1e15)))
         var result: [String: RuleProgress] = [:]
         for (id, saved) in file.rules where GrammarRules.isSlug(id) {

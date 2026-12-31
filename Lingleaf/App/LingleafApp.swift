@@ -7,6 +7,7 @@ struct LingleafApp: App {
     @State private var model = AppModel.make()
     @State private var grammar = GrammarModel.make()
     @Environment(\.scenePhase) private var scenePhase
+    @State private var cannotRead = false
 
     init() {
         // Unselected tabs use the system grey, measured at 2.77:1 on the light tab bar;
@@ -35,9 +36,26 @@ struct LingleafApp: App {
                 .preferredColorScheme(Self.forcedColorScheme)
                 // Grammar progress is saved at show and at answer; this catches what a failed save left behind.
                 .onChange(of: scenePhase) { _, phase in
-                    if phase != .active { grammar.flush() }
+                    if phase == .active { readLockedFiles() } else { grammar.flush() }
+                }
+                .alert("Some of your saved data can't be opened right now.", isPresented: $cannotRead) {
+                    Button("Try again") { readLockedFiles() }
+                    Button("Continue", role: .cancel) {}
+                } message: {
+                    Text("It is still on your device. If you continue, some of what you do now won't be saved.")
                 }
         }
+    }
+
+    /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
+    /// again when the learner opens it. If they still can't be, the learner is told: an empty library looks like a lost one.
+    private func readLockedFiles() {
+        guard model.library.hasLockedFiles || grammar.isLocked else { return }
+        model.reloadIfLocked()
+        grammar.reloadIfLocked()
+        let isStillLocked = model.library.hasLockedFiles || grammar.isLocked
+        // The next turn: "Try again" is closing this same alert.
+        DispatchQueue.main.async { cannotRead = isStillLocked }
     }
 
     /// Lets UI tests and the screenshot tour render dark mode on any simulator. Release
@@ -114,6 +132,8 @@ final class AppModel {
         }
     }
 
+    func reloadIfLocked() { library.reloadIfLocked(text: Self.storyText) }
+
     static func make() -> AppModel {
         #if DEBUG
         // UI tests only: release builds never take the offline, fake-data path.
@@ -167,6 +187,10 @@ final class AppModel {
         let speaker = Speaker()
         let storage = FileStorage(directory: dir)
         if UITestMode.arguments.contains("-ui-testing-own-books") { Library.storeOwnBooksForUITests(in: storage) }
+        if UITestMode.arguments.contains("-ui-testing-locked-books") {
+            // A folder at the file's name: it is there and can't be read.
+            try? FileManager.default.createDirectory(at: dir.appending(path: "books.json"), withIntermediateDirectories: true)
+        }
         let library = Library(storage: storage)
         let model = AppModel(library: library, http: http, speaker: speaker, autoLanguage: nil, fakeTranslator: translator)
         speaker.record = { [weak model] text in model?.recordSpoken(text) }

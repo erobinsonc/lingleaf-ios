@@ -22,10 +22,15 @@ public struct GrammarProgressFile: Sendable {
 
     /// The saved bytes, at most `maxBytes + 1` of them; nil when there is no file or it cannot be read.
     public func read() -> Data? {
-        guard let url, let handle = try? FileHandle(forReadingFrom: url) else { return nil }
-        defer { try? handle.close() }
-        return try? handle.read(upToCount: Self.maxRead)
+        if case .content(let data) = stored() { data } else { nil }
     }
+
+    func stored() -> Stored<Data> {
+        url.map { SavedFile.bytes($0, limit: Self.maxRead) } ?? .none
+    }
+
+    /// Keeps a file that can't be trusted as `tips.json.corrupt`. Whether its name is now free.
+    func setAside() -> Bool { url.map(SavedFile.setAside) ?? false }
 
     /// Writes the bytes whole or not at all. Empty data (which would replace the file with nothing) and data the
     /// reader would refuse (over `maxBytes`) are never written. Returns whether the file was written.
@@ -52,6 +57,9 @@ public final class GrammarStore {
     /// A change has not reached the file yet (the disk was full or unavailable): `flush()` tries again.
     public private(set) var hasUnsavedChanges = false
 
+    /// The file is there and can't be read now (`Stored.locked`): it is not written over.
+    public private(set) var isLocked = false
+
     private let file: GrammarProgressFile
     private let clock: () -> Date
     private let zone: TimeZone
@@ -65,7 +73,30 @@ public final class GrammarStore {
         self.clock = clock
         self.zone = zone
         file = GrammarProgressFile(directory: directory)
-        progress = file.read().map { GrammarProgress.decode($0, known: grammar.knownItems, now: clock(), in: zone) } ?? GrammarProgress()
+        progress = GrammarProgress()
+        load()
+    }
+
+    private func load() {
+        isLocked = false
+        progress = GrammarProgress()
+        switch file.stored() {
+        case .none: break
+        case .content(let data):
+            if let saved = GrammarProgress.read(data, known: grammar.knownItems, now: clock(), in: zone) {
+                progress = saved
+            } else {
+                isLocked = !file.setAside()
+            }
+        case .damaged, .locked: isLocked = true
+        }
+    }
+
+    /// Reads the progress again when it could not be read before (see `Library.reloadIfLocked`).
+    public func reloadIfLocked() {
+        guard isLocked else { return }
+        load()
+        hasUnsavedChanges = false
     }
 
     /// The Grammar day number now (a day starts at 04:00 in the device's time zone).
@@ -113,10 +144,10 @@ public final class GrammarStore {
     // MARK: Saving
 
     /// Saves now. Returns whether the file now holds the progress (false when nothing could be written: no rules loaded,
-    /// or the disk refused; the changes stay and `flush()` tries again).
+    /// a file that can't be read now, or the disk refused; the changes stay and `flush()` tries again).
     @discardableResult
     public func save() -> Bool {
-        guard let data = progress.encoded(for: grammar, today: today), file.write(data) else {
+        guard !isLocked, let data = progress.encoded(for: grammar, today: today), file.write(data) else {
             hasUnsavedChanges = true
             return false
         }

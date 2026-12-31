@@ -97,6 +97,13 @@ final class GrammarModel {
         store.flush()
     }
 
+    var isLocked: Bool { store.isLocked }
+
+    func reloadIfLocked() {
+        store.reloadIfLocked()
+        progress = store.progress
+    }
+
     // MARK: Making it
 
     static func make() -> GrammarModel {

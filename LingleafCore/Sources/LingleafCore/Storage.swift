@@ -1,25 +1,49 @@
 import Foundation
 
-/// Where files live. The app maps it to Application Support; tests to memory.
-public protocol Storage {
-    func read(_ name: String) -> String?
-    func write(_ name: String, _ content: String)
-    func delete(_ name: String)
-    /// Why `read` gave nothing. A damaged file is set aside as `<name>.corrupt` first, so its name is free to write.
-    func afterFailedRead(_ name: String) -> FailedRead
+/// What is at a name, told by one read.
+public enum Stored<Content> {
+    /// There is no file.
+    case none
+    case content(Content)
+    /// Its bytes were read and are no good: too many, or not text.
+    case damaged
+    /// There is a file and it can't be read now (locked until the device is first unlocked, a disk error): its content
+    /// may be fine, so nothing may be written over it.
+    case locked
 }
 
-/// What is left at a name that could not be read.
-public enum FailedRead {
-    /// There is no file: none was there, or it was damaged and is now set aside.
-    case free
-    /// There is a file that can't be read now (locked, a disk error): writing would destroy what it holds.
-    case occupied
+/// Where files live. The app maps it to Application Support; tests to memory.
+public protocol Storage {
+    func stored(_ name: String) -> Stored<String>
+    func write(_ name: String, _ content: String)
+    func delete(_ name: String)
+    /// Keeps a damaged file as `<name>.corrupt`, in place of an older one. Whether its name is now free.
+    func setAside(_ name: String) -> Bool
 }
 
 extension Storage {
-    /// A storage whose files can always be read when they exist.
-    public func afterFailedRead(_ name: String) -> FailedRead { .free }
+    /// The text at a name, when there is one that can be read.
+    public func read(_ name: String) -> String? {
+        if case .content(let text) = stored(name) { text } else { nil }
+    }
+}
+
+/// The file operations that `FileStorage` and `GrammarProgressFile` share.
+enum SavedFile {
+    /// At most `limit` bytes of a file, so a large one is never read into memory whole.
+    static func bytes(_ url: URL, limit: Int) -> Stored<Data> {
+        guard let handle = try? FileHandle(forReadingFrom: url) else {
+            return FileManager.default.fileExists(atPath: url.path) ? .locked : .none
+        }
+        defer { try? handle.close() }
+        // `try?` alone would read a failure as an empty file.
+        do { return .content(try handle.read(upToCount: limit) ?? Data()) } catch { return .locked }
+    }
+
+    /// One step (`rename` replaces an older copy), so a failure loses neither file.
+    static func setAside(_ url: URL) -> Bool {
+        rename(url.path, url.path + ".corrupt") == 0
+    }
 }
 
 /// Names a `Storage` accepts: the plain names the app makes ("books.json", "book-<id>.txt").
@@ -43,30 +67,20 @@ public struct FileStorage: Storage {
 
     /// Reads at most `maxBytes`: a larger file (a restored backup, a file put there by hand) is
     /// refused rather than read into memory whole.
-    public func read(_ name: String) -> String? {
-        guard let data = data(name), data.count <= maxBytes else { return nil }
-        return String(data: data, encoding: .utf8)
+    public func stored(_ name: String) -> Stored<String> {
+        guard StorageNames.isSafe(name) else { return .none }
+        switch SavedFile.bytes(directory.appendingPathComponent(name), limit: maxBytes + 1) {
+        case .none: return .none
+        case .content(let data):
+            guard data.count <= maxBytes, let text = String(data: data, encoding: .utf8) else { return .damaged }
+            return .content(text)
+        case .damaged: return .damaged
+        case .locked: return .locked
+        }
     }
 
-    /// At most one byte over the limit; nil when there is no file or it can't be read now.
-    private func data(_ name: String) -> Data? {
-        guard StorageNames.isSafe(name),
-              let handle = try? FileHandle(forReadingFrom: directory.appendingPathComponent(name)) else { return nil }
-        defer { try? handle.close() }
-        // `try?` alone would read a failure as an empty file.
-        do { return try handle.read(upToCount: maxBytes + 1) ?? Data() } catch { return nil }
-    }
-
-    public func afterFailedRead(_ name: String) -> FailedRead {
-        guard StorageNames.isSafe(name) else { return .free }
-        let url = directory.appendingPathComponent(name)
-        guard FileManager.default.fileExists(atPath: url.path) else { return .free }
-        // Its bytes can be read, so it is the content that is no good: too large, or not text.
-        guard data(name) != nil else { return .occupied }
-        let aside = directory.appendingPathComponent("\(name).corrupt")
-        try? FileManager.default.removeItem(at: aside)
-        do { try FileManager.default.moveItem(at: url, to: aside) } catch { return .occupied }
-        return .free
+    public func setAside(_ name: String) -> Bool {
+        StorageNames.isSafe(name) && SavedFile.setAside(directory.appendingPathComponent(name))
     }
 
     public func write(_ name: String, _ content: String) {
