@@ -299,7 +299,7 @@ final class GrammarUITests: XCTestCase {
         let words = app.buttons["Palabras y partes de palabras"]
         XCTAssertTrue(words.waitForExistence(timeout: 5), "the longest title, first for a Spanish speaker")
         XCTAssertLessThan(words.frame.height, 80, "its title and count are two short lines, not a wrapped block")
-        verbs.tap()
+        app.tapAtRest(verbs)
         let practiced = app.buttons.matching(NSPredicate(format: "value == %@", "Practicada")).firstMatch
         XCTAssertTrue(reveal(practiced), "the state word in Spanish")
         XCTAssertTrue(reveal(app.buttons.matching(NSPredicate(format: "value == %@", "Nueva")).firstMatch))

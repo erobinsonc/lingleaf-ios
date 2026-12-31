@@ -81,6 +81,37 @@ extension ScreenTour {
         tapWhenHittable(all)
         RunLoop.current.run(until: Date().addingTimeInterval(1))
         snap("11f-library-all-own-books")
+        let classic = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Daisy Miller")).firstMatch
+        scrollIntoReach(classic)
+        classic.swipeLeft()
+        let delete = app.buttons[labels.delete].firstMatch
+        XCTAssertTrue(delete.waitForExistence(timeout: 5), "the swipe offers to delete it")
+        delete.tap()
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("11g-library-delete-classic")
+    }
+
+    /// The Library at the largest text size: its rows without covers, the level menu, own books and a removed story.
+    func libraryLargestTour(_ labels: Labels, extra: [String]) {
+        launch(labels, ["-ui-testing", "-ui-testing-own-books", "-ui-testing-removed-story"] + extra)
+        let all = app.buttons["library-see-all"]
+        app.scroll(to: all)
+        snap("48c-library-own-books-ax5")
+        app.tapAtRest(all)
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("48d-library-all-own-books-ax5")
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        app.tapAtRest(app.buttons["library-level"].firstMatch)
+        let easiest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A1 ")).firstMatch
+        XCTAssertTrue(easiest.waitForExistence(timeout: 5), "the menu lists the levels")
+        snap("48e-library-level-menu-ax5")
+        easiest.tap()
+        let removed = app.buttons["library-removed-stories"]
+        app.scroll(to: removed)
+        snap("48f-library-end-ax5")
+        app.tapAtRest(removed)
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
+        snap("48g-library-removed-stories-ax5")
     }
 
     /// The Phrasal verbs category and its first rule (its title starts the same in English and Spanish).

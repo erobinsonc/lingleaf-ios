@@ -12,6 +12,8 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
       `seeded-stories-v2`, the 18 of 0.4. Port `OwnStoriesTests` case by case.
 - [ ] Remove and put back a story (`removed-stories.json`), at the same place. With two books of a story's
       title and author, removing one is for good: it asks "Delete book?" (`isOwnStory`).
+- [ ] The rest of S9, S10 and S13 as SPEC says: the book being read is not repeated in "Your books", an import offers "Read", the
+      question before deleting says the place goes too, and at the largest text sizes a row has no cover and shows its whole title.
 - [ ] The daily goal card at the largest text sizes: text across the card and a bar.
 - [ ] The 13 new stories and the senses files of the 34 (the first three have one now), byte for byte, `LICENSE`, and the
       shelf in the order of SPEC. Where the verb rule is unsure in a story, the story has a sense: port the test.
