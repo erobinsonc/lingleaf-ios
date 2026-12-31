@@ -105,8 +105,40 @@ final class StorageFailureTests: XCTestCase {
         storage.locked = ["words.json"]
         let library = Library(storage: storage)
         library.load()
+        XCTAssertTrue(library.state.corrections.isEmpty, "nothing on screen offers an Undo that can't work")
         XCTAssertEqual(library.undoCorrections(), 0)
         XCTAssertNotNil(storage.files["corrections.json"], "it can still be undone later")
+        storage.locked = []
+        library.reloadIfLocked { [] }
+        XCTAssertFalse(library.state.corrections.isEmpty)
+    }
+
+    func testCorrectionsWaitWhileTheirMarkIsLocked() {
+        let storage = MemoryStorage()
+        storage.files[Library.correctionsDone] = "done"
+        storage.locked = [Library.correctionsDone]
+        let library = Library(storage: storage)
+        library.load()
+        library.saveWord("sea", learned: false)
+        XCTAssertNil(library.beginCorrections())
+        XCTAssertEqual(storage.files[Library.correctionsDone], "done")
+    }
+
+    func testOpeningABookNeverWritesOverAnotherFile() throws {
+        let storage = MemoryStorage()
+        let before = Library(storage: storage)
+        before.load()
+        before.saveWord("sea", learned: false, context: "The sea.")
+        // Invisible formatting is what makes the app store a book's text again.
+        let words = try XCTUnwrap(storage.files["words.json"]).replacingOccurrences(of: "The sea.", with: "The \u{200B}sea.")
+        XCTAssertTrue(words.contains("\u{200B}"))
+        storage.files["words.json"] = words
+        storage.files["books.json"] = #"[{"id": "1", "title": "X", "author": "—", "fileName": "words.json", "paragraphCount": 1, "#
+            + #""addedAt": "2026-10-01T10:00:00Z", "progressParagraph": 0}]"#
+        let library = Library(storage: storage)
+        library.load()
+        XCTAssertFalse(library.openBook("1").isEmpty)
+        XCTAssertEqual(storage.files["words.json"], words)
     }
 
     /// A folder at the name stands for a file that is there and can't be read (permissions don't stop root).

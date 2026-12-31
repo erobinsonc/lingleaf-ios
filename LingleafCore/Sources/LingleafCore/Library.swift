@@ -337,7 +337,8 @@ public final class Library {
             .filter { !$0.word.isEmpty && ids.insert($0.id).inserted }
         loaded.readingLog = decode([String: Int].self, "reading-log.json") ?? [:]
         loaded.settings = (decode(Settings.self, "settings.json") ?? Settings()).bounded()
-        loaded.corrections = loadCorrections()?.corrections ?? []
+        // Without the words Undo could not put them back: the card waits for them.
+        loaded.corrections = locked.contains("words.json") ? [] : loadCorrections()?.corrections ?? []
         state = loaded
     }
 
