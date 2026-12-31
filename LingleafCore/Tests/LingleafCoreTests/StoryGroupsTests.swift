@@ -51,6 +51,16 @@ final class StoryGroupsTests: XCTestCase {
         }
     }
 
+    /// A group stays inside its sentence: the card shows it whole, and "come on. It" is cut text.
+    func testNoGroupRunsIntoTheNextSentence() throws {
+        for story in try stories() {
+            for group in Set(story.places.compactMap { $0.hit.group?.text }) where group != "Ding. Ding" {
+                let runsOn = group.range(of: #"[.?!"“”]\s|,\s\S+$"#, options: .regularExpression) != nil
+                XCTAssertFalse(runsOn, "\(story.title): \(group)")
+            }
+        }
+    }
+
     /// "bag" on "of" in "bags of clay" would teach that "of" means "bolsa".
     func testAOneWordSenseIsOnAFormOfItsWord() throws {
         for story in try stories() {

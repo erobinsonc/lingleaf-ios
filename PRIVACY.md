@@ -1,6 +1,6 @@
 # Lingleaf privacy policy
 
-_Last updated: 2026-11-02. For Lingleaf for iOS and Lingleaf for Android._
+_Last updated: 2026-12-31. For Lingleaf for iOS and Lingleaf for Android._
 
 Lingleaf is a free, open-source app for learning English by reading books.
 

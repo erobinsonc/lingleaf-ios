@@ -145,7 +145,8 @@ final class OwnStoriesTests: XCTestCase {
         let second = library.addBook(title: "The Red Boat", author: BundledStory.author, text: "Text.")
         XCTAssertNil(BundledStory.shelfStory(for: imported), "an import with a story's title is not the story")
         XCTAssertEqual(Set(library.state.ownBooks.map(\.id)), [imported.id, second.id], "a second copy is not hidden either")
-        XCTAssertEqual(library.state.books.filter(library.state.isOwnStory).count, titles.count, "only the app's copy can be put back")
+        XCTAssertEqual(library.state.books.filter(library.state.isOwnStory).count, titles.count - 1,
+                       "with two copies of a story, removing one is for good")
         XCTAssertFalse(library.state.isOwnStory(second))
         for book in [imported, second] {
             library.deleteBook(book.id)

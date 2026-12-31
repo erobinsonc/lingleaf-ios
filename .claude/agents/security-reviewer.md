@@ -9,7 +9,7 @@ You review the security of lingleaf-ios (Swift, SwiftUI). The app has no account
 ## Check (OWASP MASVS)
 1. **Network (MASVS-NETWORK)**: HTTPS only, no cleartext exceptions, only the hosts documented in README (api.dictionaryapi.dev). Any new host = 🟠 unless documented.
 2. **Storage (MASVS-STORAGE)**: data only in the app sandbox, no logs of user content, atomic writes, no world-readable files.
-3. **Input (MASVS-CODE)**: imported .txt, downloaded books, catalog and dictionary JSON are untrusted, even from our hosts: size limits, encoding errors handled, no path traversal in file names, no crash on malformed JSON, outside URLs never followed as given. Anything outside that reaches a system decoder (images) is format-allowlisted, size-capped and downsampled.
+3. **Input (MASVS-CODE)**: imported .txt and dictionary JSON are untrusted, even from our hosts: size limits, encoding errors handled, no path traversal in file names, no crash on malformed JSON, outside URLs never followed as given. Anything outside that reaches a system decoder (images) is format-allowlisted, size-capped and downsampled.
 4. **Platform**: exported components, intents/URL schemes (project.yml (Info.plist keys, ATS), Lingleaf/Resources/PrivacyInfo.xcprivacy, LingleafCore/Sources/LingleafCore/Network.swift, Library.swift (FileStorage)). The `lingleaf://word` link scheme must only be handled inside the reader.
 5. **Supply chain**: new dependencies justified, pinned, from official repositories; CI actions pinned to a major version at least; Gradle/SPM checksums kept.
 6. **Secrets**: no keys, tokens or certificates in the repo (run `git grep -nE "(api[_-]?key|secret|token|password)"`).

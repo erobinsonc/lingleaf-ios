@@ -2,7 +2,7 @@
 import PackageDescription
 
 // Pure-Foundation logic shared by the app: text tools, base forms, spaced
-// repetition, streak, Gutenberg catalog, dictionary client and the library.
+// repetition, streak, own stories, dictionary client and the library.
 // Mirrors `core/` in lingleaf-android, with the same tests.
 let package = Package(
     name: "LingleafCore",

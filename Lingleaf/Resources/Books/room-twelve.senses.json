@@ -1444,6 +1444,19 @@
   },
   {
    "p": 12,
+   "start": 23,
+   "end": 25,
+   "text": "of",
+   "sense": "of_course",
+   "chunk": {
+    "start": 23,
+    "end": 32,
+    "text": "of course",
+    "es": "por supuesto"
+   }
+  },
+  {
+   "p": 12,
    "start": 26,
    "end": 32,
    "text": "course",
@@ -1551,6 +1564,19 @@
   },
   {
    "p": 15,
+   "start": 194,
+   "end": 196,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 189,
+    "end": 200,
+    "text": "used to say",
+    "es": "solía decir"
+   }
+  },
+  {
+   "p": 15,
    "start": 235,
    "end": 245,
    "text": "reasonable",
@@ -1589,6 +1615,32 @@
    "start": 19,
    "end": 23,
    "text": "what",
+   "sense": "what_it_was_like",
+   "chunk": {
+    "start": 19,
+    "end": 35,
+    "text": "what it was like",
+    "es": "cómo era"
+   }
+  },
+  {
+   "p": 16,
+   "start": 24,
+   "end": 26,
+   "text": "it",
+   "sense": "what_it_was_like",
+   "chunk": {
+    "start": 19,
+    "end": 35,
+    "text": "what it was like",
+    "es": "cómo era"
+   }
+  },
+  {
+   "p": 16,
+   "start": 27,
+   "end": 30,
+   "text": "was",
    "sense": "what_it_was_like",
    "chunk": {
     "start": 19,
@@ -1652,6 +1704,19 @@
   },
   {
    "p": 18,
+   "start": 306,
+   "end": 307,
+   "text": "a",
+   "sense": "quite_a_lot",
+   "chunk": {
+    "start": 300,
+    "end": 311,
+    "text": "quite a lot",
+    "es": "bastante"
+   }
+  },
+  {
+   "p": 18,
    "start": 308,
    "end": 311,
    "text": "lot",
@@ -1680,7 +1745,20 @@
     "start": 124,
     "end": 132,
     "text": "think of",
-    "es": "ocurrírsele"
+    "es": "se le ocurría"
+   }
+  },
+  {
+   "p": 19,
+   "start": 130,
+   "end": 132,
+   "text": "of",
+   "sense": "think_of",
+   "chunk": {
+    "start": 124,
+    "end": 132,
+    "text": "think of",
+    "es": "se le ocurría"
    }
   },
   {
@@ -1839,7 +1917,20 @@
     "start": 234,
     "end": 244,
     "text": "next to it",
-    "es": "al lado de"
+    "es": "al lado"
+   }
+  },
+  {
+   "p": 23,
+   "start": 239,
+   "end": 241,
+   "text": "to",
+   "sense": "next_to",
+   "chunk": {
+    "start": 234,
+    "end": 244,
+    "text": "next to it",
+    "es": "al lado"
    }
   },
   {
@@ -1934,7 +2025,7 @@
     "start": 178,
     "end": 202,
     "text": "than it should have been",
-    "es": "debería haber estado"
+    "es": "de lo que debería haber estado"
    }
   },
   {
@@ -1947,7 +2038,7 @@
     "start": 178,
     "end": 202,
     "text": "than it should have been",
-    "es": "debería haber estado"
+    "es": "de lo que debería haber estado"
    }
   },
   {
@@ -1960,7 +2051,20 @@
     "start": 178,
     "end": 202,
     "text": "than it should have been",
-    "es": "debería haber estado"
+    "es": "de lo que debería haber estado"
+   }
+  },
+  {
+   "p": 24,
+   "start": 198,
+   "end": 202,
+   "text": "been",
+   "sense": "should_have_been",
+   "chunk": {
+    "start": 178,
+    "end": 202,
+    "text": "than it should have been",
+    "es": "de lo que debería haber estado"
    }
   },
   {
@@ -2067,8 +2171,8 @@
    "sense": "look_for",
    "chunk": {
     "start": 127,
-    "end": 140,
-    "text": "looking for a",
+    "end": 138,
+    "text": "looking for",
     "es": "buscando"
    }
   },
@@ -2080,8 +2184,8 @@
    "sense": "look_for",
    "chunk": {
     "start": 127,
-    "end": 140,
-    "text": "looking for a",
+    "end": 138,
+    "text": "looking for",
     "es": "buscando"
    }
   },
@@ -2097,6 +2201,19 @@
    "start": 21,
    "end": 26,
    "text": "fixed",
+   "sense": "fix_to",
+   "chunk": {
+    "start": 21,
+    "end": 38,
+    "text": "fixed to the wall",
+    "es": "fijados a la pared"
+   }
+  },
+  {
+   "p": 31,
+   "start": 27,
+   "end": 29,
+   "text": "to",
    "sense": "fix_to",
    "chunk": {
     "start": 21,
@@ -2141,6 +2258,19 @@
   },
   {
    "p": 32,
+   "start": 54,
+   "end": 56,
+   "text": "to",
+   "sense": "be_allowed_to",
+   "chunk": {
+    "start": 46,
+    "end": 59,
+    "text": "allowed to do",
+    "es": "tiene permiso de hacer"
+   }
+  },
+  {
+   "p": 32,
    "start": 95,
    "end": 101,
    "text": "fairly",
@@ -2154,8 +2284,8 @@
    "sense": "walk_in",
    "chunk": {
     "start": 161,
-    "end": 173,
-    "text": "walked in at",
+    "end": 170,
+    "text": "walked in",
     "es": "hubiera entrado"
    }
   },
@@ -2167,8 +2297,8 @@
    "sense": "walk_in",
    "chunk": {
     "start": 161,
-    "end": 173,
-    "text": "walked in at",
+    "end": 170,
+    "text": "walked in",
     "es": "hubiera entrado"
    }
   },
@@ -2290,7 +2420,7 @@
     "start": 228,
     "end": 244,
     "text": "nothing but rain",
-    "es": "nada más que"
+    "es": "nada más que lluvia"
    }
   },
   {
@@ -2303,7 +2433,7 @@
     "start": 228,
     "end": 244,
     "text": "nothing but rain",
-    "es": "nada más que"
+    "es": "nada más que lluvia"
    }
   },
   {
@@ -2342,8 +2472,8 @@
    "sense": "come_down",
    "chunk": {
     "start": 9,
-    "end": 27,
-    "text": "came down at seven",
+    "end": 18,
+    "text": "came down",
     "es": "bajó"
    }
   },
@@ -2355,8 +2485,8 @@
    "sense": "come_down",
    "chunk": {
     "start": 9,
-    "end": 27,
-    "text": "came down at seven",
+    "end": 18,
+    "text": "came down",
     "es": "bajó"
    }
   },
@@ -2427,6 +2557,19 @@
    "start": 294,
    "end": 302,
    "text": "supposed",
+   "sense": "be_supposed_to",
+   "chunk": {
+    "start": 294,
+    "end": 305,
+    "text": "supposed to",
+    "es": "se suponía que teníamos que"
+   }
+  },
+  {
+   "p": 42,
+   "start": 303,
+   "end": 305,
+   "text": "to",
    "sense": "be_supposed_to",
    "chunk": {
     "start": 294,
@@ -2662,6 +2805,19 @@
    "start": 58,
    "end": 62,
    "text": "have",
+   "sense": "must_have_been",
+   "chunk": {
+    "start": 53,
+    "end": 75,
+    "text": "must have been painted",
+    "es": "debe de haber sido pintada"
+   }
+  },
+  {
+   "p": 48,
+   "start": 63,
+   "end": 67,
+   "text": "been",
    "sense": "must_have_been",
    "chunk": {
     "start": 53,
@@ -3008,6 +3164,19 @@
   },
   {
    "p": 61,
+   "start": 497,
+   "end": 499,
+   "text": "to",
+   "sense": "get_around_to",
+   "chunk": {
+    "start": 480,
+    "end": 499,
+    "text": "never got around to",
+    "es": "nunca encontró el momento de"
+   }
+  },
+  {
+   "p": 61,
    "start": 544,
    "end": 550,
    "text": "closet",
@@ -3023,7 +3192,20 @@
     "start": 31,
     "end": 38,
     "text": "used to",
-    "es": "antes (decía, hacía…)"
+    "es": "solía"
+   }
+  },
+  {
+   "p": 63,
+   "start": 36,
+   "end": 38,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 31,
+    "end": 38,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {
@@ -3042,9 +3224,48 @@
   },
   {
    "p": 64,
+   "start": 68,
+   "end": 70,
+   "text": "to",
+   "sense": "to_the_left_of",
+   "chunk": {
+    "start": 68,
+    "end": 82,
+    "text": "to the left of",
+    "es": "a la izquierda de"
+   }
+  },
+  {
+   "p": 64,
+   "start": 71,
+   "end": 74,
+   "text": "the",
+   "sense": "to_the_left_of",
+   "chunk": {
+    "start": 68,
+    "end": 82,
+    "text": "to the left of",
+    "es": "a la izquierda de"
+   }
+  },
+  {
+   "p": 64,
    "start": 75,
    "end": 79,
    "text": "left",
+   "sense": "to_the_left_of",
+   "chunk": {
+    "start": 68,
+    "end": 82,
+    "text": "to the left of",
+    "es": "a la izquierda de"
+   }
+  },
+  {
+   "p": 64,
+   "start": 80,
+   "end": 82,
+   "text": "of",
    "sense": "to_the_left_of",
    "chunk": {
     "start": 68,
@@ -3081,10 +3302,36 @@
   },
   {
    "p": 65,
+   "start": 130,
+   "end": 132,
+   "text": "of",
+   "sense": "take_out_of",
+   "chunk": {
+    "start": 115,
+    "end": 132,
+    "text": "took a key out of",
+    "es": "sacó una llave de"
+   }
+  },
+  {
+   "p": 65,
    "start": 171,
    "end": 178,
    "text": "scratch",
    "sense": "scratch_verb"
+  },
+  {
+   "p": 67,
+   "start": 11,
+   "end": 12,
+   "text": "a",
+   "sense": "a_great_many",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "a great many",
+    "es": "muchísimas"
+   }
   },
   {
    "p": 67,
@@ -3096,7 +3343,7 @@
     "start": 11,
     "end": 23,
     "text": "a great many",
-    "es": "muchísimos"
+    "es": "muchísimas"
    }
   },
   {
@@ -3109,7 +3356,7 @@
     "start": 11,
     "end": 23,
     "text": "a great many",
-    "es": "muchísimos"
+    "es": "muchísimas"
    }
   },
   {
@@ -3207,9 +3454,35 @@
   },
   {
    "p": 70,
+   "start": 134,
+   "end": 137,
+   "text": "the",
+   "sense": "on_the_way_to",
+   "chunk": {
+    "start": 131,
+    "end": 144,
+    "text": "on the way to",
+    "es": "de camino a"
+   }
+  },
+  {
+   "p": 70,
    "start": 138,
    "end": 141,
    "text": "way",
+   "sense": "on_the_way_to",
+   "chunk": {
+    "start": 131,
+    "end": 144,
+    "text": "on the way to",
+    "es": "de camino a"
+   }
+  },
+  {
+   "p": 70,
+   "start": 142,
+   "end": 144,
+   "text": "to",
    "sense": "on_the_way_to",
    "chunk": {
     "start": 131,
@@ -3370,6 +3643,19 @@
    "start": 30,
    "end": 33,
    "text": "did",
+   "sense": "do_so",
+   "chunk": {
+    "start": 23,
+    "end": 36,
+    "text": "As she did so",
+    "es": "Al hacerlo"
+   }
+  },
+  {
+   "p": 76,
+   "start": 34,
+   "end": 36,
+   "text": "so",
    "sense": "do_so",
    "chunk": {
     "start": 23,
@@ -3541,7 +3827,20 @@
     "start": 97,
     "end": 111,
     "text": "look as though",
-    "es": "parecer que"
+    "es": "parece que"
+   }
+  },
+  {
+   "p": 82,
+   "start": 102,
+   "end": 104,
+   "text": "as",
+   "sense": "look_as_though",
+   "chunk": {
+    "start": 97,
+    "end": 111,
+    "text": "look as though",
+    "es": "parece que"
    }
   },
   {
@@ -3554,7 +3853,7 @@
     "start": 97,
     "end": 111,
     "text": "look as though",
-    "es": "parecer que"
+    "es": "parece que"
    }
   },
   {
@@ -3757,9 +4056,35 @@
   },
   {
    "p": 85,
+   "start": 69,
+   "end": 71,
+   "text": "it",
+   "sense": "not_miss_it_for_the_world",
+   "chunk": {
+    "start": 55,
+    "end": 85,
+    "text": "wouldn't miss it for the world",
+    "es": "no se lo perdería por nada del mundo"
+   }
+  },
+  {
+   "p": 85,
    "start": 72,
    "end": 75,
    "text": "for",
+   "sense": "not_miss_it_for_the_world",
+   "chunk": {
+    "start": 55,
+    "end": 85,
+    "text": "wouldn't miss it for the world",
+    "es": "no se lo perdería por nada del mundo"
+   }
+  },
+  {
+   "p": 85,
+   "start": 76,
+   "end": 79,
+   "text": "the",
    "sense": "not_miss_it_for_the_world",
    "chunk": {
     "start": 55,

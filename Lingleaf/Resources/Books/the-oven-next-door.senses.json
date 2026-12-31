@@ -267,6 +267,19 @@
    }
   },
   {
+   "p": 2,
+   "start": 52,
+   "end": 56,
+   "text": "cook",
+   "sense": "head_cook",
+   "chunk": {
+    "start": 47,
+    "end": 56,
+    "text": "head cook",
+    "es": "jefa de cocina"
+   }
+  },
+  {
    "p": 3,
    "start": 110,
    "end": 115,
@@ -303,6 +316,19 @@
   },
   {
    "p": 9,
+   "start": 100,
+   "end": 102,
+   "text": "at",
+   "sense": "at_last",
+   "chunk": {
+    "start": 100,
+    "end": 107,
+    "text": "at last",
+    "es": "por fin"
+   }
+  },
+  {
+   "p": 9,
    "start": 103,
    "end": 107,
    "text": "last",
@@ -312,6 +338,19 @@
     "end": 107,
     "text": "at last",
     "es": "por fin"
+   }
+  },
+  {
+   "p": 9,
+   "start": 125,
+   "end": 127,
+   "text": "do",
+   "sense": "do_best",
+   "chunk": {
+    "start": 125,
+    "end": 135,
+    "text": "do my best",
+    "es": "hacerlo lo mejor posible"
    }
   },
   {
@@ -356,6 +395,32 @@
   },
   {
    "p": 12,
+   "start": 83,
+   "end": 85,
+   "text": "of",
+   "sense": "piece_paper",
+   "chunk": {
+    "start": 77,
+    "end": 91,
+    "text": "piece of paper",
+    "es": "hoja de papel"
+   }
+  },
+  {
+   "p": 12,
+   "start": 86,
+   "end": 91,
+   "text": "paper",
+   "sense": "piece_paper",
+   "chunk": {
+    "start": 77,
+    "end": 91,
+    "text": "piece of paper",
+    "es": "hoja de papel"
+   }
+  },
+  {
+   "p": 12,
    "start": 110,
    "end": 116,
    "text": "plates",
@@ -376,9 +441,35 @@
   },
   {
    "p": 13,
+   "start": 27,
+   "end": 29,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 20,
+    "end": 29,
+    "text": "turned on",
+    "es": "encendió"
+   }
+  },
+  {
+   "p": 13,
    "start": 65,
    "end": 71,
    "text": "turned",
+   "sense": "turn_off",
+   "chunk": {
+    "start": 65,
+    "end": 91,
+    "text": "turned it off and on again",
+    "es": "lo apagó y lo volvió a encender"
+   }
+  },
+  {
+   "p": 13,
+   "start": 75,
+   "end": 78,
+   "text": "off",
    "sense": "turn_off",
    "chunk": {
     "start": 65,
@@ -428,9 +519,48 @@
   },
   {
    "p": 16,
+   "start": 9,
+   "end": 12,
+   "text": "out",
+   "sense": "run_out_into",
+   "chunk": {
+    "start": 5,
+    "end": 28,
+    "text": "ran out into the street",
+    "es": "salió corriendo a la calle"
+   }
+  },
+  {
+   "p": 16,
+   "start": 13,
+   "end": 17,
+   "text": "into",
+   "sense": "run_out_into",
+   "chunk": {
+    "start": 5,
+    "end": 28,
+    "text": "ran out into the street",
+    "es": "salió corriendo a la calle"
+   }
+  },
+  {
+   "p": 16,
    "start": 30,
    "end": 34,
    "text": "Next",
+   "sense": "next_door",
+   "chunk": {
+    "start": 30,
+    "end": 39,
+    "text": "Next door",
+    "es": "Al lado"
+   }
+  },
+  {
+   "p": 16,
+   "start": 35,
+   "end": 39,
+   "text": "door",
    "sense": "next_door",
    "chunk": {
     "start": 30,
@@ -481,10 +611,49 @@
   },
   {
    "p": 22,
+   "start": 38,
+   "end": 41,
+   "text": "red",
+   "sense": "go_red",
+   "chunk": {
+    "start": 24,
+    "end": 41,
+    "text": "his face went red",
+    "es": "se puso colorado"
+   }
+  },
+  {
+   "p": 22,
    "start": 87,
    "end": 95,
    "text": "neighbor",
    "sense": "neighbor"
+  },
+  {
+   "p": 25,
+   "start": 45,
+   "end": 46,
+   "text": "a",
+   "sense": "job_well",
+   "chunk": {
+    "start": 41,
+    "end": 56,
+    "text": "did a great job",
+    "es": "hiciste un gran trabajo"
+   }
+  },
+  {
+   "p": 25,
+   "start": 47,
+   "end": 52,
+   "text": "great",
+   "sense": "job_well",
+   "chunk": {
+    "start": 41,
+    "end": 56,
+    "text": "did a great job",
+    "es": "hiciste un gran trabajo"
+   }
   },
   {
    "p": 25,
@@ -513,6 +682,19 @@
    }
   },
   {
+   "p": 25,
+   "start": 76,
+   "end": 78,
+   "text": "of",
+   "sense": "think_of",
+   "chunk": {
+    "start": 70,
+    "end": 89,
+    "text": "think of the bakery",
+    "es": "se te ocurrió lo de la panadería"
+   }
+  },
+  {
    "p": 26,
    "start": 32,
    "end": 36,
@@ -531,6 +713,19 @@
    "start": 96,
    "end": 100,
    "text": "Come",
+   "sense": "come_back",
+   "chunk": {
+    "start": 96,
+    "end": 105,
+    "text": "Come back",
+    "es": "Vuelve"
+   }
+  },
+  {
+   "p": 28,
+   "start": 101,
+   "end": 105,
+   "text": "back",
    "sense": "come_back",
    "chunk": {
     "start": 96,

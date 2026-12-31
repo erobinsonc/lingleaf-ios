@@ -779,9 +779,48 @@
   },
   {
    "p": 2,
+   "start": 247,
+   "end": 250,
+   "text": "the",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
    "start": 251,
    "end": 254,
    "text": "end",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 255,
+   "end": 257,
+   "text": "of",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 258,
+   "end": 261,
+   "text": "the",
    "sense": "by_the_end_of",
    "chunk": {
     "start": 244,
@@ -938,7 +977,7 @@
     "start": 60,
     "end": 72,
     "text": "storage room",
-    "es": "bodega, cuarto de guardar cosas"
+    "es": "bodega"
    }
   },
   {
@@ -951,7 +990,7 @@
     "start": 60,
     "end": 72,
     "text": "storage room",
-    "es": "bodega, cuarto de guardar cosas"
+    "es": "bodega"
    }
   },
   {
@@ -1169,6 +1208,19 @@
    "start": 13,
    "end": 16,
    "text": "for",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 17,
+   "end": 20,
+   "text": "the",
    "sense": "for_the_first_time",
    "chunk": {
     "start": 13,

@@ -200,6 +200,45 @@
    }
   },
   {
+   "p": 3,
+   "start": 20,
+   "end": 24,
+   "text": "tire",
+   "sense": "flat_tire",
+   "chunk": {
+    "start": 15,
+    "end": 24,
+    "text": "flat tire",
+    "es": "llanta pinchada"
+   }
+  },
+  {
+   "p": 4,
+   "start": 37,
+   "end": 40,
+   "text": "all",
+   "sense": "all_the_time",
+   "chunk": {
+    "start": 37,
+    "end": 49,
+    "text": "all the time",
+    "es": "siempre"
+   }
+  },
+  {
+   "p": 4,
+   "start": 41,
+   "end": 44,
+   "text": "the",
+   "sense": "all_the_time",
+   "chunk": {
+    "start": 37,
+    "end": 49,
+    "text": "all the time",
+    "es": "siempre"
+   }
+  },
+  {
    "p": 4,
    "start": 45,
    "end": 49,
@@ -254,9 +293,35 @@
   },
   {
    "p": 7,
+   "start": 29,
+   "end": 31,
+   "text": "in",
+   "sense": "come_in_enter",
+   "chunk": {
+    "start": 24,
+    "end": 31,
+    "text": "came in",
+    "es": "entró"
+   }
+  },
+  {
+   "p": 7,
    "start": 91,
    "end": 97,
    "text": "coming",
+   "sense": "come_off",
+   "chunk": {
+    "start": 91,
+    "end": 101,
+    "text": "coming off",
+    "es": "se estaba despegando"
+   }
+  },
+  {
+   "p": 7,
+   "start": 98,
+   "end": 101,
+   "text": "off",
    "sense": "come_off",
    "chunk": {
     "start": 91,
@@ -283,6 +348,19 @@
    "start": 69,
    "end": 72,
    "text": "put",
+   "sense": "put_on_fit",
+   "chunk": {
+    "start": 69,
+    "end": 85,
+    "text": "put on new tires",
+    "es": "le puso ruedas nuevas"
+   }
+  },
+  {
+   "p": 11,
+   "start": 73,
+   "end": 75,
+   "text": "on",
    "sense": "put_on_fit",
    "chunk": {
     "start": 69,
@@ -357,6 +435,19 @@
    "start": 111,
    "end": 117,
    "text": "called",
+   "sense": "call_back",
+   "chunk": {
+    "start": 111,
+    "end": 122,
+    "text": "called back",
+    "es": "le devolvió la llamada"
+   }
+  },
+  {
+   "p": 17,
+   "start": 118,
+   "end": 122,
+   "text": "back",
    "sense": "call_back",
    "chunk": {
     "start": 111,
@@ -441,6 +532,32 @@
   },
   {
    "p": 22,
+   "start": 38,
+   "end": 42,
+   "text": "back",
+   "sense": "come_back",
+   "chunk": {
+    "start": 33,
+    "end": 42,
+    "text": "came back",
+    "es": "volvió"
+   }
+  },
+  {
+   "p": 22,
+   "start": 90,
+   "end": 95,
+   "text": "front",
+   "sense": "front_teeth",
+   "chunk": {
+    "start": 90,
+    "end": 101,
+    "text": "front teeth",
+    "es": "dientes de delante"
+   }
+  },
+  {
+   "p": 22,
    "start": 96,
    "end": 101,
    "text": "teeth",
@@ -457,6 +574,19 @@
    "start": 5,
    "end": 8,
    "text": "got",
+   "sense": "get_on",
+   "chunk": {
+    "start": 5,
+    "end": 20,
+    "text": "got on the bike",
+    "es": "se subió a la bici"
+   }
+  },
+  {
+   "p": 24,
+   "start": 9,
+   "end": 11,
+   "text": "on",
    "sense": "get_on",
    "chunk": {
     "start": 5,

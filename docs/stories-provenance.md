@@ -12,7 +12,7 @@ What is and is not verified: the tests check the structure of the senses files a
 story text. The IPA (US English) and the Spanish meanings are AI-written and were read by the maintainer's review
 agents; they were not checked against a dictionary. In the 13 newest and the first three, the IPA of a word that no earlier
 story has was converted by script from the CMU Pronouncing Dictionary (BSD-style licence; the dictionary is not shipped);
-words with two pronunciations (tear, bow, object) were then set by hand after the content review. The originality log below covers the 18 stories, and the short log after it the 13 newest;
+words with two pronunciations (tear, bow, object, wind, close, use, record) were then set by hand after the content review. The originality log below covers the 18 stories, and the short log after it the 13 newest;
 **no similarity check was done on the first three**.
 
 | Level | Title | Id | Words | License |

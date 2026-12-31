@@ -348,6 +348,19 @@
   },
   {
    "p": 0,
+   "start": 175,
+   "end": 177,
+   "text": "of",
+   "sense": "center_of_town",
+   "chunk": {
+    "start": 168,
+    "end": 182,
+    "text": "center of town",
+    "es": "centro de la ciudad"
+   }
+  },
+  {
+   "p": 0,
    "start": 178,
    "end": 182,
    "text": "town",
@@ -399,6 +412,19 @@
    "start": 198,
    "end": 205,
    "text": "smelled",
+   "sense": "smell_of",
+   "chunk": {
+    "start": 198,
+    "end": 208,
+    "text": "smelled of",
+    "es": "olía a"
+   }
+  },
+  {
+   "p": 1,
+   "start": 206,
+   "end": 208,
+   "text": "of",
    "sense": "smell_of",
    "chunk": {
     "start": 198,
@@ -571,6 +597,19 @@
    "start": 102,
    "end": 106,
    "text": "next",
+   "sense": "next_to",
+   "chunk": {
+    "start": 102,
+    "end": 109,
+    "text": "next to",
+    "es": "al lado de"
+   }
+  },
+  {
+   "p": 7,
+   "start": 107,
+   "end": 109,
+   "text": "to",
    "sense": "next_to",
    "chunk": {
     "start": 102,

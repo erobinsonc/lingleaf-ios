@@ -1868,6 +1868,14 @@
    "ipa": "ˈjustə",
    "es": "antes (hacía), solía",
    "kind": "chunk"
+  },
+  "best_literal": {
+   "lemma": "the best man",
+   "pos": "phrase",
+   "ipa": "ðə bɛst mæn",
+   "es": "el mejor hombre",
+   "kind": "chunk",
+   "note": "Juego de palabras: «best man» también es el padrino"
   }
  },
  "entries": [
@@ -1901,6 +1909,32 @@
   },
   {
    "p": 1,
+   "start": 222,
+   "end": 224,
+   "text": "at",
+   "sense": "at_some_point",
+   "chunk": {
+    "start": 222,
+    "end": 235,
+    "text": "at some point",
+    "es": "en algún momento"
+   }
+  },
+  {
+   "p": 1,
+   "start": 225,
+   "end": 229,
+   "text": "some",
+   "sense": "at_some_point",
+   "chunk": {
+    "start": 222,
+    "end": 235,
+    "text": "at some point",
+    "es": "en algún momento"
+   }
+  },
+  {
+   "p": 1,
    "start": 230,
    "end": 235,
    "text": "point",
@@ -1918,6 +1952,32 @@
    "end": 75,
    "text": "properly",
    "sense": "properly_talk"
+  },
+  {
+   "p": 3,
+   "start": 21,
+   "end": 24,
+   "text": "out",
+   "sense": "out_of_nowhere",
+   "chunk": {
+    "start": 21,
+    "end": 35,
+    "text": "out of nowhere",
+    "es": "sin venir a cuento"
+   }
+  },
+  {
+   "p": 3,
+   "start": 25,
+   "end": 27,
+   "text": "of",
+   "sense": "out_of_nowhere",
+   "chunk": {
+    "start": 21,
+    "end": 35,
+    "text": "out of nowhere",
+    "es": "sin venir a cuento"
+   }
   },
   {
    "p": 3,
@@ -1954,6 +2014,19 @@
   },
   {
    "p": 3,
+   "start": 150,
+   "end": 154,
+   "text": "best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 150,
+    "end": 158,
+    "text": "best man",
+    "es": "padrino"
+   }
+  },
+  {
+   "p": 3,
    "start": 155,
    "end": 158,
    "text": "man",
@@ -1963,6 +2036,19 @@
     "end": 158,
     "text": "best man",
     "es": "padrino"
+   }
+  },
+  {
+   "p": 3,
+   "start": 160,
+   "end": 162,
+   "text": "No",
+   "sense": "no_pressure",
+   "chunk": {
+    "start": 160,
+    "end": 171,
+    "text": "No pressure",
+    "es": "Sin presión"
    }
   },
   {
@@ -2000,9 +2086,35 @@
   },
   {
    "p": 4,
+   "start": 40,
+   "end": 43,
+   "text": "off",
+   "sense": "take_off_clothes",
+   "chunk": {
+    "start": 35,
+    "end": 58,
+    "text": "took off his headphones",
+    "es": "se quitó los audífonos"
+   }
+  },
+  {
+   "p": 4,
    "start": 74,
    "end": 78,
    "text": "face",
+   "sense": "face_down",
+   "chunk": {
+    "start": 74,
+    "end": 83,
+    "text": "face down",
+    "es": "boca abajo"
+   }
+  },
+  {
+   "p": 4,
+   "start": 79,
+   "end": 83,
+   "text": "down",
    "sense": "face_down",
    "chunk": {
     "start": 74,
@@ -2034,6 +2146,19 @@
   },
   {
    "p": 4,
+   "start": 186,
+   "end": 191,
+   "text": "light",
+   "sense": "light_fitting",
+   "chunk": {
+    "start": 186,
+    "end": 199,
+    "text": "light fitting",
+    "es": "lámpara del techo"
+   }
+  },
+  {
+   "p": 4,
    "start": 192,
    "end": 199,
    "text": "fitting",
@@ -2060,6 +2185,19 @@
   },
   {
    "p": 5,
+   "start": 61,
+   "end": 67,
+   "text": "school",
+   "sense": "high_school",
+   "chunk": {
+    "start": 56,
+    "end": 67,
+    "text": "high school",
+    "es": "escuela secundaria"
+   }
+  },
+  {
+   "p": 5,
    "start": 98,
    "end": 104,
    "text": "seated",
@@ -2070,6 +2208,19 @@
    "start": 122,
    "end": 126,
    "text": "math",
+   "sense": "math_class",
+   "chunk": {
+    "start": 122,
+    "end": 132,
+    "text": "math class",
+    "es": "clase de matemáticas"
+   }
+  },
+  {
+   "p": 5,
+   "start": 127,
+   "end": 132,
+   "text": "class",
    "sense": "math_class",
    "chunk": {
     "start": 122,
@@ -2127,6 +2278,19 @@
    }
   },
   {
+   "p": 5,
+   "start": 470,
+   "end": 472,
+   "text": "up",
+   "sense": "break_up",
+   "chunk": {
+    "start": 463,
+    "end": 472,
+    "text": "broken up",
+    "es": "se había separado"
+   }
+  },
+  {
    "p": 6,
    "start": 96,
    "end": 104,
@@ -2137,6 +2301,19 @@
     "end": 104,
     "text": "master's",
     "es": "máster"
+   }
+  },
+  {
+   "p": 6,
+   "start": 108,
+   "end": 113,
+   "text": "sound",
+   "sense": "sound_design",
+   "chunk": {
+    "start": 108,
+    "end": 120,
+    "text": "sound design",
+    "es": "diseño de sonido"
    }
   },
   {
@@ -2167,6 +2344,19 @@
   },
   {
    "p": 6,
+   "start": 161,
+   "end": 163,
+   "text": "to",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 143,
+    "end": 166,
+    "text": "had been supposed to go",
+    "es": "se suponía que también iba a ir"
+   }
+  },
+  {
+   "p": 6,
    "start": 205,
    "end": 212,
    "text": "program",
@@ -2174,9 +2364,48 @@
   },
   {
    "p": 7,
+   "start": 76,
+   "end": 78,
+   "text": "as",
+   "sense": "as_it_turned_out",
+   "chunk": {
+    "start": 76,
+    "end": 92,
+    "text": "as it turned out",
+    "es": "según resultó"
+   }
+  },
+  {
+   "p": 7,
+   "start": 79,
+   "end": 81,
+   "text": "it",
+   "sense": "as_it_turned_out",
+   "chunk": {
+    "start": 76,
+    "end": 92,
+    "text": "as it turned out",
+    "es": "según resultó"
+   }
+  },
+  {
+   "p": 7,
    "start": 82,
    "end": 88,
    "text": "turned",
+   "sense": "as_it_turned_out",
+   "chunk": {
+    "start": 76,
+    "end": 92,
+    "text": "as it turned out",
+    "es": "según resultó"
+   }
+  },
+  {
+   "p": 7,
+   "start": 89,
+   "end": 92,
+   "text": "out",
    "sense": "as_it_turned_out",
    "chunk": {
     "start": 76,
@@ -2206,6 +2435,19 @@
    }
   },
   {
+   "p": 7,
+   "start": 181,
+   "end": 183,
+   "text": "on",
+   "sense": "keep_on_doing",
+   "chunk": {
+    "start": 176,
+    "end": 191,
+    "text": "kept on staying",
+    "es": "siguió quedándose"
+   }
+  },
+  {
    "p": 8,
    "start": 18,
    "end": 26,
@@ -2218,6 +2460,19 @@
    "end": 126,
    "text": "break",
    "sense": "break_silence"
+  },
+  {
+   "p": 9,
+   "start": 57,
+   "end": 59,
+   "text": "No",
+   "sense": "no_pressure",
+   "chunk": {
+    "start": 57,
+    "end": 68,
+    "text": "No pressure",
+    "es": "Sin presión"
+   }
   },
   {
    "p": 9,
@@ -2279,6 +2534,19 @@
    "end": 86,
    "text": "floor",
    "sense": "floor_ground"
+  },
+  {
+   "p": 11,
+   "start": 140,
+   "end": 142,
+   "text": "no",
+   "sense": "no_longer2",
+   "chunk": {
+    "start": 140,
+    "end": 149,
+    "text": "no longer",
+    "es": "ya no"
+   }
   },
   {
    "p": 11,
@@ -2364,6 +2632,19 @@
   },
   {
    "p": 14,
+   "start": 382,
+   "end": 384,
+   "text": "by",
+   "sense": "by_standards",
+   "chunk": {
+    "start": 382,
+    "end": 404,
+    "text": "by Cape Town standards",
+    "es": "para lo que es normal en Ciudad del Cabo"
+   }
+  },
+  {
+   "p": 14,
    "start": 390,
    "end": 394,
    "text": "Town",
@@ -2395,6 +2676,32 @@
    "end": 517,
    "text": "took",
    "sense": "take_places"
+  },
+  {
+   "p": 14,
+   "start": 583,
+   "end": 584,
+   "text": "a",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 583,
+    "end": 598,
+    "text": "a great deal of",
+    "es": "muchísimo"
+   }
+  },
+  {
+   "p": 14,
+   "start": 585,
+   "end": 590,
+   "text": "great",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 583,
+    "end": 598,
+    "text": "a great deal of",
+    "es": "muchísimo"
+   }
   },
   {
    "p": 14,
@@ -2444,6 +2751,19 @@
    }
   },
   {
+   "p": 15,
+   "start": 100,
+   "end": 106,
+   "text": "around",
+   "sense": "steer_around",
+   "chunk": {
+    "start": 82,
+    "end": 109,
+    "text": "steered carefully around it",
+    "es": "lo esquivaron con cuidado"
+   }
+  },
+  {
    "p": 16,
    "start": 72,
    "end": 80,
@@ -2473,6 +2793,19 @@
   },
   {
    "p": 19,
+   "start": 71,
+   "end": 75,
+   "text": "best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 71,
+    "end": 81,
+    "text": "best man's",
+    "es": "del padrino"
+   }
+  },
+  {
+   "p": 19,
    "start": 76,
    "end": 81,
    "text": "man's",
@@ -2497,6 +2830,19 @@
    "end": 104,
    "text": "exceed",
    "sense": "exceed"
+  },
+  {
+   "p": 19,
+   "start": 197,
+   "end": 203,
+   "text": "police",
+   "sense": "police_officer",
+   "chunk": {
+    "start": 197,
+    "end": 212,
+    "text": "police officers",
+    "es": "agentes de policía"
+   }
   },
   {
    "p": 19,
@@ -2531,6 +2877,19 @@
    "end": 25,
    "text": "band",
    "sense": "band_music"
+  },
+  {
+   "p": 21,
+   "start": 67,
+   "end": 71,
+   "text": "best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 67,
+    "end": 75,
+    "text": "best man",
+    "es": "padrino"
+   }
   },
   {
    "p": 21,
@@ -2574,10 +2933,49 @@
   },
   {
    "p": 23,
+   "start": 35,
+   "end": 37,
+   "text": "of",
+   "sense": "sort_of",
+   "chunk": {
+    "start": 30,
+    "end": 37,
+    "text": "sort of",
+    "es": "más o menos"
+   }
+  },
+  {
+   "p": 23,
    "start": 42,
    "end": 47,
    "text": "point",
    "sense": "point_argument"
+  },
+  {
+   "p": 25,
+   "start": 24,
+   "end": 30,
+   "text": "That's",
+   "sense": "spirit_attitude",
+   "chunk": {
+    "start": 24,
+    "end": 41,
+    "text": "That's the spirit",
+    "es": "¡Así me gusta!"
+   }
+  },
+  {
+   "p": 25,
+   "start": 31,
+   "end": 34,
+   "text": "the",
+   "sense": "spirit_attitude",
+   "chunk": {
+    "start": 24,
+    "end": 41,
+    "text": "That's the spirit",
+    "es": "¡Así me gusta!"
+   }
   },
   {
    "p": 25,
@@ -2632,6 +3030,19 @@
    "end": 116,
    "text": "row",
    "sense": "row_buildings"
+  },
+  {
+   "p": 29,
+   "start": 124,
+   "end": 128,
+   "text": "hard",
+   "sense": "hard_drive",
+   "chunk": {
+    "start": 124,
+    "end": 135,
+    "text": "hard drives",
+    "es": "discos duros"
+   }
   },
   {
    "p": 29,
@@ -2722,6 +3133,19 @@
   },
   {
    "p": 30,
+   "start": 102,
+   "end": 104,
+   "text": "on",
+   "sense": "put_on_clothes",
+   "chunk": {
+    "start": 98,
+    "end": 119,
+    "text": "put on his headphones",
+    "es": "se puso los audífonos"
+   }
+  },
+  {
+   "p": 30,
    "start": 175,
    "end": 180,
    "text": "still",
@@ -2754,6 +3178,32 @@
    "end": 366,
    "text": "verse",
    "sense": "verse"
+  },
+  {
+   "p": 30,
+   "start": 401,
+   "end": 404,
+   "text": "out",
+   "sense": "out_of_tune",
+   "chunk": {
+    "start": 401,
+    "end": 412,
+    "text": "out of tune",
+    "es": "desafinada"
+   }
+  },
+  {
+   "p": 30,
+   "start": 405,
+   "end": 407,
+   "text": "of",
+   "sense": "out_of_tune",
+   "chunk": {
+    "start": 401,
+    "end": 412,
+    "text": "out of tune",
+    "es": "desafinada"
+   }
   },
   {
    "p": 30,
@@ -2812,6 +3262,19 @@
   },
   {
    "p": 34,
+   "start": 92,
+   "end": 94,
+   "text": "at",
+   "sense": "at_once",
+   "chunk": {
+    "start": 92,
+    "end": 99,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 34,
    "start": 95,
    "end": 99,
    "text": "once",
@@ -2857,6 +3320,19 @@
    "end": 46,
    "text": "sounded",
    "sense": "sound_seem"
+  },
+  {
+   "p": 35,
+   "start": 52,
+   "end": 54,
+   "text": "in",
+   "sense": "in_isolation",
+   "chunk": {
+    "start": 52,
+    "end": 64,
+    "text": "in isolation",
+    "es": "por separado"
+   }
   },
   {
    "p": 35,
@@ -2913,6 +3389,19 @@
   },
   {
    "p": 35,
+   "start": 213,
+   "end": 221,
+   "text": "greeting",
+   "sense": "greeting_card",
+   "chunk": {
+    "start": 213,
+    "end": 226,
+    "text": "greeting card",
+    "es": "tarjeta de felicitación"
+   }
+  },
+  {
+   "p": 35,
    "start": 222,
    "end": 226,
    "text": "card",
@@ -2922,6 +3411,19 @@
     "end": 226,
     "text": "greeting card",
     "es": "tarjeta de felicitación"
+   }
+  },
+  {
+   "p": 36,
+   "start": 79,
+   "end": 84,
+   "text": "sound",
+   "sense": "sound_engineer",
+   "chunk": {
+    "start": 79,
+    "end": 93,
+    "text": "sound engineer",
+    "es": "técnico de sonido"
    }
   },
   {
@@ -2962,6 +3464,32 @@
    "start": 200,
    "end": 203,
    "text": "now",
+   "sense": "now_and_then",
+   "chunk": {
+    "start": 200,
+    "end": 212,
+    "text": "now and then",
+    "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 36,
+   "start": 204,
+   "end": 207,
+   "text": "and",
+   "sense": "now_and_then",
+   "chunk": {
+    "start": 200,
+    "end": 212,
+    "text": "now and then",
+    "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 36,
+   "start": 208,
+   "end": 212,
+   "text": "then",
    "sense": "now_and_then",
    "chunk": {
     "start": 200,
@@ -3055,6 +3583,19 @@
   },
   {
    "p": 37,
+   "start": 434,
+   "end": 438,
+   "text": "back",
+   "sense": "ring_call",
+   "chunk": {
+    "start": 422,
+    "end": 438,
+    "text": "rang anyone back",
+    "es": "devolvía las llamadas"
+   }
+  },
+  {
+   "p": 37,
    "start": 461,
    "end": 468,
    "text": "tribute",
@@ -3090,6 +3631,19 @@
   },
   {
    "p": 39,
+   "start": 48,
+   "end": 51,
+   "text": "out",
+   "sense": "out_loud",
+   "chunk": {
+    "start": 48,
+    "end": 56,
+    "text": "out loud",
+    "es": "en voz alta"
+   }
+  },
+  {
+   "p": 39,
    "start": 52,
    "end": 56,
    "text": "loud",
@@ -3107,6 +3661,19 @@
    "end": 146,
    "text": "speech",
    "sense": "speech"
+  },
+  {
+   "p": 40,
+   "start": 27,
+   "end": 29,
+   "text": "no",
+   "sense": "no_longer2",
+   "chunk": {
+    "start": 27,
+    "end": 36,
+    "text": "no longer",
+    "es": "ya no"
+   }
   },
   {
    "p": 40,
@@ -3179,6 +3746,19 @@
   },
   {
    "p": 44,
+   "start": 239,
+   "end": 246,
+   "text": "closing",
+   "sense": "closing_argument",
+   "chunk": {
+    "start": 239,
+    "end": 255,
+    "text": "closing argument",
+    "es": "alegato final"
+   }
+  },
+  {
+   "p": 44,
    "start": 247,
    "end": 255,
    "text": "argument",
@@ -3188,6 +3768,19 @@
     "end": 255,
     "text": "closing argument",
     "es": "alegato final"
+   }
+  },
+  {
+   "p": 44,
+   "start": 307,
+   "end": 309,
+   "text": "on",
+   "sense": "on_time",
+   "chunk": {
+    "start": 307,
+    "end": 314,
+    "text": "on time",
+    "es": "a tiempo"
    }
   },
   {
@@ -3245,6 +3838,19 @@
    }
   },
   {
+   "p": 45,
+   "start": 209,
+   "end": 212,
+   "text": "out",
+   "sense": "come_out_truth",
+   "chunk": {
+    "start": 193,
+    "end": 212,
+    "text": "The truth comes out",
+    "es": "La verdad sale"
+   }
+  },
+  {
    "p": 46,
    "start": 82,
    "end": 89,
@@ -3287,9 +3893,35 @@
   },
   {
    "p": 46,
+   "start": 252,
+   "end": 254,
+   "text": "on",
+   "sense": "sit_on",
+   "chunk": {
+    "start": 248,
+    "end": 257,
+    "text": "sit on it",
+    "es": "te lo guardas"
+   }
+  },
+  {
+   "p": 46,
    "start": 346,
    "end": 350,
    "text": "held",
+   "sense": "hold_up_light",
+   "chunk": {
+    "start": 346,
+    "end": 365,
+    "text": "held the trumpet up",
+    "es": "levantó la trompeta"
+   }
+  },
+  {
+   "p": 46,
+   "start": 363,
+   "end": 365,
+   "text": "up",
    "sense": "hold_up_light",
    "chunk": {
     "start": 346,
@@ -3310,6 +3942,19 @@
    "start": 51,
    "end": 56,
    "text": "taken",
+   "sense": "take_up_hobby",
+   "chunk": {
+    "start": 51,
+    "end": 66,
+    "text": "taken up hiking",
+    "es": "empezado a hacer senderismo"
+   }
+  },
+  {
+   "p": 49,
+   "start": 57,
+   "end": 59,
+   "text": "up",
    "sense": "take_up_hobby",
    "chunk": {
     "start": 51,
@@ -3355,6 +4000,19 @@
   },
   {
    "p": 52,
+   "start": 170,
+   "end": 174,
+   "text": "best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 170,
+    "end": 178,
+    "text": "best men",
+    "es": "padrinos"
+   }
+  },
+  {
+   "p": 52,
    "start": 175,
    "end": 178,
    "text": "men",
@@ -3364,6 +4022,19 @@
     "end": 178,
     "text": "best men",
     "es": "padrinos"
+   }
+  },
+  {
+   "p": 52,
+   "start": 201,
+   "end": 208,
+   "text": "serving",
+   "sense": "serving_spoon",
+   "chunk": {
+    "start": 201,
+    "end": 214,
+    "text": "serving spoon",
+    "es": "cuchara de servir"
    }
   },
   {
@@ -3391,6 +4062,19 @@
    "start": 23,
    "end": 27,
    "text": "went",
+   "sense": "go_on_speak2",
+   "chunk": {
+    "start": 23,
+    "end": 30,
+    "text": "went on",
+    "es": "continuó"
+   }
+  },
+  {
+   "p": 54,
+   "start": 28,
+   "end": 30,
+   "text": "on",
    "sense": "go_on_speak2",
    "chunk": {
     "start": 23,
@@ -3474,6 +4158,19 @@
   },
   {
    "p": 56,
+   "start": 147,
+   "end": 149,
+   "text": "of",
+   "sense": "glad_of",
+   "chunk": {
+    "start": 142,
+    "end": 162,
+    "text": "glad of your company",
+    "es": "agradecida por tu compañía"
+   }
+  },
+  {
+   "p": 56,
    "start": 155,
    "end": 162,
    "text": "company",
@@ -3485,6 +4182,32 @@
    "end": 164,
    "text": "argument",
    "sense": "argument_quarrel"
+  },
+  {
+   "p": 58,
+   "start": 0,
+   "end": 2,
+   "text": "At",
+   "sense": "at_some_point",
+   "chunk": {
+    "start": 0,
+    "end": 13,
+    "text": "At some point",
+    "es": "En algún momento"
+   }
+  },
+  {
+   "p": 58,
+   "start": 3,
+   "end": 7,
+   "text": "some",
+   "sense": "at_some_point",
+   "chunk": {
+    "start": 0,
+    "end": 13,
+    "text": "At some point",
+    "es": "En algún momento"
+   }
   },
   {
    "p": 58,
@@ -3554,6 +4277,19 @@
    "end": 148,
    "text": "read",
    "sense": "read_past"
+  },
+  {
+   "p": 63,
+   "start": 171,
+   "end": 176,
+   "text": "court",
+   "sense": "court_case",
+   "chunk": {
+    "start": 171,
+    "end": 181,
+    "text": "court case",
+    "es": "juicio"
+   }
   },
   {
    "p": 63,
@@ -3676,10 +4412,49 @@
   },
   {
    "p": 65,
+   "start": 35,
+   "end": 43,
+   "text": "speaking",
+   "sense": "strictly_speaking",
+   "chunk": {
+    "start": 26,
+    "end": 43,
+    "text": "strictly speaking",
+    "es": "en sentido estricto"
+   }
+  },
+  {
+   "p": 65,
    "start": 59,
    "end": 64,
    "text": "broke",
    "sense": "break_rule2"
+  },
+  {
+   "p": 67,
+   "start": 0,
+   "end": 2,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 67,
+   "start": 3,
+   "end": 6,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
   },
   {
    "p": 67,
@@ -3692,6 +4467,19 @@
     "end": 10,
     "text": "In the end",
     "es": "Al final"
+   }
+  },
+  {
+   "p": 68,
+   "start": 84,
+   "end": 88,
+   "text": "wind",
+   "sense": "wind_tunnel",
+   "chunk": {
+    "start": 84,
+    "end": 95,
+    "text": "wind tunnel",
+    "es": "túnel de viento"
    }
   },
   {
@@ -3732,6 +4520,45 @@
     "end": 162,
     "text": "Hang on",
     "es": "Espera"
+   }
+  },
+  {
+   "p": 68,
+   "start": 160,
+   "end": 162,
+   "text": "on",
+   "sense": "hang_on",
+   "chunk": {
+    "start": 155,
+    "end": 162,
+    "text": "Hang on",
+    "es": "Espera"
+   }
+  },
+  {
+   "p": 68,
+   "start": 175,
+   "end": 176,
+   "text": "a",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 175,
+    "end": 196,
+    "text": "a great deal of noise",
+    "es": "muchísimo ruido"
+   }
+  },
+  {
+   "p": 68,
+   "start": 177,
+   "end": 182,
+   "text": "great",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 175,
+    "end": 196,
+    "text": "a great deal of noise",
+    "es": "muchísimo ruido"
    }
   },
   {
@@ -3784,6 +4611,32 @@
     "end": 6,
     "text": "Go on",
     "es": "Dime"
+   }
+  },
+  {
+   "p": 70,
+   "start": 4,
+   "end": 6,
+   "text": "on",
+   "sense": "go_on_speak",
+   "chunk": {
+    "start": 1,
+    "end": 6,
+    "text": "Go on",
+    "es": "Dime"
+   }
+  },
+  {
+   "p": 71,
+   "start": 11,
+   "end": 12,
+   "text": "a",
+   "sense": "take_breath",
+   "chunk": {
+    "start": 6,
+    "end": 19,
+    "text": "took a breath",
+    "es": "respiró hondo"
    }
   },
   {
@@ -3843,6 +4696,19 @@
   },
   {
    "p": 75,
+   "start": 38,
+   "end": 40,
+   "text": "at",
+   "sense": "at_last",
+   "chunk": {
+    "start": 38,
+    "end": 45,
+    "text": "at last",
+    "es": "por fin"
+   }
+  },
+  {
+   "p": 75,
    "start": 41,
    "end": 45,
    "text": "last",
@@ -3876,9 +4742,35 @@
   },
   {
    "p": 75,
+   "start": 214,
+   "end": 216,
+   "text": "on",
+   "sense": "keep_on_doing",
+   "chunk": {
+    "start": 209,
+    "end": 224,
+    "text": "kept on staying",
+    "es": "seguías quedándote"
+   }
+  },
+  {
+   "p": 75,
    "start": 315,
    "end": 319,
    "text": "work",
+   "sense": "work_out_what",
+   "chunk": {
+    "start": 315,
+    "end": 328,
+    "text": "work out what",
+    "es": "averiguar qué"
+   }
+  },
+  {
+   "p": 75,
+   "start": 320,
+   "end": 323,
+   "text": "out",
    "sense": "work_out_what",
    "chunk": {
     "start": 315,
@@ -3929,6 +4821,32 @@
    }
   },
   {
+   "p": 80,
+   "start": 124,
+   "end": 128,
+   "text": "with",
+   "sense": "deal_with",
+   "chunk": {
+    "start": 119,
+    "end": 134,
+    "text": "deal with Nadia",
+    "es": "me encargo de Nadia"
+   }
+  },
+  {
+   "p": 82,
+   "start": 116,
+   "end": 120,
+   "text": "seat",
+   "sense": "seat_belt",
+   "chunk": {
+    "start": 116,
+    "end": 125,
+    "text": "seat belt",
+    "es": "cinturón de seguridad"
+   }
+  },
+  {
    "p": 82,
    "start": 121,
    "end": 125,
@@ -3939,6 +4857,32 @@
     "end": 125,
     "text": "seat belt",
     "es": "cinturón de seguridad"
+   }
+  },
+  {
+   "p": 84,
+   "start": 1,
+   "end": 5,
+   "text": "Keep",
+   "sense": "under_limit",
+   "chunk": {
+    "start": 1,
+    "end": 27,
+    "text": "Keep it under five minutes",
+    "es": "No te pases de cinco minutos"
+   }
+  },
+  {
+   "p": 84,
+   "start": 6,
+   "end": 8,
+   "text": "it",
+   "sense": "under_limit",
+   "chunk": {
+    "start": 1,
+    "end": 27,
+    "text": "Keep it under five minutes",
+    "es": "No te pases de cinco minutos"
    }
   },
   {
@@ -3967,6 +4911,32 @@
    "end": 144,
    "text": "soccer",
    "sense": "soccer"
+  },
+  {
+   "p": 85,
+   "start": 150,
+   "end": 154,
+   "text": "with",
+   "sense": "sound_off",
+   "chunk": {
+    "start": 150,
+    "end": 168,
+    "text": "with the sound off",
+    "es": "sin sonido"
+   }
+  },
+  {
+   "p": 85,
+   "start": 155,
+   "end": 158,
+   "text": "the",
+   "sense": "sound_off",
+   "chunk": {
+    "start": 150,
+    "end": 168,
+    "text": "with the sound off",
+    "es": "sin sonido"
+   }
   },
   {
    "p": 85,
@@ -4003,6 +4973,19 @@
   },
   {
    "p": 85,
+   "start": 213,
+   "end": 214,
+   "text": "a",
+   "sense": "take_breath",
+   "chunk": {
+    "start": 208,
+    "end": 226,
+    "text": "took a deep breath",
+    "es": "respiró hondo"
+   }
+  },
+  {
+   "p": 85,
    "start": 220,
    "end": 226,
    "text": "breath",
@@ -4019,6 +5002,19 @@
    "start": 7,
    "end": 13,
    "text": "turned",
+   "sense": "turn_off",
+   "chunk": {
+    "start": 7,
+    "end": 32,
+    "text": "turned off the television",
+    "es": "apagó la televisión"
+   }
+  },
+  {
+   "p": 87,
+   "start": 14,
+   "end": 17,
+   "text": "off",
    "sense": "turn_off",
    "chunk": {
     "start": 7,
@@ -4076,6 +5072,19 @@
   },
   {
    "p": 89,
+   "start": 35,
+   "end": 37,
+   "text": "at",
+   "sense": "at_last",
+   "chunk": {
+    "start": 35,
+    "end": 42,
+    "text": "at last",
+    "es": "por fin"
+   }
+  },
+  {
+   "p": 89,
    "start": 38,
    "end": 42,
    "text": "last",
@@ -4092,6 +5101,32 @@
    "start": 32,
    "end": 38,
    "text": "turned",
+   "sense": "turn_back_on",
+   "chunk": {
+    "start": 32,
+    "end": 61,
+    "text": "turned the television back on",
+    "es": "volvió a encender la televisión"
+   }
+  },
+  {
+   "p": 93,
+   "start": 54,
+   "end": 58,
+   "text": "back",
+   "sense": "turn_back_on",
+   "chunk": {
+    "start": 32,
+    "end": 61,
+    "text": "turned the television back on",
+    "es": "volvió a encender la televisión"
+   }
+  },
+  {
+   "p": 93,
+   "start": 59,
+   "end": 61,
+   "text": "on",
    "sense": "turn_back_on",
    "chunk": {
     "start": 32,
@@ -4123,6 +5158,32 @@
   },
   {
    "p": 95,
+   "start": 33,
+   "end": 35,
+   "text": "at",
+   "sense": "at_foot",
+   "chunk": {
+    "start": 33,
+    "end": 58,
+    "text": "at the foot of a mountain",
+    "es": "al pie de una montaña"
+   }
+  },
+  {
+   "p": 95,
+   "start": 36,
+   "end": 39,
+   "text": "the",
+   "sense": "at_foot",
+   "chunk": {
+    "start": 33,
+    "end": 58,
+    "text": "at the foot of a mountain",
+    "es": "al pie de una montaña"
+   }
+  },
+  {
+   "p": 95,
    "start": 40,
    "end": 44,
    "text": "foot",
@@ -4136,9 +5197,35 @@
   },
   {
    "p": 95,
+   "start": 45,
+   "end": 47,
+   "text": "of",
+   "sense": "at_foot",
+   "chunk": {
+    "start": 33,
+    "end": 58,
+    "text": "at the foot of a mountain",
+    "es": "al pie de una montaña"
+   }
+  },
+  {
+   "p": 95,
    "start": 225,
    "end": 228,
    "text": "set",
+   "sense": "set_out",
+   "chunk": {
+    "start": 225,
+    "end": 232,
+    "text": "set out",
+    "es": "colocado"
+   }
+  },
+  {
+   "p": 95,
+   "start": 229,
+   "end": 232,
+   "text": "out",
    "sense": "set_out",
    "chunk": {
     "start": 225,
@@ -4177,6 +5264,19 @@
   },
   {
    "p": 96,
+   "start": 101,
+   "end": 103,
+   "text": "on",
+   "sense": "on_time",
+   "chunk": {
+    "start": 101,
+    "end": 108,
+    "text": "on time",
+    "es": "a tiempo"
+   }
+  },
+  {
+   "p": 96,
    "start": 104,
    "end": 108,
    "text": "time",
@@ -4186,6 +5286,32 @@
     "end": 108,
     "text": "on time",
     "es": "a tiempo"
+   }
+  },
+  {
+   "p": 96,
+   "start": 110,
+   "end": 112,
+   "text": "in",
+   "sense": "in_one_piece",
+   "chunk": {
+    "start": 110,
+    "end": 122,
+    "text": "in one piece",
+    "es": "sano y salvo"
+   }
+  },
+  {
+   "p": 96,
+   "start": 113,
+   "end": 116,
+   "text": "one",
+   "sense": "in_one_piece",
+   "chunk": {
+    "start": 110,
+    "end": 122,
+    "text": "in one piece",
+    "es": "sano y salvo"
    }
   },
   {
@@ -4244,9 +5370,35 @@
   },
   {
    "p": 96,
+   "start": 336,
+   "end": 338,
+   "text": "on",
+   "sense": "come_on_radio",
+   "chunk": {
+    "start": 331,
+    "end": 338,
+    "text": "came on",
+    "es": "empezó a sonar"
+   }
+  },
+  {
+   "p": 96,
    "start": 424,
    "end": 430,
    "text": "turned",
+   "sense": "turn_it_up",
+   "chunk": {
+    "start": 424,
+    "end": 436,
+    "text": "turned it up",
+    "es": "subió el volumen"
+   }
+  },
+  {
+   "p": 96,
+   "start": 434,
+   "end": 436,
+   "text": "up",
    "sense": "turn_it_up",
    "chunk": {
     "start": 424,
@@ -4273,6 +5425,45 @@
     "end": 40,
     "text": "She was right",
     "es": "Tenía razón"
+   }
+  },
+  {
+   "p": 101,
+   "start": 51,
+   "end": 54,
+   "text": "For",
+   "sense": "for_what_its_worth",
+   "chunk": {
+    "start": 51,
+    "end": 70,
+    "text": "For what it's worth",
+    "es": "Por si te sirve de algo"
+   }
+  },
+  {
+   "p": 101,
+   "start": 55,
+   "end": 59,
+   "text": "what",
+   "sense": "for_what_its_worth",
+   "chunk": {
+    "start": 51,
+    "end": 70,
+    "text": "For what it's worth",
+    "es": "Por si te sirve de algo"
+   }
+  },
+  {
+   "p": 101,
+   "start": 60,
+   "end": 64,
+   "text": "it's",
+   "sense": "for_what_its_worth",
+   "chunk": {
+    "start": 51,
+    "end": 70,
+    "text": "For what it's worth",
+    "es": "Por si te sirve de algo"
    }
   },
   {
@@ -4342,6 +5533,19 @@
    "end": 72,
    "text": "tight",
    "sense": "tight_clothes"
+  },
+  {
+   "p": 104,
+   "start": 135,
+   "end": 141,
+   "text": "inside",
+   "sense": "inside_pocket",
+   "chunk": {
+    "start": 135,
+    "end": 148,
+    "text": "inside pocket",
+    "es": "bolsillo interior"
+   }
   },
   {
    "p": 104,
@@ -4427,6 +5631,32 @@
   },
   {
    "p": 107,
+   "start": 444,
+   "end": 448,
+   "text": "keep",
+   "sense": "under_limit",
+   "chunk": {
+    "start": 444,
+    "end": 470,
+    "text": "keep it under five minutes",
+    "es": "que no pase de cinco minutos"
+   }
+  },
+  {
+   "p": 107,
+   "start": 449,
+   "end": 451,
+   "text": "it",
+   "sense": "under_limit",
+   "chunk": {
+    "start": 444,
+    "end": 470,
+    "text": "keep it under five minutes",
+    "es": "que no pase de cinco minutos"
+   }
+  },
+  {
+   "p": 107,
    "start": 452,
    "end": 457,
    "text": "under",
@@ -4466,6 +5696,19 @@
    }
   },
   {
+   "p": 110,
+   "start": 337,
+   "end": 341,
+   "text": "over",
+   "sense": "walk_over",
+   "chunk": {
+    "start": 321,
+    "end": 341,
+    "text": "walked straight over",
+    "es": "se acercó directamente"
+   }
+  },
+  {
    "p": 111,
    "start": 39,
    "end": 49,
@@ -4486,10 +5729,62 @@
    }
   },
   {
+   "p": 111,
+   "start": 60,
+   "end": 64,
+   "text": "back",
+   "sense": "step_back",
+   "chunk": {
+    "start": 51,
+    "end": 64,
+    "text": "stepping back",
+    "es": "dando un paso atrás"
+   }
+  },
+  {
+   "p": 113,
+   "start": 21,
+   "end": 23,
+   "text": "by",
+   "sense": "by_way_of",
+   "chunk": {
+    "start": 21,
+    "end": 42,
+    "text": "by way of explanation",
+    "es": "a modo de explicación"
+   }
+  },
+  {
    "p": 113,
    "start": 24,
    "end": 27,
    "text": "way",
+   "sense": "by_way_of",
+   "chunk": {
+    "start": 21,
+    "end": 42,
+    "text": "by way of explanation",
+    "es": "a modo de explicación"
+   }
+  },
+  {
+   "p": 113,
+   "start": 28,
+   "end": 30,
+   "text": "of",
+   "sense": "by_way_of",
+   "chunk": {
+    "start": 21,
+    "end": 42,
+    "text": "by way of explanation",
+    "es": "a modo de explicación"
+   }
+  },
+  {
+   "p": 113,
+   "start": 31,
+   "end": 42,
+   "text": "explanation",
    "sense": "by_way_of",
    "chunk": {
     "start": 21,
@@ -4519,10 +5814,36 @@
    }
   },
   {
+   "p": 113,
+   "start": 293,
+   "end": 298,
+   "text": "along",
+   "sense": "carry_along",
+   "chunk": {
+    "start": 280,
+    "end": 298,
+    "text": "carried them along",
+    "es": "los arrastró"
+   }
+  },
+  {
    "p": 114,
    "start": 33,
    "end": 37,
    "text": "came",
+   "sense": "come_and_go2",
+   "chunk": {
+    "start": 33,
+    "end": 46,
+    "text": "came and went",
+    "es": "pasó"
+   }
+  },
+  {
+   "p": 114,
+   "start": 38,
+   "end": 41,
+   "text": "and",
    "sense": "come_and_go2",
    "chunk": {
     "start": 33,
@@ -4554,6 +5875,19 @@
   },
   {
    "p": 114,
+   "start": 306,
+   "end": 311,
+   "text": "front",
+   "sense": "front_row",
+   "chunk": {
+    "start": 306,
+    "end": 315,
+    "text": "front row",
+    "es": "primera fila"
+   }
+  },
+  {
+   "p": 114,
    "start": 312,
    "end": 315,
    "text": "row",
@@ -4563,6 +5897,19 @@
     "end": 315,
     "text": "front row",
     "es": "primera fila"
+   }
+  },
+  {
+   "p": 114,
+   "start": 326,
+   "end": 328,
+   "text": "At",
+   "sense": "at_last",
+   "chunk": {
+    "start": 326,
+    "end": 333,
+    "text": "At last",
+    "es": "¡Por fin!"
    }
   },
   {
@@ -4604,6 +5951,19 @@
    "start": 33,
    "end": 37,
    "text": "came",
+   "sense": "come_on_light",
+   "chunk": {
+    "start": 22,
+    "end": 40,
+    "text": "the lights came on",
+    "es": "se encendieron las luces"
+   }
+  },
+  {
+   "p": 116,
+   "start": 38,
+   "end": 40,
+   "text": "on",
    "sense": "come_on_light",
    "chunk": {
     "start": 22,
@@ -4662,6 +6022,32 @@
   },
   {
    "p": 122,
+   "start": 216,
+   "end": 222,
+   "text": "master",
+   "sense": "master_ceremonies",
+   "chunk": {
+    "start": 216,
+    "end": 236,
+    "text": "master of ceremonies",
+    "es": "maestro de ceremonias"
+   }
+  },
+  {
+   "p": 122,
+   "start": 223,
+   "end": 225,
+   "text": "of",
+   "sense": "master_ceremonies",
+   "chunk": {
+    "start": 216,
+    "end": 236,
+    "text": "master of ceremonies",
+    "es": "maestro de ceremonias"
+   }
+  },
+  {
+   "p": 122,
    "start": 226,
    "end": 236,
    "text": "ceremonies",
@@ -4675,6 +6061,32 @@
   },
   {
    "p": 122,
+   "start": 269,
+   "end": 270,
+   "text": "a",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 269,
+    "end": 284,
+    "text": "a great deal of",
+    "es": "muchísima"
+   }
+  },
+  {
+   "p": 122,
+   "start": 271,
+   "end": 276,
+   "text": "great",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 269,
+    "end": 284,
+    "text": "a great deal of",
+    "es": "muchísima"
+   }
+  },
+  {
+   "p": 122,
    "start": 277,
    "end": 281,
    "text": "deal",
@@ -4684,6 +6096,19 @@
     "end": 284,
     "text": "a great deal of",
     "es": "muchísima"
+   }
+  },
+  {
+   "p": 122,
+   "start": 311,
+   "end": 315,
+   "text": "best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 311,
+    "end": 319,
+    "text": "best man",
+    "es": "padrino"
    }
   },
   {
@@ -4733,6 +6158,19 @@
    }
   },
   {
+   "p": 124,
+   "start": 116,
+   "end": 121,
+   "text": "class",
+   "sense": "math_class",
+   "chunk": {
+    "start": 111,
+    "end": 121,
+    "text": "math class",
+    "es": "clase de matemáticas"
+   }
+  },
+  {
    "p": 125,
    "start": 45,
    "end": 51,
@@ -4750,6 +6188,32 @@
     "end": 28,
     "text": "went on",
     "es": "continuó"
+   }
+  },
+  {
+   "p": 126,
+   "start": 26,
+   "end": 28,
+   "text": "on",
+   "sense": "go_on_speak2",
+   "chunk": {
+    "start": 21,
+    "end": 28,
+    "text": "went on",
+    "es": "continuó"
+   }
+  },
+  {
+   "p": 126,
+   "start": 129,
+   "end": 135,
+   "text": "police",
+   "sense": "police_officer",
+   "chunk": {
+    "start": 129,
+    "end": 144,
+    "text": "police officers",
+    "es": "agentes de policía"
    }
   },
   {
@@ -4814,6 +6278,19 @@
   },
   {
    "p": 128,
+   "start": 56,
+   "end": 58,
+   "text": "to",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 42,
+    "end": 61,
+    "text": "were supposed to go",
+    "es": "se suponía que íbamos a ir"
+   }
+  },
+  {
+   "p": 128,
    "start": 292,
    "end": 297,
    "text": "cross",
@@ -4832,6 +6309,19 @@
    "end": 410,
    "text": "right",
    "sense": "right_proper"
+  },
+  {
+   "p": 130,
+   "start": 276,
+   "end": 281,
+   "text": "every",
+   "sense": "every_right",
+   "chunk": {
+    "start": 272,
+    "end": 287,
+    "text": "had every right",
+    "es": "tenía todo el derecho"
+   }
   },
   {
    "p": 130,
@@ -4862,9 +6352,35 @@
   },
   {
    "p": 132,
+   "start": 202,
+   "end": 205,
+   "text": "the",
+   "sense": "keep_door_open",
+   "chunk": {
+    "start": 196,
+    "end": 215,
+    "text": "keeps the door open",
+    "es": "deja la puerta abierta"
+   }
+  },
+  {
+   "p": 132,
    "start": 206,
    "end": 210,
    "text": "door",
+   "sense": "keep_door_open",
+   "chunk": {
+    "start": 196,
+    "end": 215,
+    "text": "keeps the door open",
+    "es": "deja la puerta abierta"
+   }
+  },
+  {
+   "p": 132,
+   "start": 211,
+   "end": 215,
+   "text": "open",
    "sense": "keep_door_open",
    "chunk": {
     "start": 196,
@@ -4896,6 +6412,19 @@
   },
   {
    "p": 135,
+   "start": 109,
+   "end": 113,
+   "text": "Best",
+   "sense": "best_man",
+   "chunk": {
+    "start": 109,
+    "end": 117,
+    "text": "Best man",
+    "es": "Padrino"
+   }
+  },
+  {
+   "p": 135,
    "start": 114,
    "end": 117,
    "text": "man",
@@ -4909,15 +6438,41 @@
   },
   {
    "p": 135,
-   "start": 194,
-   "end": 197,
-   "text": "man",
-   "sense": "best_man",
+   "start": 189,
+   "end": 193,
+   "text": "best",
+   "sense": "best_literal",
    "chunk": {
     "start": 189,
     "end": 197,
     "text": "best man",
-    "es": "padrino"
+    "es": "mejor hombre"
+   }
+  },
+  {
+   "p": 135,
+   "start": 194,
+   "end": 197,
+   "text": "man",
+   "sense": "best_literal",
+   "chunk": {
+    "start": 189,
+    "end": 197,
+    "text": "best man",
+    "es": "mejor hombre"
+   }
+  },
+  {
+   "p": 135,
+   "start": 210,
+   "end": 217,
+   "text": "Nowhere",
+   "sense": "nowhere_near",
+   "chunk": {
+    "start": 210,
+    "end": 222,
+    "text": "Nowhere near",
+    "es": "Ni de lejos"
    }
   },
   {
@@ -4935,6 +6490,19 @@
   },
   {
    "p": 135,
+   "start": 248,
+   "end": 254,
+   "text": "ginger",
+   "sense": "ginger_beer",
+   "chunk": {
+    "start": 248,
+    "end": 259,
+    "text": "ginger beer",
+    "es": "refresco de jengibre"
+   }
+  },
+  {
+   "p": 135,
    "start": 255,
    "end": 259,
    "text": "beer",
@@ -4948,6 +6516,19 @@
   },
   {
    "p": 135,
+   "start": 271,
+   "end": 275,
+   "text": "head",
+   "sense": "head_table_wedding",
+   "chunk": {
+    "start": 271,
+    "end": 281,
+    "text": "head table",
+    "es": "mesa presidencial"
+   }
+  },
+  {
+   "p": 135,
    "start": 276,
    "end": 281,
    "text": "table",
@@ -4957,6 +6538,19 @@
     "end": 281,
     "text": "head table",
     "es": "mesa presidencial"
+   }
+  },
+  {
+   "p": 136,
+   "start": 76,
+   "end": 80,
+   "text": "into",
+   "sense": "break_applause",
+   "chunk": {
+    "start": 70,
+    "end": 89,
+    "text": "broke into applause",
+    "es": "estalló en aplausos"
    }
   },
   {
@@ -4978,6 +6572,19 @@
    "end": 137,
    "text": "stopwatch",
    "sense": "stopwatch"
+  },
+  {
+   "p": 138,
+   "start": 32,
+   "end": 35,
+   "text": "Not",
+   "sense": "not_bad",
+   "chunk": {
+    "start": 32,
+    "end": 39,
+    "text": "Not bad",
+    "es": "Nada mal"
+   }
   },
   {
    "p": 138,
@@ -5035,6 +6642,32 @@
   },
   {
    "p": 140,
+   "start": 109,
+   "end": 111,
+   "text": "as",
+   "sense": "as_it_happened",
+   "chunk": {
+    "start": 109,
+    "end": 123,
+    "text": "as it happened",
+    "es": "al momento"
+   }
+  },
+  {
+   "p": 140,
+   "start": 112,
+   "end": 114,
+   "text": "it",
+   "sense": "as_it_happened",
+   "chunk": {
+    "start": 109,
+    "end": 123,
+    "text": "as it happened",
+    "es": "al momento"
+   }
+  },
+  {
+   "p": 140,
    "start": 115,
    "end": 123,
    "text": "happened",
@@ -5075,9 +6708,35 @@
   },
   {
    "p": 142,
+   "start": 104,
+   "end": 107,
+   "text": "him",
+   "sense": "let_have",
+   "chunk": {
+    "start": 100,
+    "end": 121,
+    "text": "let him have that one",
+    "es": "concedérselo"
+   }
+  },
+  {
+   "p": 142,
    "start": 108,
    "end": 112,
    "text": "have",
+   "sense": "let_have",
+   "chunk": {
+    "start": 100,
+    "end": 121,
+    "text": "let him have that one",
+    "es": "concedérselo"
+   }
+  },
+  {
+   "p": 142,
+   "start": 113,
+   "end": 117,
+   "text": "that",
    "sense": "let_have",
    "chunk": {
     "start": 100,
@@ -5197,9 +6856,35 @@
   },
   {
    "p": 151,
+   "start": 30,
+   "end": 33,
+   "text": "out",
+   "sense": "hold_out_hand2",
+   "chunk": {
+    "start": 25,
+    "end": 42,
+    "text": "held out his hand",
+    "es": "tendió la mano"
+   }
+  },
+  {
+   "p": 151,
    "start": 68,
    "end": 72,
    "text": "Come",
+   "sense": "come_on",
+   "chunk": {
+    "start": 68,
+    "end": 75,
+    "text": "Come on",
+    "es": "Vamos"
+   }
+  },
+  {
+   "p": 151,
+   "start": 73,
+   "end": 75,
+   "text": "on",
    "sense": "come_on",
    "chunk": {
     "start": 68,
@@ -5230,6 +6915,32 @@
   },
   {
    "p": 153,
+   "start": 8,
+   "end": 10,
+   "text": "in",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 8,
+    "end": 18,
+    "text": "in the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 153,
+   "start": 11,
+   "end": 14,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 8,
+    "end": 18,
+    "text": "in the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 153,
    "start": 15,
    "end": 18,
    "text": "end",
@@ -5243,9 +6954,48 @@
   },
   {
    "p": 153,
+   "start": 20,
+   "end": 22,
+   "text": "to",
+   "sense": "run_to",
+   "chunk": {
+    "start": 0,
+    "end": 36,
+    "text": "It ran, in the end, to seven minutes",
+    "es": "Al final duró siete minutos"
+   }
+  },
+  {
+   "p": 153,
    "start": 57,
    "end": 62,
    "text": "Least",
+   "sense": "least_of_all",
+   "chunk": {
+    "start": 57,
+    "end": 69,
+    "text": "Least of all",
+    "es": "Y menos que nadie"
+   }
+  },
+  {
+   "p": 153,
+   "start": 63,
+   "end": 65,
+   "text": "of",
+   "sense": "least_of_all",
+   "chunk": {
+    "start": 57,
+    "end": 69,
+    "text": "Least of all",
+    "es": "Y menos que nadie"
+   }
+  },
+  {
+   "p": 153,
+   "start": 66,
+   "end": 69,
+   "text": "all",
    "sense": "least_of_all",
    "chunk": {
     "start": 57,

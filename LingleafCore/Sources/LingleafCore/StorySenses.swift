@@ -79,7 +79,7 @@ public struct StorySenseHit: Equatable, Sendable {
 /// The senses of one bundled story, read strictly and checked against the story's own text (SPEC S19).
 /// A file that breaks any rule is refused whole, and the story behaves as if it had none.
 public struct StorySenses: Sendable {
-    /// Largest file accepted, in bytes (the largest shipped one is about 85 KB).
+    /// Largest file accepted, in bytes (the largest shipped one is about 180 KB).
     public static let maxBytes = 256 * 1024
     /// Deepest nesting accepted (the format nests 4 levels).
     static let maxDepth = 8

@@ -680,6 +680,19 @@
   },
   {
    "p": 4,
+   "start": 247,
+   "end": 249,
+   "text": "as",
+   "sense": "as_if",
+   "chunk": {
+    "start": 247,
+    "end": 252,
+    "text": "as if",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 4,
    "start": 250,
    "end": 252,
    "text": "if",
@@ -715,7 +728,20 @@
     "start": 39,
     "end": 49,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 7,
+   "start": 42,
+   "end": 45,
+   "text": "the",
+   "sense": "at_the_top",
+   "chunk": {
+    "start": 39,
+    "end": 49,
+    "text": "at the top",
+    "es": "arriba"
    }
   },
   {
@@ -728,7 +754,7 @@
     "start": 39,
     "end": 49,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
    }
   },
   {
@@ -855,7 +881,20 @@
     "start": 65,
     "end": 75,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 14,
+   "start": 68,
+   "end": 71,
+   "text": "the",
+   "sense": "at_the_top",
+   "chunk": {
+    "start": 65,
+    "end": 75,
+    "text": "at the top",
+    "es": "arriba"
    }
   },
   {
@@ -868,7 +907,7 @@
     "start": 65,
     "end": 75,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
    }
   },
   {
@@ -876,6 +915,19 @@
    "start": 6,
    "end": 14,
    "text": "happened",
+   "sense": "happen_to",
+   "chunk": {
+    "start": 6,
+    "end": 21,
+    "text": "happened to her",
+    "es": "le pasó a ella"
+   }
+  },
+  {
+   "p": 15,
+   "start": 15,
+   "end": 17,
+   "text": "to",
    "sense": "happen_to",
    "chunk": {
     "start": 6,
@@ -901,7 +953,7 @@
     "start": 128,
     "end": 135,
     "text": "go down",
-    "es": "bajar"
+    "es": "bajo"
    }
   },
   {
@@ -914,7 +966,7 @@
     "start": 128,
     "end": 135,
     "text": "go down",
-    "es": "bajar"
+    "es": "bajo"
    }
   },
   {
@@ -976,6 +1028,19 @@
    "start": 34,
    "end": 36,
    "text": "in",
+   "sense": "in_the_same_way",
+   "chunk": {
+    "start": 34,
+    "end": 54,
+    "text": "in the same way that",
+    "es": "de la misma manera"
+   }
+  },
+  {
+   "p": 19,
+   "start": 37,
+   "end": 40,
+   "text": "the",
    "sense": "in_the_same_way",
    "chunk": {
     "start": 34,
@@ -1100,7 +1165,20 @@
     "start": 95,
     "end": 105,
     "text": "At the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 24,
+   "start": 98,
+   "end": 101,
+   "text": "the",
+   "sense": "at_the_top",
+   "chunk": {
+    "start": 95,
+    "end": 105,
+    "text": "At the top",
+    "es": "arriba"
    }
   },
   {
@@ -1113,7 +1191,7 @@
     "start": 95,
     "end": 105,
     "text": "At the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
    }
   },
   {
@@ -1159,6 +1237,19 @@
   },
   {
    "p": 25,
+   "start": 8,
+   "end": 10,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "used to know",
+    "es": "antes sabía"
+   }
+  },
+  {
+   "p": 25,
    "start": 84,
    "end": 87,
    "text": "put",
@@ -1193,7 +1284,7 @@
     "start": 109,
     "end": 116,
     "text": "wake up",
-    "es": "despertarse"
+    "es": "me despierto"
    }
   },
   {
@@ -1206,7 +1297,7 @@
     "start": 109,
     "end": 116,
     "text": "wake up",
-    "es": "despertarse"
+    "es": "me despierto"
    }
   },
   {
@@ -1302,6 +1393,19 @@
    "end": 111,
    "text": "carefully",
    "sense": "carefully"
+  },
+  {
+   "p": 33,
+   "start": 113,
+   "end": 115,
+   "text": "as",
+   "sense": "as_if",
+   "chunk": {
+    "start": 113,
+    "end": 118,
+    "text": "as if",
+    "es": "como si"
+   }
   },
   {
    "p": 33,
@@ -1442,6 +1546,19 @@
    "start": 118,
    "end": 122,
    "text": "next",
+   "sense": "next_to_each_other",
+   "chunk": {
+    "start": 118,
+    "end": 136,
+    "text": "next to each other",
+    "es": "uno al lado del otro"
+   }
+  },
+  {
+   "p": 41,
+   "start": 123,
+   "end": 125,
+   "text": "to",
    "sense": "next_to_each_other",
    "chunk": {
     "start": 118,
@@ -1594,6 +1711,19 @@
   },
   {
    "p": 44,
+   "start": 363,
+   "end": 366,
+   "text": "the",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 359,
+    "end": 370,
+    "text": "all the way",
+    "es": "todo el camino"
+   }
+  },
+  {
+   "p": 44,
    "start": 367,
    "end": 370,
    "text": "way",
@@ -1643,7 +1773,20 @@
     "start": 138,
     "end": 148,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 46,
+   "start": 141,
+   "end": 144,
+   "text": "the",
+   "sense": "at_the_top",
+   "chunk": {
+    "start": 138,
+    "end": 148,
+    "text": "at the top",
+    "es": "arriba"
    }
   },
   {
@@ -1656,7 +1799,20 @@
     "start": 138,
     "end": 148,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 47,
+   "start": 82,
+   "end": 85,
+   "text": "one",
+   "sense": "one_after_another",
+   "chunk": {
+    "start": 82,
+    "end": 99,
+    "text": "one after another",
+    "es": "una tras otra"
    }
   },
   {
@@ -1669,7 +1825,7 @@
     "start": 82,
     "end": 99,
     "text": "one after another",
-    "es": "uno tras otro"
+    "es": "una tras otra"
    }
   },
   {
@@ -1682,7 +1838,7 @@
     "start": 82,
     "end": 99,
     "text": "one after another",
-    "es": "uno tras otro"
+    "es": "una tras otra"
    }
   },
   {
@@ -1690,6 +1846,19 @@
    "start": 101,
    "end": 104,
    "text": "all",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 101,
+    "end": 112,
+    "text": "all the way",
+    "es": "todo el camino"
+   }
+  },
+  {
+   "p": 47,
+   "start": 105,
+   "end": 108,
+   "text": "the",
    "sense": "all_the_way",
    "chunk": {
     "start": 101,
@@ -1775,7 +1944,20 @@
     "start": 167,
     "end": 177,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
+   }
+  },
+  {
+   "p": 52,
+   "start": 170,
+   "end": 173,
+   "text": "the",
+   "sense": "at_the_top",
+   "chunk": {
+    "start": 167,
+    "end": 177,
+    "text": "at the top",
+    "es": "arriba"
    }
   },
   {
@@ -1788,7 +1970,7 @@
     "start": 167,
     "end": 177,
     "text": "at the top",
-    "es": "arriba, en lo más alto"
+    "es": "arriba"
    }
   },
   {
@@ -1796,6 +1978,19 @@
    "start": 194,
    "end": 197,
    "text": "out",
+   "sense": "out_of_breath",
+   "chunk": {
+    "start": 194,
+    "end": 207,
+    "text": "out of breath",
+    "es": "sin aliento"
+   }
+  },
+  {
+   "p": 52,
+   "start": 198,
+   "end": 200,
+   "text": "of",
    "sense": "out_of_breath",
    "chunk": {
     "start": 194,
@@ -1822,6 +2017,19 @@
    "start": 225,
    "end": 227,
    "text": "on",
+   "sense": "the_wrong_way",
+   "chunk": {
+    "start": 225,
+    "end": 241,
+    "text": "on the wrong way",
+    "es": "al revés, mal puesto"
+   }
+  },
+  {
+   "p": 52,
+   "start": 228,
+   "end": 231,
+   "text": "the",
    "sense": "the_wrong_way",
    "chunk": {
     "start": 225,
@@ -1987,6 +2195,19 @@
    "start": 112,
    "end": 115,
    "text": "top",
+   "sense": "on_top_of",
+   "chunk": {
+    "start": 109,
+    "end": 118,
+    "text": "on top of",
+    "es": "encima de"
+   }
+  },
+  {
+   "p": 55,
+   "start": 116,
+   "end": 118,
+   "text": "of",
    "sense": "on_top_of",
    "chunk": {
     "start": 109,
@@ -2414,6 +2635,19 @@
    "start": 29,
    "end": 32,
    "text": "all",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 29,
+    "end": 40,
+    "text": "all the way",
+    "es": "todo el camino"
+   }
+  },
+  {
+   "p": 76,
+   "start": 33,
+   "end": 36,
+   "text": "the",
    "sense": "all_the_way",
    "chunk": {
     "start": 29,

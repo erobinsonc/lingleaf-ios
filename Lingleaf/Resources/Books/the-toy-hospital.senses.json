@@ -889,6 +889,19 @@
   },
   {
    "p": 7,
+   "start": 133,
+   "end": 135,
+   "text": "an",
+   "sense": "half_an_hour",
+   "chunk": {
+    "start": 128,
+    "end": 140,
+    "text": "half an hour",
+    "es": "media hora"
+   }
+  },
+  {
+   "p": 7,
    "start": 136,
    "end": 140,
    "text": "hour",
@@ -945,6 +958,19 @@
    "start": 0,
    "end": 2,
    "text": "At",
+   "sense": "at_that_moment",
+   "chunk": {
+    "start": 0,
+    "end": 14,
+    "text": "At that moment",
+    "es": "en ese momento"
+   }
+  },
+  {
+   "p": 8,
+   "start": 3,
+   "end": 7,
+   "text": "that",
    "sense": "at_that_moment",
    "chunk": {
     "start": 0,
@@ -1034,6 +1060,19 @@
   },
   {
    "p": 11,
+   "start": 45,
+   "end": 47,
+   "text": "to",
+   "sense": "next_to",
+   "chunk": {
+    "start": 40,
+    "end": 47,
+    "text": "next to",
+    "es": "al lado de"
+   }
+  },
+  {
+   "p": 11,
    "start": 52,
    "end": 60,
    "text": "elevator",
@@ -1061,9 +1100,35 @@
   },
   {
    "p": 15,
+   "start": 20,
+   "end": 23,
+   "text": "the",
+   "sense": "at_the_end_of",
+   "chunk": {
+    "start": 17,
+    "end": 30,
+    "text": "at the end of",
+    "es": "al final de"
+   }
+  },
+  {
+   "p": 15,
    "start": 24,
    "end": 27,
    "text": "end",
+   "sense": "at_the_end_of",
+   "chunk": {
+    "start": 17,
+    "end": 30,
+    "text": "at the end of",
+    "es": "al final de"
+   }
+  },
+  {
+   "p": 15,
+   "start": 28,
+   "end": 30,
+   "text": "of",
    "sense": "at_the_end_of",
    "chunk": {
     "start": 17,
@@ -1127,6 +1192,19 @@
    }
   },
   {
+   "p": 15,
+   "start": 230,
+   "end": 232,
+   "text": "to",
+   "sense": "come_down_to",
+   "chunk": {
+    "start": 220,
+    "end": 241,
+    "text": "came down to her feet",
+    "es": "le llegaba a los pies"
+   }
+  },
+  {
    "p": 16,
    "start": 72,
    "end": 75,
@@ -1157,7 +1235,20 @@
     "start": 192,
     "end": 204,
     "text": "full of hair",
-    "es": "lleno de"
+    "es": "lleno de pelo"
+   }
+  },
+  {
+   "p": 16,
+   "start": 197,
+   "end": 199,
+   "text": "of",
+   "sense": "full_of",
+   "chunk": {
+    "start": 192,
+    "end": 204,
+    "text": "full of hair",
+    "es": "lleno de pelo"
    }
   },
   {
@@ -1504,6 +1595,19 @@
    }
   },
   {
+   "p": 31,
+   "start": 113,
+   "end": 115,
+   "text": "to",
+   "sense": "dont_have_to",
+   "chunk": {
+    "start": 98,
+    "end": 115,
+    "text": "You don't have to",
+    "es": "No tienes que"
+   }
+  },
+  {
    "p": 33,
    "start": 82,
    "end": 89,
@@ -1535,6 +1639,19 @@
    "start": 86,
    "end": 92,
    "text": "afraid",
+   "sense": "afraid_of",
+   "chunk": {
+    "start": 77,
+    "end": 95,
+    "text": "a little afraid of",
+    "es": "con miedo de"
+   }
+  },
+  {
+   "p": 34,
+   "start": 93,
+   "end": 95,
+   "text": "of",
    "sense": "afraid_of",
    "chunk": {
     "start": 77,
@@ -1626,6 +1743,19 @@
    "start": 22,
    "end": 25,
    "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 22,
+    "end": 37,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 35,
+   "start": 26,
+   "end": 27,
+   "text": "a",
    "sense": "for_a_long_time",
    "chunk": {
     "start": 22,
@@ -1765,6 +1895,19 @@
   },
   {
    "p": 40,
+   "start": 221,
+   "end": 223,
+   "text": "as",
+   "sense": "as_good_as",
+   "chunk": {
+    "start": 221,
+    "end": 231,
+    "text": "as good as",
+    "es": "tan buenas como"
+   }
+  },
+  {
+   "p": 40,
    "start": 224,
    "end": 228,
    "text": "good",
@@ -1773,7 +1916,20 @@
     "start": 221,
     "end": 231,
     "text": "as good as",
-    "es": "tan bueno como"
+    "es": "tan buenas como"
+   }
+  },
+  {
+   "p": 40,
+   "start": 229,
+   "end": 231,
+   "text": "as",
+   "sense": "as_good_as",
+   "chunk": {
+    "start": 221,
+    "end": 231,
+    "text": "as good as",
+    "es": "tan buenas como"
    }
   },
   {
@@ -1814,6 +1970,19 @@
    "start": 67,
    "end": 69,
    "text": "go",
+   "sense": "go_and_get",
+   "chunk": {
+    "start": 67,
+    "end": 77,
+    "text": "go and get",
+    "es": "ir a buscar, ir por"
+   }
+  },
+  {
+   "p": 42,
+   "start": 70,
+   "end": 73,
+   "text": "and",
    "sense": "go_and_get",
    "chunk": {
     "start": 67,
@@ -1977,6 +2146,32 @@
    }
   },
   {
+   "p": 48,
+   "start": 156,
+   "end": 160,
+   "text": "been",
+   "sense": "have_been_to",
+   "chunk": {
+    "start": 152,
+    "end": 163,
+    "text": "has been to",
+    "es": "ha estado en"
+   }
+  },
+  {
+   "p": 48,
+   "start": 161,
+   "end": 163,
+   "text": "to",
+   "sense": "have_been_to",
+   "chunk": {
+    "start": 152,
+    "end": 163,
+    "text": "has been to",
+    "es": "ha estado en"
+   }
+  },
+  {
    "p": 50,
    "start": 52,
    "end": 56,
@@ -2005,9 +2200,9 @@
    "sense": "look_up",
    "chunk": {
     "start": 46,
-    "end": 59,
-    "text": "look up. \"I'm",
-    "es": "levantó la vista"
+    "end": 53,
+    "text": "look up",
+    "es": "levantar la vista"
    }
   },
   {
@@ -2018,9 +2213,9 @@
    "sense": "look_up",
    "chunk": {
     "start": 46,
-    "end": 59,
-    "text": "look up. \"I'm",
-    "es": "levantó la vista"
+    "end": 53,
+    "text": "look up",
+    "es": "levantar la vista"
    }
   },
   {
@@ -2049,6 +2244,19 @@
    "start": 14,
    "end": 18,
    "text": "made",
+   "sense": "made_of",
+   "chunk": {
+    "start": 14,
+    "end": 21,
+    "text": "made of",
+    "es": "hecho de"
+   }
+  },
+  {
+   "p": 57,
+   "start": 19,
+   "end": 21,
+   "text": "of",
    "sense": "made_of",
    "chunk": {
     "start": 14,
@@ -2181,6 +2389,19 @@
   },
   {
    "p": 65,
+   "start": 140,
+   "end": 142,
+   "text": "of",
+   "sense": "grain_of_rice",
+   "chunk": {
+    "start": 134,
+    "end": 147,
+    "text": "grain of rice",
+    "es": "grano de arroz"
+   }
+  },
+  {
+   "p": 65,
    "start": 143,
    "end": 147,
    "text": "rice",
@@ -2197,6 +2418,19 @@
    "start": 22,
    "end": 25,
    "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 22,
+    "end": 37,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 67,
+   "start": 26,
+   "end": 27,
+   "text": "a",
    "sense": "for_a_long_time",
    "chunk": {
     "start": 22,
@@ -2239,9 +2473,22 @@
    "sense": "used_to",
    "chunk": {
     "start": 40,
-    "end": 49,
-    "text": "I used to",
-    "es": "antes yo"
+    "end": 58,
+    "text": "I used to feed him",
+    "es": "antes yo le daba de comer"
+   }
+  },
+  {
+   "p": 67,
+   "start": 47,
+   "end": 49,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 40,
+    "end": 58,
+    "text": "I used to feed him",
+    "es": "antes yo le daba de comer"
    }
   },
   {
@@ -2312,6 +2559,19 @@
    }
   },
   {
+   "p": 68,
+   "start": 368,
+   "end": 370,
+   "text": "to",
+   "sense": "need_to",
+   "chunk": {
+    "start": 361,
+    "end": 370,
+    "text": "needed to",
+    "es": "necesitaba"
+   }
+  },
+  {
    "p": 70,
    "start": 64,
    "end": 68,
@@ -2359,6 +2619,19 @@
   },
   {
    "p": 71,
+   "start": 11,
+   "end": 13,
+   "text": "to",
+   "sense": "be_going_to",
+   "chunk": {
+    "start": 5,
+    "end": 13,
+    "text": "going to",
+    "es": "voy a"
+   }
+  },
+  {
+   "p": 71,
    "start": 14,
    "end": 18,
    "text": "miss",
@@ -2383,6 +2656,19 @@
    "start": 109,
    "end": 113,
    "text": "next",
+   "sense": "next_to",
+   "chunk": {
+    "start": 109,
+    "end": 116,
+    "text": "next to",
+    "es": "al lado de"
+   }
+  },
+  {
+   "p": 73,
+   "start": 114,
+   "end": 116,
+   "text": "to",
    "sense": "next_to",
    "chunk": {
     "start": 109,

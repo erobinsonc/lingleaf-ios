@@ -798,9 +798,29 @@
    "ipa": "zum ɪn",
    "es": "acercar la imagen",
    "kind": "chunk"
+  },
+  "cross_street": {
+   "lemma": "across the street",
+   "pos": "phrase",
+   "ipa": "əˈkrɔs ðə strit",
+   "es": "cruzando la calle",
+   "kind": "chunk"
   }
  },
  "entries": [
+  {
+   "p": 1,
+   "start": 4,
+   "end": 11,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 4,
+    "end": 19,
+    "text": "weather station",
+    "es": "estación meteorológica"
+   }
+  },
   {
    "p": 1,
    "start": 12,
@@ -969,6 +989,19 @@
   },
   {
    "p": 16,
+   "start": 18,
+   "end": 20,
+   "text": "an",
+   "sense": "raise_eyebrow",
+   "chunk": {
+    "start": 11,
+    "end": 28,
+    "text": "raised an eyebrow",
+    "es": "arqueó una ceja"
+   }
+  },
+  {
+   "p": 16,
    "start": 21,
    "end": 28,
    "text": "eyebrow",
@@ -1017,9 +1050,35 @@
   },
   {
    "p": 25,
+   "start": 55,
+   "end": 56,
+   "text": "a",
+   "sense": "draw_line_through",
+   "chunk": {
+    "start": 50,
+    "end": 72,
+    "text": "drew a line through it",
+    "es": "lo tachó"
+   }
+  },
+  {
+   "p": 25,
    "start": 57,
    "end": 61,
    "text": "line",
+   "sense": "draw_line_through",
+   "chunk": {
+    "start": 50,
+    "end": 72,
+    "text": "drew a line through it",
+    "es": "lo tachó"
+   }
+  },
+  {
+   "p": 25,
+   "start": 62,
+   "end": 69,
+   "text": "through",
    "sense": "draw_line_through",
    "chunk": {
     "start": 50,
@@ -1070,6 +1129,19 @@
    }
   },
   {
+   "p": 26,
+   "start": 303,
+   "end": 307,
+   "text": "back",
+   "sense": "send_back",
+   "chunk": {
+    "start": 298,
+    "end": 307,
+    "text": "sent back",
+    "es": "devuelto"
+   }
+  },
+  {
    "p": 27,
    "start": 36,
    "end": 43,
@@ -1081,6 +1153,19 @@
    "start": 99,
    "end": 105,
    "text": "pulled",
+   "sense": "pull_up_screen",
+   "chunk": {
+    "start": 99,
+    "end": 118,
+    "text": "pulled up the graph",
+    "es": "abrió el gráfico"
+   }
+  },
+  {
+   "p": 27,
+   "start": 106,
+   "end": 108,
+   "text": "up",
    "sense": "pull_up_screen",
    "chunk": {
     "start": 99,
@@ -1124,6 +1209,19 @@
    }
   },
   {
+   "p": 29,
+   "start": 146,
+   "end": 148,
+   "text": "on",
+   "sense": "switch_on",
+   "chunk": {
+    "start": 137,
+    "end": 148,
+    "text": "switched on",
+    "es": "encendido"
+   }
+  },
+  {
    "p": 31,
    "start": 124,
    "end": 133,
@@ -1152,9 +1250,48 @@
   },
   {
    "p": 34,
+   "start": 30,
+   "end": 32,
+   "text": "up",
+   "sense": "take_up",
+   "chunk": {
+    "start": 20,
+    "end": 32,
+    "text": "take them up",
+    "es": "subirlos"
+   }
+  },
+  {
+   "p": 34,
    "start": 106,
    "end": 113,
    "text": "stepped",
+   "sense": "step_out",
+   "chunk": {
+    "start": 106,
+    "end": 136,
+    "text": "stepped out onto the flat roof",
+    "es": "salieron a la azotea"
+   }
+  },
+  {
+   "p": 34,
+   "start": 114,
+   "end": 117,
+   "text": "out",
+   "sense": "step_out",
+   "chunk": {
+    "start": 106,
+    "end": 136,
+    "text": "stepped out onto the flat roof",
+    "es": "salieron a la azotea"
+   }
+  },
+  {
+   "p": 34,
+   "start": 118,
+   "end": 122,
+   "text": "onto",
    "sense": "step_out",
    "chunk": {
     "start": 106,
@@ -1178,6 +1315,19 @@
   },
   {
    "p": 34,
+   "start": 199,
+   "end": 202,
+   "text": "old",
+   "sense": "old_town",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "the old town",
+    "es": "el casco antiguo"
+   }
+  },
+  {
+   "p": 34,
    "start": 203,
    "end": 207,
    "text": "town",
@@ -1187,6 +1337,19 @@
     "end": 207,
     "text": "the old town",
     "es": "el casco antiguo"
+   }
+  },
+  {
+   "p": 35,
+   "start": 4,
+   "end": 11,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 4,
+    "end": 19,
+    "text": "weather station",
+    "es": "estación meteorológica"
    }
   },
   {
@@ -1236,6 +1399,19 @@
    }
   },
   {
+   "p": 36,
+   "start": 182,
+   "end": 185,
+   "text": "off",
+   "sense": "go_off_alarm",
+   "chunk": {
+    "start": 166,
+    "end": 185,
+    "text": "would have gone off",
+    "es": "habría saltado"
+   }
+  },
+  {
    "p": 37,
    "start": 111,
    "end": 114,
@@ -1248,6 +1424,32 @@
    "end": 229,
    "text": "sign",
    "sense": "sign_shop"
+  },
+  {
+   "p": 37,
+   "start": 236,
+   "end": 241,
+   "text": "phone",
+   "sense": "phone_repair",
+   "chunk": {
+    "start": 236,
+    "end": 254,
+    "text": "phone repair place",
+    "es": "tienda de reparación de celulares"
+   }
+  },
+  {
+   "p": 37,
+   "start": 242,
+   "end": 248,
+   "text": "repair",
+   "sense": "phone_repair",
+   "chunk": {
+    "start": 236,
+    "end": 254,
+    "text": "phone repair place",
+    "es": "tienda de reparación de celulares"
+   }
   },
   {
    "p": 37,
@@ -1267,6 +1469,32 @@
    "start": 37,
    "end": 43,
    "text": "across",
+   "sense": "across_street",
+   "chunk": {
+    "start": 37,
+    "end": 54,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 39,
+   "start": 44,
+   "end": 47,
+   "text": "the",
+   "sense": "across_street",
+   "chunk": {
+    "start": 37,
+    "end": 54,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 39,
+   "start": 48,
+   "end": 54,
+   "text": "street",
    "sense": "across_street",
    "chunk": {
     "start": 37,
@@ -1312,6 +1540,19 @@
   },
   {
    "p": 45,
+   "start": 100,
+   "end": 104,
+   "text": "look",
+   "sense": "look_silly",
+   "chunk": {
+    "start": 100,
+    "end": 110,
+    "text": "look silly",
+    "es": "quedarían en ridículo"
+   }
+  },
+  {
+   "p": 45,
    "start": 105,
    "end": 110,
    "text": "silly",
@@ -1328,6 +1569,19 @@
    "start": 12,
    "end": 19,
    "text": "checked",
+   "sense": "check_against",
+   "chunk": {
+    "start": 12,
+    "end": 49,
+    "text": "checked their idea against other data",
+    "es": "contrastaron su idea con otros datos"
+   }
+  },
+  {
+   "p": 46,
+   "start": 31,
+   "end": 38,
+   "text": "against",
    "sense": "check_against",
    "chunk": {
     "start": 12,
@@ -1373,6 +1627,45 @@
   },
   {
    "p": 49,
+   "start": 225,
+   "end": 229,
+   "text": "once",
+   "sense": "once_in_a_while",
+   "chunk": {
+    "start": 225,
+    "end": 240,
+    "text": "once in a while",
+    "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 49,
+   "start": 230,
+   "end": 232,
+   "text": "in",
+   "sense": "once_in_a_while",
+   "chunk": {
+    "start": 225,
+    "end": 240,
+    "text": "once in a while",
+    "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 49,
+   "start": 233,
+   "end": 234,
+   "text": "a",
+   "sense": "once_in_a_while",
+   "chunk": {
+    "start": 225,
+    "end": 240,
+    "text": "once in a while",
+    "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 49,
    "start": 235,
    "end": 240,
    "text": "while",
@@ -1382,6 +1675,19 @@
     "end": 240,
     "text": "once in a while",
     "es": "de vez en cuando"
+   }
+  },
+  {
+   "p": 50,
+   "start": 117,
+   "end": 121,
+   "text": "fish",
+   "sense": "fish_tank",
+   "chunk": {
+    "start": 117,
+    "end": 126,
+    "text": "fish tank",
+    "es": "pecera"
    }
   },
   {
@@ -1434,6 +1740,19 @@
   },
   {
    "p": 50,
+   "start": 368,
+   "end": 375,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 368,
+    "end": 383,
+    "text": "weather station",
+    "es": "estación meteorológica"
+   }
+  },
+  {
+   "p": 50,
    "start": 376,
    "end": 383,
    "text": "station",
@@ -1457,6 +1776,32 @@
    "start": 423,
    "end": 429,
    "text": "across",
+   "sense": "across_street",
+   "chunk": {
+    "start": 423,
+    "end": 440,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 50,
+   "start": 430,
+   "end": 433,
+   "text": "the",
+   "sense": "across_street",
+   "chunk": {
+    "start": 423,
+    "end": 440,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 50,
+   "start": 434,
+   "end": 440,
+   "text": "street",
    "sense": "across_street",
    "chunk": {
     "start": 423,
@@ -1513,10 +1858,49 @@
    }
   },
   {
+   "p": 58,
+   "start": 154,
+   "end": 157,
+   "text": "the",
+   "sense": "across_street",
+   "chunk": {
+    "start": 147,
+    "end": 164,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 58,
+   "start": 158,
+   "end": 164,
+   "text": "street",
+   "sense": "across_street",
+   "chunk": {
+    "start": 147,
+    "end": 164,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
    "p": 59,
    "start": 17,
    "end": 21,
    "text": "came",
+   "sense": "come_on_light",
+   "chunk": {
+    "start": 9,
+    "end": 24,
+    "text": "a light came on",
+    "es": "se encendió una luz"
+   }
+  },
+  {
+   "p": 59,
+   "start": 22,
+   "end": 24,
+   "text": "on",
    "sense": "come_on_light",
    "chunk": {
     "start": 9,
@@ -1547,15 +1931,54 @@
   },
   {
    "p": 60,
+   "start": 43,
+   "end": 46,
+   "text": "out",
+   "sense": "pour_out",
+   "chunk": {
+    "start": 38,
+    "end": 61,
+    "text": "pour out of the chimney",
+    "es": "salir a borbotones de la chimenea"
+   }
+  },
+  {
+   "p": 60,
    "start": 72,
    "end": 78,
    "text": "across",
-   "sense": "across_street",
+   "sense": "cross_street",
    "chunk": {
     "start": 72,
     "end": 89,
     "text": "across the street",
-    "es": "al otro lado de la calle"
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 60,
+   "start": 79,
+   "end": 82,
+   "text": "the",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 72,
+    "end": 89,
+    "text": "across the street",
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 60,
+   "start": 83,
+   "end": 89,
+   "text": "street",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 72,
+    "end": 89,
+    "text": "across the street",
+    "es": "cruzando la calle"
    }
   },
   {
@@ -1569,6 +1992,19 @@
     "end": 239,
     "text": "turned white",
     "es": "se volvió blanca"
+   }
+  },
+  {
+   "p": 61,
+   "start": 90,
+   "end": 97,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 90,
+    "end": 105,
+    "text": "weather station",
+    "es": "estación meteorológica"
    }
   },
   {
@@ -1589,6 +2025,19 @@
    "start": 6,
    "end": 12,
    "text": "zoomed",
+   "sense": "zoom_in",
+   "chunk": {
+    "start": 6,
+    "end": 15,
+    "text": "zoomed in",
+    "es": "acercó la imagen"
+   }
+  },
+  {
+   "p": 64,
+   "start": 13,
+   "end": 15,
+   "text": "in",
    "sense": "zoom_in",
    "chunk": {
     "start": 6,
@@ -1620,6 +2069,45 @@
   },
   {
    "p": 65,
+   "start": 24,
+   "end": 26,
+   "text": "at",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 24,
+    "end": 40,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 65,
+   "start": 27,
+   "end": 30,
+   "text": "the",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 24,
+    "end": 40,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 65,
+   "start": 31,
+   "end": 35,
+   "text": "same",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 24,
+    "end": 40,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 65,
    "start": 36,
    "end": 40,
    "text": "time",
@@ -1636,12 +2124,38 @@
    "start": 35,
    "end": 41,
    "text": "across",
-   "sense": "across_street",
+   "sense": "cross_street",
    "chunk": {
     "start": 35,
     "end": 52,
     "text": "across the street",
-    "es": "al otro lado de la calle"
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 67,
+   "start": 42,
+   "end": 45,
+   "text": "the",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 35,
+    "end": 52,
+    "text": "across the street",
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 67,
+   "start": 46,
+   "end": 52,
+   "text": "street",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 35,
+    "end": 52,
+    "text": "across the street",
+    "es": "cruzando la calle"
    }
   },
   {
@@ -1688,6 +2202,32 @@
   },
   {
    "p": 68,
+   "start": 62,
+   "end": 64,
+   "text": "on",
+   "sense": "on_the_way",
+   "chunk": {
+    "start": 62,
+    "end": 77,
+    "text": "on the way over",
+    "es": "de camino"
+   }
+  },
+  {
+   "p": 68,
+   "start": 65,
+   "end": 68,
+   "text": "the",
+   "sense": "on_the_way",
+   "chunk": {
+    "start": 62,
+    "end": 77,
+    "text": "on the way over",
+    "es": "de camino"
+   }
+  },
+  {
+   "p": 68,
    "start": 69,
    "end": 72,
    "text": "way",
@@ -1701,9 +2241,35 @@
   },
   {
    "p": 68,
+   "start": 73,
+   "end": 77,
+   "text": "over",
+   "sense": "on_the_way",
+   "chunk": {
+    "start": 62,
+    "end": 77,
+    "text": "on the way over",
+    "es": "de camino"
+   }
+  },
+  {
+   "p": 68,
    "start": 113,
    "end": 117,
    "text": "came",
+   "sense": "come_out",
+   "chunk": {
+    "start": 113,
+    "end": 130,
+    "text": "came out too fast",
+    "es": "le salió demasiado rápido"
+   }
+  },
+  {
+   "p": 68,
+   "start": 118,
+   "end": 121,
+   "text": "out",
    "sense": "come_out",
    "chunk": {
     "start": 113,
@@ -1727,6 +2293,45 @@
   },
   {
    "p": 69,
+   "start": 37,
+   "end": 40,
+   "text": "the",
+   "sense": "across_street",
+   "chunk": {
+    "start": 30,
+    "end": 47,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 69,
+   "start": 41,
+   "end": 47,
+   "text": "street",
+   "sense": "across_street",
+   "chunk": {
+    "start": 30,
+    "end": 47,
+    "text": "across the street",
+    "es": "al otro lado de la calle"
+   }
+  },
+  {
+   "p": 69,
+   "start": 59,
+   "end": 66,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 59,
+    "end": 74,
+    "text": "weather station",
+    "es": "estación meteorológica"
+   }
+  },
+  {
+   "p": 69,
    "start": 67,
    "end": 74,
    "text": "station",
@@ -1736,6 +2341,19 @@
     "end": 74,
     "text": "weather station",
     "es": "estación meteorológica"
+   }
+  },
+  {
+   "p": 70,
+   "start": 66,
+   "end": 70,
+   "text": "over",
+   "sense": "call_over",
+   "chunk": {
+    "start": 59,
+    "end": 83,
+    "text": "called over her shoulder",
+    "es": "gritó por encima del hombro"
    }
   },
   {
@@ -1779,9 +2397,35 @@
   },
   {
    "p": 71,
+   "start": 131,
+   "end": 133,
+   "text": "in",
+   "sense": "in_charge",
+   "chunk": {
+    "start": 131,
+    "end": 154,
+    "text": "in charge of the baking",
+    "es": "a cargo del horneado"
+   }
+  },
+  {
+   "p": 71,
    "start": 134,
    "end": 140,
    "text": "charge",
+   "sense": "in_charge",
+   "chunk": {
+    "start": 131,
+    "end": 154,
+    "text": "in charge of the baking",
+    "es": "a cargo del horneado"
+   }
+  },
+  {
+   "p": 71,
+   "start": 141,
+   "end": 143,
+   "text": "of",
    "sense": "in_charge",
    "chunk": {
     "start": 131,
@@ -1811,10 +2455,62 @@
    }
   },
   {
+   "p": 71,
+   "start": 274,
+   "end": 278,
+   "text": "head",
+   "sense": "shake_amazement",
+   "chunk": {
+    "start": 264,
+    "end": 291,
+    "text": "shook his head in amazement",
+    "es": "sacudió la cabeza asombrado"
+   }
+  },
+  {
+   "p": 71,
+   "start": 279,
+   "end": 281,
+   "text": "in",
+   "sense": "shake_amazement",
+   "chunk": {
+    "start": 264,
+    "end": 291,
+    "text": "shook his head in amazement",
+    "es": "sacudió la cabeza asombrado"
+   }
+  },
+  {
+   "p": 71,
+   "start": 282,
+   "end": 291,
+   "text": "amazement",
+   "sense": "shake_amazement",
+   "chunk": {
+    "start": 264,
+    "end": 291,
+    "text": "shook his head in amazement",
+    "es": "sacudió la cabeza asombrado"
+   }
+  },
+  {
    "p": 72,
    "start": 41,
    "end": 45,
    "text": "turn",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 41,
+    "end": 51,
+    "text": "turn it on",
+    "es": "lo enciendo"
+   }
+  },
+  {
+   "p": 72,
+   "start": 49,
+   "end": 51,
+   "text": "on",
    "sense": "turn_on",
    "chunk": {
     "start": 41,
@@ -1853,6 +2549,19 @@
   },
   {
    "p": 75,
+   "start": 9,
+   "end": 16,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 9,
+    "end": 24,
+    "text": "weather station",
+    "es": "estación meteorológica"
+   }
+  },
+  {
+   "p": 75,
    "start": 17,
    "end": 24,
    "text": "station",
@@ -1870,6 +2579,19 @@
    "end": 90,
    "text": "chimney",
    "sense": "chimney"
+  },
+  {
+   "p": 77,
+   "start": 100,
+   "end": 102,
+   "text": "no",
+   "sense": "no_idea",
+   "chunk": {
+    "start": 94,
+    "end": 107,
+    "text": "I had no idea",
+    "es": "No tenía ni idea"
+   }
   },
   {
    "p": 77,
@@ -1893,6 +2615,32 @@
   },
   {
    "p": 80,
+   "start": 0,
+   "end": 2,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 80,
+   "start": 3,
+   "end": 6,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 80,
    "start": 7,
    "end": 10,
    "text": "end",
@@ -1902,6 +2650,19 @@
     "end": 10,
     "text": "In the end",
     "es": "Al final"
+   }
+  },
+  {
+   "p": 80,
+   "start": 115,
+   "end": 122,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 115,
+    "end": 130,
+    "text": "weather station",
+    "es": "estación meteorológica"
    }
   },
   {
@@ -1939,9 +2700,35 @@
   },
   {
    "p": 81,
+   "start": 80,
+   "end": 82,
+   "text": "up",
+   "sense": "write_up",
+   "chunk": {
+    "start": 74,
+    "end": 102,
+    "text": "write up their investigation",
+    "es": "redactar su investigación"
+   }
+  },
+  {
+   "p": 81,
    "start": 142,
    "end": 146,
    "text": "high",
+   "sense": "high_school",
+   "chunk": {
+    "start": 142,
+    "end": 162,
+    "text": "high school students",
+    "es": "estudiantes de secundaria"
+   }
+  },
+  {
+   "p": 81,
+   "start": 147,
+   "end": 153,
+   "text": "school",
    "sense": "high_school",
    "chunk": {
     "start": 142,
@@ -1987,6 +2774,19 @@
   },
   {
    "p": 83,
+   "start": 63,
+   "end": 67,
+   "text": "fish",
+   "sense": "fish_tank",
+   "chunk": {
+    "start": 63,
+    "end": 72,
+    "text": "fish tank",
+    "es": "pecera"
+   }
+  },
+  {
+   "p": 83,
    "start": 68,
    "end": 72,
    "text": "tank",
@@ -2027,6 +2827,19 @@
   },
   {
    "p": 83,
+   "start": 202,
+   "end": 209,
+   "text": "against",
+   "sense": "test_against",
+   "chunk": {
+    "start": 192,
+    "end": 229,
+    "text": "tested it against a better instrument",
+    "es": "contrastarlo con un instrumento mejor"
+   }
+  },
+  {
+   "p": 83,
    "start": 247,
    "end": 253,
    "text": "nodded",
@@ -2037,6 +2850,19 @@
    "start": 258,
    "end": 263,
    "text": "wrote",
+   "sense": "write_down",
+   "chunk": {
+    "start": 258,
+    "end": 278,
+    "text": "wrote something down",
+    "es": "apuntó algo"
+   }
+  },
+  {
+   "p": 83,
+   "start": 274,
+   "end": 278,
+   "text": "down",
    "sense": "write_down",
    "chunk": {
     "start": 258,
@@ -2080,6 +2906,19 @@
    }
   },
   {
+   "p": 85,
+   "start": 130,
+   "end": 134,
+   "text": "back",
+   "sense": "send_back",
+   "chunk": {
+    "start": 114,
+    "end": 134,
+    "text": "sent the sensor back",
+    "es": "devuelto el sensor"
+   }
+  },
+  {
    "p": 86,
    "start": 37,
    "end": 46,
@@ -2105,12 +2944,38 @@
    "start": 49,
    "end": 55,
    "text": "across",
-   "sense": "across_street",
+   "sense": "cross_street",
    "chunk": {
     "start": 49,
     "end": 66,
     "text": "across the street",
-    "es": "al otro lado de la calle"
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 89,
+   "start": 56,
+   "end": 59,
+   "text": "the",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 49,
+    "end": 66,
+    "text": "across the street",
+    "es": "cruzando la calle"
+   }
+  },
+  {
+   "p": 89,
+   "start": 60,
+   "end": 66,
+   "text": "street",
+   "sense": "cross_street",
+   "chunk": {
+    "start": 49,
+    "end": 66,
+    "text": "across the street",
+    "es": "cruzando la calle"
    }
   },
   {
@@ -2119,6 +2984,32 @@
    "end": 158,
    "text": "loaf",
    "sense": "loaf"
+  },
+  {
+   "p": 91,
+   "start": 51,
+   "end": 54,
+   "text": "out",
+   "sense": "out_of_habit",
+   "chunk": {
+    "start": 51,
+    "end": 63,
+    "text": "out of habit",
+    "es": "por costumbre"
+   }
+  },
+  {
+   "p": 91,
+   "start": 55,
+   "end": 57,
+   "text": "of",
+   "sense": "out_of_habit",
+   "chunk": {
+    "start": 51,
+    "end": 63,
+    "text": "out of habit",
+    "es": "por costumbre"
+   }
   },
   {
    "p": 91,
@@ -2131,6 +3022,19 @@
     "end": 63,
     "text": "out of habit",
     "es": "por costumbre"
+   }
+  },
+  {
+   "p": 91,
+   "start": 81,
+   "end": 88,
+   "text": "weather",
+   "sense": "weather_station",
+   "chunk": {
+    "start": 81,
+    "end": 96,
+    "text": "weather station",
+    "es": "estación meteorológica"
    }
   },
   {
@@ -2152,6 +3056,19 @@
    "end": 143,
    "text": "smooth",
    "sense": "smooth"
+  },
+  {
+   "p": 92,
+   "start": 1,
+   "end": 7,
+   "text": "What's",
+   "sense": "whats_wrong",
+   "chunk": {
+    "start": 1,
+    "end": 13,
+    "text": "What's wrong",
+    "es": "¿Qué te pasa?"
+   }
   },
   {
    "p": 92,
@@ -2188,9 +3105,35 @@
   },
   {
    "p": 95,
+   "start": 10,
+   "end": 14,
+   "text": "down",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 6,
+    "end": 24,
+    "text": "put down her bread",
+    "es": "dejó el pan"
+   }
+  },
+  {
+   "p": 95,
    "start": 29,
    "end": 33,
    "text": "took",
+   "sense": "take_out_nb",
+   "chunk": {
+    "start": 29,
+    "end": 50,
+    "text": "took out her notebook",
+    "es": "sacó la libreta"
+   }
+  },
+  {
+   "p": 95,
+   "start": 34,
+   "end": 37,
+   "text": "out",
    "sense": "take_out_nb",
    "chunk": {
     "start": 29,

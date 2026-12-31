@@ -354,9 +354,35 @@
   },
   {
    "p": 6,
+   "start": 70,
+   "end": 71,
+   "text": "a",
+   "sense": "a_lot_of",
+   "chunk": {
+    "start": 70,
+    "end": 78,
+    "text": "a lot of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 6,
    "start": 72,
    "end": 75,
    "text": "lot",
+   "sense": "a_lot_of",
+   "chunk": {
+    "start": 70,
+    "end": 78,
+    "text": "a lot of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 6,
+   "start": 76,
+   "end": 78,
+   "text": "of",
    "sense": "a_lot_of",
    "chunk": {
     "start": 70,
@@ -458,6 +484,19 @@
    "end": 9,
    "text": "works",
    "sense": "work"
+  },
+  {
+   "p": 11,
+   "start": 1,
+   "end": 3,
+   "text": "Of",
+   "sense": "of_course",
+   "chunk": {
+    "start": 1,
+    "end": 10,
+    "text": "Of course",
+    "es": "claro, por supuesto"
+   }
   },
   {
    "p": 11,

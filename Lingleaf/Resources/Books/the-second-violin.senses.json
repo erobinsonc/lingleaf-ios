@@ -1469,6 +1469,19 @@
   },
   {
    "p": 2,
+   "start": 168,
+   "end": 173,
+   "text": "inner",
+   "sense": "inner_suburb",
+   "chunk": {
+    "start": 168,
+    "end": 180,
+    "text": "inner suburb",
+    "es": "barrio cercano al centro"
+   }
+  },
+  {
+   "p": 2,
    "start": 174,
    "end": 180,
    "text": "suburb",
@@ -1485,6 +1498,19 @@
    "start": 331,
    "end": 335,
    "text": "gone",
+   "sense": "go_off_bomb",
+   "chunk": {
+    "start": 308,
+    "end": 339,
+    "text": "a small flour bomb had gone off",
+    "es": "hubiera explotado una pequeña bomba de harina"
+   }
+  },
+  {
+   "p": 2,
+   "start": 336,
+   "end": 339,
+   "text": "off",
    "sense": "go_off_bomb",
    "chunk": {
     "start": 308,
@@ -1550,6 +1576,19 @@
   },
   {
    "p": 4,
+   "start": 162,
+   "end": 165,
+   "text": "out",
+   "sense": "work_out",
+   "chunk": {
+    "start": 157,
+    "end": 176,
+    "text": "work out how to say",
+    "es": "averiguar cómo decir"
+   }
+  },
+  {
+   "p": 4,
    "start": 335,
    "end": 340,
    "text": "wrong",
@@ -1572,6 +1611,32 @@
     "end": 69,
     "text": "reaching for the sour cream",
     "es": "extendía la mano hacia la crema agria"
+   }
+  },
+  {
+   "p": 6,
+   "start": 51,
+   "end": 54,
+   "text": "for",
+   "sense": "reach_for2",
+   "chunk": {
+    "start": 42,
+    "end": 69,
+    "text": "reaching for the sour cream",
+    "es": "extendía la mano hacia la crema agria"
+   }
+  },
+  {
+   "p": 6,
+   "start": 59,
+   "end": 63,
+   "text": "sour",
+   "sense": "sour_cream",
+   "chunk": {
+    "start": 59,
+    "end": 69,
+    "text": "sour cream",
+    "es": "crema agria"
    }
   },
   {
@@ -1608,6 +1673,58 @@
    }
   },
   {
+   "p": 6,
+   "start": 121,
+   "end": 123,
+   "text": "in",
+   "sense": "catch_photo",
+   "chunk": {
+    "start": 114,
+    "end": 136,
+    "text": "caught in a photograph",
+    "es": "atrapado en una foto"
+   }
+  },
+  {
+   "p": 6,
+   "start": 124,
+   "end": 125,
+   "text": "a",
+   "sense": "catch_photo",
+   "chunk": {
+    "start": 114,
+    "end": 136,
+    "text": "caught in a photograph",
+    "es": "atrapado en una foto"
+   }
+  },
+  {
+   "p": 6,
+   "start": 126,
+   "end": 136,
+   "text": "photograph",
+   "sense": "catch_photo",
+   "chunk": {
+    "start": 114,
+    "end": 136,
+    "text": "caught in a photograph",
+    "es": "atrapado en una foto"
+   }
+  },
+  {
+   "p": 7,
+   "start": 35,
+   "end": 38,
+   "text": "You",
+   "sense": "you_mean",
+   "chunk": {
+    "start": 35,
+    "end": 43,
+    "text": "You mean",
+    "es": "¿Quieres decir"
+   }
+  },
+  {
    "p": 7,
    "start": 39,
    "end": 43,
@@ -1618,6 +1735,32 @@
     "end": 43,
     "text": "You mean",
     "es": "¿Quieres decir"
+   }
+  },
+  {
+   "p": 7,
+   "start": 44,
+   "end": 48,
+   "text": "take",
+   "sense": "take_break",
+   "chunk": {
+    "start": 44,
+    "end": 56,
+    "text": "take a break",
+    "es": "tomarte un descanso"
+   }
+  },
+  {
+   "p": 7,
+   "start": 49,
+   "end": 50,
+   "text": "a",
+   "sense": "take_break",
+   "chunk": {
+    "start": 44,
+    "end": 56,
+    "text": "take a break",
+    "es": "tomarte un descanso"
    }
   },
   {
@@ -1651,6 +1794,19 @@
    "start": 30,
    "end": 33,
    "text": "put",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 30,
+    "end": 47,
+    "text": "put down her fork",
+    "es": "dejó el tenedor"
+   }
+  },
+  {
+   "p": 8,
+   "start": 34,
+   "end": 38,
+   "text": "down",
    "sense": "put_down_object",
    "chunk": {
     "start": 30,
@@ -1709,6 +1865,19 @@
   },
   {
    "p": 9,
+   "start": 165,
+   "end": 167,
+   "text": "in",
+   "sense": "in_advance",
+   "chunk": {
+    "start": 165,
+    "end": 175,
+    "text": "in advance",
+    "es": "de antemano"
+   }
+  },
+  {
+   "p": 9,
    "start": 168,
    "end": 175,
    "text": "advance",
@@ -1726,6 +1895,19 @@
    "end": 57,
    "text": "passed",
    "sense": "pass_food2"
+  },
+  {
+   "p": 12,
+   "start": 75,
+   "end": 79,
+   "text": "sour",
+   "sense": "sour_cream",
+   "chunk": {
+    "start": 71,
+    "end": 85,
+    "text": "the sour cream",
+    "es": "la crema agria"
+   }
   },
   {
    "p": 12,
@@ -1749,6 +1931,19 @@
   },
   {
    "p": 12,
+   "start": 198,
+   "end": 202,
+   "text": "sour",
+   "sense": "sour_cream",
+   "chunk": {
+    "start": 194,
+    "end": 208,
+    "text": "the sour cream",
+    "es": "la crema agria"
+   }
+  },
+  {
+   "p": 12,
    "start": 203,
    "end": 208,
    "text": "cream",
@@ -1765,6 +1960,19 @@
    "start": 57,
    "end": 63,
    "text": "second",
+   "sense": "second_violin",
+   "chunk": {
+    "start": 57,
+    "end": 70,
+    "text": "second violin",
+    "es": "segundo violín"
+   }
+  },
+  {
+   "p": 18,
+   "start": 64,
+   "end": 70,
+   "text": "violin",
    "sense": "second_violin",
    "chunk": {
     "start": 57,
@@ -1889,6 +2097,19 @@
   },
   {
    "p": 20,
+   "start": 29,
+   "end": 32,
+   "text": "out",
+   "sense": "call_out",
+   "chunk": {
+    "start": 22,
+    "end": 32,
+    "text": "called out",
+    "es": "decía en voz alta"
+   }
+  },
+  {
+   "p": 20,
    "start": 92,
    "end": 98,
    "text": "margin",
@@ -1947,6 +2168,19 @@
    "start": 298,
    "end": 303,
    "text": "given",
+   "sense": "give_up_music",
+   "chunk": {
+    "start": 298,
+    "end": 321,
+    "text": "given up her own violin",
+    "es": "dejado su propio violín"
+   }
+  },
+  {
+   "p": 23,
+   "start": 304,
+   "end": 306,
+   "text": "up",
    "sense": "give_up_music",
    "chunk": {
     "start": 298,
@@ -2118,6 +2352,19 @@
   },
   {
    "p": 29,
+   "start": 145,
+   "end": 150,
+   "text": "music",
+   "sense": "music_stand",
+   "chunk": {
+    "start": 145,
+    "end": 156,
+    "text": "music stand",
+    "es": "atril"
+   }
+  },
+  {
+   "p": 29,
    "start": 151,
    "end": 156,
    "text": "stand",
@@ -2180,6 +2427,19 @@
   },
   {
    "p": 38,
+   "start": 9,
+   "end": 12,
+   "text": "you",
+   "sense": "you_mean",
+   "chunk": {
+    "start": 9,
+    "end": 17,
+    "text": "you mean",
+    "es": "quieres decir"
+   }
+  },
+  {
+   "p": 38,
    "start": 13,
    "end": 17,
    "text": "mean",
@@ -2202,6 +2462,19 @@
     "end": 7,
     "text": "I mean",
     "es": "Quiero decir"
+   }
+  },
+  {
+   "p": 39,
+   "start": 100,
+   "end": 102,
+   "text": "in",
+   "sense": "in_tune",
+   "chunk": {
+    "start": 100,
+    "end": 107,
+    "text": "in tune",
+    "es": "afinado"
    }
   },
   {
@@ -2230,6 +2503,19 @@
    "end": 175,
    "text": "Bunbun",
    "sense": "bunbun"
+  },
+  {
+   "p": 39,
+   "start": 224,
+   "end": 227,
+   "text": "can",
+   "sense": "can_tell",
+   "chunk": {
+    "start": 222,
+    "end": 232,
+    "text": "I can tell",
+    "es": "noto"
+   }
   },
   {
    "p": 39,
@@ -2272,6 +2558,19 @@
    }
   },
   {
+   "p": 39,
+   "start": 481,
+   "end": 483,
+   "text": "to",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 468,
+    "end": 489,
+    "text": "I'm supposed to reach",
+    "es": "se supone que tengo que alcanzar"
+   }
+  },
+  {
    "p": 40,
    "start": 13,
    "end": 24,
@@ -2284,6 +2583,19 @@
    "end": 46,
    "text": "still",
    "sense": "still_hands"
+  },
+  {
+   "p": 42,
+   "start": 11,
+   "end": 15,
+   "text": "make",
+   "sense": "make_sense",
+   "chunk": {
+    "start": 11,
+    "end": 21,
+    "text": "make sense",
+    "es": "tiene sentido"
+   }
   },
   {
    "p": 42,
@@ -2355,6 +2667,19 @@
   },
   {
    "p": 49,
+   "start": 98,
+   "end": 104,
+   "text": "change",
+   "sense": "change_mind",
+   "chunk": {
+    "start": 98,
+    "end": 112,
+    "text": "change my mind",
+    "es": "cambiar de opinión"
+   }
+  },
+  {
+   "p": 49,
    "start": 108,
    "end": 112,
    "text": "mind",
@@ -2375,6 +2700,32 @@
   },
   {
    "p": 52,
+   "start": 68,
+   "end": 73,
+   "text": "quite",
+   "sense": "quite_a",
+   "chunk": {
+    "start": 68,
+    "end": 84,
+    "text": "quite a sentence",
+    "es": "toda una frase"
+   }
+  },
+  {
+   "p": 52,
+   "start": 74,
+   "end": 75,
+   "text": "a",
+   "sense": "quite_a",
+   "chunk": {
+    "start": 68,
+    "end": 84,
+    "text": "quite a sentence",
+    "es": "toda una frase"
+   }
+  },
+  {
+   "p": 52,
    "start": 76,
    "end": 84,
    "text": "sentence",
@@ -2382,6 +2733,32 @@
    "chunk": {
     "start": 68,
     "end": 84,
+    "text": "quite a sentence",
+    "es": "toda una frase"
+   }
+  },
+  {
+   "p": 53,
+   "start": 6,
+   "end": 11,
+   "text": "quite",
+   "sense": "quite_a",
+   "chunk": {
+    "start": 6,
+    "end": 22,
+    "text": "quite a sentence",
+    "es": "toda una frase"
+   }
+  },
+  {
+   "p": 53,
+   "start": 12,
+   "end": 13,
+   "text": "a",
+   "sense": "quite_a",
+   "chunk": {
+    "start": 6,
+    "end": 22,
     "text": "quite a sentence",
     "es": "toda una frase"
    }
@@ -2405,6 +2782,32 @@
    "end": 214,
    "text": "either",
    "sense": "either_neither"
+  },
+  {
+   "p": 56,
+   "start": 83,
+   "end": 87,
+   "text": "hard",
+   "sense": "hard_to_read",
+   "chunk": {
+    "start": 83,
+    "end": 95,
+    "text": "hard to read",
+    "es": "difícil de interpretar"
+   }
+  },
+  {
+   "p": 56,
+   "start": 88,
+   "end": 90,
+   "text": "to",
+   "sense": "hard_to_read",
+   "chunk": {
+    "start": 83,
+    "end": 95,
+    "text": "hard to read",
+    "es": "difícil de interpretar"
+   }
   },
   {
    "p": 56,
@@ -2515,6 +2918,19 @@
   },
   {
    "p": 62,
+   "start": 350,
+   "end": 352,
+   "text": "by",
+   "sense": "stop_by2",
+   "chunk": {
+    "start": 342,
+    "end": 352,
+    "text": "stopped by",
+    "es": "se pasaba"
+   }
+  },
+  {
+   "p": 62,
    "start": 363,
    "end": 368,
    "text": "shift",
@@ -2560,6 +2976,19 @@
    "start": 112,
    "end": 115,
    "text": "put",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 112,
+    "end": 132,
+    "text": "put down her own cup",
+    "es": "dejó su taza"
+   }
+  },
+  {
+   "p": 63,
+   "start": 116,
+   "end": 120,
+   "text": "down",
    "sense": "put_down_object",
    "chunk": {
     "start": 112,
@@ -2654,6 +3083,19 @@
   },
   {
    "p": 79,
+   "start": 502,
+   "end": 509,
+   "text": "concert",
+   "sense": "concert_hall",
+   "chunk": {
+    "start": 502,
+    "end": 514,
+    "text": "concert hall",
+    "es": "sala de conciertos"
+   }
+  },
+  {
+   "p": 79,
    "start": 510,
    "end": 514,
    "text": "hall",
@@ -2670,6 +3112,19 @@
    "start": 27,
    "end": 31,
    "text": "went",
+   "sense": "go_on",
+   "chunk": {
+    "start": 27,
+    "end": 34,
+    "text": "went on",
+    "es": "continuó"
+   }
+  },
+  {
+   "p": 81,
+   "start": 32,
+   "end": 34,
+   "text": "on",
    "sense": "go_on",
    "chunk": {
     "start": 27,
@@ -2790,6 +3245,19 @@
    }
   },
   {
+   "p": 93,
+   "start": 165,
+   "end": 169,
+   "text": "down",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 161,
+    "end": 177,
+    "text": "put down her cup",
+    "es": "dejó la taza"
+   }
+  },
+  {
    "p": 95,
    "start": 28,
    "end": 33,
@@ -2801,6 +3269,19 @@
    "start": 6,
    "end": 11,
    "text": "shook",
+   "sense": "shake_head",
+   "chunk": {
+    "start": 6,
+    "end": 20,
+    "text": "shook her head",
+    "es": "negó con la cabeza"
+   }
+  },
+  {
+   "p": 96,
+   "start": 16,
+   "end": 20,
+   "text": "head",
    "sense": "shake_head",
    "chunk": {
     "start": 6,
@@ -2824,6 +3305,19 @@
   },
   {
    "p": 97,
+   "start": 16,
+   "end": 18,
+   "text": "up",
+   "sense": "make_up_invent",
+   "chunk": {
+    "start": 5,
+    "end": 18,
+    "text": "makes them up",
+    "es": "se las inventa"
+   }
+  },
+  {
+   "p": 97,
    "start": 147,
    "end": 151,
    "text": "bars",
@@ -2835,6 +3329,19 @@
    "end": 37,
    "text": "jacaranda",
    "sense": "jacaranda"
+  },
+  {
+   "p": 98,
+   "start": 104,
+   "end": 109,
+   "text": "front",
+   "sense": "front_room",
+   "chunk": {
+    "start": 104,
+    "end": 114,
+    "text": "front room",
+    "es": "sala"
+   }
   },
   {
    "p": 98,
@@ -2861,6 +3368,19 @@
    "start": 215,
    "end": 223,
    "text": "occurred",
+   "sense": "it_occurred",
+   "chunk": {
+    "start": 212,
+    "end": 230,
+    "text": "It occurred to her",
+    "es": "Se le ocurrió"
+   }
+  },
+  {
+   "p": 98,
+   "start": 224,
+   "end": 226,
+   "text": "to",
    "sense": "it_occurred",
    "chunk": {
     "start": 212,
@@ -2926,6 +3446,19 @@
   },
   {
    "p": 100,
+   "start": 234,
+   "end": 236,
+   "text": "in",
+   "sense": "bring_in_music",
+   "chunk": {
+    "start": 223,
+    "end": 236,
+    "text": "brought it in",
+    "es": "la trajo"
+   }
+  },
+  {
+   "p": 100,
    "start": 268,
    "end": 275,
    "text": "section",
@@ -2957,6 +3490,19 @@
    "start": 81,
    "end": 87,
    "text": "turned",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 81,
+    "end": 101,
+    "text": "turned on the faucet",
+    "es": "abría la llave"
+   }
+  },
+  {
+   "p": 101,
+   "start": 88,
+   "end": 90,
+   "text": "on",
    "sense": "turn_on",
    "chunk": {
     "start": 81,
@@ -3015,6 +3561,19 @@
   },
   {
    "p": 103,
+   "start": 160,
+   "end": 163,
+   "text": "off",
+   "sense": "step_off",
+   "chunk": {
+    "start": 151,
+    "end": 171,
+    "text": "stepping off a ledge",
+    "es": "saltar de una cornisa"
+   }
+  },
+  {
+   "p": 103,
    "start": 166,
    "end": 171,
    "text": "ledge",
@@ -3032,6 +3591,19 @@
    "start": 253,
    "end": 261,
    "text": "supposed",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 246,
+    "end": 264,
+    "text": "it was supposed to",
+    "es": "debía"
+   }
+  },
+  {
+   "p": 103,
+   "start": 262,
+   "end": 264,
+   "text": "to",
    "sense": "supposed_to",
    "chunk": {
     "start": 246,
@@ -3075,6 +3647,32 @@
   },
   {
    "p": 106,
+   "start": 147,
+   "end": 152,
+   "text": "paint",
+   "sense": "strip_paint",
+   "chunk": {
+    "start": 141,
+    "end": 152,
+    "text": "strip paint",
+    "es": "arrancar la pintura"
+   }
+  },
+  {
+   "p": 106,
+   "start": 196,
+   "end": 202,
+   "text": "string",
+   "sense": "string_quartet",
+   "chunk": {
+    "start": 196,
+    "end": 210,
+    "text": "string quartet",
+    "es": "cuarteto de cuerda"
+   }
+  },
+  {
+   "p": 106,
    "start": 203,
    "end": 210,
    "text": "quartet",
@@ -3084,6 +3682,19 @@
     "end": 210,
     "text": "string quartet",
     "es": "cuarteto de cuerda"
+   }
+  },
+  {
+   "p": 106,
+   "start": 232,
+   "end": 239,
+   "text": "washing",
+   "sense": "washing_machine",
+   "chunk": {
+    "start": 232,
+    "end": 247,
+    "text": "washing machine",
+    "es": "lavadora"
    }
   },
   {
@@ -3104,6 +3715,19 @@
    "start": 27,
    "end": 31,
    "text": "tell",
+   "sense": "tell_from",
+   "chunk": {
+    "start": 27,
+    "end": 57,
+    "text": "tell the music from the fridge",
+    "es": "distinguir la música del refrigerador"
+   }
+  },
+  {
+   "p": 108,
+   "start": 42,
+   "end": 46,
+   "text": "from",
    "sense": "tell_from",
    "chunk": {
     "start": 27,
@@ -3144,6 +3768,19 @@
    "end": 224,
    "text": "monitor",
    "sense": "monitor_med"
+  },
+  {
+   "p": 110,
+   "start": 46,
+   "end": 48,
+   "text": "at",
+   "sense": "at_last",
+   "chunk": {
+    "start": 46,
+    "end": 53,
+    "text": "at last",
+    "es": "por fin"
+   }
   },
   {
    "p": 110,
@@ -3222,6 +3859,19 @@
   },
   {
    "p": 120,
+   "start": 13,
+   "end": 17,
+   "text": "over",
+   "sense": "hand_over_phone",
+   "chunk": {
+    "start": 6,
+    "end": 27,
+    "text": "handed over the phone",
+    "es": "le pasó el teléfono"
+   }
+  },
+  {
+   "p": 120,
    "start": 254,
    "end": 260,
    "text": "Bunbun",
@@ -3232,6 +3882,19 @@
    "start": 36,
    "end": 40,
    "text": "give",
+   "sense": "give_back",
+   "chunk": {
+    "start": 36,
+    "end": 55,
+    "text": "give back the phone",
+    "es": "devolver el teléfono"
+   }
+  },
+  {
+   "p": 121,
+   "start": 41,
+   "end": 45,
+   "text": "back",
    "sense": "give_back",
    "chunk": {
     "start": 36,
@@ -3275,6 +3938,32 @@
   },
   {
    "p": 123,
+   "start": 78,
+   "end": 82,
+   "text": "sick",
+   "sense": "sick_nerves",
+   "chunk": {
+    "start": 78,
+    "end": 94,
+    "text": "sick with nerves",
+    "es": "con náuseas de los nervios"
+   }
+  },
+  {
+   "p": 123,
+   "start": 83,
+   "end": 87,
+   "text": "with",
+   "sense": "sick_nerves",
+   "chunk": {
+    "start": 78,
+    "end": 94,
+    "text": "sick with nerves",
+    "es": "con náuseas de los nervios"
+   }
+  },
+  {
+   "p": 123,
    "start": 88,
    "end": 94,
    "text": "nerves",
@@ -3292,6 +3981,19 @@
    "end": 118,
    "text": "Actually",
    "sense": "actually_really"
+  },
+  {
+   "p": 125,
+   "start": 271,
+   "end": 272,
+   "text": "a",
+   "sense": "see_ghost",
+   "chunk": {
+    "start": 266,
+    "end": 278,
+    "text": "seen a ghost",
+    "es": "visto un fantasma"
+   }
   },
   {
    "p": 125,
@@ -3326,6 +4028,32 @@
    "end": 112,
    "text": "floor",
    "sense": "floor_ground"
+  },
+  {
+   "p": 127,
+   "start": 150,
+   "end": 154,
+   "text": "seen",
+   "sense": "see_better_days",
+   "chunk": {
+    "start": 146,
+    "end": 166,
+    "text": "had seen better days",
+    "es": "había conocido tiempos mejores"
+   }
+  },
+  {
+   "p": 127,
+   "start": 155,
+   "end": 161,
+   "text": "better",
+   "sense": "see_better_days",
+   "chunk": {
+    "start": 146,
+    "end": 166,
+    "text": "had seen better days",
+    "es": "había conocido tiempos mejores"
+   }
   },
   {
    "p": 127,
@@ -3406,6 +4134,32 @@
     "end": 204,
     "text": "nearly fell over",
     "es": "casi se caían"
+   }
+  },
+  {
+   "p": 129,
+   "start": 200,
+   "end": 204,
+   "text": "over",
+   "sense": "fall_over",
+   "chunk": {
+    "start": 188,
+    "end": 204,
+    "text": "nearly fell over",
+    "es": "casi se caían"
+   }
+  },
+  {
+   "p": 129,
+   "start": 251,
+   "end": 255,
+   "text": "folk",
+   "sense": "folk_dance",
+   "chunk": {
+    "start": 251,
+    "end": 261,
+    "text": "folk dance",
+    "es": "danza popular"
    }
   },
   {
@@ -3511,6 +4265,19 @@
    }
   },
   {
+   "p": 136,
+   "start": 62,
+   "end": 66,
+   "text": "down",
+   "sense": "come_down",
+   "chunk": {
+    "start": 57,
+    "end": 74,
+    "text": "came down an inch",
+    "es": "bajaron un poco"
+   }
+  },
+  {
    "p": 137,
    "start": 184,
    "end": 187,
@@ -3586,6 +4353,19 @@
    }
   },
   {
+   "p": 139,
+   "start": 237,
+   "end": 239,
+   "text": "on",
+   "sense": "go_on_speak",
+   "chunk": {
+    "start": 234,
+    "end": 239,
+    "text": "Go on",
+    "es": "Adelante"
+   }
+  },
+  {
    "p": 141,
    "start": 53,
    "end": 58,
@@ -3612,6 +4392,19 @@
    "end": 115,
    "text": "phrase",
    "sense": "phrase_music"
+  },
+  {
+   "p": 141,
+   "start": 156,
+   "end": 161,
+   "text": "front",
+   "sense": "front_row",
+   "chunk": {
+    "start": 156,
+    "end": 165,
+    "text": "front row",
+    "es": "primera fila"
+   }
   },
   {
    "p": 141,
@@ -3648,6 +4441,19 @@
   },
   {
    "p": 142,
+   "start": 67,
+   "end": 69,
+   "text": "to",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 50,
+    "end": 69,
+    "text": "she was supposed to",
+    "es": "debía"
+   }
+  },
+  {
+   "p": 142,
    "start": 97,
    "end": 103,
    "text": "marked",
@@ -3662,6 +4468,19 @@
   },
   {
    "p": 142,
+   "start": 261,
+   "end": 263,
+   "text": "at",
+   "sense": "at_once",
+   "chunk": {
+    "start": 261,
+    "end": 268,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 142,
    "start": 264,
    "end": 268,
    "text": "once",
@@ -3671,6 +4490,32 @@
     "end": 268,
     "text": "at once",
     "es": "enseguida"
+   }
+  },
+  {
+   "p": 142,
+   "start": 324,
+   "end": 327,
+   "text": "set",
+   "sense": "set_pace",
+   "chunk": {
+    "start": 324,
+    "end": 336,
+    "text": "set the pace",
+    "es": "marcar el ritmo"
+   }
+  },
+  {
+   "p": 142,
+   "start": 328,
+   "end": 331,
+   "text": "the",
+   "sense": "set_pace",
+   "chunk": {
+    "start": 324,
+    "end": 336,
+    "text": "set the pace",
+    "es": "marcar el ritmo"
    }
   },
   {
@@ -3697,6 +4542,19 @@
     "end": 24,
     "text": "The room went very quiet",
     "es": "La sala se quedó en silencio"
+   }
+  },
+  {
+   "p": 143,
+   "start": 57,
+   "end": 62,
+   "text": "front",
+   "sense": "front_row",
+   "chunk": {
+    "start": 57,
+    "end": 66,
+    "text": "front row",
+    "es": "primera fila"
    }
   },
   {
@@ -3789,6 +4647,19 @@
   },
   {
    "p": 148,
+   "start": 124,
+   "end": 126,
+   "text": "up",
+   "sense": "pack_instrument",
+   "chunk": {
+    "start": 117,
+    "end": 141,
+    "text": "packed up her instrument",
+    "es": "guardó su instrumento"
+   }
+  },
+  {
+   "p": 148,
    "start": 200,
    "end": 204,
    "text": "cone",
@@ -3836,6 +4707,32 @@
    }
   },
   {
+   "p": 153,
+   "start": 30,
+   "end": 34,
+   "text": "down",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 26,
+    "end": 48,
+    "text": "put down his ice cream",
+    "es": "dejó el helado"
+   }
+  },
+  {
+   "p": 154,
+   "start": 135,
+   "end": 142,
+   "text": "concert",
+   "sense": "concert_hall",
+   "chunk": {
+    "start": 135,
+    "end": 147,
+    "text": "concert hall",
+    "es": "sala de conciertos"
+   }
+  },
+  {
    "p": 154,
    "start": 143,
    "end": 147,
@@ -3853,6 +4750,19 @@
    "start": 317,
    "end": 320,
    "text": "put",
+   "sense": "put_down_object",
+   "chunk": {
+    "start": 317,
+    "end": 343,
+    "text": "put down her plastic spoon",
+    "es": "dejó la cucharita de plástico"
+   }
+  },
+  {
+   "p": 154,
+   "start": 321,
+   "end": 325,
+   "text": "down",
    "sense": "put_down_object",
    "chunk": {
     "start": 317,
@@ -3911,6 +4821,19 @@
   },
   {
    "p": 158,
+   "start": 47,
+   "end": 49,
+   "text": "on",
+   "sense": "go_on",
+   "chunk": {
+    "start": 42,
+    "end": 49,
+    "text": "went on",
+    "es": "continuó"
+   }
+  },
+  {
+   "p": 158,
    "start": 96,
    "end": 103,
    "text": "lessons",
@@ -3948,6 +4871,19 @@
    "start": 32,
    "end": 38,
    "text": "turned",
+   "sense": "turn_to",
+   "chunk": {
+    "start": 32,
+    "end": 52,
+    "text": "turned to her mother",
+    "es": "se volvió hacia su madre"
+   }
+  },
+  {
+   "p": 163,
+   "start": 39,
+   "end": 41,
+   "text": "to",
    "sense": "turn_to",
    "chunk": {
     "start": 32,
@@ -4045,6 +4981,32 @@
    }
   },
   {
+   "p": 168,
+   "start": 72,
+   "end": 74,
+   "text": "up",
+   "sense": "pick_up",
+   "chunk": {
+    "start": 67,
+    "end": 83,
+    "text": "pick up a violin",
+    "es": "tomar un violín"
+   }
+  },
+  {
+   "p": 169,
+   "start": 41,
+   "end": 44,
+   "text": "the",
+   "sense": "whole_point",
+   "chunk": {
+    "start": 34,
+    "end": 50,
+    "text": "That's the point",
+    "es": "De eso se trata"
+   }
+  },
+  {
    "p": 169,
    "start": 45,
    "end": 50,
@@ -4092,6 +5054,19 @@
   },
   {
    "p": 174,
+   "start": 99,
+   "end": 105,
+   "text": "around",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 94,
+    "end": 105,
+    "text": "turn around",
+    "es": "se dieran la vuelta"
+   }
+  },
+  {
+   "p": 174,
    "start": 247,
    "end": 253,
    "text": "napkin",
@@ -4102,6 +5077,19 @@
    "start": 38,
    "end": 44,
    "text": "second",
+   "sense": "violin_rented",
+   "chunk": {
+    "start": 38,
+    "end": 51,
+    "text": "second violin",
+    "es": "segundo violín"
+   }
+  },
+  {
+   "p": 175,
+   "start": 45,
+   "end": 51,
+   "text": "violin",
    "sense": "violin_rented",
    "chunk": {
     "start": 38,
@@ -4129,6 +5117,19 @@
    "start": 198,
    "end": 203,
    "text": "clean",
+   "sense": "clean_off",
+   "chunk": {
+    "start": 198,
+    "end": 219,
+    "text": "clean off the ceiling",
+    "es": "limpiar del techo"
+   }
+  },
+  {
+   "p": 175,
+   "start": 204,
+   "end": 207,
+   "text": "off",
    "sense": "clean_off",
    "chunk": {
     "start": 198,
@@ -4193,10 +5194,36 @@
    }
   },
   {
+   "p": 179,
+   "start": 66,
+   "end": 68,
+   "text": "in",
+   "sense": "let_in",
+   "chunk": {
+    "start": 53,
+    "end": 68,
+    "text": "Don't let me in",
+    "es": "No me dejen entrar"
+   }
+  },
+  {
    "p": 180,
    "start": 50,
    "end": 56,
    "text": "tuning",
+   "sense": "tune_up",
+   "chunk": {
+    "start": 50,
+    "end": 59,
+    "text": "tuning up",
+    "es": "afinando"
+   }
+  },
+  {
+   "p": 180,
+   "start": 57,
+   "end": 59,
+   "text": "up",
    "sense": "tune_up",
    "chunk": {
     "start": 50,
@@ -4218,6 +5245,19 @@
    "end": 31,
    "text": "string",
    "sense": "string_instrument"
+  },
+  {
+   "p": 182,
+   "start": 234,
+   "end": 236,
+   "text": "if",
+   "sense": "if_anything",
+   "chunk": {
+    "start": 234,
+    "end": 245,
+    "text": "if anything",
+    "es": "en todo caso"
+   }
   },
   {
    "p": 182,

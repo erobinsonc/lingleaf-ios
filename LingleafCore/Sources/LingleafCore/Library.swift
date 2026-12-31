@@ -334,8 +334,7 @@ public final class Library {
         guard let book = state.books.first(where: { $0.id == id }) else { return }
         var new = state
         new.books.removeAll { $0.id == id }
-        if BundledStory.shelfStory(for: book) != nil, BundledStory.libraryCopy(of: book.title, in: state.books)?.id == id,
-           BundledStory.libraryCopy(of: book.title, in: new.books) == nil {
+        if state.isOwnStory(book) {
             new.removedBooks.append(book)
             state = new
             save(state.removedBooks, Self.removedKey)

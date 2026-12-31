@@ -454,6 +454,19 @@
   },
   {
    "p": 3,
+   "start": 95,
+   "end": 100,
+   "text": "under",
+   "sense": "under_water",
+   "chunk": {
+    "start": 95,
+    "end": 106,
+    "text": "under water",
+    "es": "inundada"
+   }
+  },
+  {
+   "p": 3,
    "start": 101,
    "end": 106,
    "text": "water",
@@ -479,11 +492,37 @@
    }
   },
   {
+   "p": 4,
+   "start": 9,
+   "end": 13,
+   "text": "down",
+   "sense": "put_down",
+   "chunk": {
+    "start": 5,
+    "end": 23,
+    "text": "put down the phone",
+    "es": "dejó el teléfono"
+   }
+  },
+  {
    "p": 7,
    "start": 49,
    "end": 57,
    "text": "patients",
    "sense": "patient_med"
+  },
+  {
+   "p": 7,
+   "start": 114,
+   "end": 124,
+   "text": "children's",
+   "sense": "childrens_doctor",
+   "chunk": {
+    "start": 114,
+    "end": 131,
+    "text": "children's doctor",
+    "es": "pediatra"
+   }
   },
   {
    "p": 7,
@@ -554,6 +593,19 @@
    }
   },
   {
+   "p": 14,
+   "start": 227,
+   "end": 229,
+   "text": "in",
+   "sense": "come_in",
+   "chunk": {
+    "start": 222,
+    "end": 229,
+    "text": "come in",
+    "es": "entras"
+   }
+  },
+  {
    "p": 16,
    "start": 63,
    "end": 67,
@@ -565,6 +617,45 @@
    "start": 5,
    "end": 10,
    "text": "shook",
+   "sense": "shake_on_it",
+   "chunk": {
+    "start": 5,
+    "end": 22,
+    "text": "shook hands on it",
+    "es": "cerraron el trato con un apretón de manos"
+   }
+  },
+  {
+   "p": 19,
+   "start": 11,
+   "end": 16,
+   "text": "hands",
+   "sense": "shake_on_it",
+   "chunk": {
+    "start": 5,
+    "end": 22,
+    "text": "shook hands on it",
+    "es": "cerraron el trato con un apretón de manos"
+   }
+  },
+  {
+   "p": 19,
+   "start": 17,
+   "end": 19,
+   "text": "on",
+   "sense": "shake_on_it",
+   "chunk": {
+    "start": 5,
+    "end": 22,
+    "text": "shook hands on it",
+    "es": "cerraron el trato con un apretón de manos"
+   }
+  },
+  {
+   "p": 19,
+   "start": 20,
+   "end": 22,
+   "text": "it",
    "sense": "shake_on_it",
    "chunk": {
     "start": 5,
@@ -598,6 +689,19 @@
    "start": 86,
    "end": 93,
    "text": "running",
+   "sense": "run_around",
+   "chunk": {
+    "start": 86,
+    "end": 100,
+    "text": "running around",
+    "es": "corriendo de un lado a otro"
+   }
+  },
+  {
+   "p": 21,
+   "start": 94,
+   "end": 100,
+   "text": "around",
    "sense": "run_around",
    "chunk": {
     "start": 86,
@@ -655,6 +759,19 @@
   },
   {
    "p": 25,
+   "start": 49,
+   "end": 53,
+   "text": "book",
+   "sense": "drawing_book",
+   "chunk": {
+    "start": 41,
+    "end": 53,
+    "text": "drawing book",
+    "es": "cuaderno de dibujo"
+   }
+  },
+  {
+   "p": 25,
    "start": 144,
    "end": 148,
    "text": "just",
@@ -679,6 +796,19 @@
    "start": 3,
    "end": 9,
    "text": "turned",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 3,
+    "end": 16,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 27,
+   "start": 10,
+   "end": 16,
+   "text": "around",
    "sense": "turn_around",
    "chunk": {
     "start": 3,
@@ -723,6 +853,19 @@
   },
   {
    "p": 30,
+   "start": 177,
+   "end": 181,
+   "text": "long",
+   "sense": "long_face",
+   "chunk": {
+    "start": 177,
+    "end": 186,
+    "text": "long face",
+    "es": "cara triste"
+   }
+  },
+  {
+   "p": 30,
    "start": 182,
    "end": 186,
    "text": "face",
@@ -752,6 +895,32 @@
    "start": 6,
    "end": 14,
    "text": "supposed",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 6,
+    "end": 24,
+    "text": "supposed to be sad",
+    "es": "se supone que tiene que estar triste"
+   }
+  },
+  {
+   "p": 31,
+   "start": 15,
+   "end": 17,
+   "text": "to",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 6,
+    "end": 24,
+    "text": "supposed to be sad",
+    "es": "se supone que tiene que estar triste"
+   }
+  },
+  {
+   "p": 31,
+   "start": 18,
+   "end": 20,
+   "text": "be",
    "sense": "supposed_to",
    "chunk": {
     "start": 6,
@@ -799,6 +968,19 @@
    "start": 81,
    "end": 83,
    "text": "Go",
+   "sense": "go_back",
+   "chunk": {
+    "start": 81,
+    "end": 88,
+    "text": "Go back",
+    "es": "Vuelve"
+   }
+  },
+  {
+   "p": 33,
+   "start": 84,
+   "end": 88,
+   "text": "back",
    "sense": "go_back",
    "chunk": {
     "start": 81,
@@ -870,6 +1052,19 @@
   },
   {
    "p": 40,
+   "start": 0,
+   "end": 2,
+   "text": "At",
+   "sense": "at_last",
+   "chunk": {
+    "start": 0,
+    "end": 7,
+    "text": "At last",
+    "es": "Por fin"
+   }
+  },
+  {
+   "p": 40,
    "start": 3,
    "end": 7,
    "text": "last",
@@ -890,6 +1085,19 @@
   },
   {
    "p": 40,
+   "start": 74,
+   "end": 78,
+   "text": "feel",
+   "sense": "feel_bad",
+   "chunk": {
+    "start": 74,
+    "end": 82,
+    "text": "feel bad",
+    "es": "sentirse mal"
+   }
+  },
+  {
+   "p": 40,
    "start": 79,
    "end": 82,
    "text": "bad",
@@ -899,6 +1107,19 @@
     "end": 82,
     "text": "feel bad",
     "es": "sentirse mal"
+   }
+  },
+  {
+   "p": 41,
+   "start": 19,
+   "end": 22,
+   "text": "get",
+   "sense": "face_get_hot",
+   "chunk": {
+    "start": 10,
+    "end": 26,
+    "text": "his face get hot",
+    "es": "que se le encendía la cara"
    }
   },
   {
@@ -934,6 +1155,19 @@
    "end": 162,
    "text": "letters",
    "sense": "letter_char"
+  },
+  {
+   "p": 43,
+   "start": 180,
+   "end": 184,
+   "text": "GOOD",
+   "sense": "good_job",
+   "chunk": {
+    "start": 180,
+    "end": 188,
+    "text": "GOOD JOB",
+    "es": "¡BIEN HECHO!"
+   }
   },
   {
    "p": 43,
@@ -976,9 +1210,48 @@
   },
   {
    "p": 44,
+   "start": 75,
+   "end": 81,
+   "text": "around",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 68,
+    "end": 81,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 44,
+   "start": 95,
+   "end": 98,
+   "text": "the",
+   "sense": "ground_swallow",
+   "chunk": {
+    "start": 88,
+    "end": 127,
+    "text": "wanted the floor to open under his feet",
+    "es": "quería que se lo tragara la tierra"
+   }
+  },
+  {
+   "p": 44,
    "start": 99,
    "end": 104,
    "text": "floor",
+   "sense": "ground_swallow",
+   "chunk": {
+    "start": 88,
+    "end": 127,
+    "text": "wanted the floor to open under his feet",
+    "es": "quería que se lo tragara la tierra"
+   }
+  },
+  {
+   "p": 44,
+   "start": 108,
+   "end": 112,
+   "text": "open",
    "sense": "ground_swallow",
    "chunk": {
     "start": 88,
@@ -1008,11 +1281,37 @@
    }
   },
   {
+   "p": 48,
+   "start": 41,
+   "end": 43,
+   "text": "in",
+   "sense": "bring_in",
+   "chunk": {
+    "start": 31,
+    "end": 43,
+    "text": "Bring her in",
+    "es": "Hágala pasar"
+   }
+  },
+  {
    "p": 50,
    "start": 102,
    "end": 107,
    "text": "floor",
    "sense": "floor_ground"
+  },
+  {
+   "p": 50,
+   "start": 109,
+   "end": 112,
+   "text": "For",
+   "sense": "for_once",
+   "chunk": {
+    "start": 109,
+    "end": 117,
+    "text": "For once",
+    "es": "Por una vez"
+   }
   },
   {
    "p": 50,
@@ -1062,6 +1361,19 @@
   },
   {
    "p": 55,
+   "start": 19,
+   "end": 21,
+   "text": "to",
+   "sense": "turn_to",
+   "chunk": {
+    "start": 12,
+    "end": 26,
+    "text": "turned to Ravi",
+    "es": "se volvió hacia Ravi"
+   }
+  },
+  {
+   "p": 55,
    "start": 96,
    "end": 103,
    "text": "choices",
@@ -1081,6 +1393,32 @@
    }
   },
   {
+   "p": 56,
+   "start": 75,
+   "end": 77,
+   "text": "in",
+   "sense": "do_math_head",
+   "chunk": {
+    "start": 64,
+    "end": 86,
+    "text": "doing math in his head",
+    "es": "haciendo cuentas mentalmente"
+   }
+  },
+  {
+   "p": 56,
+   "start": 82,
+   "end": 86,
+   "text": "head",
+   "sense": "do_math_head",
+   "chunk": {
+    "start": 64,
+    "end": 86,
+    "text": "doing math in his head",
+    "es": "haciendo cuentas mentalmente"
+   }
+  },
+  {
    "p": 58,
    "start": 43,
    "end": 48,
@@ -1091,6 +1429,19 @@
     "end": 59,
     "text": "shook Anu's hand",
     "es": "le dio la mano a Anu"
+   }
+  },
+  {
+   "p": 58,
+   "start": 87,
+   "end": 92,
+   "text": "young",
+   "sense": "young_lady",
+   "chunk": {
+    "start": 87,
+    "end": 97,
+    "text": "young lady",
+    "es": "señorita"
    }
   },
   {
@@ -1121,10 +1472,36 @@
   },
   {
    "p": 62,
+   "start": 62,
+   "end": 66,
+   "text": "into",
+   "sense": "call_into",
+   "chunk": {
+    "start": 50,
+    "end": 77,
+    "text": "called Ravi into his office",
+    "es": "llamó a Ravi a su despacho"
+   }
+  },
+  {
+   "p": 62,
    "start": 108,
    "end": 112,
    "text": "talk",
    "sense": "talk_noun"
+  },
+  {
+   "p": 63,
+   "start": 94,
+   "end": 99,
+   "text": "heart",
+   "sense": "heart_attack",
+   "chunk": {
+    "start": 88,
+    "end": 106,
+    "text": "had a heart attack",
+    "es": "le dio un infarto"
+   }
   },
   {
    "p": 63,
@@ -1190,6 +1567,32 @@
     "end": 27,
     "text": "sit down",
     "es": "sentarte"
+   }
+  },
+  {
+   "p": 72,
+   "start": 23,
+   "end": 27,
+   "text": "down",
+   "sense": "sit_down",
+   "chunk": {
+    "start": 19,
+    "end": 27,
+    "text": "sit down",
+    "es": "sentarte"
+   }
+  },
+  {
+   "p": 72,
+   "start": 49,
+   "end": 53,
+   "text": "long",
+   "sense": "long_story",
+   "chunk": {
+    "start": 47,
+    "end": 59,
+    "text": "a long story",
+    "es": "una historia larga"
    }
   },
   {

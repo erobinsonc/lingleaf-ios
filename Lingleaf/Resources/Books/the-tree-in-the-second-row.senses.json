@@ -395,6 +395,19 @@
    }
   },
   {
+   "p": 8,
+   "start": 70,
+   "end": 72,
+   "text": "in",
+   "sense": "fly_in",
+   "chunk": {
+    "start": 63,
+    "end": 87,
+    "text": "flying in from Singapore",
+    "es": "llegan en avión desde Singapur"
+   }
+  },
+  {
    "p": 9,
    "start": 22,
    "end": 26,
@@ -410,6 +423,19 @@
   },
   {
    "p": 10,
+   "start": 1,
+   "end": 7,
+   "text": "What's",
+   "sense": "whats_wrong",
+   "chunk": {
+    "start": 1,
+    "end": 13,
+    "text": "What's wrong",
+    "es": "¿Qué te pasa?"
+   }
+  },
+  {
+   "p": 10,
    "start": 8,
    "end": 13,
    "text": "wrong",
@@ -419,6 +445,19 @@
     "end": 13,
     "text": "What's wrong",
     "es": "¿Qué te pasa?"
+   }
+  },
+  {
+   "p": 14,
+   "start": 1,
+   "end": 3,
+   "text": "Of",
+   "sense": "of_course",
+   "chunk": {
+    "start": 1,
+    "end": 10,
+    "text": "Of course",
+    "es": "Claro"
    }
   },
   {
@@ -525,10 +564,36 @@
    }
   },
   {
+   "p": 23,
+   "start": 92,
+   "end": 96,
+   "text": "over",
+   "sense": "come_over",
+   "chunk": {
+    "start": 87,
+    "end": 96,
+    "text": "come over",
+    "es": "pasarme por tu casa"
+   }
+  },
+  {
    "p": 24,
    "start": 70,
    "end": 73,
    "text": "cut",
+   "sense": "cut_out",
+   "chunk": {
+    "start": 70,
+    "end": 77,
+    "text": "cut out",
+    "es": "recortó"
+   }
+  },
+  {
+   "p": 24,
+   "start": 74,
+   "end": 77,
+   "text": "out",
    "sense": "cut_out",
    "chunk": {
     "start": 70,
@@ -552,9 +617,35 @@
   },
   {
    "p": 24,
+   "start": 163,
+   "end": 165,
+   "text": "on",
+   "sense": "try_on",
+   "chunk": {
+    "start": 154,
+    "end": 165,
+    "text": "tried it on",
+    "es": "se lo probó"
+   }
+  },
+  {
+   "p": 24,
    "start": 170,
    "end": 176,
    "text": "turned",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 170,
+    "end": 183,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 24,
+   "start": 177,
+   "end": 183,
+   "text": "around",
    "sense": "turn_around",
    "chunk": {
     "start": 170,
@@ -568,6 +659,19 @@
    "start": 3,
    "end": 7,
    "text": "look",
+   "sense": "look_like",
+   "chunk": {
+    "start": 3,
+    "end": 12,
+    "text": "look like",
+    "es": "parezco"
+   }
+  },
+  {
+   "p": 25,
+   "start": 8,
+   "end": 12,
+   "text": "like",
    "sense": "look_like",
    "chunk": {
     "start": 3,
@@ -591,9 +695,35 @@
   },
   {
    "p": 27,
+   "start": 161,
+   "end": 163,
+   "text": "up",
+   "sense": "stand_up",
+   "chunk": {
+    "start": 155,
+    "end": 163,
+    "text": "stood up",
+    "es": "se levantó"
+   }
+  },
+  {
+   "p": 27,
    "start": 227,
    "end": 233,
    "text": "walked",
+   "sense": "walk_out",
+   "chunk": {
+    "start": 227,
+    "end": 237,
+    "text": "walked out",
+    "es": "salió"
+   }
+  },
+  {
+   "p": 27,
+   "start": 234,
+   "end": 237,
+   "text": "out",
    "sense": "walk_out",
    "chunk": {
     "start": 227,
@@ -621,6 +751,19 @@
    "start": 175,
    "end": 178,
    "text": "sat",
+   "sense": "sit_down",
+   "chunk": {
+    "start": 175,
+    "end": 183,
+    "text": "sat down",
+    "es": "se sentó"
+   }
+  },
+  {
+   "p": 28,
+   "start": 179,
+   "end": 183,
+   "text": "down",
    "sense": "sit_down",
    "chunk": {
     "start": 175,
@@ -685,6 +828,19 @@
   },
   {
    "p": 30,
+   "start": 85,
+   "end": 88,
+   "text": "for",
+   "sense": "look_for",
+   "chunk": {
+    "start": 78,
+    "end": 88,
+    "text": "looked for",
+    "es": "buscó"
+   }
+  },
+  {
+   "p": 30,
    "start": 106,
    "end": 111,
    "text": "waved",
@@ -695,6 +851,19 @@
    "start": 118,
    "end": 123,
    "text": "waved",
+   "sense": "wave_back",
+   "chunk": {
+    "start": 118,
+    "end": 128,
+    "text": "waved back",
+    "es": "le devolvió el saludo"
+   }
+  },
+  {
+   "p": 30,
+   "start": 124,
+   "end": 128,
+   "text": "back",
    "sense": "wave_back",
    "chunk": {
     "start": 118,

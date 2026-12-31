@@ -1392,7 +1392,7 @@
   "close_to": {
    "lemma": "close to",
    "pos": "phrase",
-   "ipa": "kloʊz tu",
+   "ipa": "kloʊs tu",
    "es": "cerca de",
    "kind": "chunk"
   },
@@ -2175,9 +2175,35 @@
   },
   {
    "p": 9,
+   "start": 132,
+   "end": 135,
+   "text": "the",
+   "sense": "at_the_age_of",
+   "chunk": {
+    "start": 129,
+    "end": 142,
+    "text": "at the age of",
+    "es": "a la edad de"
+   }
+  },
+  {
+   "p": 9,
    "start": 136,
    "end": 139,
    "text": "age",
+   "sense": "at_the_age_of",
+   "chunk": {
+    "start": 129,
+    "end": 142,
+    "text": "at the age of",
+    "es": "a la edad de"
+   }
+  },
+  {
+   "p": 9,
+   "start": 140,
+   "end": 142,
+   "text": "of",
    "sense": "at_the_age_of",
    "chunk": {
     "start": 129,
@@ -2285,6 +2311,19 @@
    "start": 116,
    "end": 120,
    "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 113,
+    "end": 123,
+    "text": "He used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 10,
+   "start": 121,
+   "end": 123,
+   "text": "to",
    "sense": "used_to",
    "chunk": {
     "start": 113,
@@ -2474,7 +2513,7 @@
     "start": 282,
     "end": 292,
     "text": "bad temper",
-    "es": "genio, carácter"
+    "es": "mal genio"
    }
   },
   {
@@ -2522,6 +2561,19 @@
    "start": 76,
    "end": 80,
    "text": "made",
+   "sense": "made_of",
+   "chunk": {
+    "start": 76,
+    "end": 83,
+    "text": "made of",
+    "es": "hecho de"
+   }
+  },
+  {
+   "p": 12,
+   "start": 81,
+   "end": 83,
+   "text": "of",
    "sense": "made_of",
    "chunk": {
     "start": 76,
@@ -2681,6 +2733,19 @@
   },
   {
    "p": 19,
+   "start": 17,
+   "end": 20,
+   "text": "the",
+   "sense": "the_long_way",
+   "chunk": {
+    "start": 17,
+    "end": 29,
+    "text": "the long way",
+    "es": "por el camino más largo"
+   }
+  },
+  {
+   "p": 19,
    "start": 21,
    "end": 25,
    "text": "long",
@@ -2727,6 +2792,19 @@
   },
   {
    "p": 19,
+   "start": 177,
+   "end": 179,
+   "text": "to",
+   "sense": "close_to",
+   "chunk": {
+    "start": 171,
+    "end": 179,
+    "text": "close to",
+    "es": "cerca de"
+   }
+  },
+  {
+   "p": 19,
    "start": 184,
    "end": 189,
    "text": "shore",
@@ -2742,7 +2820,7 @@
     "start": 205,
     "end": 222,
     "text": "going up and down",
-    "es": "arriba y abajo"
+    "es": "subiendo y bajando"
    }
   },
   {
@@ -2755,7 +2833,20 @@
     "start": 205,
     "end": 222,
     "text": "going up and down",
-    "es": "arriba y abajo"
+    "es": "subiendo y bajando"
+   }
+  },
+  {
+   "p": 19,
+   "start": 214,
+   "end": 217,
+   "text": "and",
+   "sense": "up_and_down",
+   "chunk": {
+    "start": 205,
+    "end": 222,
+    "text": "going up and down",
+    "es": "subiendo y bajando"
    }
   },
   {
@@ -2768,7 +2859,7 @@
     "start": 205,
     "end": 222,
     "text": "going up and down",
-    "es": "arriba y abajo"
+    "es": "subiendo y bajando"
    }
   },
   {
@@ -2832,10 +2923,36 @@
   },
   {
    "p": 19,
+   "start": 371,
+   "end": 373,
+   "text": "to",
+   "sense": "draw_attention_to",
+   "chunk": {
+    "start": 356,
+    "end": 373,
+    "text": "draw attention to",
+    "es": "llamar la atención sobre"
+   }
+  },
+  {
+   "p": 19,
    "start": 379,
    "end": 386,
    "text": "fortune",
    "sense": "fortune"
+  },
+  {
+   "p": 19,
+   "start": 427,
+   "end": 430,
+   "text": "the",
+   "sense": "the_wrong_address",
+   "chunk": {
+    "start": 427,
+    "end": 444,
+    "text": "the wrong address",
+    "es": "la dirección equivocada"
+   }
   },
   {
    "p": 19,
@@ -2898,9 +3015,35 @@
   },
   {
    "p": 23,
+   "start": 153,
+   "end": 154,
+   "text": "a",
+   "sense": "a_kind_of",
+   "chunk": {
+    "start": 153,
+    "end": 162,
+    "text": "a kind of",
+    "es": "una especie de"
+   }
+  },
+  {
+   "p": 23,
    "start": 155,
    "end": 159,
    "text": "kind",
+   "sense": "a_kind_of",
+   "chunk": {
+    "start": 153,
+    "end": 162,
+    "text": "a kind of",
+    "es": "una especie de"
+   }
+  },
+  {
+   "p": 23,
+   "start": 160,
+   "end": 162,
+   "text": "of",
    "sense": "a_kind_of",
    "chunk": {
     "start": 153,
@@ -3155,7 +3298,7 @@
     "start": 100,
     "end": 114,
     "text": "came in at all",
-    "es": "entraba"
+    "es": "entraba siquiera"
    }
   },
   {
@@ -3168,7 +3311,7 @@
     "start": 100,
     "end": 114,
     "text": "came in at all",
-    "es": "entraba"
+    "es": "entraba siquiera"
    }
   },
   {
@@ -3238,8 +3381,21 @@
    "sense": "so_that",
    "chunk": {
     "start": 227,
-    "end": 241,
-    "text": "so that people",
+    "end": 234,
+    "text": "so that",
+    "es": "para que"
+   }
+  },
+  {
+   "p": 32,
+   "start": 230,
+   "end": 234,
+   "text": "that",
+   "sense": "so_that",
+   "chunk": {
+    "start": 227,
+    "end": 234,
+    "text": "so that",
     "es": "para que"
    }
   },
@@ -3444,9 +3600,35 @@
   },
   {
    "p": 36,
+   "start": 384,
+   "end": 385,
+   "text": "a",
+   "sense": "a_right_to",
+   "chunk": {
+    "start": 384,
+    "end": 394,
+    "text": "a right to",
+    "es": "derecho a"
+   }
+  },
+  {
+   "p": 36,
    "start": 386,
    "end": 391,
    "text": "right",
+   "sense": "a_right_to",
+   "chunk": {
+    "start": 384,
+    "end": 394,
+    "text": "a right to",
+    "es": "derecho a"
+   }
+  },
+  {
+   "p": 36,
+   "start": 392,
+   "end": 394,
+   "text": "to",
    "sense": "a_right_to",
    "chunk": {
     "start": 384,
@@ -3583,6 +3765,19 @@
   },
   {
    "p": 40,
+   "start": 46,
+   "end": 48,
+   "text": "of",
+   "sense": "full_of",
+   "chunk": {
+    "start": 41,
+    "end": 48,
+    "text": "full of",
+    "es": "lleno de"
+   }
+  },
+  {
+   "p": 40,
    "start": 49,
    "end": 53,
    "text": "pins",
@@ -3639,14 +3834,27 @@
   },
   {
    "p": 44,
+   "start": 111,
+   "end": 113,
+   "text": "as",
+   "sense": "as_though",
+   "chunk": {
+    "start": 111,
+    "end": 120,
+    "text": "as though",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 44,
    "start": 114,
    "end": 120,
    "text": "though",
    "sense": "as_though",
    "chunk": {
     "start": 111,
-    "end": 123,
-    "text": "as though he",
+    "end": 120,
+    "text": "as though",
     "es": "como si"
    }
   },
@@ -3800,6 +4008,19 @@
   },
   {
    "p": 50,
+   "start": 46,
+   "end": 49,
+   "text": "one",
+   "sense": "one_way",
+   "chunk": {
+    "start": 46,
+    "end": 53,
+    "text": "one way",
+    "es": "solo ida"
+   }
+  },
+  {
+   "p": 50,
    "start": 50,
    "end": 53,
    "text": "way",
@@ -3931,6 +4152,19 @@
   },
   {
    "p": 51,
+   "start": 235,
+   "end": 236,
+   "text": "a",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 231,
+    "end": 246,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 51,
    "start": 237,
    "end": 241,
    "text": "long",
@@ -3990,6 +4224,19 @@
   },
   {
    "p": 51,
+   "start": 318,
+   "end": 320,
+   "text": "of",
+   "sense": "walk_out_of",
+   "chunk": {
+    "start": 309,
+    "end": 320,
+    "text": "walk out of",
+    "es": "salir por"
+   }
+  },
+  {
+   "p": 51,
    "start": 335,
    "end": 338,
    "text": "get",
@@ -4029,9 +4276,35 @@
   },
   {
    "p": 53,
+   "start": 18,
+   "end": 20,
+   "text": "to",
+   "sense": "hope_to",
+   "chunk": {
+    "start": 12,
+    "end": 20,
+    "text": "hoped to",
+    "es": "lo habíamos deseado"
+   }
+  },
+  {
+   "p": 53,
    "start": 148,
    "end": 154,
    "text": "afraid",
+   "sense": "afraid_of",
+   "chunk": {
+    "start": 148,
+    "end": 160,
+    "text": "afraid of it",
+    "es": "con miedo de eso"
+   }
+  },
+  {
+   "p": 53,
+   "start": 155,
+   "end": 157,
+   "text": "of",
    "sense": "afraid_of",
    "chunk": {
     "start": 148,
@@ -4141,6 +4414,19 @@
   },
   {
    "p": 55,
+   "start": 129,
+   "end": 130,
+   "text": "a",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 129,
+    "end": 144,
+    "text": "a great deal of",
+    "es": "muchos"
+   }
+  },
+  {
+   "p": 55,
    "start": 131,
    "end": 136,
    "text": "great",
@@ -4157,6 +4443,19 @@
    "start": 137,
    "end": 141,
    "text": "deal",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 129,
+    "end": 144,
+    "text": "a great deal of",
+    "es": "muchos"
+   }
+  },
+  {
+   "p": 55,
+   "start": 142,
+   "end": 144,
+   "text": "of",
    "sense": "a_great_deal_of",
    "chunk": {
     "start": 129,
@@ -4183,6 +4482,19 @@
    "start": 121,
    "end": 124,
    "text": "out",
+   "sense": "come_out_as",
+   "chunk": {
+    "start": 116,
+    "end": 127,
+    "text": "come out as",
+    "es": "salir como, sonar como"
+   }
+  },
+  {
+   "p": 56,
+   "start": 125,
+   "end": 127,
+   "text": "as",
    "sense": "come_out_as",
    "chunk": {
     "start": 116,
@@ -4273,6 +4585,19 @@
   },
   {
    "p": 58,
+   "start": 101,
+   "end": 104,
+   "text": "the",
+   "sense": "the_whole_time",
+   "chunk": {
+    "start": 101,
+    "end": 115,
+    "text": "the whole time",
+    "es": "todo el tiempo"
+   }
+  },
+  {
+   "p": 58,
    "start": 105,
    "end": 110,
    "text": "whole",
@@ -4312,9 +4637,35 @@
   },
   {
    "p": 59,
+   "start": 85,
+   "end": 88,
+   "text": "the",
+   "sense": "have_the_air_of",
+   "chunk": {
+    "start": 81,
+    "end": 95,
+    "text": "had the air of",
+    "es": "tenía el aire de"
+   }
+  },
+  {
+   "p": 59,
    "start": 89,
    "end": 92,
    "text": "air",
+   "sense": "have_the_air_of",
+   "chunk": {
+    "start": 81,
+    "end": 95,
+    "text": "had the air of",
+    "es": "tenía el aire de"
+   }
+  },
+  {
+   "p": 59,
+   "start": 93,
+   "end": 95,
+   "text": "of",
    "sense": "have_the_air_of",
    "chunk": {
     "start": 81,
@@ -4328,6 +4679,19 @@
    "start": 31,
    "end": 34,
    "text": "Had",
+   "sense": "had_i",
+   "chunk": {
+    "start": 31,
+    "end": 47,
+    "text": "Had I thought so",
+    "es": "Si yo lo hubiera pensado"
+   }
+  },
+  {
+   "p": 60,
+   "start": 35,
+   "end": 36,
+   "text": "I",
    "sense": "had_i",
    "chunk": {
     "start": 31,
@@ -4373,7 +4737,7 @@
     "start": 115,
     "end": 133,
     "text": "no longer entirely",
-    "es": "ya no"
+    "es": "ya no del todo"
    }
   },
   {
@@ -4386,7 +4750,7 @@
     "start": 115,
     "end": 133,
     "text": "no longer entirely",
-    "es": "ya no"
+    "es": "ya no del todo"
    }
   },
   {
@@ -4465,7 +4829,7 @@
     "start": 136,
     "end": 143,
     "text": "or else",
-    "es": "o si no"
+    "es": "o bien"
    }
   },
   {
@@ -4478,7 +4842,7 @@
     "start": 136,
     "end": 143,
     "text": "or else",
-    "es": "o si no"
+    "es": "o bien"
    }
   },
   {
@@ -4499,6 +4863,19 @@
    "start": 291,
    "end": 294,
    "text": "way",
+   "sense": "on_one_s_way_to",
+   "chunk": {
+    "start": 284,
+    "end": 297,
+    "text": "on his way to",
+    "es": "de camino a"
+   }
+  },
+  {
+   "p": 63,
+   "start": 295,
+   "end": 297,
+   "text": "to",
    "sense": "on_one_s_way_to",
    "chunk": {
     "start": 284,
@@ -4689,6 +5066,19 @@
   },
   {
    "p": 65,
+   "start": 119,
+   "end": 121,
+   "text": "be",
+   "sense": "be_gone",
+   "chunk": {
+    "start": 119,
+    "end": 130,
+    "text": "be gone for",
+    "es": "se iba por"
+   }
+  },
+  {
+   "p": 65,
    "start": 122,
    "end": 126,
    "text": "gone",
@@ -4774,9 +5164,9 @@
    "sense": "every_single",
    "chunk": {
     "start": 347,
-    "end": 359,
-    "text": "Every single",
-    "es": "todos y cada uno de"
+    "end": 366,
+    "text": "Every single Sunday",
+    "es": "todos los domingos sin falta"
    }
   },
   {
@@ -4787,9 +5177,9 @@
    "sense": "every_single",
    "chunk": {
     "start": 347,
-    "end": 359,
-    "text": "Every single",
-    "es": "todos y cada uno de"
+    "end": 366,
+    "text": "Every single Sunday",
+    "es": "todos los domingos sin falta"
    }
   },
   {
@@ -4802,7 +5192,20 @@
     "start": 382,
     "end": 395,
     "text": "do the dishes",
-    "es": "lavar los platos"
+    "es": "lavaba los platos"
+   }
+  },
+  {
+   "p": 65,
+   "start": 385,
+   "end": 388,
+   "text": "the",
+   "sense": "do_the_dishes",
+   "chunk": {
+    "start": 382,
+    "end": 395,
+    "text": "do the dishes",
+    "es": "lavaba los platos"
    }
   },
   {
@@ -4815,7 +5218,7 @@
     "start": 382,
     "end": 395,
     "text": "do the dishes",
-    "es": "lavar los platos"
+    "es": "lavaba los platos"
    }
   },
   {
@@ -4840,8 +5243,8 @@
    "sense": "more_or_less",
    "chunk": {
     "start": 123,
-    "end": 138,
-    "text": "more or less at",
+    "end": 135,
+    "text": "more or less",
     "es": "más o menos"
    }
   },
@@ -4853,8 +5256,8 @@
    "sense": "more_or_less",
    "chunk": {
     "start": 123,
-    "end": 138,
-    "text": "more or less at",
+    "end": 135,
+    "text": "more or less",
     "es": "más o menos"
    }
   },
@@ -4866,8 +5269,8 @@
    "sense": "more_or_less",
    "chunk": {
     "start": 123,
-    "end": 138,
-    "text": "more or less at",
+    "end": 135,
+    "text": "more or less",
     "es": "más o menos"
    }
   },
@@ -4916,6 +5319,19 @@
    "start": 193,
    "end": 195,
    "text": "at",
+   "sense": "at_a_time",
+   "chunk": {
+    "start": 193,
+    "end": 202,
+    "text": "at a time",
+    "es": "a la vez, cada vez"
+   }
+  },
+  {
+   "p": 72,
+   "start": 196,
+   "end": 197,
+   "text": "a",
    "sense": "at_a_time",
    "chunk": {
     "start": 193,
@@ -5028,6 +5444,19 @@
    "start": 23,
    "end": 27,
    "text": "took",
+   "sense": "take_a_breath",
+   "chunk": {
+    "start": 23,
+    "end": 36,
+    "text": "took a breath",
+    "es": "respiró hondo"
+   }
+  },
+  {
+   "p": 76,
+   "start": 28,
+   "end": 29,
+   "text": "a",
    "sense": "take_a_breath",
    "chunk": {
     "start": 23,
@@ -5190,9 +5619,35 @@
   },
   {
    "p": 78,
+   "start": 212,
+   "end": 215,
+   "text": "you",
+   "sense": "if_you_want_to_know",
+   "chunk": {
+    "start": 209,
+    "end": 228,
+    "text": "if you want to know",
+    "es": "si quieres saberlo"
+   }
+  },
+  {
+   "p": 78,
    "start": 216,
    "end": 220,
    "text": "want",
+   "sense": "if_you_want_to_know",
+   "chunk": {
+    "start": 209,
+    "end": 228,
+    "text": "if you want to know",
+    "es": "si quieres saberlo"
+   }
+  },
+  {
+   "p": 78,
+   "start": 221,
+   "end": 223,
+   "text": "to",
    "sense": "if_you_want_to_know",
    "chunk": {
     "start": 209,
@@ -5242,6 +5697,19 @@
    }
   },
   {
+   "p": 78,
+   "start": 455,
+   "end": 456,
+   "text": "a",
+   "sense": "what_a",
+   "chunk": {
+    "start": 450,
+    "end": 461,
+    "text": "what a coat",
+    "es": "qué abrigo"
+   }
+  },
+  {
    "p": 79,
    "start": 46,
    "end": 50,
@@ -5265,6 +5733,19 @@
     "end": 59,
     "text": "blew her nose",
     "es": "se sonó la nariz"
+   }
+  },
+  {
+   "p": 80,
+   "start": 9,
+   "end": 10,
+   "text": "I",
+   "sense": "i_wonder",
+   "chunk": {
+    "start": 9,
+    "end": 17,
+    "text": "I wonder",
+    "es": "me pregunto"
    }
   },
   {
@@ -5367,6 +5848,19 @@
    }
   },
   {
+   "p": 82,
+   "start": 59,
+   "end": 62,
+   "text": "one",
+   "sense": "admit_one",
+   "chunk": {
+    "start": 53,
+    "end": 62,
+    "text": "Admit one",
+    "es": "válido para una persona"
+   }
+  },
+  {
    "p": 84,
    "start": 27,
    "end": 36,
@@ -5442,6 +5936,19 @@
   },
   {
    "p": 85,
+   "start": 102,
+   "end": 103,
+   "text": "a",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 98,
+    "end": 113,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 85,
    "start": 104,
    "end": 108,
    "text": "long",
@@ -5501,9 +6008,35 @@
   },
   {
    "p": 87,
+   "start": 169,
+   "end": 171,
+   "text": "so",
+   "sense": "so_long_that",
+   "chunk": {
+    "start": 169,
+    "end": 181,
+    "text": "so long that",
+    "es": "tanto tiempo que"
+   }
+  },
+  {
+   "p": 87,
    "start": 172,
    "end": 176,
    "text": "long",
+   "sense": "so_long_that",
+   "chunk": {
+    "start": 169,
+    "end": 181,
+    "text": "so long that",
+    "es": "tanto tiempo que"
+   }
+  },
+  {
+   "p": 87,
+   "start": 177,
+   "end": 181,
+   "text": "that",
    "sense": "so_long_that",
    "chunk": {
     "start": 169,
@@ -5522,7 +6055,7 @@
     "start": 202,
     "end": 209,
     "text": "cut off",
-    "es": "cortar (una llamada)"
+    "es": "se había cortado la llamada"
    }
   },
   {
@@ -5535,7 +6068,7 @@
     "start": 202,
     "end": 209,
     "text": "cut off",
-    "es": "cortar (una llamada)"
+    "es": "se había cortado la llamada"
    }
   },
   {
@@ -5550,6 +6083,19 @@
    "start": 377,
    "end": 381,
    "text": "took",
+   "sense": "take_a_breath",
+   "chunk": {
+    "start": 377,
+    "end": 390,
+    "text": "took a breath",
+    "es": "respiró hondo"
+   }
+  },
+  {
+   "p": 87,
+   "start": 382,
+   "end": 383,
+   "text": "a",
    "sense": "take_a_breath",
    "chunk": {
     "start": 377,
@@ -5639,6 +6185,19 @@
   },
   {
    "p": 88,
+   "start": 131,
+   "end": 133,
+   "text": "to",
+   "sense": "have_something_to_say_about",
+   "chunk": {
+    "start": 131,
+    "end": 146,
+    "text": "to say about it",
+    "es": "que decir sobre eso"
+   }
+  },
+  {
+   "p": 88,
    "start": 134,
    "end": 137,
    "text": "say",
@@ -5699,7 +6258,7 @@
     "start": 313,
     "end": 322,
     "text": "reach for",
-    "es": "alargar la mano hacia"
+    "es": "alargó la mano hacia"
    }
   },
   {
@@ -5712,7 +6271,20 @@
     "start": 313,
     "end": 322,
     "text": "reach for",
-    "es": "alargar la mano hacia"
+    "es": "alargó la mano hacia"
+   }
+  },
+  {
+   "p": 90,
+   "start": 11,
+   "end": 13,
+   "text": "of",
+   "sense": "of_one_s_own",
+   "chunk": {
+    "start": 11,
+    "end": 20,
+    "text": "of my own",
+    "es": "mío, propio"
    }
   },
   {
@@ -5759,6 +6331,19 @@
    "start": 67,
    "end": 70,
    "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 67,
+    "end": 82,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 91,
+   "start": 71,
+   "end": 72,
+   "text": "a",
    "sense": "for_a_long_time",
    "chunk": {
     "start": 67,
@@ -5956,7 +6541,7 @@
     "start": 7,
     "end": 15,
     "text": "put down",
-    "es": "dejar, bajar"
+    "es": "dejó"
    }
   },
   {
@@ -5969,7 +6554,7 @@
     "start": 7,
     "end": 15,
     "text": "put down",
-    "es": "dejar, bajar"
+    "es": "dejó"
    }
   },
   {
@@ -6162,6 +6747,19 @@
   },
   {
    "p": 99,
+   "start": 269,
+   "end": 271,
+   "text": "to",
+   "sense": "hold_on_to",
+   "chunk": {
+    "start": 261,
+    "end": 271,
+    "text": "held on to",
+    "es": "se agarraba de"
+   }
+  },
+  {
+   "p": 99,
    "start": 342,
    "end": 344,
    "text": "At",
@@ -6209,7 +6807,7 @@
     "start": 361,
     "end": 369,
     "text": "take off",
-    "es": "quitarse (ropa)"
+    "es": "se quitó"
    }
   },
   {
@@ -6222,7 +6820,7 @@
     "start": 361,
     "end": 369,
     "text": "take off",
-    "es": "quitarse (ropa)"
+    "es": "se quitó"
    }
   },
   {
@@ -6230,6 +6828,19 @@
    "start": 33,
    "end": 37,
    "text": "half",
+   "sense": "half_to_herself",
+   "chunk": {
+    "start": 33,
+    "end": 48,
+    "text": "half to herself",
+    "es": "casi para sí misma"
+   }
+  },
+  {
+   "p": 100,
+   "start": 38,
+   "end": 40,
+   "text": "to",
    "sense": "half_to_herself",
    "chunk": {
     "start": 33,
@@ -6274,6 +6885,19 @@
   },
   {
    "p": 101,
+   "start": 267,
+   "end": 268,
+   "text": "a",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 267,
+    "end": 282,
+    "text": "a great deal of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 101,
    "start": 269,
    "end": 274,
    "text": "great",
@@ -6290,6 +6914,19 @@
    "start": 275,
    "end": 279,
    "text": "deal",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 267,
+    "end": 282,
+    "text": "a great deal of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 101,
+   "start": 280,
+   "end": 282,
+   "text": "of",
    "sense": "a_great_deal_of",
    "chunk": {
     "start": 267,
@@ -6375,6 +7012,19 @@
    "start": 9,
    "end": 13,
    "text": "have",
+   "sense": "neither_have_i",
+   "chunk": {
+    "start": 1,
+    "end": 15,
+    "text": "Neither have I",
+    "es": "yo tampoco"
+   }
+  },
+  {
+   "p": 103,
+   "start": 14,
+   "end": 15,
+   "text": "I",
    "sense": "neither_have_i",
    "chunk": {
     "start": 1,
@@ -6482,6 +7132,19 @@
    "start": 17,
    "end": 20,
    "text": "all",
+   "sense": "all_the_same",
+   "chunk": {
+    "start": 17,
+    "end": 29,
+    "text": "all the same",
+    "es": "de todos modos"
+   }
+  },
+  {
+   "p": 107,
+   "start": 21,
+   "end": 24,
+   "text": "the",
    "sense": "all_the_same",
    "chunk": {
     "start": 17,

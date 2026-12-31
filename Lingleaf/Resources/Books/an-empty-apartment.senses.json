@@ -172,6 +172,45 @@
   },
   {
    "p": 9,
+   "start": 21,
+   "end": 23,
+   "text": "on",
+   "sense": "knock_door",
+   "chunk": {
+    "start": 14,
+    "end": 32,
+    "text": "knocks on the door",
+    "es": "llama a la puerta"
+   }
+  },
+  {
+   "p": 9,
+   "start": 24,
+   "end": 27,
+   "text": "the",
+   "sense": "knock_door",
+   "chunk": {
+    "start": 14,
+    "end": 32,
+    "text": "knocks on the door",
+    "es": "llama a la puerta"
+   }
+  },
+  {
+   "p": 9,
+   "start": 28,
+   "end": 32,
+   "text": "door",
+   "sense": "knock_door",
+   "chunk": {
+    "start": 14,
+    "end": 32,
+    "text": "knocks on the door",
+    "es": "llama a la puerta"
+   }
+  },
+  {
+   "p": 9,
    "start": 82,
    "end": 87,
    "text": "plant",
@@ -191,10 +230,36 @@
    }
   },
   {
+   "p": 10,
+   "start": 48,
+   "end": 52,
+   "text": "door",
+   "sense": "next_door",
+   "chunk": {
+    "start": 43,
+    "end": 52,
+    "text": "next door",
+    "es": "al lado"
+   }
+  },
+  {
    "p": 11,
    "start": 32,
    "end": 36,
    "text": "come",
+   "sense": "come_in",
+   "chunk": {
+    "start": 32,
+    "end": 39,
+    "text": "come in",
+    "es": "pasa"
+   }
+  },
+  {
+   "p": 11,
+   "start": 37,
+   "end": 39,
+   "text": "in",
    "sense": "come_in",
    "chunk": {
     "start": 32,
@@ -218,9 +283,35 @@
   },
   {
    "p": 12,
+   "start": 22,
+   "end": 28,
+   "text": "around",
+   "sense": "look_around",
+   "chunk": {
+    "start": 16,
+    "end": 28,
+    "text": "looks around",
+    "es": "mira a su alrededor"
+   }
+  },
+  {
+   "p": 12,
    "start": 69,
    "end": 71,
    "text": "go",
+   "sense": "go_away",
+   "chunk": {
+    "start": 69,
+    "end": 76,
+    "text": "go away",
+    "es": "te vayas"
+   }
+  },
+  {
+   "p": 12,
+   "start": 72,
+   "end": 76,
+   "text": "away",
    "sense": "go_away",
    "chunk": {
     "start": 69,
@@ -234,6 +325,19 @@
    "start": 23,
    "end": 28,
    "text": "comes",
+   "sense": "come_back",
+   "chunk": {
+    "start": 23,
+    "end": 33,
+    "text": "comes back",
+    "es": "vuelve"
+   }
+  },
+  {
+   "p": 13,
+   "start": 29,
+   "end": 33,
+   "text": "back",
    "sense": "come_back",
    "chunk": {
     "start": 23,
@@ -264,6 +368,19 @@
   },
   {
    "p": 16,
+   "start": 122,
+   "end": 127,
+   "text": "first",
+   "sense": "first_floor_us",
+   "chunk": {
+    "start": 122,
+    "end": 133,
+    "text": "first floor",
+    "es": "planta baja"
+   }
+  },
+  {
+   "p": 16,
    "start": 128,
    "end": 133,
    "text": "floor",
@@ -287,6 +404,19 @@
    "start": 89,
    "end": 94,
    "text": "carry",
+   "sense": "carry_up",
+   "chunk": {
+    "start": 89,
+    "end": 111,
+    "text": "carry it up the stairs",
+    "es": "la suben por las escaleras"
+   }
+  },
+  {
+   "p": 17,
+   "start": 98,
+   "end": 100,
+   "text": "up",
    "sense": "carry_up",
    "chunk": {
     "start": 89,
