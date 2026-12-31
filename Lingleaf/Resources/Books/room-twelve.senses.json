@@ -1161,6 +1161,32 @@
  },
  "entries": [
   {
+   "p": 0,
+   "start": 15,
+   "end": 20,
+   "text": "Night",
+   "sense": "night_shift",
+   "chunk": {
+    "start": 15,
+    "end": 26,
+    "text": "Night Shift",
+    "es": "turno de noche"
+   }
+  },
+  {
+   "p": 0,
+   "start": 21,
+   "end": 26,
+   "text": "Shift",
+   "sense": "night_shift",
+   "chunk": {
+    "start": 15,
+    "end": 26,
+    "text": "Night Shift",
+    "es": "turno de noche"
+   }
+  },
+  {
    "p": 1,
    "start": 24,
    "end": 29,
@@ -2917,6 +2943,32 @@
   },
   {
    "p": 61,
+   "start": 435,
+   "end": 440,
+   "text": "taken",
+   "sense": "take_off",
+   "chunk": {
+    "start": 435,
+    "end": 444,
+    "text": "taken off",
+    "es": "quitar"
+   }
+  },
+  {
+   "p": 61,
+   "start": 441,
+   "end": 444,
+   "text": "off",
+   "sense": "take_off",
+   "chunk": {
+    "start": 435,
+    "end": 444,
+    "text": "taken off",
+    "es": "quitar"
+   }
+  },
+  {
+   "p": 61,
    "start": 480,
    "end": 485,
    "text": "never",
@@ -3537,6 +3589,32 @@
    "end": 159,
    "text": "depends",
    "sense": "depend"
+  },
+  {
+   "p": 82,
+   "start": 274,
+   "end": 279,
+   "text": "asked",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 269,
+    "end": 283,
+    "text": "been asked for",
+    "es": "le han pedido"
+   }
+  },
+  {
+   "p": 82,
+   "start": 280,
+   "end": 283,
+   "text": "for",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 269,
+    "end": 283,
+    "text": "been asked for",
+    "es": "le han pedido"
+   }
   },
   {
    "p": 82,

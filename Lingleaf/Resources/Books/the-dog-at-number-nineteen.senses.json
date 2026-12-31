@@ -1285,6 +1285,32 @@
    }
   },
   {
+   "p": 21,
+   "start": 178,
+   "end": 183,
+   "text": "asked",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 178,
+    "end": 195,
+    "text": "asked for another",
+    "es": "pidió otra"
+   }
+  },
+  {
+   "p": 21,
+   "start": 184,
+   "end": 187,
+   "text": "for",
+   "sense": "ask_for",
+   "chunk": {
+    "start": 178,
+    "end": 195,
+    "text": "asked for another",
+    "es": "pidió otra"
+   }
+  },
+  {
    "p": 23,
    "start": 31,
    "end": 34,
@@ -1829,6 +1855,19 @@
    "end": 185,
    "text": "torn",
    "sense": "torn"
+  },
+  {
+   "p": 42,
+   "start": 187,
+   "end": 190,
+   "text": "Not",
+   "sense": "not_one_of",
+   "chunk": {
+    "start": 187,
+    "end": 197,
+    "text": "Not one of",
+    "es": "ni uno de"
+   }
   },
   {
    "p": 43,

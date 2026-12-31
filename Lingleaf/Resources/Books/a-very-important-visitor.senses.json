@@ -963,6 +963,19 @@
   },
   {
    "p": 44,
+   "start": 68,
+   "end": 74,
+   "text": "turned",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 68,
+    "end": 81,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 44,
    "start": 99,
    "end": 104,
    "text": "floor",

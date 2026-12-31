@@ -89,7 +89,7 @@ struct LibraryView: View {
     }
 
     private func bookLink(_ book: Book) -> some View {
-        NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, $bookToDelete)
+        NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, isStory: model.state.isOwnStory(book), $bookToDelete)
     }
 
     /// The list below the menu changes without moving focus: say how many stories it has now.

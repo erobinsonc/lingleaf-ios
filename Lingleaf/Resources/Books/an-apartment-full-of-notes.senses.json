@@ -1534,6 +1534,13 @@
    "ipa": "ɛdʒ",
    "es": "borde",
    "kind": "word"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -2893,6 +2900,32 @@
   },
   {
    "p": 39,
+   "start": 55,
+   "end": 59,
+   "text": "dear",
+   "sense": "oh_dear",
+   "chunk": {
+    "start": 52,
+    "end": 59,
+    "text": "Oh dear",
+    "es": "Ay, Dios mío"
+   }
+  },
+  {
+   "p": 39,
+   "start": 64,
+   "end": 68,
+   "text": "dear",
+   "sense": "oh_dear",
+   "chunk": {
+    "start": 61,
+    "end": 68,
+    "text": "oh dear",
+    "es": "Ay, Dios mío"
+   }
+  },
+  {
+   "p": 39,
    "start": 70,
    "end": 73,
    "text": "Put",
@@ -4042,6 +4075,32 @@
   },
   {
    "p": 94,
+   "start": 23,
+   "end": 27,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 23,
+    "end": 30,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 94,
+   "start": 28,
+   "end": 30,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 23,
+    "end": 30,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 94,
    "start": 70,
    "end": 76,
    "text": "pieces",
@@ -4275,6 +4334,19 @@
    "end": 46,
    "text": "packed",
    "sense": "pack"
+  },
+  {
+   "p": 108,
+   "start": 176,
+   "end": 179,
+   "text": "can",
+   "sense": "watering_can",
+   "chunk": {
+    "start": 167,
+    "end": 179,
+    "text": "watering can",
+    "es": "regadera"
+   }
   },
   {
    "p": 108,

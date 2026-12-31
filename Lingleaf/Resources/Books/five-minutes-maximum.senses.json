@@ -1861,6 +1861,13 @@
    "ipa": "raɪt daʊn",
    "es": "apuntar",
    "kind": "chunk"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -2211,6 +2218,19 @@
    "end": 126,
    "text": "break",
    "sense": "break_silence"
+  },
+  {
+   "p": 9,
+   "start": 60,
+   "end": 68,
+   "text": "pressure",
+   "sense": "no_pressure",
+   "chunk": {
+    "start": 57,
+    "end": 68,
+    "text": "No pressure",
+    "es": "Sin presión"
+   }
   },
   {
    "p": 10,
@@ -3090,6 +3110,19 @@
   },
   {
    "p": 40,
+   "start": 30,
+   "end": 36,
+   "text": "longer",
+   "sense": "no_longer2",
+   "chunk": {
+    "start": 27,
+    "end": 36,
+    "text": "no longer",
+    "es": "ya no"
+   }
+  },
+  {
+   "p": 40,
    "start": 59,
    "end": 65,
    "text": "speech",
@@ -3355,6 +3388,19 @@
   },
   {
    "p": 54,
+   "start": 23,
+   "end": 27,
+   "text": "went",
+   "sense": "go_on_speak2",
+   "chunk": {
+    "start": 23,
+    "end": 30,
+    "text": "went on",
+    "es": "continuó"
+   }
+  },
+  {
+   "p": 54,
    "start": 128,
    "end": 134,
    "text": "answer",
@@ -3555,6 +3601,32 @@
    "end": 5,
    "text": "Draft",
    "sense": "draft_text"
+  },
+  {
+   "p": 64,
+   "start": 167,
+   "end": 171,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 167,
+    "end": 174,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 64,
+   "start": 172,
+   "end": 174,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 167,
+    "end": 174,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 64,
@@ -3768,6 +3840,19 @@
    "end": 87,
    "text": "dropped",
    "sense": "drop_call"
+  },
+  {
+   "p": 75,
+   "start": 41,
+   "end": 45,
+   "text": "last",
+   "sense": "at_last",
+   "chunk": {
+    "start": 38,
+    "end": 45,
+    "text": "at last",
+    "es": "por fin"
+   }
   },
   {
    "p": 75,
@@ -3990,6 +4075,19 @@
    }
   },
   {
+   "p": 89,
+   "start": 38,
+   "end": 42,
+   "text": "last",
+   "sense": "at_last",
+   "chunk": {
+    "start": 35,
+    "end": 42,
+    "text": "at last",
+    "es": "por fin"
+   }
+  },
+  {
    "p": 93,
    "start": 32,
    "end": 38,
@@ -4076,6 +4174,19 @@
    "end": 427,
    "text": "lines",
    "sense": "line_row"
+  },
+  {
+   "p": 96,
+   "start": 104,
+   "end": 108,
+   "text": "time",
+   "sense": "on_time",
+   "chunk": {
+    "start": 101,
+    "end": 108,
+    "text": "on time",
+    "es": "a tiempo"
+   }
   },
   {
    "p": 96,
@@ -4315,6 +4426,19 @@
    "sense": "band_music"
   },
   {
+   "p": 107,
+   "start": 452,
+   "end": 457,
+   "text": "under",
+   "sense": "under_limit",
+   "chunk": {
+    "start": 444,
+    "end": 470,
+    "text": "keep it under five minutes",
+    "es": "que no pase de cinco minutos"
+   }
+  },
+  {
    "p": 108,
    "start": 10,
    "end": 15,
@@ -4551,6 +4675,19 @@
   },
   {
    "p": 122,
+   "start": 277,
+   "end": 281,
+   "text": "deal",
+   "sense": "a_great_deal",
+   "chunk": {
+    "start": 269,
+    "end": 284,
+    "text": "a great deal of",
+    "es": "muchísima"
+   }
+  },
+  {
+   "p": 122,
    "start": 316,
    "end": 319,
    "text": "man",
@@ -4581,6 +4718,19 @@
    "end": 94,
    "text": "seated",
    "sense": "seat_verb"
+  },
+  {
+   "p": 124,
+   "start": 111,
+   "end": 115,
+   "text": "math",
+   "sense": "math_class",
+   "chunk": {
+    "start": 111,
+    "end": 121,
+    "text": "math class",
+    "es": "clase de matemáticas"
+   }
   },
   {
    "p": 125,
@@ -4755,6 +4905,19 @@
     "end": 117,
     "text": "Best man",
     "es": "Padrino"
+   }
+  },
+  {
+   "p": 135,
+   "start": 194,
+   "end": 197,
+   "text": "man",
+   "sense": "best_man",
+   "chunk": {
+    "start": 189,
+    "end": 197,
+    "text": "best man",
+    "es": "padrino"
    }
   },
   {

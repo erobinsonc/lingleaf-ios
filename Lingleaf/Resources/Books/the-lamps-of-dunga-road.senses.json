@@ -1786,6 +1786,32 @@
   },
   {
    "p": 20,
+   "start": 31,
+   "end": 34,
+   "text": "for",
+   "sense": "for_a_while",
+   "chunk": {
+    "start": 31,
+    "end": 42,
+    "text": "for a while",
+    "es": "por un rato"
+   }
+  },
+  {
+   "p": 20,
+   "start": 37,
+   "end": 42,
+   "text": "while",
+   "sense": "for_a_while",
+   "chunk": {
+    "start": 31,
+    "end": 42,
+    "text": "for a while",
+    "es": "por un rato"
+   }
+  },
+  {
+   "p": 20,
    "start": 127,
    "end": 134,
    "text": "ordered",
@@ -2993,6 +3019,32 @@
   },
   {
    "p": 55,
+   "start": 247,
+   "end": 250,
+   "text": "ran",
+   "sense": "run_along",
+   "chunk": {
+    "start": 247,
+    "end": 260,
+    "text": "ran along the",
+    "es": "corría por"
+   }
+  },
+  {
+   "p": 55,
+   "start": 251,
+   "end": 256,
+   "text": "along",
+   "sense": "run_along",
+   "chunk": {
+    "start": 247,
+    "end": 260,
+    "text": "ran along the",
+    "es": "corría por"
+   }
+  },
+  {
+   "p": 55,
    "start": 318,
    "end": 324,
    "text": "switch",
@@ -3373,6 +3425,32 @@
   },
   {
    "p": 65,
+   "start": 281,
+   "end": 285,
+   "text": "went",
+   "sense": "go_out",
+   "chunk": {
+    "start": 281,
+    "end": 289,
+    "text": "went out",
+    "es": "salían"
+   }
+  },
+  {
+   "p": 65,
+   "start": 286,
+   "end": 289,
+   "text": "out",
+   "sense": "go_out",
+   "chunk": {
+    "start": 281,
+    "end": 289,
+    "text": "went out",
+    "es": "salían"
+   }
+  },
+  {
+   "p": 65,
    "start": 342,
    "end": 346,
    "text": "from",
@@ -3456,6 +3534,32 @@
    "end": 541,
    "text": "ashamed",
    "sense": "ashamed"
+  },
+  {
+   "p": 65,
+   "start": 545,
+   "end": 549,
+   "text": "tell",
+   "sense": "tell_us",
+   "chunk": {
+    "start": 545,
+    "end": 552,
+    "text": "tell us",
+    "es": "decirnos"
+   }
+  },
+  {
+   "p": 65,
+   "start": 550,
+   "end": 552,
+   "text": "us",
+   "sense": "tell_us",
+   "chunk": {
+    "start": 545,
+    "end": 552,
+    "text": "tell us",
+    "es": "decirnos"
+   }
   },
   {
    "p": 66,
@@ -3948,6 +4052,19 @@
    "end": 184,
    "text": "page",
    "sense": "page"
+  },
+  {
+   "p": 87,
+   "start": 196,
+   "end": 203,
+   "text": "smelled",
+   "sense": "smell_of",
+   "chunk": {
+    "start": 196,
+    "end": 206,
+    "text": "smelled of",
+    "es": "olía a"
+   }
   },
   {
    "p": 87,

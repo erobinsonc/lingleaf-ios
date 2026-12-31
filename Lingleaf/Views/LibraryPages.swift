@@ -12,7 +12,7 @@ struct OwnBooksView: View {
 
     var body: some View {
         List(model.state.ownBooks) { book in
-            NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, $bookToDelete)
+            NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, isStory: model.state.isOwnStory(book), $bookToDelete)
         }
         .navigationTitle("Your books")
     }
@@ -62,9 +62,9 @@ struct RemovedStoriesView: View {
 
 extension View {
     /// Swipe to delete a book of the learner's, or to remove a story of the app: `DeleteBookDialog` asks first.
-    func deletable(_ book: Book, _ bookToDelete: Binding<Book?>) -> some View {
+    func deletable(_ book: Book, isStory: Bool, _ bookToDelete: Binding<Book?>) -> some View {
         swipeActions {
-            Button(BundledStory.shelfStory(for: book) == nil ? "Delete" : "Remove", role: .destructive) { bookToDelete.wrappedValue = book }
+            Button(isStory ? "Remove" : "Delete", role: .destructive) { bookToDelete.wrappedValue = book }
         }
     }
 }
@@ -94,5 +94,5 @@ struct DeleteBookDialog: ViewModifier {
         }
     }
 
-    private var isStory: Bool { book.map { BundledStory.shelfStory(for: $0) != nil } ?? false }
+    private var isStory: Bool { book.map(model.state.isOwnStory) ?? false }
 }

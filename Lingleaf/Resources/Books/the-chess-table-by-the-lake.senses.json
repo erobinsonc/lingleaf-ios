@@ -375,6 +375,13 @@
    "ipa": "ˈwɪndoʊ",
    "es": "ventana (en una pantalla)",
    "kind": "word"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -426,6 +433,32 @@
    "end": 87,
    "text": "Long",
    "sense": "long_name"
+  },
+  {
+   "p": 3,
+   "start": 88,
+   "end": 92,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 88,
+    "end": 95,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 3,
+   "start": 93,
+   "end": 95,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 88,
+    "end": 95,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 3,
@@ -640,6 +673,32 @@
   },
   {
    "p": 17,
+   "start": 132,
+   "end": 136,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 132,
+    "end": 139,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 17,
+   "start": 137,
+   "end": 139,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 132,
+    "end": 139,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 17,
    "start": 140,
    "end": 144,
    "text": "play",
@@ -738,6 +797,32 @@
    "end": 20,
    "text": "play",
    "sense": "play_game"
+  },
+  {
+   "p": 23,
+   "start": 18,
+   "end": 22,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 18,
+    "end": 25,
+    "text": "used to",
+    "es": "solías"
+   }
+  },
+  {
+   "p": 23,
+   "start": 23,
+   "end": 25,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 18,
+    "end": 25,
+    "text": "used to",
+    "es": "solías"
+   }
   },
   {
    "p": 25,
@@ -1298,6 +1383,32 @@
     "end": 132,
     "text": "looks up",
     "es": "levanta la vista"
+   }
+  },
+  {
+   "p": 63,
+   "start": 165,
+   "end": 169,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 165,
+    "end": 172,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 63,
+   "start": 170,
+   "end": 172,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 165,
+    "end": 172,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {

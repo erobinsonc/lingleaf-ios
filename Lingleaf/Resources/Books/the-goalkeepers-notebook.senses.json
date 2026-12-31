@@ -2131,6 +2131,19 @@
   },
   {
    "p": 30,
+   "start": 15,
+   "end": 19,
+   "text": "last",
+   "sense": "the_last_one",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "the last one",
+    "es": "el último"
+   }
+  },
+  {
+   "p": 30,
    "start": 46,
    "end": 52,
    "text": "missed",
@@ -3005,6 +3018,32 @@
   },
   {
    "p": 58,
+   "start": 212,
+   "end": 217,
+   "text": "stand",
+   "sense": "stand_still",
+   "chunk": {
+    "start": 212,
+    "end": 223,
+    "text": "stand still",
+    "es": "te quedas quieto"
+   }
+  },
+  {
+   "p": 58,
+   "start": 218,
+   "end": 223,
+   "text": "still",
+   "sense": "stand_still",
+   "chunk": {
+    "start": 212,
+    "end": 223,
+    "text": "stand still",
+    "es": "te quedas quieto"
+   }
+  },
+  {
+   "p": 58,
    "start": 265,
    "end": 269,
    "text": "bury",
@@ -3369,6 +3408,19 @@
   },
   {
    "p": 73,
+   "start": 37,
+   "end": 43,
+   "text": "though",
+   "sense": "as_though",
+   "chunk": {
+    "start": 34,
+    "end": 43,
+    "text": "As though",
+    "es": "como si"
+   }
+  },
+  {
+   "p": 73,
    "start": 67,
    "end": 73,
    "text": "cursed",
@@ -3456,11 +3508,50 @@
    "sense": "lean"
   },
   {
+   "p": 78,
+   "start": 59,
+   "end": 62,
+   "text": "for",
+   "sense": "for_ages",
+   "chunk": {
+    "start": 59,
+    "end": 67,
+    "text": "for ages",
+    "es": "durante muchísimo tiempo"
+   }
+  },
+  {
+   "p": 78,
+   "start": 63,
+   "end": 67,
+   "text": "ages",
+   "sense": "for_ages",
+   "chunk": {
+    "start": 59,
+    "end": 67,
+    "text": "for ages",
+    "es": "durante muchísimo tiempo"
+   }
+  },
+  {
    "p": 79,
    "start": 49,
    "end": 55,
    "text": "gloves",
    "sense": "glove"
+  },
+  {
+   "p": 79,
+   "start": 86,
+   "end": 89,
+   "text": "out",
+   "sense": "out_of",
+   "chunk": {
+    "start": 86,
+    "end": 101,
+    "text": "out of thirteen",
+    "es": "de trece"
+   }
   },
   {
    "p": 79,

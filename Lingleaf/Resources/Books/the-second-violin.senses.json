@@ -1450,6 +1450,13 @@
    "ipa": "ju min",
    "es": "quieres decir",
    "kind": "chunk"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -1789,6 +1796,32 @@
   },
   {
    "p": 18,
+   "start": 401,
+   "end": 405,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 401,
+    "end": 408,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 18,
+   "start": 406,
+   "end": 408,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 401,
+    "end": 408,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 18,
    "start": 466,
    "end": 471,
    "text": "attic",
@@ -1992,6 +2025,32 @@
   },
   {
    "p": 25,
+   "start": 194,
+   "end": 198,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 194,
+    "end": 201,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 25,
+   "start": 199,
+   "end": 201,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 194,
+    "end": 201,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 25,
    "start": 210,
    "end": 215,
    "text": "taken",
@@ -2118,6 +2177,32 @@
    "end": 22,
    "text": "love",
    "sense": "love_address"
+  },
+  {
+   "p": 38,
+   "start": 13,
+   "end": 17,
+   "text": "mean",
+   "sense": "you_mean",
+   "chunk": {
+    "start": 9,
+    "end": 17,
+    "text": "you mean",
+    "es": "quieres decir"
+   }
+  },
+  {
+   "p": 39,
+   "start": 3,
+   "end": 7,
+   "text": "mean",
+   "sense": "you_mean",
+   "chunk": {
+    "start": 1,
+    "end": 7,
+    "text": "I mean",
+    "es": "Quiero decir"
+   }
   },
   {
    "p": 39,
@@ -2332,6 +2417,32 @@
     "end": 95,
     "text": "hard to read",
     "es": "difícil de interpretar"
+   }
+  },
+  {
+   "p": 56,
+   "start": 127,
+   "end": 131,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 127,
+    "end": 134,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 56,
+   "start": 132,
+   "end": 134,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 127,
+    "end": 134,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {
@@ -3003,6 +3114,32 @@
   },
   {
    "p": 108,
+   "start": 119,
+   "end": 123,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 119,
+    "end": 126,
+    "text": "used to",
+    "es": "solías"
+   }
+  },
+  {
+   "p": 108,
+   "start": 124,
+   "end": 126,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 119,
+    "end": 126,
+    "text": "used to",
+    "es": "solías"
+   }
+  },
+  {
+   "p": 108,
    "start": 217,
    "end": 224,
    "text": "monitor",
@@ -3109,6 +3246,32 @@
    "end": 16,
    "text": "Bunbun",
    "sense": "bunbun"
+  },
+  {
+   "p": 123,
+   "start": 67,
+   "end": 71,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 67,
+    "end": 74,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 123,
+   "start": 72,
+   "end": 74,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 67,
+    "end": 74,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 123,
@@ -3813,6 +3976,32 @@
    "end": 130,
    "text": "treaty",
    "sense": "treaty"
+  },
+  {
+   "p": 166,
+   "start": 5,
+   "end": 9,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 5,
+    "end": 12,
+    "text": "used to",
+    "es": "solías"
+   }
+  },
+  {
+   "p": 166,
+   "start": 10,
+   "end": 12,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 5,
+    "end": 12,
+    "text": "used to",
+    "es": "solías"
+   }
   },
   {
    "p": 166,

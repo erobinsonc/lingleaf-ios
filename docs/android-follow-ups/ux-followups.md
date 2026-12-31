@@ -32,7 +32,8 @@ UI behaviour to mirror (Compose):
 - Words: "Fixed"/"Corregida" tag on rows whose spelling a still-open correction ended on.
 - Settings > About > Privacy policy: Custom Tab; the Spanish app opens
   `PRIVACY.md#política-de-privacidad-de-lingleaf-resumen-en-español` (percent-encoded).
-- #14 (maintainer decision): About says "Recommended books are public domain worldwide." ("Los libros recomendados son
+- Superseded by `own-stories-only.md` (no recommended books, no Discover), kept for the record:
+  #14 (maintainer decision): About says "Recommended books are public domain worldwide." ("Los libros recomendados son
   de dominio público en todo el mundo."); the US-specific notice ("Project Gutenberg books are public domain in the US.
   Elsewhere, check your country's laws.") appears only under Discover's search results.
 - Reader performance (found with the iOS UI tests): a fast flick in the reader kept the app busy because the set of

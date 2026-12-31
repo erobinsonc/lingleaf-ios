@@ -2404,6 +2404,32 @@
   },
   {
    "p": 24,
+   "start": 17,
+   "end": 21,
+   "text": "exit",
+   "sense": "exit_interview",
+   "chunk": {
+    "start": 17,
+    "end": 31,
+    "text": "exit interview",
+    "es": "Entrevista de salida"
+   }
+  },
+  {
+   "p": 24,
+   "start": 22,
+   "end": 31,
+   "text": "interview",
+   "sense": "exit_interview",
+   "chunk": {
+    "start": 17,
+    "end": 31,
+    "text": "exit interview",
+    "es": "Entrevista de salida"
+   }
+  },
+  {
+   "p": 24,
    "start": 134,
    "end": 139,
    "text": "blind",
@@ -3575,6 +3601,19 @@
     "end": 146,
     "text": "turned out badly",
     "es": "salió mal"
+   }
+  },
+  {
+   "p": 92,
+   "start": 5,
+   "end": 10,
+   "text": "sorry",
+   "sense": "be_sorry",
+   "chunk": {
+    "start": 1,
+    "end": 10,
+    "text": "I'm sorry",
+    "es": "Lo siento"
    }
   },
   {

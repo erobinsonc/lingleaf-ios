@@ -512,6 +512,13 @@
    "ipa": "raɪt bæk",
    "es": "contestar (por escrito)",
    "kind": "chunk"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -539,6 +546,32 @@
     "end": 233,
     "text": "walks down",
     "es": "baja"
+   }
+  },
+  {
+   "p": 2,
+   "start": 8,
+   "end": 12,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 8,
+    "end": 15,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
+   "start": 13,
+   "end": 15,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 8,
+    "end": 15,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {
@@ -576,6 +609,32 @@
   },
   {
    "p": 2,
+   "start": 125,
+   "end": 129,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 125,
+    "end": 132,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
+   "start": 130,
+   "end": 132,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 125,
+    "end": 132,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
    "start": 133,
    "end": 141,
    "text": "practice",
@@ -587,6 +646,32 @@
    "end": 185,
    "text": "neighbors",
    "sense": "neighbor"
+  },
+  {
+   "p": 2,
+   "start": 186,
+   "end": 190,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 186,
+    "end": 193,
+    "text": "used to",
+    "es": "solían"
+   }
+  },
+  {
+   "p": 2,
+   "start": 191,
+   "end": 193,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 186,
+    "end": 193,
+    "text": "used to",
+    "es": "solían"
+   }
   },
   {
    "p": 2,
@@ -902,6 +987,19 @@
    "sense": "stranger"
   },
   {
+   "p": 18,
+   "start": 3,
+   "end": 8,
+   "text": "lunch",
+   "sense": "at_lunch",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "At lunch",
+    "es": "a la hora de comer"
+   }
+  },
+  {
    "p": 21,
    "start": 76,
    "end": 81,
@@ -1067,6 +1165,32 @@
    "end": 77,
    "text": "drums",
    "sense": "drums"
+  },
+  {
+   "p": 30,
+   "start": 103,
+   "end": 107,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 103,
+    "end": 110,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 30,
+   "start": 108,
+   "end": 110,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 103,
+    "end": 110,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 30,
@@ -1262,6 +1386,19 @@
     "end": 101,
     "text": "came in",
     "es": "entró"
+   }
+  },
+  {
+   "p": 47,
+   "start": 116,
+   "end": 121,
+   "text": "lions",
+   "sense": "sea_lion",
+   "chunk": {
+    "start": 112,
+    "end": 121,
+    "text": "sea lions",
+    "es": "leones marinos"
    }
   },
   {

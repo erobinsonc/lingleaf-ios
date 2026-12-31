@@ -124,6 +124,12 @@ public struct LibraryState: Equatable, Sendable {
         BundledStory.shelf(level: level).compactMap { BundledStory.libraryCopy(of: $0.title, in: books) }
     }
 
+    /// Whether `book` is the library's one copy of a story of the app: removing it can be undone. Any other book is the
+    /// learner's, also one with a story's title and author.
+    public func isOwnStory(_ book: Book) -> Bool {
+        BundledStory.shelfStory(for: book) != nil && BundledStory.libraryCopy(of: book.title, in: books)?.id == book.id
+    }
+
     /// The learner's own books, the last opened or added first: every book that is not the library's one copy of a
     /// shelf story, so no book is ever out of sight.
     public var ownBooks: [Book] {

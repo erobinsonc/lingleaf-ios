@@ -2092,6 +2092,19 @@
   },
   {
    "p": 53,
+   "start": 44,
+   "end": 49,
+   "text": "usual",
+   "sense": "as_usual",
+   "chunk": {
+    "start": 41,
+    "end": 49,
+    "text": "as usual",
+    "es": "como siempre"
+   }
+  },
+  {
+   "p": 53,
    "start": 144,
    "end": 149,
    "text": "along",
@@ -2201,6 +2214,45 @@
    "end": 25,
    "text": "needed",
    "sense": "need"
+  },
+  {
+   "p": 58,
+   "start": 12,
+   "end": 15,
+   "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 12,
+    "end": 27,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 58,
+   "start": 18,
+   "end": 22,
+   "text": "long",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 12,
+    "end": 27,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 58,
+   "start": 23,
+   "end": 27,
+   "text": "time",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 12,
+    "end": 27,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
   },
   {
    "p": 58,

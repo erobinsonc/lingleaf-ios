@@ -1859,6 +1859,19 @@
   },
   {
    "p": 54,
+   "start": 50,
+   "end": 56,
+   "text": "repair",
+   "sense": "repair_shop",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "repair shop",
+    "es": "taller de reparaciones"
+   }
+  },
+  {
+   "p": 54,
    "start": 187,
    "end": 191,
    "text": "died",

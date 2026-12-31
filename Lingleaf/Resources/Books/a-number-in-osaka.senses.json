@@ -1612,6 +1612,19 @@
   },
   {
    "p": 8,
+   "start": 57,
+   "end": 63,
+   "text": "across",
+   "sense": "across_street",
+   "chunk": {
+    "start": 57,
+    "end": 74,
+    "text": "across the street",
+    "es": "enfrente"
+   }
+  },
+  {
+   "p": 8,
    "start": 86,
    "end": 91,
    "text": "broad",
@@ -2821,6 +2834,19 @@
    "end": 41,
    "text": "L",
    "sense": "liter_abbr"
+  },
+  {
+   "p": 64,
+   "start": 9,
+   "end": 12,
+   "text": "sat",
+   "sense": "sit_down",
+   "chunk": {
+    "start": 9,
+    "end": 17,
+    "text": "sat down",
+    "es": "se sentó"
+   }
   },
   {
    "p": 65,

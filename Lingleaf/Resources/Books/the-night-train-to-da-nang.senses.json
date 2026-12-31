@@ -1604,6 +1604,32 @@
   },
   {
    "p": 45,
+   "start": 69,
+   "end": 73,
+   "text": "last",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 65,
+    "end": 78,
+    "text": "The last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 45,
+   "start": 74,
+   "end": 78,
+   "text": "time",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 65,
+    "end": 78,
+    "text": "The last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 45,
    "start": 92,
    "end": 96,
    "text": "pawn",
@@ -2405,6 +2431,32 @@
    "end": 19,
    "text": "pawn",
    "sense": "pawn"
+  },
+  {
+   "p": 79,
+   "start": 26,
+   "end": 28,
+   "text": "go",
+   "sense": "go_back",
+   "chunk": {
+    "start": 26,
+    "end": 33,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
+  },
+  {
+   "p": 79,
+   "start": 29,
+   "end": 33,
+   "text": "back",
+   "sense": "go_back",
+   "chunk": {
+    "start": 26,
+    "end": 33,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
   },
   {
    "p": 80,

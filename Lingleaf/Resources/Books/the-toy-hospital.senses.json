@@ -2194,6 +2194,45 @@
   },
   {
    "p": 67,
+   "start": 22,
+   "end": 25,
+   "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 22,
+    "end": 37,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 67,
+   "start": 28,
+   "end": 32,
+   "text": "long",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 22,
+    "end": 37,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 67,
+   "start": 33,
+   "end": 37,
+   "text": "time",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 22,
+    "end": 37,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 67,
    "start": 42,
    "end": 46,
    "text": "used",
@@ -2338,6 +2377,19 @@
    "end": 86,
    "text": "cushions",
    "sense": "cushion"
+  },
+  {
+   "p": 73,
+   "start": 109,
+   "end": 113,
+   "text": "next",
+   "sense": "next_to",
+   "chunk": {
+    "start": 109,
+    "end": 116,
+    "text": "next to",
+    "es": "al lado de"
+   }
   },
   {
    "p": 73,

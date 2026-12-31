@@ -2986,6 +2986,32 @@
   },
   {
    "p": 23,
+   "start": 478,
+   "end": 483,
+   "text": "taken",
+   "sense": "take_in",
+   "chunk": {
+    "start": 478,
+    "end": 486,
+    "text": "taken in",
+    "es": "estrechado"
+   }
+  },
+  {
+   "p": 23,
+   "start": 484,
+   "end": 486,
+   "text": "in",
+   "sense": "take_in",
+   "chunk": {
+    "start": 478,
+    "end": 486,
+    "text": "taken in",
+    "es": "estrechado"
+   }
+  },
+  {
+   "p": 23,
    "start": 532,
    "end": 541,
    "text": "perfectly",
@@ -3147,6 +3173,32 @@
   },
   {
    "p": 32,
+   "start": 134,
+   "end": 138,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 134,
+    "end": 141,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 32,
+   "start": 139,
+   "end": 141,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 134,
+    "end": 141,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 32,
    "start": 142,
    "end": 147,
    "text": "bring",
@@ -3189,6 +3241,32 @@
     "end": 241,
     "text": "so that people",
     "es": "para que"
+   }
+  },
+  {
+   "p": 32,
+   "start": 335,
+   "end": 339,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 335,
+    "end": 342,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 32,
+   "start": 340,
+   "end": 342,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 335,
+    "end": 342,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {
@@ -4431,6 +4509,32 @@
   },
   {
    "p": 63,
+   "start": 311,
+   "end": 315,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 311,
+    "end": 318,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 63,
+   "start": 316,
+   "end": 318,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 311,
+    "end": 318,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 63,
    "start": 319,
    "end": 324,
    "text": "raise",
@@ -4594,6 +4698,32 @@
     "end": 130,
     "text": "be gone for",
     "es": "se iba por"
+   }
+  },
+  {
+   "p": 65,
+   "start": 154,
+   "end": 158,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 154,
+    "end": 161,
+    "text": "used to",
+    "es": "solíamos"
+   }
+  },
+  {
+   "p": 65,
+   "start": 159,
+   "end": 161,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 154,
+    "end": 161,
+    "text": "used to",
+    "es": "solíamos"
    }
   },
   {
@@ -5298,6 +5428,45 @@
    "sense": "lining"
   },
   {
+   "p": 85,
+   "start": 98,
+   "end": 101,
+   "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 98,
+    "end": 113,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 85,
+   "start": 104,
+   "end": 108,
+   "text": "long",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 98,
+    "end": 113,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 85,
+   "start": 109,
+   "end": 113,
+   "text": "time",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 98,
+    "end": 113,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
    "p": 86,
    "start": 6,
    "end": 9,
@@ -5378,6 +5547,58 @@
   },
   {
    "p": 87,
+   "start": 377,
+   "end": 381,
+   "text": "took",
+   "sense": "take_a_breath",
+   "chunk": {
+    "start": 377,
+    "end": 390,
+    "text": "took a breath",
+    "es": "respiró hondo"
+   }
+  },
+  {
+   "p": 87,
+   "start": 384,
+   "end": 390,
+   "text": "breath",
+   "sense": "take_a_breath",
+   "chunk": {
+    "start": 377,
+    "end": 390,
+    "text": "took a breath",
+    "es": "respiró hondo"
+   }
+  },
+  {
+   "p": 87,
+   "start": 393,
+   "end": 396,
+   "text": "Put",
+   "sense": "put_back",
+   "chunk": {
+    "start": 393,
+    "end": 406,
+    "text": "Put them back",
+    "es": "Vuelva a ponerlos"
+   }
+  },
+  {
+   "p": 87,
+   "start": 402,
+   "end": 406,
+   "text": "back",
+   "sense": "put_back",
+   "chunk": {
+    "start": 393,
+    "end": 406,
+    "text": "Put them back",
+    "es": "Vuelva a ponerlos"
+   }
+  },
+  {
+   "p": 87,
    "start": 458,
    "end": 464,
    "text": "thread",
@@ -5440,6 +5661,32 @@
     "end": 146,
     "text": "to say about it",
     "es": "que decir sobre eso"
+   }
+  },
+  {
+   "p": 88,
+   "start": 260,
+   "end": 266,
+   "text": "rather",
+   "sense": "rather_than",
+   "chunk": {
+    "start": 260,
+    "end": 271,
+    "text": "rather than",
+    "es": "más que, en vez de"
+   }
+  },
+  {
+   "p": 88,
+   "start": 267,
+   "end": 271,
+   "text": "than",
+   "sense": "rather_than",
+   "chunk": {
+    "start": 260,
+    "end": 271,
+    "text": "rather than",
+    "es": "más que, en vez de"
    }
   },
   {
@@ -5509,6 +5756,45 @@
   },
   {
    "p": 91,
+   "start": 67,
+   "end": 70,
+   "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 67,
+    "end": 82,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 91,
+   "start": 73,
+   "end": 77,
+   "text": "long",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 67,
+    "end": 82,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 91,
+   "start": 78,
+   "end": 82,
+   "text": "time",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 67,
+    "end": 82,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 91,
    "start": 94,
    "end": 101,
    "text": "nothing",
@@ -5553,6 +5839,32 @@
    "end": 417,
    "text": "laughter",
    "sense": "laughter"
+  },
+  {
+   "p": 92,
+   "start": 5,
+   "end": 9,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 5,
+    "end": 12,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 92,
+   "start": 10,
+   "end": 12,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 5,
+    "end": 12,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 92,
@@ -5959,6 +6271,32 @@
    "end": 219,
    "text": "admired",
    "sense": "admire"
+  },
+  {
+   "p": 101,
+   "start": 269,
+   "end": 274,
+   "text": "great",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 267,
+    "end": 282,
+    "text": "a great deal of",
+    "es": "mucho"
+   }
+  },
+  {
+   "p": 101,
+   "start": 275,
+   "end": 279,
+   "text": "deal",
+   "sense": "a_great_deal_of",
+   "chunk": {
+    "start": 267,
+    "end": 282,
+    "text": "a great deal of",
+    "es": "mucho"
+   }
   },
   {
    "p": 101,
