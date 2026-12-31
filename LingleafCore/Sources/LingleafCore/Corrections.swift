@@ -95,9 +95,11 @@ extension Library {
 
     /// After updating (SPEC S18), one run per launch: the saved words still to read again, newest
     /// first (ties by id), at most `maxCorrectedWords`, and how many more corrections Undo can
-    /// hold; nil when that is done or can't be done (the table didn't load). A flag that isn't
+    /// hold; nil when that is done or can't be done (the table didn't load, a file is locked). A flag that isn't
     /// "done" (or "1", before runs) or a readable "after:" starts over.
     public func beginCorrections() -> CorrectionsRun? {
+        // Words that can't be read now would count as none left to read again.
+        guard !hasLockedFiles else { return nil }
         let flag = storage.read(Self.correctionsDone)
         guard flag != "done", flag != "1", !IrregularVerbs.shared.verbs.isEmpty else { return nil }
         let cursor = flag.flatMap(Self.cursor)
@@ -267,7 +269,8 @@ extension Library {
     /// message after Undo.
     @discardableResult
     public func undoCorrections() -> Int {
-        guard let record = loadCorrections() else { return 0 }
+        // With the words locked the record would go and no word would change.
+        guard !locked.contains("words.json"), let record = loadCorrections() else { return 0 }
         var words = state.words
         // What can be undone: an entry still as the correction left it, or one merged into an
         // entry still there. Every such entry leaves first, so an original whose id another

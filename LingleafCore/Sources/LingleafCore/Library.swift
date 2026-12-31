@@ -15,6 +15,10 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     /// The furthest paragraph that has been on screen (SPEC S2), which only grows. Nil in a book saved before it
     /// existed: its `progressParagraph` stands in.
     public var furthestParagraph: Int?
+
+    /// A restored file could name another of the app's files ("words.json") as a book's text: that one is never written
+    /// nor deleted.
+    var hasOwnText: Bool { fileName.hasPrefix("book-") }
 }
 
 /// A word the user chose to learn or marked as known. `word` is the lowercased base form.
@@ -281,13 +285,6 @@ public enum ImportError: Error, Equatable {
     case empty
 }
 
-/// Where files live. The app maps it to Application Support; tests to memory.
-public protocol Storage {
-    func read(_ name: String) -> String?
-    func write(_ name: String, _ content: String)
-    func delete(_ name: String)
-}
-
 /// Books, words, reading time and settings, persisted as small JSON files;
 /// each book's text lives in its own file. Mirrors `Library` in lingleaf-android.
 public final class Library {
@@ -313,6 +310,10 @@ public final class Library {
     }()
 
     private static let maxSessionSeconds = 3600
+    /// Files that are there and could not be read: never written over (`Stored.locked`).
+    private(set) var locked: Set<String> = []
+    /// Some of what the learner saved can't be read now: what changes meanwhile in those files is not saved.
+    public var hasLockedFiles: Bool { !locked.isEmpty }
 
     public init(storage: Storage, now: @escaping () -> Date = Date.init, calendar: Calendar = .current) {
         self.storage = storage
@@ -321,12 +322,13 @@ public final class Library {
     }
 
     public func load() {
+        locked = []
         var loaded = LibraryState()
         // Progress stays inside the book, whatever a restored file says.
         loaded.books = (decode([Book].self, "books.json") ?? []).map { book in
             var book = book
-            book.progressParagraph = min(max(book.progressParagraph, 0), max(book.paragraphCount - 1, 0))
-            book.furthestParagraph = book.furthestParagraph.map { min(max($0, 0), max(book.paragraphCount - 1, 0)) }
+            book.progressParagraph = min(max(book.progressParagraph, 0), max(book.paragraphCount, 1) - 1)
+            book.furthestParagraph = book.furthestParagraph.map { min(max($0, 0), max(book.paragraphCount, 1) - 1) }
             return book
         }
         // Saved before contexts were capped, or restored from a backup: within bounds, once per id.
@@ -339,10 +341,21 @@ public final class Library {
         state = loaded
     }
 
+    /// Reads everything again when some file could not be read before: an app that iOS started before the device was
+    /// first unlocked is still running when the learner opens it. Until all of them can be read nothing changes, so what the
+    /// learner does meanwhile stays on screen.
+    public func reloadIfLocked(_ stories: () -> [BundledStory]) {
+        guard hasLockedFiles, !locked.contains(where: { if case .locked = storage.stored($0) { true } else { false } }) else { return }
+        load()
+        seedIfNeeded(stories)
+        addNewStoriesIfNeeded(stories)
+    }
+
     /// Adds the bundled stories the first time the app runs. `stories` is in the order the Library should
     /// show them, top to bottom; the Library lists the newest book first, so they are added in reverse.
     public func seedIfNeeded(_ stories: () -> [BundledStory]) {
-        guard storage.read("seeded") == nil else { return }
+        // With a file locked, what the library has is not known now: `reloadIfLocked` or the next launch tries again.
+        guard !hasLockedFiles, case .none = storage.stored("seeded") else { return }
         for story in stories().reversed() {
             addBook(title: story.title, author: BundledStory.author, text: story.text, level: story.level)
         }
@@ -357,7 +370,7 @@ public final class Library {
     /// that can be deleted. The books the learner has keep their places. A story already in the library
     /// is not added again.
     public func addNewStoriesIfNeeded(_ stories: () -> [BundledStory]) {
-        guard storage.read(Self.storiesV2Key) == nil, storage.read("seeded") != nil else { return }
+        guard !hasLockedFiles, case .none = storage.stored(Self.storiesV2Key), storage.read("seeded") != nil else { return }
         let new = stories().filter(\.hasSenses)
         // The mark is written once the books are saved, and only when there was something to add: a failed
         // launch (or a story list that did not load) tries again at the next one.
@@ -412,7 +425,7 @@ public final class Library {
 
     public func deleteBook(_ id: String) {
         guard let book = state.books.first(where: { $0.id == id }) else { return }
-        storage.delete(book.fileName)
+        if book.hasOwnText { storage.delete(book.fileName) }
         state.books.removeAll { $0.id == id }
         saveBooks()
     }
@@ -428,7 +441,7 @@ public final class Library {
         let paragraphs = TextTools.splitParagraphs(text)
         // A book stored before invisible formatting was stripped: when that changes its text, the
         // text is stored again once, and only if that is confirmed the count and the place follow.
-        if text != stored {
+        if text != stored, state.books[index].hasOwnText {
             storage.write(state.books[index].fileName, text)
             if storage.read(state.books[index].fileName) == text {
                 followStrippedText(index, stored: stored, count: paragraphs.count)
@@ -728,67 +741,25 @@ public final class Library {
     private func saveBooks() { save(state.books, "books.json") }
 
     func save<T: Encodable>(_ value: T, _ name: String) {
-        guard let data = try? encoder.encode(value) else { return }
+        guard !locked.contains(name), let data = try? encoder.encode(value) else { return }
         storage.write(name, String(decoding: data, as: UTF8.self))
     }
 
     /// A file that exists but can't be read is kept as `<name>.corrupt` before the
-    /// next save replaces it, so a damaged library or word list can be recovered.
+    /// next save replaces it, so a damaged library or word list can be recovered. One that can't be read now (locked, a
+    /// disk error) is left as it is, and nothing is saved over it until it can be read.
     func decode<T: Decodable>(_ type: T.Type, _ name: String) -> T? {
-        guard let text = storage.read(name) else { return nil }
-        guard JSONGuard.isShallow(Data(text.utf8)), let value = try? decoder.decode(type, from: Data(text.utf8)) else {
-            storage.write("\(name).corrupt", text)
+        switch storage.stored(name) {
+        case .none: return nil
+        case .content(let text):
+            if JSONGuard.isShallow(Data(text.utf8)), let value = try? decoder.decode(type, from: Data(text.utf8)) { return value }
+        case .damaged: break
+        case .locked:
+            locked.insert(name)
             return nil
         }
-        return value
-    }
-}
-
-/// Names a `Storage` accepts: the plain names the app makes ("books.json", "book-<id>.txt").
-/// A name read back from a restored backup can't reach outside the app's folder.
-public enum StorageNames {
-    public static func isSafe(_ name: String) -> Bool {
-        !name.contains("..") && name.range(of: #"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}\z"#, options: .regularExpression) != nil
-    }
-}
-
-/// Files in a directory, written atomically. Only `StorageNames.isSafe` names.
-public struct FileStorage: Storage {
-    private let directory: URL
-    private let maxBytes: Int
-
-    public init(directory: URL, maxBytes: Int = Limits.maxBytes) {
-        self.directory = directory
-        self.maxBytes = maxBytes
-        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
-    }
-
-    /// Reads at most `maxBytes`: a larger file (a restored backup, a file put there by hand) is
-    /// refused rather than read into memory whole.
-    public func read(_ name: String) -> String? {
-        guard StorageNames.isSafe(name),
-              let handle = try? FileHandle(forReadingFrom: directory.appendingPathComponent(name)) else { return nil }
-        defer { try? handle.close() }
-        let data: Data
-        do {
-            data = try handle.read(upToCount: maxBytes + 1) ?? Data()
-        } catch {
-            return nil
-        }
-        guard data.count <= maxBytes else { return nil }
-        return String(data: data, encoding: .utf8)
-    }
-
-    public func write(_ name: String, _ content: String) {
-        guard StorageNames.isSafe(name) else { return }
-        // Atomic, and encrypted by Data Protection until the device is first unlocked after a restart.
-        try? Data(content.utf8).write(
-            to: directory.appendingPathComponent(name), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication]
-        )
-    }
-
-    public func delete(_ name: String) {
-        guard StorageNames.isSafe(name) else { return }
-        try? FileManager.default.removeItem(at: directory.appendingPathComponent(name))
+        // No good: its name is free once the file is set aside.
+        if !storage.setAside(name) { locked.insert(name) }
+        return nil
     }
 }
