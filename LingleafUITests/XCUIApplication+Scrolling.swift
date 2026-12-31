@@ -23,6 +23,20 @@ extension XCUIApplication {
         return element
     }
 
+    /// Taps an element that may be below the fold, once, with the screen at rest. `tap()` alone scrolls to the element and touches
+    /// at once: a touch on a screen that still moves only stops it, and the button never hears of it (run 52790075169).
+    func tapAtRest(_ element: XCUIElement) {
+        scroll(to: element)
+        var before = element.frame
+        for _ in 0..<20 {
+            Thread.sleep(forTimeInterval: 0.2)
+            let now = element.frame
+            if now == before { break }
+            before = now
+        }
+        element.tap()
+    }
+
     /// The simulator can put a running app in the background (seen as a tab button without a place on screen and the audit's
     /// "Invalid target app", run 52673519524, 1 round in 19). Then, and only then, brings it back. An app that crashed is not
     /// started again: the test goes on and fails.
