@@ -35,9 +35,13 @@ extension LingleafUITests {
     func walkAuditedScreens(launch: ([String]) -> Void, visit: (_ screen: String, _ scrolls: Bool) throws -> Void) rethrows {
         launch(["-ui-testing"])
         for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
+            app.returnToFront(before: "the \(tab) tab")
             app.tabBars.buttons[tab].tap()
-            // The tab's own screen is there (its title), then still.
-            _ = app.navigationBars[tab].waitForExistence(timeout: 10)
+            // The tab's own screen is there (its title), then still: another screen must not be audited in its place.
+            if !app.navigationBars[tab].waitForExistence(timeout: 10) {
+                app.logWhatIsInFront("the \(tab) tab did not open")
+                XCTFail("the \(tab) tab did not open, so it was not audited")
+            }
             try visit(tab, true)
         }
         app.tabBars.buttons["Grammar"].tap()

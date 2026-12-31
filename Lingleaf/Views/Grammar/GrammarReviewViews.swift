@@ -22,6 +22,7 @@ func dueRuleExercises(_ grammar: GrammarModel, spanish: Bool) -> Int {
 /// above it are said by the button, so they are hidden from it).
 struct ReviewRulesCard: View {
     let count: Int
+    let open: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -34,8 +35,9 @@ struct ReviewRulesCard: View {
                 Image(systemName: "lightbulb").foregroundStyle(Brand.ink)
             }
             .accessibilityHidden(true)
-            NavigationLink(value: GrammarRoute.reviewRules) {
-                Text("Review now")
+            // A button, not a link: in a list a NavigationLink loses the style's fill and leaves white text on the card.
+            Button(action: open) {
+                Text("Review now").frame(maxWidth: .infinity)
             }
             .modifier(GrammarSessionButton(isProminent: true))
             .accessibilityLabel(Text("Review rules"))
