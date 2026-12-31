@@ -58,6 +58,10 @@ public struct LibraryState: Equatable, Sendable {
     /// The words here may not be all of them, nor the corrections that Undo needs.
     public var wordsAreLocked: Bool { !lockedFiles.isDisjoint(with: ["words.json", Library.correctionsFile]) }
 
+    /// Today's minutes and the streak may not be the learner's.
+    public var readingLogIsLocked: Bool { lockedFiles.contains("reading-log.json") }
+    public var settingsAreLocked: Bool { lockedFiles.contains("settings.json") }
+
     public init() {}
 
     public var words: [VocabWord] = [] {

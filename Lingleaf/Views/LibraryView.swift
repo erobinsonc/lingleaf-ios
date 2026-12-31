@@ -23,7 +23,7 @@ struct LibraryView: View {
         let others = ownBooks.filter { $0.id != state.lastOpened?.id }
         NavigationStack(path: $path) {
             List {
-                if state.booksAreLocked { LockedDataSection() }
+                if state.booksAreLocked || state.readingLogIsLocked { LockedDataSection() }
                 Section { DailyGoalCard() }
                 if let current = state.lastOpened {
                     Section(header: SectionHeader("Continue reading")) {
@@ -108,11 +108,20 @@ struct LibraryView: View {
     private func choose(_ level: String?) {
         model.library.updateSettings { $0.storyLevel = level }
         let count = model.state.stories(level: level).count
-        announceNow(count == 0 && !model.state.booksAreLocked ? noStories(level) : String(localized: "\(count) stories"))
+        if count > 0 {
+            announceNow(String(localized: "\(count) stories"))
+        } else {
+            announceNow(model.state.booksAreLocked ? String(localized: "Some of your data can't be opened") : noStories(level))
+        }
     }
 
     private func importFile(_ result: Result<URL, Error>) {
         imported = nil
+        // It would be gone when the library opens again.
+        guard !model.state.booksAreLocked else {
+            message = String(localized: "Your library can't be opened right now. Import the book later.")
+            return
+        }
         do {
             let url = try result.get()
             let access = url.startAccessingSecurityScopedResource()

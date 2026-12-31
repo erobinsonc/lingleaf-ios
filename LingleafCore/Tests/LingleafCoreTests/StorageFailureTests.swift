@@ -118,15 +118,27 @@ final class StorageFailureTests: XCTestCase {
         XCTAssertNotNil(storage.files["corrections.json"], "it can still be undone later")
     }
 
+    func testTheReadingTimeAndTheSettingsSayThatTheyAreLocked() {
+        let storage = MemoryStorage()
+        storage.locked = ["reading-log.json", "settings.json"]
+        let library = Library(storage: storage)
+        library.load()
+        XCTAssertTrue(library.state.readingLogIsLocked && library.state.settingsAreLocked)
+        XCTAssertFalse(library.state.booksAreLocked || library.state.wordsAreLocked)
+    }
+
     func testABookWhoseTextCannotBeReadIsNotAnEmptyOne() {
         let storage = MemoryStorage()
         let library = Library(storage: storage)
         library.load()
         let book = library.addBook(title: "Mine", author: "—", text: "Text.")
-        XCTAssertTrue(library.canReadText(book.id))
+        XCTAssertEqual(library.noTextReason(book.id), .empty)
         storage.locked = [book.fileName]
-        XCTAssertFalse(library.canReadText(book.id))
-        XCTAssertFalse(library.canReadText("none"))
+        XCTAssertEqual(library.noTextReason(book.id), .locked)
+        storage.locked = []
+        storage.files[book.fileName] = nil
+        XCTAssertEqual(library.noTextReason(book.id), .lost)
+        XCTAssertEqual(library.noTextReason("none"), .lost)
     }
 
     func testPutBackWaitsForAStoryWhoseTextIsLocked() throws {

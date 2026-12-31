@@ -17,7 +17,7 @@ struct OwnBooksView: View {
                 NavigationLink(value: book.id) { BookRow(book: book) }
                     .deletable(book, isStory: model.state.isOwnStory(book), isLocked: model.state.booksAreLocked, $question)
             }
-            if books.isEmpty {
+            if books.isEmpty, !model.state.booksAreLocked {
                 Text("You have no books of your own. You can import one (.txt) from the Library.").foregroundStyle(Brand.secondaryText)
             }
         }
@@ -32,8 +32,9 @@ struct RemovedStoriesView: View {
     /// The row a screen reader goes to when the one it was on is put back (`nothingLeft`: the page's last line).
     @AccessibilityFocusState private var focused: String?
 
-    /// The story whose text could not be read.
-    @State private var failed: String?
+    /// The story whose text could not be read; kept while its alert closes.
+    @State private var failed = ""
+    @State private var hasFailed = false
 
     private static let nothingLeft = "nothing-left"
 
@@ -47,8 +48,7 @@ struct RemovedStoriesView: View {
             }
         }
         .navigationTitle("Removed stories")
-        .alert("“\(failed ?? "")” can't be put back right now. Try again later.",
-               isPresented: Binding(get: { failed != nil }, set: { if !$0 { failed = nil } })) {
+        .alert("“\(failed)” can't be put back right now. Try again later.", isPresented: $hasFailed) {
             Button("OK", role: .cancel) {}
         }
     }
@@ -78,6 +78,7 @@ struct RemovedStoriesView: View {
         let before = model.state.removedStories
         guard model.restoreStory(story) != nil else {
             failed = story.title
+            hasFailed = true
             return
         }
         let left = model.state.removedStories

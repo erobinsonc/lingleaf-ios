@@ -11,6 +11,7 @@ struct SettingsView: View {
         let settings = model.state.settings
         NavigationStack {
             Form {
+                if model.state.settingsAreLocked { LockedDataSection() }
                 Section(header: SectionHeader("Daily goal")) {
                     Stepper(
                         "\(settings.dailyGoalMinutes) minutes a day",

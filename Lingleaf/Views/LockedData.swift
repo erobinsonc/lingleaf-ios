@@ -7,7 +7,7 @@ extension View {
     func lockedDataAlert(_ model: AppModel, _ grammar: GrammarModel) -> some View {
         alert("Some of your data can't be opened", isPresented: Bindable(model).showsLockedAlert) {
             Button("Try again") { model.readLockedFiles(grammar, asked: true) }.keyboardShortcut(.defaultAction)
-            Button("Continue") {}
+            Button("Continue", role: .cancel) {}
         } message: {
             // swiftlint:disable:next line_length
             Text("Nothing was deleted. Try again, or restart your device. If you continue, some of what you do now won't be saved.")
@@ -25,6 +25,37 @@ struct LockedDataSection: View {
             Text("Some of your data can't be opened. What you do now may not be saved.")
             Button("Try again") { model.readLockedFiles(grammar, asked: true) }
                 .accessibilityIdentifier("locked-data-try-again")
+        }
+    }
+}
+
+/// The reader without a text: the book has none, or it can't be read now, or it is lost, and then what to do about it.
+struct NoTextView: View {
+    @Environment(AppModel.self) private var model
+    let reason: Library.NoText
+    let book: Book?
+
+    var body: some View {
+        switch reason {
+        case .empty: ContentUnavailableView("This book is empty.", systemImage: "doc.text")
+        case .locked: unavailable("This book can't be opened right now.", Text("Try again later."))
+        case .lost: unavailable("The text is missing or damaged.", wayOut)
+        }
+    }
+
+    private var wayOut: Text? {
+        guard let book else { return nil }
+        if model.state.isOwnStory(book) { return Text("Remove this story and put it back from “Removed stories”.") }
+        // A book downloaded by an earlier version can't be had again.
+        return book.gutenbergID == nil ? Text("Delete the book and import it again.") : nil
+    }
+
+    private func unavailable(_ title: LocalizedStringKey, _ text: Text?) -> some View {
+        ContentUnavailableView {
+            Label(title, systemImage: "doc.text")
+        } description: {
+            // The system's grey description measured 3.3:1 in Words.
+            text?.foregroundStyle(Brand.secondaryText)
         }
     }
 }

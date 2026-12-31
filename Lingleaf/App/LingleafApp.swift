@@ -126,10 +126,18 @@ final class AppModel {
         library.reloadIfLocked(text: Self.storyText)
         grammar.reloadIfLocked()
         translateMissing()
-        guard library.hasLockedFiles || grammar.isLocked, asked || !toldOfLockedFiles else { return }
+        guard library.hasLockedFiles || grammar.isLocked else {
+            // The row or the alert that VoiceOver was on is gone.
+            if asked { announceNow(String(localized: "Your data is open again.")) }
+            return
+        }
+        guard asked || !toldOfLockedFiles else { return }
         toldOfLockedFiles = true
-        // The next turn: "Try again" is closing this same alert.
-        DispatchQueue.main.async { self.showsLockedAlert = true }
+        Task {
+            // "Try again" is closing this same alert: shown again before it is gone, SwiftUI can drop it.
+            if asked { try? await Task.sleep(for: .milliseconds(700)) }
+            showsLockedAlert = true
+        }
     }
 
     static func make() -> AppModel {
@@ -185,9 +193,9 @@ final class AppModel {
         let speaker = Speaker()
         let storage = FileStorage(directory: dir)
         if UITestMode.arguments.contains("-ui-testing-own-books") { Library.storeOwnBooksForUITests(in: storage) }
-        if UITestMode.arguments.contains("-ui-testing-locked-books") {
+        for name in ["books", "words"] where UITestMode.arguments.contains("-ui-testing-locked-\(name)") {
             // A folder at the file's name: it is there and can't be read.
-            try? FileManager.default.createDirectory(at: dir.appending(path: "books.json"), withIntermediateDirectories: true)
+            try? FileManager.default.createDirectory(at: dir.appending(path: "\(name).json"), withIntermediateDirectories: true)
         }
         let library = Library(storage: storage)
         let model = AppModel(library: library, http: http, speaker: speaker, autoLanguage: nil, fakeTranslator: translator)

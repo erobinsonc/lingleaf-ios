@@ -391,9 +391,17 @@ public final class Library {
         return book
     }
 
-    /// Whether the book's text can be read now; one that can't is not an empty book.
-    public func canReadText(_ id: String) -> Bool {
-        state.books.first { $0.id == id }.map { storage.read($0.fileName) != nil } ?? false
+    /// Why a book opened without text.
+    public enum NoText { case empty, locked, lost }
+
+    /// The book's text is there but can't be read now (locked), or it is missing or damaged (lost); else it has none.
+    public func noTextReason(_ id: String) -> NoText {
+        guard let book = state.books.first(where: { $0.id == id }) else { return .lost }
+        return switch storage.stored(book.fileName) {
+        case .content: .empty
+        case .locked: .locked
+        case .none, .damaged: .lost
+        }
     }
 
     /// Marks the book as opened and returns its paragraphs.

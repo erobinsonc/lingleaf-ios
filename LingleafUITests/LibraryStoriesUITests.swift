@@ -113,11 +113,20 @@ final class LibraryStoriesUITests: XCTestCase {
         let alert = app.alerts["Some of your data can't be opened"]
         XCTAssertTrue(alert.waitForExistence(timeout: 10))
         alert.buttons["Try again"].tap()
+        // Long enough for the first alert to be gone: the one seen after this is the second.
+        RunLoop.current.run(until: Date().addingTimeInterval(3))
         XCTAssertTrue(alert.waitForExistence(timeout: 5), "still not readable: it says so again")
         alert.buttons["Continue"].tap()
         XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5), "the Library keeps saying it")
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "You removed")).firstMatch.exists)
         app.tabBars.buttons["Words"].tap()
         XCTAssertTrue(app.staticTexts["No words yet"].waitForExistence(timeout: 5), "the words can be read: nothing to say there")
+        launch(["-ui-testing-locked-words"])
+        XCTAssertTrue(alert.waitForExistence(timeout: 10))
+        alert.buttons["Continue"].tap()
+        XCTAssertTrue(row("The Red Boat").waitForExistence(timeout: 5), "the library is whole")
+        app.tabBars.buttons["Words"].tap()
+        XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.staticTexts["No words yet"].exists)
     }
 }

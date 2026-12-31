@@ -107,11 +107,7 @@ struct ReaderView: View {
         Group {
             if let paragraphs {
                 if paragraphs.isEmpty {
-                    if model.library.canReadText(bookID) {
-                        ContentUnavailableView("This book is empty.", systemImage: "doc.text")
-                    } else {
-                        ContentUnavailableView("This book can't be opened right now. Try again later.", systemImage: "doc.text")
-                    }
+                    NoTextView(reason: model.library.noTextReason(bookID), book: book)
                 } else {
                     reader(paragraphs)
                 }

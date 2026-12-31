@@ -3413,7 +3413,7 @@
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "No se borró nada. Reintenta o reinicia tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
+            "value": "No se eliminó nada. Reintenta o reinicia tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
           }
         }
       }
@@ -3438,12 +3438,72 @@
         }
       }
     },
-    "This book can't be opened right now. Try again later.": {
+    "This book can't be opened right now.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Este libro no se puede abrir ahora. Inténtalo más tarde."
+            "value": "Este libro no se puede abrir ahora."
+          }
+        }
+      }
+    },
+    "Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inténtalo más tarde."
+          }
+        }
+      }
+    },
+    "The text is missing or damaged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto falta o está dañado."
+          }
+        }
+      }
+    },
+    "Delete the book and import it again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina el libro e impórtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Remove this story and put it back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quita este cuento y recupéralo en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "Your library can't be opened right now. Import the book later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu biblioteca no se puede abrir ahora. Importa el libro más tarde."
+          }
+        }
+      }
+    },
+    "Your data is open again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos ya se pueden abrir."
           }
         }
       }

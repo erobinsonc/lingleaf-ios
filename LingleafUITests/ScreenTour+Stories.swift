@@ -100,6 +100,11 @@ extension ScreenTour {
         app.alerts.buttons[labels.goOn].firstMatch.tap()
         XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5), "the Library says it too")
         snap("\(shot)2-locked-data-library")
+        launch(labels, ["-ui-testing", "-ui-testing-locked-words"] + extra)
+        XCTAssertTrue(app.alerts.firstMatch.waitForExistence(timeout: 10), "the app says that it can't read them")
+        app.alerts.buttons[labels.goOn].firstMatch.tap()
+        tab(1)
+        snap("\(shot)3-locked-data-words")
     }
 
     /// The Library at the largest text size: its rows without covers, the level menu, own books and a removed story.
