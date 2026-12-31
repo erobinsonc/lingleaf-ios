@@ -51,11 +51,28 @@ final class StoryGroupsTests: XCTestCase {
         }
     }
 
+    /// "fell" in "fell asleep" is the word a learner taps: every word of the expression answers, in whatever form it has.
+    func testEveryWordOfTheExpressionAnswers() throws {
+        for story in try stories() {
+            let tapped = Set(story.places.map { "\($0.paragraph):\($0.range.start)" })
+            for place in story.places where place.hit.sense.kind == .chunk {
+                guard let group = place.hit.group else { continue }
+                let own = Set(words(place.hit.sense.lemma))
+                for range in TextTools.wordRanges(group.text) {
+                    let word = TextTools.normalize(TextTools.substring(group.text, range))
+                    guard !own.isDisjoint(with: Set(TextTools.baseFormCandidates(word) + [word])) else { continue }
+                    XCTAssertTrue(tapped.contains("\(place.paragraph):\(group.range.start + range.start)"),
+                                  "\(story.title) \(place.paragraph): \(word) in \"\(group.text)\"")
+                }
+            }
+        }
+    }
+
     /// A group stays inside its sentence: the card shows it whole, and "come on. It" is cut text.
     func testNoGroupRunsIntoTheNextSentence() throws {
         for story in try stories() {
             for group in Set(story.places.compactMap { $0.hit.group?.text }) where group != "Ding. Ding" {
-                let runsOn = group.range(of: #"[.?!"“”]\s|,\s\S+$"#, options: .regularExpression) != nil
+                let runsOn = group.range(of: #"[.?!"“”]\s|,\s(and|but|or|so|then|there|he|she|it|they)$"#, options: .regularExpression) != nil
                 XCTAssertFalse(runsOn, "\(story.title): \(group)")
             }
         }

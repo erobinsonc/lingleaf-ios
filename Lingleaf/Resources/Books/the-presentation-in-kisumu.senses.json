@@ -1018,6 +1018,19 @@
   },
   {
    "p": 5,
+   "start": 94,
+   "end": 101,
+   "text": "getting",
+   "sense": "get_married",
+   "chunk": {
+    "start": 94,
+    "end": 109,
+    "text": "getting married",
+    "es": "se casa"
+   }
+  },
+  {
+   "p": 5,
    "start": 102,
    "end": 109,
    "text": "married",
@@ -1109,6 +1122,19 @@
     "end": 125,
     "text": "checked into a small hotel",
     "es": "se registró en un hotel pequeño"
+   }
+  },
+  {
+   "p": 9,
+   "start": 146,
+   "end": 149,
+   "text": "had",
+   "sense": "have_shower",
+   "chunk": {
+    "start": 146,
+    "end": 158,
+    "text": "had a shower",
+    "es": "se duchó"
    }
   },
   {
@@ -1540,6 +1566,19 @@
   },
   {
    "p": 20,
+   "start": 151,
+   "end": 154,
+   "text": "sat",
+   "sense": "sit_still",
+   "chunk": {
+    "start": 151,
+    "end": 160,
+    "text": "sat still",
+    "es": "se quedó quieta"
+   }
+  },
+  {
+   "p": 20,
    "start": 155,
    "end": 160,
    "text": "still",
@@ -1900,6 +1939,19 @@
   },
   {
    "p": 35,
+   "start": 37,
+   "end": 41,
+   "text": "gets",
+   "sense": "get_dark",
+   "chunk": {
+    "start": 28,
+    "end": 46,
+    "text": "after it gets dark",
+    "es": "cuando anochece"
+   }
+  },
+  {
+   "p": 35,
    "start": 42,
    "end": 46,
    "text": "dark",
@@ -2168,6 +2220,19 @@
     "end": 103,
     "text": "crossed his arms",
     "es": "se cruzó de brazos"
+   }
+  },
+  {
+   "p": 47,
+   "start": 9,
+   "end": 13,
+   "text": "went",
+   "sense": "go_quiet",
+   "chunk": {
+    "start": 0,
+    "end": 19,
+    "text": "The room went quiet",
+    "es": "La sala se quedó en silencio"
    }
   },
   {
@@ -2756,6 +2821,19 @@
   },
   {
    "p": 74,
+   "start": 8,
+   "end": 12,
+   "text": "held",
+   "sense": "hold_breath",
+   "chunk": {
+    "start": 8,
+    "end": 23,
+    "text": "held her breath",
+    "es": "contuvo la respiración"
+   }
+  },
+  {
+   "p": 74,
    "start": 17,
    "end": 23,
    "text": "breath",
@@ -2921,6 +2999,19 @@
    "end": 12,
    "text": "training",
    "sense": "training"
+  },
+  {
+   "p": 82,
+   "start": 13,
+   "end": 17,
+   "text": "took",
+   "sense": "take_place",
+   "chunk": {
+    "start": 13,
+    "end": 23,
+    "text": "took place",
+    "es": "tuvo lugar"
+   }
   },
   {
    "p": 82,

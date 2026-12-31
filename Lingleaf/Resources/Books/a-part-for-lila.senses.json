@@ -332,6 +332,19 @@
   },
   {
    "p": 8,
+   "start": 71,
+   "end": 73,
+   "text": "is",
+   "sense": "be_age",
+   "chunk": {
+    "start": 71,
+    "end": 91,
+    "text": "is seven on Saturday",
+    "es": "cumple siete años el sábado"
+   }
+  },
+  {
+   "p": 8,
    "start": 74,
    "end": 79,
    "text": "seven",

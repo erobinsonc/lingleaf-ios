@@ -1567,6 +1567,19 @@
   },
   {
    "p": 2,
+   "start": 50,
+   "end": 54,
+   "text": "gave",
+   "sense": "give_way",
+   "chunk": {
+    "start": 50,
+    "end": 58,
+    "text": "gave way",
+    "es": "cedió"
+   }
+  },
+  {
+   "p": 2,
    "start": 55,
    "end": 58,
    "text": "way",
@@ -2671,6 +2684,19 @@
   },
   {
    "p": 18,
+   "start": 8,
+   "end": 12,
+   "text": "gets",
+   "sense": "get_on_top",
+   "chunk": {
+    "start": 8,
+    "end": 25,
+    "text": "gets on top of it",
+    "es": "lo tiene bajo control"
+   }
+  },
+  {
+   "p": 18,
    "start": 13,
    "end": 15,
    "text": "on",
@@ -2758,6 +2784,19 @@
     "end": 61,
     "text": "get used to",
     "es": "te acostumbras a"
+   }
+  },
+  {
+   "p": 19,
+   "start": 10,
+   "end": 17,
+   "text": "staying",
+   "sense": "stay_late",
+   "chunk": {
+    "start": 10,
+    "end": 22,
+    "text": "staying late",
+    "es": "quedarse hasta tarde"
    }
   },
   {
@@ -3086,6 +3125,19 @@
   },
   {
    "p": 27,
+   "start": 316,
+   "end": 322,
+   "text": "looked",
+   "sense": "look_nothing_like",
+   "chunk": {
+    "start": 316,
+    "end": 335,
+    "text": "looked nothing like",
+    "es": "no se parecía en nada a"
+   }
+  },
+  {
+   "p": 27,
    "start": 323,
    "end": 330,
    "text": "nothing",
@@ -3115,6 +3167,19 @@
    "start": 112,
    "end": 115,
    "text": "let",
+   "sense": "let_slip",
+   "chunk": {
+    "start": 112,
+    "end": 130,
+    "text": "let something slip",
+    "es": "dejado que algo se le escapara"
+   }
+  },
+  {
+   "p": 28,
+   "start": 116,
+   "end": 125,
+   "text": "something",
    "sense": "let_slip",
    "chunk": {
     "start": 112,
@@ -5501,6 +5566,19 @@
   },
   {
    "p": 90,
+   "start": 89,
+   "end": 93,
+   "text": "made",
+   "sense": "make_sense",
+   "chunk": {
+    "start": 89,
+    "end": 99,
+    "text": "made sense",
+    "es": "tenía sentido"
+   }
+  },
+  {
+   "p": 90,
    "start": 94,
    "end": 99,
    "text": "sense",
@@ -5560,6 +5638,19 @@
    "end": 298,
    "text": "approved",
    "sense": "approve"
+  },
+  {
+   "p": 93,
+   "start": 70,
+   "end": 76,
+   "text": "looked",
+   "sense": "look_forward",
+   "chunk": {
+    "start": 70,
+    "end": 92,
+    "text": "looked forward to most",
+    "es": "más esperaba"
+   }
   },
   {
    "p": 93,
@@ -5788,6 +5879,19 @@
    "end": 129,
    "text": "cast",
    "sense": "cast_plaster"
+  },
+  {
+   "p": 100,
+   "start": 155,
+   "end": 158,
+   "text": "had",
+   "sense": "nothing_to_do",
+   "chunk": {
+    "start": 155,
+    "end": 177,
+    "text": "had nothing to do with",
+    "es": "no tenía nada que ver con"
+   }
   },
   {
    "p": 100,
@@ -6086,6 +6190,19 @@
   },
   {
    "p": 108,
+   "start": 313,
+   "end": 319,
+   "text": "fallen",
+   "sense": "fall_asleep",
+   "chunk": {
+    "start": 313,
+    "end": 326,
+    "text": "fallen asleep",
+    "es": "se había quedado dormida"
+   }
+  },
+  {
+   "p": 108,
    "start": 320,
    "end": 326,
    "text": "asleep",
@@ -6197,6 +6314,19 @@
    "end": 24,
    "text": "fern",
    "sense": "fern"
+  },
+  {
+   "p": 115,
+   "start": 158,
+   "end": 165,
+   "text": "letting",
+   "sense": "let_slip",
+   "chunk": {
+    "start": 158,
+    "end": 181,
+    "text": "letting everything slip",
+    "es": "dejar que todo se le escapara"
+   }
   },
   {
    "p": 115,

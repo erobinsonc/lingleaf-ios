@@ -2981,6 +2981,19 @@
   },
   {
    "p": 48,
+   "start": 95,
+   "end": 99,
+   "text": "been",
+   "sense": "be_told_to",
+   "chunk": {
+    "start": 91,
+    "end": 107,
+    "text": "had been told to",
+    "es": "le habían dicho que"
+   }
+  },
+  {
+   "p": 48,
    "start": 100,
    "end": 104,
    "text": "told",

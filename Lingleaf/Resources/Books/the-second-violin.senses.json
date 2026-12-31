@@ -2131,6 +2131,19 @@
   },
   {
    "p": 22,
+   "start": 395,
+   "end": 400,
+   "text": "given",
+   "sense": "give_way2",
+   "chunk": {
+    "start": 395,
+    "end": 404,
+    "text": "given way",
+    "es": "cedido"
+   }
+  },
+  {
+   "p": 22,
    "start": 401,
    "end": 404,
    "text": "way",
@@ -2608,6 +2621,19 @@
     "end": 21,
     "text": "make sense",
     "es": "tiene sentido"
+   }
+  },
+  {
+   "p": 43,
+   "start": 23,
+   "end": 28,
+   "text": "makes",
+   "sense": "make_sense",
+   "chunk": {
+    "start": 23,
+    "end": 43,
+    "text": "makes a lot of sense",
+    "es": "tiene mucho sentido"
    }
   },
   {
@@ -3588,6 +3614,19 @@
   },
   {
    "p": 103,
+   "start": 249,
+   "end": 252,
+   "text": "was",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 246,
+    "end": 264,
+    "text": "it was supposed to",
+    "es": "debía"
+   }
+  },
+  {
+   "p": 103,
    "start": 253,
    "end": 261,
    "text": "supposed",
@@ -3984,6 +4023,19 @@
   },
   {
    "p": 125,
+   "start": 266,
+   "end": 270,
+   "text": "seen",
+   "sense": "see_ghost",
+   "chunk": {
+    "start": 266,
+    "end": 278,
+    "text": "seen a ghost",
+    "es": "visto un fantasma"
+   }
+  },
+  {
+   "p": 125,
    "start": 271,
    "end": 272,
    "text": "a",
@@ -4028,6 +4080,19 @@
    "end": 112,
    "text": "floor",
    "sense": "floor_ground"
+  },
+  {
+   "p": 127,
+   "start": 146,
+   "end": 149,
+   "text": "had",
+   "sense": "see_better_days",
+   "chunk": {
+    "start": 146,
+    "end": 166,
+    "text": "had seen better days",
+    "es": "había conocido tiempos mejores"
+   }
   },
   {
    "p": 127,
@@ -4428,6 +4493,19 @@
   },
   {
    "p": 142,
+   "start": 54,
+   "end": 57,
+   "text": "was",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 50,
+    "end": 69,
+    "text": "she was supposed to",
+    "es": "debía"
+   }
+  },
+  {
+   "p": 142,
    "start": 58,
    "end": 66,
    "text": "supposed",
@@ -4529,6 +4607,19 @@
     "end": 336,
     "text": "set the pace",
     "es": "marcar el ritmo"
+   }
+  },
+  {
+   "p": 143,
+   "start": 9,
+   "end": 13,
+   "text": "went",
+   "sense": "quiet_room",
+   "chunk": {
+    "start": 0,
+    "end": 24,
+    "text": "The room went very quiet",
+    "es": "La sala se quedó en silencio"
    }
   },
   {
@@ -4838,6 +4929,19 @@
    "end": 103,
    "text": "lessons",
    "sense": "lesson"
+  },
+  {
+   "p": 159,
+   "start": 152,
+   "end": 156,
+   "text": "came",
+   "sense": "come_undone",
+   "chunk": {
+    "start": 152,
+    "end": 171,
+    "text": "came quietly undone",
+    "es": "se deshizo en silencio"
+   }
   },
   {
    "p": 159,

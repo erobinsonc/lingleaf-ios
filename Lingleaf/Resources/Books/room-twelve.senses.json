@@ -2520,6 +2520,19 @@
   },
   {
    "p": 42,
+   "start": 48,
+   "end": 51,
+   "text": "was",
+   "sense": "be_married",
+   "chunk": {
+    "start": 48,
+    "end": 62,
+    "text": "was married to",
+    "es": "estaba casada con"
+   }
+  },
+  {
+   "p": 42,
    "start": 52,
    "end": 59,
    "text": "married",

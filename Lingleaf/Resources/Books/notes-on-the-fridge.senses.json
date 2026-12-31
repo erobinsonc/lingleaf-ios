@@ -1036,6 +1036,19 @@
   },
   {
    "p": 3,
+   "start": 273,
+   "end": 276,
+   "text": "was",
+   "sense": "be_gone",
+   "chunk": {
+    "start": 270,
+    "end": 281,
+    "text": "He was gone",
+    "es": "Ya se había ido"
+   }
+  },
+  {
+   "p": 3,
    "start": 277,
    "end": 281,
    "text": "gone",
@@ -1665,6 +1678,19 @@
   },
   {
    "p": 21,
+   "start": 16,
+   "end": 20,
+   "text": "went",
+   "sense": "come_and_go",
+   "chunk": {
+    "start": 7,
+    "end": 20,
+    "text": "came and went",
+    "es": "llegó y pasó"
+   }
+  },
+  {
+   "p": 21,
    "start": 81,
    "end": 85,
    "text": "part",
@@ -1888,6 +1914,19 @@
   },
   {
    "p": 29,
+   "start": 78,
+   "end": 81,
+   "text": "had",
+   "sense": "no_idea",
+   "chunk": {
+    "start": 78,
+    "end": 89,
+    "text": "had no idea",
+    "es": "no tenía ni idea"
+   }
+  },
+  {
+   "p": 29,
    "start": 82,
    "end": 84,
    "text": "no",
@@ -1990,6 +2029,19 @@
     "end": 164,
     "text": "get sick",
     "es": "me pongo enferma"
+   }
+  },
+  {
+   "p": 32,
+   "start": 184,
+   "end": 187,
+   "text": "was",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 180,
+    "end": 202,
+    "text": "She was probably right",
+    "es": "Seguramente tenía razón"
    }
   },
   {
@@ -2221,6 +2273,19 @@
    "end": 99,
    "text": "still",
    "sense": "still_yet"
+  },
+  {
+   "p": 40,
+   "start": 204,
+   "end": 210,
+   "text": "turned",
+   "sense": "turn_red",
+   "chunk": {
+    "start": 204,
+    "end": 221,
+    "text": "turned slowly red",
+    "es": "se puso rojo poco a poco"
+   }
   },
   {
    "p": 40,

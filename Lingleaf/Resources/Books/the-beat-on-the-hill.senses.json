@@ -938,6 +938,19 @@
   },
   {
    "p": 6,
+   "start": 139,
+   "end": 142,
+   "text": "had",
+   "sense": "headphones_on",
+   "chunk": {
+    "start": 139,
+    "end": 160,
+    "text": "had his headphones on",
+    "es": "llevaba los audífonos puestos"
+   }
+  },
+  {
+   "p": 6,
    "start": 147,
    "end": 157,
    "text": "headphones",
@@ -968,6 +981,19 @@
    "end": 195,
    "text": "beat",
    "sense": "beat_music"
+  },
+  {
+   "p": 9,
+   "start": 68,
+   "end": 74,
+   "text": "opened",
+   "sense": "open_wide",
+   "chunk": {
+    "start": 59,
+    "end": 79,
+    "text": "Her eyes opened wide",
+    "es": "Abrió los ojos como platos"
+   }
   },
   {
    "p": 9,
@@ -1006,6 +1032,19 @@
     "end": 133,
     "text": "sounds like the city",
     "es": "suena como la ciudad"
+   }
+  },
+  {
+   "p": 10,
+   "start": 15,
+   "end": 19,
+   "text": "went",
+   "sense": "face_hot",
+   "chunk": {
+    "start": 10,
+    "end": 23,
+    "text": "face went hot",
+    "es": "se le encendió la cara"
    }
   },
   {
@@ -1317,6 +1356,19 @@
    "end": 86,
    "text": "miss",
    "sense": "miss_long"
+  },
+  {
+   "p": 25,
+   "start": 103,
+   "end": 107,
+   "text": "made",
+   "sense": "make_sound",
+   "chunk": {
+    "start": 103,
+    "end": 115,
+    "text": "made a sound",
+    "es": "sonó"
+   }
   },
   {
    "p": 25,
@@ -1725,6 +1777,19 @@
    "end": 140,
    "text": "screen",
    "sense": "screen_display"
+  },
+  {
+   "p": 47,
+   "start": 3,
+   "end": 10,
+   "text": "pressed",
+   "sense": "press_play",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "pressed play",
+    "es": "presionó play"
+   }
   },
   {
    "p": 47,

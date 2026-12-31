@@ -1451,6 +1451,19 @@
   },
   {
    "p": 8,
+   "start": 17,
+   "end": 21,
+   "text": "swum",
+   "sense": "swim_fish",
+   "chunk": {
+    "start": 17,
+    "end": 33,
+    "text": "swum like a fish",
+    "es": "nadaba como un pez"
+   }
+  },
+  {
+   "p": 8,
    "start": 22,
    "end": 26,
    "text": "like",
@@ -1548,6 +1561,19 @@
    "end": 15,
    "text": "Lane",
    "sense": "lane_pool"
+  },
+  {
+   "p": 11,
+   "start": 50,
+   "end": 53,
+   "text": "had",
+   "sense": "no_idea",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "had no idea",
+    "es": "no tenía ni idea"
+   }
   },
   {
    "p": 11,
@@ -3243,6 +3269,19 @@
   },
   {
    "p": 63,
+   "start": 133,
+   "end": 138,
+   "text": "knows",
+   "sense": "know_better",
+   "chunk": {
+    "start": 133,
+    "end": 145,
+    "text": "knows better",
+    "es": "sabe más"
+   }
+  },
+  {
+   "p": 63,
    "start": 139,
    "end": 145,
    "text": "better",
@@ -3805,6 +3844,19 @@
   },
   {
    "p": 83,
+   "start": 51,
+   "end": 56,
+   "text": "broke",
+   "sense": "break_smile",
+   "chunk": {
+    "start": 51,
+    "end": 74,
+    "text": "broke into a huge smile",
+    "es": "esbozó una enorme sonrisa"
+   }
+  },
+  {
+   "p": 83,
    "start": 57,
    "end": 61,
    "text": "into",
@@ -3887,6 +3939,19 @@
     "end": 92,
     "text": "shallow end",
     "es": "parte baja"
+   }
+  },
+  {
+   "p": 87,
+   "start": 24,
+   "end": 30,
+   "text": "stayed",
+   "sense": "stay_behind",
+   "chunk": {
+    "start": 24,
+    "end": 37,
+    "text": "stayed behind",
+    "es": "se quedó"
    }
   },
   {
@@ -4470,6 +4535,19 @@
    "end": 200,
    "text": "racing",
    "sense": "race_heart"
+  },
+  {
+   "p": 108,
+   "start": 215,
+   "end": 218,
+   "text": "had",
+   "sense": "nothing_to_do",
+   "chunk": {
+    "start": 215,
+    "end": 237,
+    "text": "had nothing to do with",
+    "es": "no tenía nada que ver con"
+   }
   },
   {
    "p": 108,

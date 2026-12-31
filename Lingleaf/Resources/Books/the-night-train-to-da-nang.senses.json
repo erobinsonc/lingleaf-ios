@@ -1045,6 +1045,19 @@
   },
   {
    "p": 8,
+   "start": 11,
+   "end": 15,
+   "text": "were",
+   "sense": "be_made_to",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "were made to",
+    "es": "estuviera hecha para"
+   }
+  },
+  {
+   "p": 8,
    "start": 16,
    "end": 20,
    "text": "made",

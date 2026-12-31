@@ -3818,6 +3818,19 @@
   },
   {
    "p": 77,
+   "start": 18,
+   "end": 21,
+   "text": "was",
+   "sense": "be_over",
+   "chunk": {
+    "start": 15,
+    "end": 26,
+    "text": "it was over",
+    "es": "se acababa"
+   }
+  },
+  {
+   "p": 77,
    "start": 22,
    "end": 26,
    "text": "over",

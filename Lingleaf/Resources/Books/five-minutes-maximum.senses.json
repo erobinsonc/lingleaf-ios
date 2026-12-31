@@ -1994,6 +1994,19 @@
   },
   {
    "p": 3,
+   "start": 53,
+   "end": 60,
+   "text": "getting",
+   "sense": "get_married",
+   "chunk": {
+    "start": 53,
+    "end": 68,
+    "text": "getting married",
+    "es": "nos casamos"
+   }
+  },
+  {
+   "p": 3,
    "start": 61,
    "end": 68,
    "text": "married",
@@ -2331,6 +2344,19 @@
   },
   {
    "p": 6,
+   "start": 147,
+   "end": 151,
+   "text": "been",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 143,
+    "end": 166,
+    "text": "had been supposed to go",
+    "es": "se suponía que también iba a ir"
+   }
+  },
+  {
+   "p": 6,
    "start": 152,
    "end": 160,
    "text": "supposed",
@@ -2517,6 +2543,19 @@
   },
   {
    "p": 11,
+   "start": 3,
+   "end": 10,
+   "text": "pressed",
+   "sense": "press_send",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "pressed send",
+    "es": "presionó enviar"
+   }
+  },
+  {
+   "p": 11,
    "start": 11,
    "end": 15,
    "text": "send",
@@ -2616,6 +2655,19 @@
    "end": 247,
    "text": "date",
    "sense": "date_romantic"
+  },
+  {
+   "p": 14,
+   "start": 277,
+   "end": 282,
+   "text": "taken",
+   "sense": "take_seriously",
+   "chunk": {
+    "start": 277,
+    "end": 292,
+    "text": "taken seriously",
+    "es": "que lo tomaran en serio"
+   }
   },
   {
    "p": 14,
@@ -3055,6 +3107,19 @@
     "end": 135,
     "text": "hard drives",
     "es": "discos duros"
+   }
+  },
+  {
+   "p": 29,
+   "start": 140,
+   "end": 149,
+   "text": "gathering",
+   "sense": "gather_dust",
+   "chunk": {
+    "start": 140,
+    "end": 154,
+    "text": "gathering dust",
+    "es": "acumulando polvo"
    }
   },
   {
@@ -4132,6 +4197,19 @@
   },
   {
    "p": 56,
+   "start": 32,
+   "end": 36,
+   "text": "held",
+   "sense": "hold_gaze",
+   "chunk": {
+    "start": 32,
+    "end": 45,
+    "text": "held his gaze",
+    "es": "le sostuvo la mirada"
+   }
+  },
+  {
+   "p": 56,
    "start": 41,
    "end": 45,
    "text": "gaze",
@@ -4310,6 +4388,19 @@
    "end": 275,
    "text": "sheet",
    "sense": "sheet_paper2"
+  },
+  {
+   "p": 63,
+   "start": 428,
+   "end": 435,
+   "text": "changes",
+   "sense": "change_key",
+   "chunk": {
+    "start": 428,
+    "end": 439,
+    "text": "changes key",
+    "es": "cambia de tonalidad"
+   }
   },
   {
    "p": 63,
@@ -4624,6 +4715,19 @@
     "end": 6,
     "text": "Go on",
     "es": "Dime"
+   }
+  },
+  {
+   "p": 71,
+   "start": 6,
+   "end": 10,
+   "text": "took",
+   "sense": "take_breath",
+   "chunk": {
+    "start": 6,
+    "end": 19,
+    "text": "took a breath",
+    "es": "respiró hondo"
    }
   },
   {
@@ -4970,6 +5074,19 @@
    "end": 182,
    "text": "trumpet",
    "sense": "trumpet"
+  },
+  {
+   "p": 85,
+   "start": 208,
+   "end": 212,
+   "text": "took",
+   "sense": "take_breath",
+   "chunk": {
+    "start": 208,
+    "end": 226,
+    "text": "took a deep breath",
+    "es": "respiró hondo"
+   }
   },
   {
    "p": 85,
@@ -5416,6 +5533,19 @@
   },
   {
    "p": 100,
+   "start": 31,
+   "end": 34,
+   "text": "was",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 27,
+    "end": 40,
+    "text": "She was right",
+    "es": "Tenía razón"
+   }
+  },
+  {
+   "p": 100,
    "start": 35,
    "end": 40,
    "text": "right",
@@ -5502,6 +5632,19 @@
   },
   {
    "p": 103,
+   "start": 50,
+   "end": 55,
+   "text": "costs",
+   "sense": "cost_extra",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "costs extra",
+    "es": "se cobra aparte"
+   }
+  },
+  {
+   "p": 103,
    "start": 56,
    "end": 61,
    "text": "extra",
@@ -5566,6 +5709,19 @@
    "end": 345,
    "text": "introduced",
    "sense": "introduce_people"
+  },
+  {
+   "p": 104,
+   "start": 355,
+   "end": 360,
+   "text": "taken",
+   "sense": "take_aside",
+   "chunk": {
+    "start": 355,
+    "end": 370,
+    "text": "taken him aside",
+    "es": "lo había llevado aparte"
+   }
   },
   {
    "p": 104,
@@ -5844,6 +6000,19 @@
    "start": 38,
    "end": 41,
    "text": "and",
+   "sense": "come_and_go2",
+   "chunk": {
+    "start": 33,
+    "end": 46,
+    "text": "came and went",
+    "es": "pasó"
+   }
+  },
+  {
+   "p": 114,
+   "start": 42,
+   "end": 46,
+   "text": "went",
    "sense": "come_and_go2",
    "chunk": {
     "start": 33,
@@ -6245,6 +6414,19 @@
   },
   {
    "p": 127,
+   "start": 25,
+   "end": 31,
+   "text": "raised",
+   "sense": "raise_eyebrows",
+   "chunk": {
+    "start": 25,
+    "end": 44,
+    "text": "raised her eyebrows",
+    "es": "arqueó las cejas"
+   }
+  },
+  {
+   "p": 127,
    "start": 36,
    "end": 44,
    "text": "eyebrows",
@@ -6262,6 +6444,19 @@
    "end": 84,
    "text": "nodded",
    "sense": "nod"
+  },
+  {
+   "p": 128,
+   "start": 42,
+   "end": 46,
+   "text": "were",
+   "sense": "supposed_to",
+   "chunk": {
+    "start": 42,
+    "end": 61,
+    "text": "were supposed to go",
+    "es": "se suponía que íbamos a ir"
+   }
   },
   {
    "p": 128,
@@ -6312,6 +6507,19 @@
   },
   {
    "p": 130,
+   "start": 272,
+   "end": 275,
+   "text": "had",
+   "sense": "every_right",
+   "chunk": {
+    "start": 272,
+    "end": 287,
+    "text": "had every right",
+    "es": "tenía todo el derecho"
+   }
+  },
+  {
+   "p": 130,
    "start": 276,
    "end": 281,
    "text": "every",
@@ -6349,6 +6557,19 @@
    "end": 432,
    "text": "feathers",
    "sense": "feather"
+  },
+  {
+   "p": 132,
+   "start": 196,
+   "end": 201,
+   "text": "keeps",
+   "sense": "keep_door_open",
+   "chunk": {
+    "start": 196,
+    "end": 215,
+    "text": "keeps the door open",
+    "es": "deja la puerta abierta"
+   }
   },
   {
    "p": 132,
@@ -6542,6 +6763,19 @@
   },
   {
    "p": 136,
+   "start": 70,
+   "end": 75,
+   "text": "broke",
+   "sense": "break_applause",
+   "chunk": {
+    "start": 70,
+    "end": 89,
+    "text": "broke into applause",
+    "es": "estalló en aplausos"
+   }
+  },
+  {
+   "p": 136,
    "start": 76,
    "end": 80,
    "text": "into",
@@ -6597,6 +6831,19 @@
     "end": 39,
     "text": "Not bad",
     "es": "Nada mal"
+   }
+  },
+  {
+   "p": 139,
+   "start": 30,
+   "end": 36,
+   "text": "caught",
+   "sense": "catch_eye",
+   "chunk": {
+    "start": 30,
+    "end": 44,
+    "text": "caught his eye",
+    "es": "cruzó la mirada con él"
    }
   },
   {
@@ -6771,6 +7018,19 @@
    "end": 97,
    "text": "band",
    "sense": "band_music"
+  },
+  {
+   "p": 144,
+   "start": 169,
+   "end": 176,
+   "text": "singing",
+   "sense": "sing_along",
+   "chunk": {
+    "start": 169,
+    "end": 182,
+    "text": "singing along",
+    "es": "cantando a coro"
+   }
   },
   {
    "p": 144,
@@ -7045,6 +7305,19 @@
    "end": 248,
    "text": "applications",
    "sense": "application"
+  },
+  {
+   "p": 155,
+   "start": 269,
+   "end": 273,
+   "text": "lost",
+   "sense": "lose_nerve",
+   "chunk": {
+    "start": 269,
+    "end": 285,
+    "text": "lost their nerve",
+    "es": "se habían acobardado"
+   }
   },
   {
    "p": 155,

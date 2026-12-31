@@ -631,6 +631,19 @@
   },
   {
    "p": 25,
+   "start": 41,
+   "end": 44,
+   "text": "did",
+   "sense": "job_well",
+   "chunk": {
+    "start": 41,
+    "end": 56,
+    "text": "did a great job",
+    "es": "hiciste un gran trabajo"
+   }
+  },
+  {
+   "p": 25,
    "start": 45,
    "end": 46,
    "text": "a",

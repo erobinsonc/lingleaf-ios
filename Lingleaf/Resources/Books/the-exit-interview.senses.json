@@ -1881,6 +1881,19 @@
   },
   {
    "p": 4,
+   "start": 254,
+   "end": 261,
+   "text": "getting",
+   "sense": "get_married",
+   "chunk": {
+    "start": 254,
+    "end": 269,
+    "text": "getting married",
+    "es": "se casa"
+   }
+  },
+  {
+   "p": 4,
    "start": 262,
    "end": 269,
    "text": "married",
@@ -2905,6 +2918,19 @@
   },
   {
    "p": 35,
+   "start": 91,
+   "end": 94,
+   "text": "had",
+   "sense": "nothing_to_do",
+   "chunk": {
+    "start": 91,
+    "end": 116,
+    "text": "had nothing to do with it",
+    "es": "no tenía nada que ver"
+   }
+  },
+  {
+   "p": 35,
    "start": 95,
    "end": 102,
    "text": "nothing",
@@ -2975,6 +3001,19 @@
    "end": 131,
    "text": "Properly",
    "sense": "properly_talk"
+  },
+  {
+   "p": 39,
+   "start": 8,
+   "end": 14,
+   "text": "raised",
+   "sense": "raise_eyebrows",
+   "chunk": {
+    "start": 8,
+    "end": 27,
+    "text": "raised her eyebrows",
+    "es": "arqueó las cejas"
+   }
   },
   {
    "p": 39,
@@ -3376,6 +3415,19 @@
    "end": 13,
    "text": "fair",
    "sense": "fair_just"
+  },
+  {
+   "p": 60,
+   "start": 154,
+   "end": 161,
+   "text": "raising",
+   "sense": "raise_eyebrows",
+   "chunk": {
+    "start": 154,
+    "end": 174,
+    "text": "raising her eyebrows",
+    "es": "arqueando las cejas"
+   }
   },
   {
    "p": 60,
@@ -4107,6 +4159,19 @@
   },
   {
    "p": 85,
+   "start": 370,
+   "end": 374,
+   "text": "seen",
+   "sense": "see_coming",
+   "chunk": {
+    "start": 370,
+    "end": 384,
+    "text": "seen it coming",
+    "es": "lo había visto venir"
+   }
+  },
+  {
+   "p": 85,
    "start": 375,
    "end": 377,
    "text": "it",
@@ -4307,6 +4372,19 @@
   },
   {
    "p": 91,
+   "start": 130,
+   "end": 136,
+   "text": "turned",
+   "sense": "turn_out_badly",
+   "chunk": {
+    "start": 130,
+    "end": 146,
+    "text": "turned out badly",
+    "es": "salió mal"
+   }
+  },
+  {
+   "p": 91,
    "start": 137,
    "end": 140,
    "text": "out",
@@ -4385,6 +4463,19 @@
   },
   {
    "p": 93,
+   "start": 194,
+   "end": 198,
+   "text": "were",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 190,
+    "end": 204,
+    "text": "you were right",
+    "es": "tenías razón"
+   }
+  },
+  {
+   "p": 93,
    "start": 199,
    "end": 204,
    "text": "right",
@@ -4415,6 +4506,19 @@
    "end": 94,
    "text": "yard",
    "sense": "yard_depot"
+  },
+  {
+   "p": 94,
+   "start": 99,
+   "end": 103,
+   "text": "gone",
+   "sense": "go_quiet2",
+   "chunk": {
+    "start": 95,
+    "end": 109,
+    "text": "had gone quiet",
+    "es": "se había quedado en silencio"
+   }
   },
   {
    "p": 94,
@@ -5156,6 +5260,19 @@
   },
   {
    "p": 120,
+   "start": 5,
+   "end": 8,
+   "text": "was",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 1,
+    "end": 14,
+    "text": "She was right",
+    "es": "Tenía razón"
+   }
+  },
+  {
+   "p": 120,
    "start": 9,
    "end": 14,
    "text": "right",
@@ -5607,6 +5724,19 @@
    "end": 113,
    "text": "routing",
    "sense": "routing"
+  },
+  {
+   "p": 138,
+   "start": 198,
+   "end": 201,
+   "text": "got",
+   "sense": "get_past",
+   "chunk": {
+    "start": 198,
+    "end": 214,
+    "text": "got past my desk",
+    "es": "pasaron de mi mesa"
+   }
   },
   {
    "p": 138,
@@ -6129,6 +6259,19 @@
     "end": 359,
     "text": "at some point",
     "es": "en algún momento"
+   }
+  },
+  {
+   "p": 162,
+   "start": 14,
+   "end": 18,
+   "text": "held",
+   "sense": "hold_gaze",
+   "chunk": {
+    "start": 14,
+    "end": 27,
+    "text": "held his gaze",
+    "es": "le sostuvo la mirada"
    }
   },
   {

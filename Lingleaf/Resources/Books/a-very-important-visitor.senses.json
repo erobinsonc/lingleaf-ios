@@ -1025,6 +1025,19 @@
   },
   {
    "p": 36,
+   "start": 132,
+   "end": 138,
+   "text": "taking",
+   "sense": "take_notes",
+   "chunk": {
+    "start": 132,
+    "end": 144,
+    "text": "taking notes",
+    "es": "tomando apuntes"
+   }
+  },
+  {
+   "p": 36,
    "start": 139,
    "end": 144,
    "text": "notes",
@@ -1378,6 +1391,19 @@
    "end": 103,
    "text": "choices",
    "sense": "choice"
+  },
+  {
+   "p": 56,
+   "start": 64,
+   "end": 69,
+   "text": "doing",
+   "sense": "do_math_head",
+   "chunk": {
+    "start": 64,
+    "end": 86,
+    "text": "doing math in his head",
+    "es": "haciendo cuentas mentalmente"
+   }
   },
   {
    "p": 56,

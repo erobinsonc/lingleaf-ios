@@ -986,6 +986,19 @@
   },
   {
    "p": 29,
+   "start": 64,
+   "end": 70,
+   "text": "opened",
+   "sense": "open_wide",
+   "chunk": {
+    "start": 55,
+    "end": 75,
+    "text": "his eyes opened wide",
+    "es": "abrió los ojos como platos"
+   }
+  },
+  {
+   "p": 29,
    "start": 71,
    "end": 75,
    "text": "wide",

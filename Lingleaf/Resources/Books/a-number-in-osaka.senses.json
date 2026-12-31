@@ -1490,6 +1490,19 @@
   },
   {
    "p": 4,
+   "start": 158,
+   "end": 165,
+   "text": "handled",
+   "sense": "handle_accounts",
+   "chunk": {
+    "start": 158,
+    "end": 178,
+    "text": "handled the accounts",
+    "es": "llevaba las cuentas"
+   }
+  },
+  {
+   "p": 4,
    "start": 166,
    "end": 169,
    "text": "the",
@@ -2628,6 +2641,19 @@
   },
   {
    "p": 27,
+   "start": 445,
+   "end": 452,
+   "text": "getting",
+   "sense": "get_to_know",
+   "chunk": {
+    "start": 445,
+    "end": 471,
+    "text": "getting to know each other",
+    "es": "conociéndose"
+   }
+  },
+  {
+   "p": 27,
    "start": 453,
    "end": 455,
    "text": "to",
@@ -2702,6 +2728,19 @@
     "end": 104,
     "text": "think anything of it",
     "es": "darle importancia"
+   }
+  },
+  {
+   "p": 29,
+   "start": 209,
+   "end": 213,
+   "text": "paid",
+   "sense": "pay_attention",
+   "chunk": {
+    "start": 209,
+    "end": 234,
+    "text": "paid more attention to it",
+    "es": "prestado más atención"
    }
   },
   {
@@ -3321,6 +3360,19 @@
   },
   {
    "p": 50,
+   "start": 296,
+   "end": 298,
+   "text": "Is",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 296,
+    "end": 309,
+    "text": "Is that right",
+    "es": "¿Es así?"
+   }
+  },
+  {
+   "p": 50,
    "start": 304,
    "end": 309,
    "text": "right",
@@ -3735,6 +3787,19 @@
   },
   {
    "p": 66,
+   "start": 4,
+   "end": 8,
+   "text": "held",
+   "sense": "hold_breath",
+   "chunk": {
+    "start": 4,
+    "end": 19,
+    "text": "held her breath",
+    "es": "contuvo la respiración"
+   }
+  },
+  {
+   "p": 66,
    "start": 13,
    "end": 19,
    "text": "breath",
@@ -3801,6 +3866,19 @@
    "end": 51,
    "text": "nodded",
    "sense": "nod"
+  },
+  {
+   "p": 70,
+   "start": 76,
+   "end": 79,
+   "text": "was",
+   "sense": "easily_done",
+   "chunk": {
+    "start": 73,
+    "end": 91,
+    "text": "it was easily done",
+    "es": "era un error fácil de cometer"
+   }
   },
   {
    "p": 70,
@@ -4198,6 +4276,19 @@
   },
   {
    "p": 83,
+   "start": 5,
+   "end": 9,
+   "text": "took",
+   "sense": "take_arm",
+   "chunk": {
+    "start": 5,
+    "end": 23,
+    "text": "took her son's arm",
+    "es": "tomó a su hijo del brazo"
+   }
+  },
+  {
+   "p": 83,
    "start": 20,
    "end": 23,
    "text": "arm",
@@ -4511,7 +4602,7 @@
     "start": 256,
     "end": 270,
     "text": "shook his head",
-    "es": "negó con la cabeza"
+    "es": "sacudió la cabeza"
    }
   },
   {
@@ -4524,7 +4615,7 @@
     "start": 256,
     "end": 270,
     "text": "shook his head",
-    "es": "negó con la cabeza"
+    "es": "sacudió la cabeza"
    }
   },
   {
@@ -5020,6 +5111,19 @@
    "end": 422,
    "text": "fall",
    "sense": "fall_autumn"
+  },
+  {
+   "p": 109,
+   "start": 63,
+   "end": 68,
+   "text": "sends",
+   "sense": "regards",
+   "chunk": {
+    "start": 63,
+    "end": 80,
+    "text": "sends his regards",
+    "es": "te manda saludos"
+   }
   },
   {
    "p": 109,

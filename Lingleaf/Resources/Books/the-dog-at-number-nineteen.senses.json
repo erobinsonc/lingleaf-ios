@@ -1344,6 +1344,19 @@
   },
   {
    "p": 16,
+   "start": 204,
+   "end": 207,
+   "text": "was",
+   "sense": "be_gone",
+   "chunk": {
+    "start": 204,
+    "end": 212,
+    "text": "was gone",
+    "es": "ya no estaba"
+   }
+  },
+  {
+   "p": 16,
    "start": 208,
    "end": 212,
    "text": "gone",
