@@ -73,6 +73,7 @@ final class LibraryStoriesUITests: XCTestCase {
         scroll(to: removed)
         removed.tap()
         XCTAssertTrue(app.navigationBars["Removed stories"].waitForExistence(timeout: 5))
+        XCTAssertGreaterThanOrEqual(app.buttons["Put back The Red Boat"].frame.height, 44)
         app.buttons["Put back The Red Boat"].tap()
         XCTAssertTrue(app.staticTexts["All our stories are in your library."].waitForExistence(timeout: 5))
         app.navigationBars.buttons.element(boundBy: 0).tap()
@@ -86,6 +87,8 @@ final class LibraryStoriesUITests: XCTestCase {
         launch(["-ui-testing-own-books"])
         XCTAssertTrue(app.staticTexts["Your books"].waitForExistence(timeout: 10))
         XCTAssertTrue(row("Recipes").exists, "the last opened one shows")
+        XCTAssertEqual(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Recipes")).count, 1,
+                       "under Continue reading only, not twice in a row")
         app.buttons["library-see-all"].tap()
         for title in ["Ozma of Oz", "The Railway Children", "Alice's Adventures in Wonderland", "Daisy Miller", "The Turn of the Screw",
                       "My first letters", "Recipes"] {

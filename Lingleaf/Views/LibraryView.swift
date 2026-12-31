@@ -1,4 +1,3 @@
-import Accessibility
 import SwiftUI
 import UniformTypeIdentifiers
 import LingleafCore
@@ -9,7 +8,10 @@ struct LibraryView: View {
     @Environment(AppModel.self) private var model
     @State private var importing = false
     @State private var message: String?
-    @State private var bookToDelete: Book?
+    /// The book just imported: its message offers to open it, because its row is far above the stories.
+    @State private var imported: String?
+    @State private var path = NavigationPath()
+    @State private var question = BookQuestion()
 
     /// The learner's own books shown before "See all": more would push the stories far down.
     private static let ownBooksShown = 3
@@ -17,18 +19,20 @@ struct LibraryView: View {
     var body: some View {
         let state = model.state
         let ownBooks = state.ownBooks
-        NavigationStack {
+        // The one under "Continue reading" is not shown twice in a row.
+        let others = ownBooks.filter { $0.id != state.lastOpened?.id }
+        NavigationStack(path: $path) {
             List {
                 Section { DailyGoalCard() }
                 if let current = state.lastOpened {
                     Section(header: SectionHeader("Continue reading")) {
-                        NavigationLink(value: current.id) { BookRow(book: current) }
+                        bookLink(current)
                     }
                 }
-                if !ownBooks.isEmpty {
+                if !others.isEmpty {
                     Section(header: SectionHeader("Your books")) {
-                        ForEach(ownBooks.prefix(Self.ownBooksShown)) { bookLink($0) }
-                        if ownBooks.count > Self.ownBooksShown {
+                        ForEach(others.prefix(Self.ownBooksShown)) { bookLink($0) }
+                        if others.count > Self.ownBooksShown {
                             NavigationLink(value: LibraryPage.ownBooks) { Text("See all · \(ownBooks.count)") }
                                 .accessibilityIdentifier("library-see-all")
                         }
@@ -40,22 +44,23 @@ struct LibraryView: View {
             .navigationDestination(for: String.self) { ReaderView(bookID: $0) }
             .navigationDestination(for: LibraryPage.self) { page in
                 switch page {
-                case .ownBooks: OwnBooksView(bookToDelete: $bookToDelete)
+                case .ownBooks: OwnBooksView(question: $question)
                 case .removedStories: RemovedStoriesView()
                 }
             }
             .toolbar {
                 Button { importing = true } label: {
-                    Label("Import a .txt file", systemImage: "plus")
+                    Label("Import your own book (.txt)", systemImage: "plus")
                 }
             }
             .fileImporter(isPresented: $importing, allowedContentTypes: [.plainText]) { importFile($0) }
             .alert(message ?? "", isPresented: Binding(get: { message != nil }, set: { if !$0 { message = nil } })) {
+                if let imported { Button("Read") { path.append(imported) } }
                 Button("OK", role: .cancel) {}
             }
         }
         // On the stack, so it also shows over "See all".
-        .modifier(DeleteBookDialog(book: $bookToDelete))
+        .modifier(DeleteBookDialog(question: $question))
     }
 
     /// The level menu, the stories of that level in the order of the shelf, and what to do when they run out.
@@ -71,7 +76,7 @@ struct LibraryView: View {
         .accessibilityIdentifier("library-level")
         ForEach(stories) { bookLink($0) }
         if stories.isEmpty {
-            Text(level == nil ? "You removed all the stories." : "You removed the stories at this level.")
+            Text(noStories(level))
                 .foregroundStyle(Brand.secondaryText)
         }
         Button { importing = true } label: {
@@ -89,17 +94,23 @@ struct LibraryView: View {
     }
 
     private func bookLink(_ book: Book) -> some View {
-        NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, isStory: model.state.isOwnStory(book), $bookToDelete)
+        NavigationLink(value: book.id) { BookRow(book: book) }.deletable(book, isStory: model.state.isOwnStory(book), $question)
+    }
+
+    private func noStories(_ level: String?) -> String {
+        level == nil ? String(localized: "You removed all the stories. You can put them back from “Removed stories”.")
+            : String(localized: "You removed the stories at this level. You can put them back from “Removed stories”.")
     }
 
     /// The list below the menu changes without moving focus: say how many stories it has now.
     private func choose(_ level: String?) {
         model.library.updateSettings { $0.storyLevel = level }
         let count = model.state.stories(level: level).count
-        AccessibilityNotification.Announcement(String(localized: "\(count) stories")).post()
+        announceNow(count == 0 ? noStories(level) : String(localized: "\(count) stories"))
     }
 
     private func importFile(_ result: Result<URL, Error>) {
+        imported = nil
         do {
             let url = try result.get()
             let access = url.startAccessingSecurityScopedResource()
@@ -116,6 +127,7 @@ struct LibraryView: View {
                 return
             }
             let book = try model.library.importText(fileName: url.lastPathComponent, text: String(decoding: data, as: UTF8.self))
+            imported = book.id
             message = String(localized: "“\(book.title)” added to your library.")
         } catch {
             message = String(localized: "Couldn't import that file. Try a plain-text (.txt) English book.")

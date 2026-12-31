@@ -74,6 +74,7 @@ versión de la app:
   dispositivo, versión del sistema y de la app, datos de rendimiento y un
   identificador de esta instalación. No se envían palabras ni frases a Google.
 
-Lingleaf es para personas de 13 años en adelante. Si tienes preguntas, escribe a
+Lingleaf es para personas de 13 años en adelante. El catálogo de Project
+Gutenberg (ver arriba) tiene libros escritos para adultos. Si tienes preguntas, escribe a
 lingleaf.feedback@gmail.com o déjalas en
 https://github.com/erobinsonc/lingleaf-ios/issues.

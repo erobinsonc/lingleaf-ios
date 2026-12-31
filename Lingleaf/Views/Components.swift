@@ -185,21 +185,41 @@ struct LevelName: View {
     }
 }
 
+/// A story's level: its badge and its name, one under the other at the largest text sizes, so the name never breaks.
+struct StoryLevel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let level: String
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 6))
+        layout {
+            LevelBadge(level: level)
+            LevelName(level: level)
+        }
+    }
+}
+
+/// A book in a list. At the largest text sizes its title takes the whole width and every line it needs: beside the cover,
+/// two lines would cut most titles and the learner could not tell one story from another.
 struct BookRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let book: Book
 
     var body: some View {
+        let isLarge = typeSize.isAccessibilitySize
         HStack(spacing: 14) {
-            BookCover(title: book.title)
+            if !isLarge { BookCover(title: book.title) }
             VStack(alignment: .leading, spacing: 4) {
-                Text(book.title).font(.headline).lineLimit(2)
-                HStack(spacing: 6) {
-                    if let level = book.level { LevelBadge(level: level) }
-                    // One of the app's own stories says its level's name, not the author they are all saved under.
-                    if let story = BundledStory.shelfStory(for: book) {
-                        LevelName(level: story.level)
-                    } else {
-                        Text(book.author).font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(1)
+                Text(book.title).font(.headline).lineLimit(isLarge ? nil : 2)
+                // One of the app's own stories says its level's name, not the author they are all saved under.
+                if let story = BundledStory.shelfStory(for: book) {
+                    StoryLevel(level: story.level)
+                } else {
+                    let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 6))
+                    layout {
+                        if let level = book.level { LevelBadge(level: level) }
+                        Text(book.author).font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(isLarge ? nil : 1)
                     }
                 }
                 if book.progress > 0 {

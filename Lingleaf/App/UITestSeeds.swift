@@ -40,6 +40,9 @@ extension Library {
 
     func seedForUITests(_ arguments: [String], offline: Bool) {
         let spanish: (String) -> String? = { offline ? nil : $0 }
+        if arguments.contains("-ui-testing-removed-story"), let boat = BundledStory.libraryCopy(of: "The Red Boat", in: state.books) {
+            deleteBook(boat.id)
+        }
         if arguments.contains("-ui-testing-tour") {
             addBook(title: "Test Story", author: "Lingleaf", text: Self.testStory, level: "A1")
             // One spelling saved as two senses: Words shows "the wind" and "to wind".

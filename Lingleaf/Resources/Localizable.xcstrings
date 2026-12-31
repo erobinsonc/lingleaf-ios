@@ -1096,16 +1096,6 @@
         }
       }
     },
-    "Get %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obtener %@"
-          }
-        }
-      }
-    },
     "Grammar": {
       "localizations": {
         "es": {
@@ -1182,16 +1172,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Si hablas español"
-          }
-        }
-      }
-    },
-    "Import a .txt file": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar un archivo .txt"
           }
         }
       }
@@ -1745,16 +1725,6 @@
         }
       }
     },
-    "Read %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leer %@"
-          }
-        }
-      }
-    },
     "Read %lld minutes a day": {
       "localizations": {
         "es": {
@@ -1888,16 +1858,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Retry %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar %@"
           }
         }
       }
@@ -2830,16 +2790,6 @@
         }
       }
     },
-    "“%@” is in your library.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” está en tu biblioteca."
-          }
-        }
-      }
-    },
     "“%@” is now “%@”": {
       "comment": "VoiceOver label of a corrected word line: the old word, then the new one.",
       "localizations": {
@@ -2907,16 +2857,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” abre una pregunta sobre el presente."
-          }
-        }
-      }
-    },
-    "“%@” will be removed from your library. Your saved words stay.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” se quitará de tu biblioteca. Tus palabras guardadas se conservan."
           }
         }
       }
@@ -3291,26 +3231,6 @@
         }
       }
     },
-    "You removed the stories at this level.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitaste los cuentos de este nivel."
-          }
-        }
-      }
-    },
-    "You removed all the stories.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quitaste todos los cuentos."
-          }
-        }
-      }
-    },
     "All our stories are in your library.": {
       "localizations": {
         "es": {
@@ -3363,6 +3283,86 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "Read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        }
+      }
+    },
+    "“%@” is back in your library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” está de nuevo en tu biblioteca."
+          }
+        }
+      }
+    },
+    "“%@” and your place in it will be deleted. This can't be undone. Your saved words stay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” y tu avance en él se eliminarán. No se puede deshacer. Tus palabras guardadas se conservan."
+          }
+        }
+      }
+    },
+    "You removed the stories at this level. You can put them back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitaste los cuentos de este nivel. Puedes recuperarlos en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "You removed all the stories. You can put them back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitaste todos los cuentos. Puedes recuperarlos en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "You have no books of your own.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes libros propios."
+          }
+        }
+      }
+    },
+    "“%@” removed. You can put it back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se quitó “%@”. Puedes recuperarlo en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "“%@” deleted.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminó “%@”."
           }
         }
       }

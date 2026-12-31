@@ -8,6 +8,7 @@ extension LingleafUITests {
         "Library", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
         "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
         "Words with a word", "Words with a word due", "Review", "Review with the meaning",
+        "Library with own books", "Your books", "Removed stories",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -31,7 +32,8 @@ extension LingleafUITests {
     /// exist only while on screen, or a page longer than the screen at the largest size). The word card (a sheet: a drag
     /// changes its height or closes it), the reader (a whole book) and Review are not scrolled: what lies beyond their
     /// first screen is not measured, so an audit finding there is never refuted and counts. `launch` starts the app afresh
-    /// with the given arguments; the walk launches it twice (a word due for review needs its own launch argument).
+    /// with the given arguments; the walk launches it three times (a word due for review, and own books with a removed story, need
+    /// their own launch arguments).
     func walkAuditedScreens(launch: ([String]) -> Void, visit: (_ screen: String, _ scrolls: Bool) throws -> Void) rethrows {
         launch(["-ui-testing"])
         for tab in ["Library", "Words", "Grammar", "Settings"] {
@@ -106,6 +108,24 @@ extension LingleafUITests {
         app.buttons["Show meaning"].tap()
         XCTAssertTrue(app.staticTexts["ES: sea"].waitForExistence(timeout: 5))
         try visit("Review with the meaning", false)
+        // The Library of a learner with books of their own who removed a story. Its rows are measured on "Your books" and
+        // "Library": here only the first screen.
+        launch(["-ui-testing", "-ui-testing-own-books", "-ui-testing-removed-story"])
+        app.tabBars.buttons["Library"].tap()
+        let all = app.buttons["library-see-all"]
+        app.scroll(to: all)
+        try visit("Library with own books", false)
+        app.tapAtRest(all)
+        XCTAssertTrue(app.navigationBars["Your books"].waitForExistence(timeout: 10))
+        try visit("Your books", true)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // The shortest level: the link is below the stories.
+        app.tapAtRest(app.buttons["library-level"].firstMatch)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A1 ")).firstMatch.tap()
+        let removed = app.buttons["library-removed-stories"]
+        app.tapAtRest(removed)
+        XCTAssertTrue(app.navigationBars["Removed stories"].waitForExistence(timeout: 10))
+        try visit("Removed stories", true)
     }
 
     /// Drags the open word card to full height. A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll
