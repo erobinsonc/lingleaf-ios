@@ -21,7 +21,7 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
       "asleep" in "fell asleep"; "hung" in "hung up", not only "up"), and a one-word sense is
       on a form of its word: port `StoryGroupsTests`.
 - [ ] The place reached in a book is saved when the app leaves the screen, not only on leaving the reader (S2).
-- [ ] Numbers of a restored backup that would close the app are brought into range on load (SPEC, Shared logic): a negative number of
+- [ ] Numbers of a restored backup that would close the app are brought into range on load (SPEC, Principles): a negative number of
       paragraphs, the seconds read in a day, a word's review step. Port `testReadingGoesOnWithAbsurdRestoredNumbers`.
 - [ ] A saved file that can't be read is never written over, Grammar progress too, and the app says so (SPEC, "Saved files that
       can't be read"): port `StorageFailureTests`. One read tells a missing, a damaged and a locked file apart.

@@ -13,7 +13,7 @@ enum UITestMode {
     /// `-ui-testing` or `-ui-testing-offline`: fresh storage, canned answers.
     static var isOn: Bool { isOffline || arguments.contains("-ui-testing") }
 
-    /// `-ui-testing-folder=<UUID>`: the same storage in every launch that names it. Nothing but a UUID, so it is always a new
+    /// `-ui-testing-folder=<UUID>`: the same storage in every launch that names it. Nothing but a UUID, so it is always a
     /// folder of the test's own.
     static var folder: UUID? {
         let name = "-ui-testing-folder="

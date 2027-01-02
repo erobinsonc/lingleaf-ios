@@ -123,7 +123,13 @@ final class LibraryStoriesUITests: XCTestCase {
             let value = app.progressIndicators["Reading progress"].firstMatch.value as? String ?? ""
             return Int(value.filter(\.isNumber)) ?? -1
         }
+        /// A word that only the story's first paragraph has is on screen.
+        func isAtTheBeginning() -> Bool {
+            let word = app.links["brown"].firstMatch
+            return word.exists && word.isHittable
+        }
         openTheStory()
+        XCTAssertTrue(isAtTheBeginning())
         let start = progress()
         XCTAssertGreaterThanOrEqual(start, 0, "the bar says a percentage")
         app.swipeUp()
@@ -136,6 +142,7 @@ final class LibraryStoriesUITests: XCTestCase {
         wait(for: [left], timeout: 10)
         openTheStory()
         XCTAssertGreaterThanOrEqual(progress(), reached)
+        XCTAssertFalse(isAtTheBeginning(), "it opens where the learner was, not only with its bar as it was")
     }
 
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
