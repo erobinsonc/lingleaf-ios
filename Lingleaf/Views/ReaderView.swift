@@ -279,6 +279,7 @@ struct ReaderView: View {
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
                 visible.owesSentence = true
+                visible.settled = nil
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
                 jump(to: paragraph, proxy)
             }
@@ -380,10 +381,10 @@ struct ReaderView: View {
             following = true
             visible.owesSentence = false
         } else if following, visible.owesSentence, selection == nil {
-            // A jump stops at the start of the paragraph, and this sentence is further down. Only once: its place is an
-            // estimate, and a wrong one must not scroll for ever. Never on its own, or under a card: the text moved up to
-            // show a tapped word (`reveal`) came down again behind its card.
+            // A jump stops at the start of the paragraph, and this sentence is further down. Never when it isn't owed, or
+            // under a card: the text moved up to show a tapped word (`reveal`) came down again behind its card.
             visible.owesSentence = false
+            visible.settled = current
             follow(current, in: frame, text: text, proxy: proxy)
         }
     }
@@ -393,6 +394,7 @@ struct ReaderView: View {
     /// followed the voice from it, by the proxy): setting it again moves nothing, and there the proxy is right.
     private func jump(to paragraph: Int, _ proxy: ScrollViewProxy) {
         visible.owesSentence = true
+        visible.settled = nil
         withAnimation(reduceMotion ? nil : .default) {
             if position == paragraph { proxy.scrollTo(paragraph, anchor: .top) } else { position = paragraph }
         }
@@ -408,7 +410,7 @@ struct ReaderView: View {
         let fraction = sentence.fraction(of: text)
         // While the text moves its place is not the final one: `rested` looks again.
         guard !visible.isMoving else {
-            if following { visible.owesSentence = true }
+            if following, visible.settled != sentence { visible.owesSentence = true }
             return
         }
         // Scrolled by hand before, and the voice is back on the screen.
@@ -716,6 +718,9 @@ final class VisibleParagraphs {
     /// The sentence being read has yet to be brought on screen, when the text comes to rest: after a jump to its paragraph,
     /// "Play" or "Previous sentence", or a sentence that began while the text moved.
     var owesSentence = false
+    /// The sentence `rested` last moved the text for: once each, so a wrong estimate can't scroll for ever, not even if the
+    /// lazy stack makes its row again during that scroll.
+    var settled: SentencePosition?
     /// The text is moving, by hand or by itself.
     var isMoving = false
 }
