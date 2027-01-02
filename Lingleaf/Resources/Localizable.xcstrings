@@ -2530,6 +2530,16 @@
         }
       }
     },
+    "You can't download this book again in Lingleaf. You can delete it from your library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No podrás volver a descargar este libro en Lingleaf. Puedes eliminarlo de tu biblioteca."
+          }
+        }
+      }
+    },
     "You got %lld of %lld right": {
       "localizations": {
         "es": {

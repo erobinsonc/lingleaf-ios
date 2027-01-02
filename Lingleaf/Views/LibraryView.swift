@@ -51,7 +51,7 @@ struct LibraryView: View {
                 }
             }
             .toolbar {
-                Button { importing = true } label: {
+                Button { chooseFile() } label: {
                     Label("Import your own book (.txt)", systemImage: "plus")
                 }
             }
@@ -83,7 +83,7 @@ struct LibraryView: View {
             Text(noStories(level))
                 .foregroundStyle(Brand.secondaryText)
         }
-        Button { importing = true } label: {
+        Button { chooseFile() } label: {
             Label("Import your own book (.txt)", systemImage: "square.and.arrow.down")
         }
         .accessibilityIdentifier("library-import")
@@ -118,13 +118,23 @@ struct LibraryView: View {
         }
     }
 
+    /// Says that nothing can be imported now before the learner looks for a file, not after.
+    private func chooseFile() {
+        imported = nil
+        if canImport() { importing = true }
+    }
+
+    /// With the library unreadable an imported book would be gone when it opens again.
+    private func canImport() -> Bool {
+        guard model.state.booksAreLocked else { return true }
+        message = String(localized: "Your library can't be opened right now. Import the book later.")
+        return false
+    }
+
     private func importFile(_ result: Result<URL, Error>) {
         imported = nil
-        // It would be gone when the library opens again.
-        guard !model.state.booksAreLocked else {
-            message = String(localized: "Your library can't be opened right now. Import the book later.")
-            return
-        }
+        // It can have become unreadable since the file was chosen.
+        guard canImport() else { return }
         do {
             let url = try result.get()
             let access = url.startAccessingSecurityScopedResource()

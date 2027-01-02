@@ -27,4 +27,5 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
       paragraphs, the seconds read in a day, a word's review step. Port `testReadingGoesOnWithAbsurdRestoredNumbers`.
 - [ ] A saved file that can't be read is never written over, Grammar progress too, and the app says so (SPEC, "Saved files that
       can't be read"): port `StorageFailureTests`. One read tells a missing, a damaged and a locked file apart.
+      Importing says it before a file is chosen, and a downloaded classic that lost its text says that it can't be downloaded again.
 - [ ] Texts EN as in SPEC, ES as in `Lingleaf/Resources/Localizable.xcstrings` (lingleaf-ios); PRIVACY.md (lingleaf-ios) then says which Android versions still used Project Gutenberg.

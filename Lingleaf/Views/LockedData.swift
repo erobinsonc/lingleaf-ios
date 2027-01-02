@@ -47,8 +47,9 @@ struct NoTextView: View {
     private var wayOut: Text? {
         guard let book else { return nil }
         if model.state.isOwnStory(book) { return Text("Remove this story and put it back from “Removed stories”.") }
-        // A book downloaded by an earlier version can't be had again.
-        return book.gutenbergID == nil ? Text("Delete the book and import it again.") : nil
+        // One downloaded by an earlier version can't be had again.
+        return book.gutenbergID == nil ? Text("Delete the book and import it again.")
+            : Text("You can't download this book again in Lingleaf. You can delete it from your library.")
     }
 
     private func unavailable(_ title: LocalizedStringKey, _ text: Text?) -> some View {
