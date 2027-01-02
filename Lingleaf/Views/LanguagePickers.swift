@@ -19,7 +19,8 @@ struct LanguageMenu: View {
             .padding(.horizontal, WordCardView.hasGlass ? 0 : 12)
             .padding(.vertical, WordCardView.hasGlass ? 0 : 6)
             .background(WordCardView.hasGlass ? Color.clear : Color(uiColor: .tertiarySystemFill), in: Capsule())
-            .frame(minHeight: 44)
+            // The small glass button adds about 10 pt of its own to the height.
+            .frame(minHeight: WordCardView.hasGlass ? WordCardView.minTarget - 10 : WordCardView.minTarget)
             .contentShape(Rectangle())
         }
         .menuStyle(.button)
@@ -73,7 +74,7 @@ struct LanguageChooser: View {
             .multilineTextAlignment(.center)
             .padding(.horizontal, 14)
             .padding(.vertical, 6)
-            .frame(minHeight: 44)
+            .frame(minHeight: WordCardView.minTarget)
             .overlay(Capsule().stroke(Brand.secondaryText, lineWidth: 1))
             .contentShape(Capsule())
     }

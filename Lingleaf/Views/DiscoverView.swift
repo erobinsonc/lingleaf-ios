@@ -16,6 +16,8 @@ struct DiscoverView: View {
     @State private var downloads: [Int: Download] = [:]
     /// Level chosen in the filter chips; nil shows every recommended book (no stories).
     @State private var level: String?
+    /// The chip's least height (the 44 pt touch target) grows with the text size, like the text inside it.
+    @ScaledMetric(relativeTo: .subheadline) private var chipHeight: CGFloat = 44
     /// Books opened from here ("Read"): buttons push their id, so the row itself stays a plain row.
     @State private var path: [String] = []
 
@@ -207,11 +209,11 @@ struct DiscoverView: View {
             level = value
         } label: {
             Group {
-                if let value { Text(verbatim: value) } else { Text("All") }
+                if let value { Text(verbatim: GrammarLabels.level(value)) } else { Text("All") }
             }
             .font(.subheadline.weight(.semibold))
             .padding(.horizontal, 16)
-            .frame(minHeight: 44)
+            .frame(minHeight: chipHeight)
             // Text on the ink fill uses the one tested token (BrandContrastTests).
             .foregroundStyle(selected ? Brand.onInk : Color.primary)
             .background(selected ? Brand.ink : Color(uiColor: .secondarySystemGroupedBackground), in: Capsule())
@@ -219,7 +221,7 @@ struct DiscoverView: View {
         }
         // Plain style so a tap in the row triggers only this chip.
         .buttonStyle(.plain)
-        .accessibilityLabel(value.map { Text("Level \($0)") } ?? Text("All levels"))
+        .accessibilityLabel(value.map { Text("Level \(GrammarLabels.levelSpoken($0))") } ?? Text("All levels"))
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("level-filter-\(value ?? "all")")
     }

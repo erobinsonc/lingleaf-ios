@@ -46,20 +46,32 @@ final class GrammarBottomClearanceTests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
     }
 
+    /// From 13 rules the list is one row per category (SPEC S20), which fits the screen at the default size: an accessibility size
+    /// makes it taller than the screen on every device, so there is always something to scroll to the bar.
     func testTheListEndsClearOfTheBar() throws {
-        launch()
+        launch(size: "UICTContentSizeCategoryAccessibilityM")
         scrollToEnd()
         let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))
         print("CLEARANCE list \(distance)")
         XCTAssertGreaterThanOrEqual(distance, 32, "the last line of the list rests clear of the bar's scroll-edge effect")
     }
 
+    /// A category page (the seven rules of Words) has the same bottom clearance as the list.
+    func testACategoryPageEndsClearOfTheBar() throws {
+        launch(size: "UICTContentSizeCategoryAccessibilityM")
+        let words = app.grammarCategoryRow(["Words and word parts", "Palabras y partes de palabras"])
+        _ = words.waitForExistence(timeout: 10)
+        app.scroll(to: words, swipes: 8).tap()
+        XCTAssertTrue(app.navigationBars["Words and word parts"].waitForExistence(timeout: 10))
+        scrollToEnd()
+        let distance = try XCTUnwrap(restDistance(columns: 24...(app.windows.firstMatch.frame.width * 0.6)))
+        print("CLEARANCE category \(distance)")
+        XCTAssertGreaterThanOrEqual(distance, 32, "the last line of a category page rests clear of the bar's scroll-edge effect")
+    }
+
     func testTheRulePageEndsClearOfTheBars() throws {
         launch()
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "His, her, its")).firstMatch
-        _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
-        row.tap()
+        app.grammarRuleRow("His, her, its").tap()
         let skip = app.buttons["grammar-skip-pretest"]
         if skip.waitForExistence(timeout: 3) { skip.tap() }
         XCTAssertTrue(app.buttons["Try it"].waitForExistence(timeout: 10))
@@ -69,13 +81,23 @@ final class GrammarBottomClearanceTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(distance, 32, "the last line of the rule page rests clear of the bars' scroll-edge effect")
     }
 
+    /// Opens the rule and leaves its pretest. A tap that opens nothing fails here, and the log says where it fell and what was on
+    /// the screen (seen once in 8 rounds: run 52623016924, where the log could not tell why).
     private func openRule(startingWith title: String) {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        _ = row.waitForExistence(timeout: 5)
-        for _ in 0..<8 where !row.isHittable { app.swipeUp() }
+        let row = app.grammarRuleRow(title)
+        let place = "row \(row.frame), tab bar \(app.tabBars.firstMatch.frame), window \(app.windows.firstMatch.frame)"
         row.tap()
         let skip = app.buttons["grammar-skip-pretest"]
-        if skip.waitForExistence(timeout: 3) { skip.tap() }
+        if skip.waitForExistence(timeout: 3) { return skip.tap() }
+        // Without a pretest the page shows one of these.
+        let page = app.buttons.matching(NSPredicate(format: "label IN %@", ["Try it", "Practice", "See other rules"])).firstMatch
+        if page.waitForExistence(timeout: 10) { return }
+        let screen = XCTAttachment(screenshot: app.screenshot())
+        screen.name = "rule-page-did-not-open"
+        screen.lifetime = .keepAlways
+        add(screen)
+        app.logWhatIsInFront("rule page not opened by the tap: \(place)")
+        XCTFail("the tap on \"\(title)\" did not open its rule page: \(place)")
     }
 
     /// The finished-today card (about 130 to 150 pt) floats over the bottom of the rule page: the column's padding is its measured

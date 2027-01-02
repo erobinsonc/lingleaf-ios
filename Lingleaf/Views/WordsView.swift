@@ -3,7 +3,9 @@ import LingleafCore
 
 struct WordsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(GrammarModel.self) private var grammar
     @State private var showLearned = false
+    @State private var isReviewing = false
     /// "“beach” deleted" with Undo, after deleting a word.
     @State private var undo: UndoMessage?
 
@@ -18,13 +20,37 @@ struct WordsView: View {
                     // A disabled link would be dimmed below readable contrast, so with
                     // nothing due the row is plain text instead.
                     if due > 0 {
-                        NavigationLink {
-                            ReviewView()
-                        } label: {
-                            reviewSummary(due: due)
+                        // The one thing to do on this tab when words are due: the app's prominent button, full width.
+                        // A button, not a link: in a list a NavigationLink keeps the style's text colour and loses its fill,
+                        // which left white text on the page.
+                        Button { isReviewing = true } label: {
+                            Text("Review \(due) words").frame(maxWidth: .infinity)
                         }
+                        .brandProminent()
+                        .controlSize(.large)
+                        .listRowBackground(Color.clear)
+                        .listRowInsets(EdgeInsets())
+                        .accessibilityIdentifier("words-review")
                     } else {
                         reviewSummary(due: due)
+                    }
+                    // Rule exercises have their own session (S25): one secondary row, only when one is due.
+                    let rulesDue = GrammarRelease.showsReviewState ? dueRuleExercises(grammar, spanish: model.spanishEligible) : 0
+                    if rulesDue > 0 {
+                        NavigationLink {
+                            GrammarReviewSessionView(origin: .words)
+                        } label: {
+                            Label {
+                                Text("Review rules · \(GrammarReviewLabels.short(rulesDue))")
+                            } icon: {
+                                Image(systemName: "lightbulb").foregroundStyle(Brand.ink)
+                            }
+                        }
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(Text("Review rules"))
+                        .accessibilityValue(GrammarReviewLabels.due(rulesDue))
+                        .accessibilityAddTraits(.isButton)
+                        .accessibilityIdentifier("words-review-rules")
                     }
                 }
 
@@ -51,20 +77,37 @@ struct WordsView: View {
                 if words.isEmpty {
                     Group {
                         if showLearned {
-                            Text("No known words yet.")
+                            ContentUnavailableView {
+                                Label("No known words yet", systemImage: "checkmark.circle")
+                            } description: {
+                                // The system's grey description measured 3.3:1 here; the brand's secondary text is 7:1.
+                                Text("Tap “I know it” on a word to see it here.").foregroundStyle(Brand.secondaryText)
+                            }
                         } else {
-                            Text("No words yet. While reading, tap a word and choose Save word.")
+                            ContentUnavailableView {
+                                // With every word known, Learning is empty but the learner has words.
+                                if model.state.words.isEmpty {
+                                    Label("No words yet", systemImage: "text.book.closed")
+                                } else {
+                                    Label("No words to learn", systemImage: "text.book.closed")
+                                }
+                            } description: {
+                                Text("While reading, tap a word and choose “Save word”.").foregroundStyle(Brand.secondaryText)
+                            } actions: {
+                                Button("Open a story") { model.selectedTab = .library }
+                                    .accessibilityIdentifier("words-open-a-story")
+                            }
                         }
                     }
-                    .foregroundStyle(Brand.secondaryText)
-                    .frame(maxWidth: .infinity)
-                    .multilineTextAlignment(.center)
+                    .listRowBackground(Color.clear)
+                    .listRowSeparator(.hidden)
                 }
                 ForEach(words) { word in
                     WordRow(word: word, isFixed: fixedIDs.contains(word.id)) { delete(word) }
                 }
             }
             .navigationTitle("Words")
+            .navigationDestination(isPresented: $isReviewing) { ReviewView() }
             .undoMessage($undo)
         }
         // Words saved offline, or in another language, get their translation on the device.

@@ -13,10 +13,9 @@ final class GrammarPracticeUITests: XCTestCase {
         app.tabBars.buttons["Grammar"].tap()
     }
 
+    /// From 13 rules the list shows categories (SPEC S20): the rule is reached through its category page.
     func openRule(_ title: String) {
-        let row = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", title)).firstMatch
-        for _ in 0..<8 where !row.exists || !row.isHittable { app.swipeUp() }
-        row.tap()
+        app.grammarRuleRow(title).tap()
     }
 
     func element(startingWith text: String) -> XCUIElement {
@@ -99,6 +98,27 @@ final class GrammarPracticeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Practice"].waitForExistence(timeout: 5), "the rule's button now says Practice")
     }
 
+    /// S22, S25: Add to Review is offered once, after the first completed round, and stays (as "Remove from Review") after the tap.
+    func testAddToReviewIsOfferedAfterTheFirstRoundAndStaysAfterTheTap() {
+        launch()
+        openHisHerItsSkippingThePretest()
+        app.buttons["Try it"].tap()
+        for number in 1...3 {
+            XCTAssertTrue(app.staticTexts["Question \(number) of 3"].waitForExistence(timeout: 5), "item \(number)")
+            app.buttons["grammar-option-0"].tap()
+            let next = app.buttons[number < 3 ? "Next" : "Finish"]
+            XCTAssertTrue(next.waitForExistence(timeout: 5))
+            next.tap()
+        }
+        let add = app.buttons["Add to Review"]
+        XCTAssertTrue(add.waitForExistence(timeout: 5), "offered after the first round")
+        add.tap()
+        XCTAssertTrue(app.buttons["Remove from Review"].waitForExistence(timeout: 5), "the same place now offers the way back")
+        XCTAssertFalse(app.buttons["Add to Review"].exists)
+        app.buttons["Undo"].tap()
+        XCTAssertTrue(app.buttons["Add to Review"].waitForExistence(timeout: 5), "Undo brings the offer back")
+    }
+
     func testNotSureIsOfferedInPracticeAndCountsAsWrong() {
         launch()
         openHisHerItsSkippingThePretest()
@@ -145,9 +165,12 @@ final class GrammarPracticeUITests: XCTestCase {
         app.buttons["grammar-skip-pretest"].tap()
         let start = app.buttons["Try it"]
         XCTAssertTrue(start.waitForExistence(timeout: 5))
-        start.tap()
-        XCTAssertTrue(app.buttons["grammar-option-0"].waitForExistence(timeout: 5))
-        app.buttons["grammar-option-0"].tap()
+        app.tapAtRest(start)
+        let option = app.buttons["grammar-option-0"]
+        let opened = option.waitForExistence(timeout: 5)
+        if !opened { app.logWhatIsInFront("Try it did not open the practice") }
+        XCTAssertTrue(opened, "Try it opens the practice")
+        app.tapAtRest(option)
     }
 
     func assertWhyAndNextAreInView() {

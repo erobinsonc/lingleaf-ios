@@ -38,6 +38,9 @@ is verified by a person before it is merged. Dependabot PRs are never auto-merge
 ## How the config helps
 
 - `target-branch: develop` keeps Git Flow.
+- `rebase-strategy: disabled`: a rebase runs the whole CI again, so it happens only when a review starts: comment
+  `@dependabot rebase` on the pull request, then do the checklist on the new commit. GitHub reads this file from
+  `main`, so a change here works from the next release on.
 - A 7-day cooldown lets a new release age before it is proposed.
 - `actions/checkout`, `gitleaks/*` and `github/codeql-action/*` are never grouped: each
   gets its own PR.

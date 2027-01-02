@@ -117,18 +117,24 @@ struct ContentView: View {
         let words = model.state.words
         let due = words.filter { $0.isDue(now) }.count
         let nextDue = words.filter { !$0.learned && $0.nextReview > now }.map(\.nextReview).min()
-        TabView {
+        @Bindable var model = model
+        TabView(selection: $model.selectedTab) {
             LibraryView()
                 .tabItem { Label("Library", systemImage: "books.vertical") }
+                .tag(AppTab.library)
             DiscoverView()
                 .tabItem { Label("Discover", systemImage: "magnifyingglass") }
+                .tag(AppTab.discover)
             WordsView()
                 .tabItem { Label("Words", systemImage: "rectangle.stack") }
                 .badge(due)
+                .tag(AppTab.words)
             GrammarView()
                 .tabItem { Label("Grammar", systemImage: "lightbulb") }
+                .tag(AppTab.grammar)
             SettingsView()
                 .tabItem { Label("Settings", systemImage: "gearshape") }
+                .tag(AppTab.settings)
         }
         // Inside `.environment(model)` (applied by LingleafApp), which the worker reads.
         .modifier(TranslationWorker())
@@ -162,7 +168,7 @@ struct BookCover: View {
             .fill(Self.palette[seed % Self.palette.count])
             .frame(width: 44, height: 62)
             // Identified so the UI tests' Dynamic Type measurement can tell this decorative initial from text to read.
-            .overlay(Text(String(title.prefix(1))).font(.title2.bold()).foregroundStyle(.white)
+            .overlay(Text(CoverInitial.of(title)).font(.title2.bold()).foregroundStyle(.white)
                 .accessibilityHidden(true).accessibilityIdentifier("book-cover-initial"))
             .accessibilityHidden(true)
     }
@@ -178,7 +184,8 @@ struct LevelBadge: View {
             .padding(.vertical, 2)
             .background(Brand.ink.opacity(0.15), in: Capsule())
             .foregroundStyle(Brand.ink)
-            .accessibilityLabel(Text("Level \(level)"))
+            // The name too, so the code is never heard alone ("Level A1, Beginner").
+            .accessibilityLabel(Text("Level \(GrammarLabels.levelSpoken(level))"))
     }
 }
 
@@ -227,9 +234,14 @@ struct DailyGoalCard: View {
                     .trim(from: 0, to: fraction)
                     .stroke(Brand.ink, style: StrokeStyle(lineWidth: 8, lineCap: .round))
                     .rotationEffect(.degrees(-90))
-                // Hidden from VoiceOver: "N of M min today" below already says it.
-                Text("\(minutes)").font(.title2.bold().monospacedDigit())
-                    .accessibilityHidden(true)
+                // Hidden from VoiceOver: the headline and "N of M min today" below already say it.
+                if fraction >= 1 {
+                    Image(systemName: "checkmark").font(.title2.bold()).foregroundStyle(Brand.ink)
+                        .accessibilityHidden(true)
+                } else {
+                    Text("\(minutes)").font(.title2.bold().monospacedDigit())
+                        .accessibilityHidden(true)
+                }
             }
             .frame(width: ringSize, height: ringSize)
             VStack(alignment: .leading, spacing: 4) {

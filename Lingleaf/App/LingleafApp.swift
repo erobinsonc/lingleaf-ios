@@ -34,8 +34,13 @@ struct LingleafApp: App {
                 .tint(Brand.ink)
                 .preferredColorScheme(Self.forcedColorScheme)
                 // Grammar progress is saved at show and at answer; this catches what a failed save left behind.
-                .onChange(of: scenePhase) { _, phase in
-                    if phase != .active { grammar.flush() }
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active {
+                        model.reloadIfLocked()
+                        grammar.reloadIfLocked()
+                    } else {
+                        grammar.flush()
+                    }
                 }
         }
     }
@@ -56,6 +61,8 @@ struct LingleafApp: App {
 @MainActor
 final class AppModel {
     private(set) var state: LibraryState
+    /// The tab on screen; a screen can send the learner to another one ("Open a story" in Words).
+    var selectedTab: AppTab = .library
     let library: Library
     let dictionary: DictionaryClient
     let gutenberg: GutenbergClient
@@ -104,6 +111,8 @@ final class AppModel {
             // Read the irregular-verb table now, off the main thread, not on the first word shown
             // (nor here: the corrections need it loaded).
             await Task.detached(priority: .utility) { _ = IrregularVerbs.shared }.value
+            // The verb sentences too, for the first verb page; nothing waits for them.
+            Task.detached(priority: .utility) { _ = VerbSentences.shared }
             // After updating: saved words read again against their sentences (SPEC S18), a run per
             // launch, off the main thread; the result is applied to the words as they are by then.
             guard let run = library.beginCorrections() else { return }
@@ -115,6 +124,10 @@ final class AppModel {
             library.applyCorrections(planned)
         }
     }
+
+    /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
+    /// again when the learner opens it.
+    func reloadIfLocked() { library.reloadIfLocked(Self.bundledStories) }
 
     static func make() -> AppModel {
         #if DEBUG
@@ -156,6 +169,8 @@ final class AppModel {
             if url.contains("gutenberg.org/cache/epub/54/") { return HttpResponse(status: 404, text: "") }
             if url.contains("gutenberg.org/cache/epub/") { return HttpResponse(status: 200, text: fakeBookText) }
             guard url.contains("dictionaryapi.dev") else { return HttpResponse(status: 404, text: "") }
+            // With -ui-testing-slow-dictionary its answer comes after the card took its height.
+            if UITestMode.arguments.contains("-ui-testing-slow-dictionary") { try await Task.sleep(for: .seconds(15)) }
             let word = url.split(separator: "/").last.map(String.init) ?? ""
             let definition = fakeDefinitions[word] ?? "Definition of \(word)."
             let meaning = #"{"partOfSpeech": "noun", "definitions": [{"definition": "\#(definition)"}]}"#
@@ -402,3 +417,6 @@ private struct LastSpokenProbe: View {
     }
 }
 #endif
+
+/// The app's tabs, in order.
+enum AppTab: Hashable { case library, discover, words, grammar, settings }

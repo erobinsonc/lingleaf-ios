@@ -38,9 +38,20 @@ final class VerbSentencesFileTests: XCTestCase {
         XCTAssertTrue(try specText().contains("`\(hash)`"), "SPEC.md must name the SHA-256 of irregular-verb-sentences.json: \(hash)")
     }
 
-    func testTheFirstVersionIsTheEmptyFileWithAFinalNewline() throws {
-        XCTAssertEqual(try data(), Data("{\"schema\":1,\"verbs\":[]}\n".utf8))
-        XCTAssertEqual(TestSHA256.hex(try data()), "59f90deccb4e3f06702500c1da4d31ed1b96c4b327b1d3cd009e2cf84390e16e")
+    /// The feature table has every row, in order (the S4 row was once deleted by accident and nobody noticed).
+    func testTheSpecHasEveryFeatureRow() throws {
+        let rows = try specText().split(separator: "\n").compactMap { line -> Int? in
+            guard line.hasPrefix("| S"), let id = line.dropFirst(3).split(separator: " ").first else { return nil }
+            return Int(id)
+        }
+        XCTAssertGreaterThanOrEqual(rows.count, 25)
+        XCTAssertEqual(rows, Array(1...max(1, rows.count)))
+    }
+
+    func testTheFileIsOneLineWithAFinalNewline() throws {
+        let bytes = try data()
+        XCTAssertEqual(bytes.filter { $0 == 0x0A }.count, 1)
+        XCTAssertEqual(bytes.last, 0x0A)
     }
 
     /// `.gitattributes` keeps the bytes (no line-ending conversion): the file is named on its own, and the pattern for
@@ -139,8 +150,7 @@ final class VerbSentencesFileTests: XCTestCase {
 
     /// Completeness is required as soon as the app shows the sentences (`GrammarRelease.showsVerbSentences`), on every
     /// run: the pull request that turns them on fails until every verb has its sentences. While they are held back
-    /// (0.5.0) the file may be partial, the test above checks that what is in it is valid, and
-    /// `GrammarVerbsUITests.testTheVerbPageShowsNothingThatIsHeldBackForNow` checks that the verb page shows none of it.
+    /// (0.5.0) the file may be partial, and the test above checks that what is in it is valid.
     func testTheFileIsCompleteWhenTheAppShowsTheSentences() throws {
         let problems = VerbSentencesLint.completenessProblems(in: try VerbSentences.load(data()))
         if GrammarRelease.showsVerbSentences {
@@ -148,9 +158,9 @@ final class VerbSentencesFileTests: XCTestCase {
         }
     }
 
-    /// The SECURITY NOTE of `GrammarRelease`: the sentences and Review are switched on together, neither alone.
-    func testTheSentencesAndReviewAreSwitchedOnTogether() {
-        XCTAssertEqual(GrammarRelease.showsVerbSentences, GrammarRelease.showsReviewState, "switched on together (SECURITY NOTE)")
+    /// The SECURITY NOTE of `GrammarRelease`: the sentences are never shown before Review.
+    func testTheSentencesAreNeverShownBeforeReview() {
+        XCTAssertTrue(!GrammarRelease.showsVerbSentences || GrammarRelease.showsReviewState, "sentences need Review (SECURITY NOTE)")
     }
 
     /// The tests build in Debug and the app ships in Release: the switches must be plain literals, the same in both, or a

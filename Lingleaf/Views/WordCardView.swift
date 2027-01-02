@@ -5,6 +5,9 @@ import LingleafCore
 /// The card shown when a word is tapped: pronunciation, translation (with its
 /// language), definition, the sentence in context, and I know it / Save word.
 struct WordCardView: View {
+    /// The least width and height of a control on the card. At half height iOS 26 draws the sheet, and all in it, 16 pt narrower
+    /// than the screen: 386/402 on an iPhone 17, 304/320 on a small one with Display Zoom. 47 pt stay at least 44 on screen.
+    static let minTarget: CGFloat = 47
     let selection: WordSelection
     let source: String
     /// The sheet is at its full height: iOS 26 then draws it opaque, so the card needs no panel of its own.
@@ -14,6 +17,8 @@ struct WordCardView: View {
     /// Told the height that fits the whole card (its content, the buttons and the sheet's edge), for a
     /// sheet that opens at the card's own height; nil when nothing needs it.
     var onFittedHeight: ((CGFloat) -> Void)?
+    /// Told the height that shows all down to "Read from here", once the sentence's translation is there or will not come.
+    var onEssentialsHeight: ((CGFloat) -> Void)?
     /// Called when a button changed the word, just before the card closes, with
     /// the message (and its Undo) the reader shows.
     let onAction: (UndoMessage) -> Void
@@ -28,13 +33,13 @@ struct WordCardView: View {
     /// dictionary gives a different one, the base form ("animals", "animal").
     @State var translations: [String: String] = [:]
     /// The language `translations` and `sentenceTranslation` are in.
-    @State private var translatedInto: String?
-    @State private var sentenceTranslation: String?
+    @State var translatedInto: String?
+    @State var sentenceTranslation: String?
     @State private var translationFailed = false
     @State private var configuration: TranslationSession.Configuration?
     /// The reading the learner chose when the sentence doesn't tell (SPEC S3), its dictionary
     /// entry, and each reading's meaning by `ReadingChoice.id`.
-    @State private var chosen: ReadingChoice?
+    @State var chosen: ReadingChoice?
     @State private var choiceEntry: DictionaryEntry?
     /// The chosen reading's look-up has answered: only then can there be "no definition".
     @State private var choiceLoaded = false
@@ -42,9 +47,18 @@ struct WordCardView: View {
     /// What the content and the buttons measure, to tell `onFittedHeight`.
     @State private var contentHeight: CGFloat = 0
     @State private var actionsHeight: CGFloat = 0
+    /// Where "Read from here" ends in the content.
+    @State private var essentialsEnd: CGFloat = 0
+    /// The dictionary had its time to answer: the card takes its height without it, and follows when it does.
+    @State private var dictionaryIsLate = false
+    /// The verb page opened from the card's line of forms (S24).
+    @State var verbPage: IrregularVerb?
 
     /// The sheet's drag indicator and, on iOS 26, the panel's margin: added to the content's height.
     private static let sheetChrome: CGFloat = 40
+    /// What the sheet takes from its own height around the panel on iOS 26: without it the edge would fall too low, through
+    /// "Read from here" or a line of the definition.
+    private static var sheetMargin: CGFloat { hasGlass ? 16 : 0 }
 
     /// The dictionary's entry for a story sense's base form, when it has one of the sense's part of speech.
     @State var storyEntry: DictionaryEntry?
@@ -92,7 +106,7 @@ struct WordCardView: View {
 
     /// The verb or noun the word is read as, for its meaning (SPEC S3): its sentence's reading,
     /// or a form of the irregular-verb table ("stolen": the verb "steal").
-    private var meaningReading: Reading? {
+    var meaningReading: Reading? {
         guard selection.function == nil, !isUnsure else { return nil }
         // A name ("Aunt Rose") or an ordinary word ("the lights") is no reading: it is looked up
         // and translated as tapped.
@@ -194,6 +208,13 @@ struct WordCardView: View {
         return certainSense
     }
 
+    /// The word this card saves, as Words has it. A verb group and a form with both readings are only themselves.
+    private var savedRecord: VocabWord? {
+        if selection.function != nil || (isUnsure && chosen == nil) { return model.state.word(savedKey, sense: nil) }
+        let mayBeVerb = selection.rangeInSentence.map { IrregularVerbs.shared.mayBeVerb(in: selection.sentence, at: $0) } ?? false
+        return model.state.saved(savedKey, sense: savedSense, mayBeVerb: mayBeVerb)
+    }
+
     /// How messages name what was saved: "did not go"; without a verb group, the start of the sentence.
     private var savedName: String {
         if let storySense { return storySense.lemma }
@@ -220,20 +241,27 @@ struct WordCardView: View {
                 VStack(spacing: 10) {
                     header
                     translationView
-                    Divider().padding(.vertical, 4)
+                    Divider()
                     contextView(readFromHere: true)
+                        .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(Self.contentSpace)).maxY } action: { end in
+                            essentialsEnd = end
+                            reportEssentialsHeight()
+                        }
                     if isUnsure { readingsView }
                     // A word whose sentence doesn't tell shows a definition only for the reading chosen.
                     if !isUnsure || chosen != nil { definitionView }
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 24)
+                .padding(.top, 16)
                 .padding(.bottom, 12)
+                .coordinateSpace(.named(Self.contentSpace))
                 .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                     contentHeight = height
                     reportFittedHeight()
                 }
             }
+            // The definition may be below the edge: the indicator shows that there is more.
+            .scrollIndicatorsFlash(onAppear: true)
             // A name or a word from another language is not offered to save: it would mark the common word
             // it is spelled like ("Long" in "Mr. Long") in every book.
             if storyAllowsSave {
@@ -241,6 +269,7 @@ struct WordCardView: View {
                     .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { height in
                         actionsHeight = height
                         reportFittedHeight()
+                        reportEssentialsHeight()
                     }
             }
         }
@@ -253,6 +282,10 @@ struct WordCardView: View {
             await translate(using: session)
         }
         .task { await load() }
+        .task {
+            try? await Task.sleep(for: .seconds(1.5))
+            dictionaryIsLate = true
+        }
         // A chosen reading brings its own dictionary entry: definition and IPA (SPEC S3).
         .task(id: chosen) {
             guard let chosen else { return }
@@ -261,10 +294,13 @@ struct WordCardView: View {
             choiceEntry = await model.dictionary.lookup(selection.word, reading: chosen.reading, nounIPA: nounIPA(chosen.kind))
             choiceLoaded = true
         }
+        // An answer that brings nothing changes no size; one that does is measured again, and the sheet follows.
+        .onChange(of: essentialsAreSettled) { _, _ in reportEssentialsHeight() }
         // A language chosen on this card (or changed with its menu) translates in place.
         .onChange(of: model.targetLanguage) { _, _ in
             startTranslation()
         }
+        .sheet(item: $verbPage) { VerbPageSheet(verb: $0, origin: verbOrigin) }
         // Inside the sheet: an alert from under it would not show.
         .noVoiceAlert(model.speaker)
     }
@@ -286,6 +322,18 @@ struct WordCardView: View {
         let meanings = rowMeanings
         if translationFailed, choices.contains(where: { meanings[$0.id]?.isEmpty ?? true }) { return [:] }
         return meanings
+    }
+
+    private static let contentSpace = "word-card-content"
+
+    /// The sentence has its translation, or none is coming; and the word its IPA, unless the dictionary is late.
+    private var essentialsAreSettled: Bool {
+        (sentenceTranslation != nil || translationFailed || model.targetLanguage == nil) && (entryLoaded || dictionaryIsLate)
+    }
+
+    private func reportEssentialsHeight() {
+        guard essentialsAreSettled, essentialsEnd > 0, actionsHeight > 0 || !storyAllowsSave else { return }
+        onEssentialsHeight?(essentialsEnd + 10 + (storyAllowsSave ? actionsHeight : 0) + Self.sheetMargin)
     }
 
     private func reportFittedHeight() {
@@ -344,6 +392,8 @@ struct WordCardView: View {
                     Label("Listen", systemImage: "speaker.wave.2.circle.fill")
                         .labelStyle(.iconOnly)
                         .font(.largeTitle)
+                        .frame(minWidth: Self.minTarget, minHeight: Self.minTarget)
+                        .contentShape(Rectangle())
                 }
                 Text(headword).font(.largeTitle.weight(.semibold))
                     .accessibilityLabel(Text(spokenHeadword))
@@ -354,9 +404,11 @@ struct WordCardView: View {
                 Text(phonetic).font(.title3).foregroundStyle(Brand.secondaryText).accessibilityHidden(story != nil)
             }
             // A helper or modal verb shows its form in the verb group just below.
-            if selection.function == nil, TextTools.key(headword) != TextTools.key(selection.word), !storyShowsTheWord {
+            // The line of an irregular verb's forms marks the tapped one itself.
+            if verbLink == nil, selection.function == nil, TextTools.key(headword) != TextTools.key(selection.word), !storyShowsTheWord {
                 Text("In the text: \(selection.word)").font(.caption).foregroundStyle(Brand.secondaryText)
             }
+            if let link = verbLink { verbLinkButton(link) }
             if let label = selection.function?.kind.label {
                 Text(label).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.secondaryText)
             }
@@ -377,41 +429,54 @@ struct WordCardView: View {
                 if let chunk = selection.chunk, chunk != selection.word {
                     Text(verbatim: chunk).font(.headline).multilineTextAlignment(.center)
                 }
-                if let translation {
-                    Text(translation).font(.title2).multilineTextAlignment(.center)
-                } else if isUnsure && chosen == nil && !translationFailed {
-                    // Nothing to translate until a reading is chosen: the rows below carry the meanings.
-                    EmptyView()
-                } else if wordSource == nil {
-                    EmptyView()
-                } else if translationFailed {
-                    Text("Translation unavailable. Connect to the internet once to download the language.")
-                        .font(.footnote)
-                        .foregroundStyle(Brand.secondaryText)
-                        .multilineTextAlignment(.center)
-                } else {
-                    ProgressView().accessibilityLabel(Text("Translating…"))
+                // On one line while both fit, so "Read from here" stays in view at half height (SPEC S3). The language button is
+                // one view whatever stands beside it: it keeps the focus, and its menu open, when the translation arrives.
+                FlowLayout(spacing: 8) {
+                    translationSlot
+                    // A name has no meaning to translate: no language button either.
+                    if !storyHasNoMeaning { LanguageMenu(current: target) }
                 }
                 if let line = storyGroupLine {
                     Text(verbatim: line).font(.callout).foregroundStyle(Brand.secondaryText).multilineTextAlignment(.center)
                         .accessibilityLabel(Text("Group: \(line)"))
                 }
-                // A name has no meaning to translate: no language chip either.
-                if !storyHasNoMeaning { LanguageMenu(current: target) }
             }
         } else {
             LanguageChooser()
         }
     }
 
+    /// The translation, or what stands in its place: nothing, why there is none, or that it is on its way.
+    @ViewBuilder
+    private var translationSlot: some View {
+        if let translation {
+            Text(translation).font(.title2).multilineTextAlignment(.center)
+        } else if isUnsure && chosen == nil && !translationFailed {
+            // Nothing to translate until a reading is chosen: the rows below carry the meanings.
+            EmptyView()
+        } else if wordSource == nil {
+            EmptyView()
+        } else if translationFailed {
+            Text("Translation unavailable. Connect to the internet once to download the language.")
+                .font(.footnote)
+                .foregroundStyle(Brand.secondaryText)
+                .multilineTextAlignment(.center)
+        } else {
+            ProgressView().accessibilityLabel(Text("Translating…"))
+        }
+    }
+
     private func contextView(readFromHere: Bool) -> some View {
         HStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: 6) {
-                Text(markedSentence).font(readingFont(size: 17)).italic()
-                    .fixedSize(horizontal: false, vertical: true)
-                if let sentenceTranslation {
-                    Text(sentenceTranslation).font(.callout).foregroundStyle(Brand.secondaryText)
+            // No gap above "Read from here": its own height already leaves air around the text.
+            VStack(alignment: .leading, spacing: 0) {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(markedSentence).font(readingFont(size: 17)).italic()
                         .fixedSize(horizontal: false, vertical: true)
+                    if let sentenceTranslation {
+                        Text(sentenceTranslation).font(.callout).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                 }
                 if readFromHere { readFromHereButton }
             }
@@ -421,7 +486,7 @@ struct WordCardView: View {
             } label: {
                 Label("Listen to the sentence", systemImage: "speaker.wave.1")
                     .labelStyle(.iconOnly)
-                    .frame(minWidth: 44, minHeight: 44)
+                    .frame(minWidth: Self.minTarget, minHeight: Self.minTarget)
                     .contentShape(Rectangle())
             }
         }
@@ -438,7 +503,7 @@ struct WordCardView: View {
             } label: {
                 Label("Read from here", systemImage: "play.fill")
                     .font(.callout.weight(.semibold))
-                    .frame(minHeight: 44)
+                    .frame(minHeight: Self.minTarget)
                     .contentShape(Rectangle())
             }
             .tint(.primary)
@@ -471,59 +536,25 @@ struct WordCardView: View {
     /// and tapping it removes the word. At accessibility sizes one above the other, full width,
     /// in the same order.
     private var actions: some View {
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         let known = saved?.learned == true
         let learning = saved?.learned == false
         let layout = dynamicTypeSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
         return layout {
             if known {
-                actionButton("I know it", checked: true, primary: false) { remove() }
+                WordActionButton("I know it", checked: true, primary: false) { remove() }
             } else {
-                actionButton("I know it", checked: false, primary: false) { save(learned: true) }
+                WordActionButton("I know it", checked: false, primary: false) { save(learned: true) }
             }
             if learning {
-                actionButton("Saved", checked: true, primary: true) { remove() }
+                WordActionButton("Saved", checked: true, primary: true) { remove() }
             } else {
-                actionButton("Save word", checked: false, primary: true) { save(learned: false) }
+                WordActionButton("Save word", checked: false, primary: true) { save(learned: false) }
             }
         }
         // Equal heights when one label wraps (e.g. "Guardar palabra" in Spanish).
         .fixedSize(horizontal: false, vertical: true)
         .padding(16)
-    }
-
-    /// Primary: the yellow marker that underlines saved words, black text (on iOS 26 the
-    /// prominent glass button tinted with it). Secondary: the system glass button on iOS 26,
-    /// a neutral tonal one before. Both share the system's button metrics on iOS 26.
-    /// A checked button shows ✓, has the selected trait and
-    /// a hint saying that tapping it removes the word.
-    private func actionButton(
-        _ title: LocalizedStringKey, checked: Bool, primary: Bool, action: @escaping () -> Void
-    ) -> some View {
-        let shape = RoundedRectangle(cornerRadius: 12)
-        let background = Self.hasGlass ? Color.clear : primary ? Brand.marker : Color(uiColor: .secondarySystemFill)
-        return Button(action: action) {
-            HStack(spacing: 6) {
-                if checked {
-                    Image(systemName: "checkmark").fontWeight(.bold).accessibilityHidden(true)
-                }
-                Text(title)
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            .font(.headline)
-            .foregroundStyle(primary ? Color.black : Color.primary)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .frame(maxWidth: .infinity, minHeight: 50, maxHeight: .infinity)
-            .background(background, in: shape)
-            .contentShape(shape)
-        }
-        .modifier(GlassButtonStyle(prominent: primary))
-        .tint(primary ? Brand.marker : nil)
-        .buttonBorderShape(.roundedRectangle(radius: 12))
-        .accessibilityAddTraits(checked ? .isSelected : [])
-        .accessibilityHint(checked ? Text("Remove from Words") : Text(verbatim: ""))
     }
 
     private func save(learned: Bool) {
@@ -587,7 +618,7 @@ struct WordCardView: View {
     /// Tapping a checked button: the word leaves Words (Undo puts it back as it was).
     private func remove() {
         let before = model.state.words
-        let saved = model.state.saved(savedKey, sense: savedSense)
+        let saved = savedRecord
         model.library.deleteWord(saved?.word ?? TextTools.key(savedKey), sense: saved?.sense)
         finish(String(localized: "“\(savedName)” removed from Words"), before: before)
     }
@@ -597,7 +628,7 @@ struct WordCardView: View {
     private func finish(_ text: String, before: [VocabWord]) {
         let library = model.library
         let after = library.state.words
-        onAction(UndoMessage(text: text, seconds: 4) {
+        onAction(UndoMessage(text: text, seconds: UndoMessage.saveSeconds) {
             library.undoChange(before: before, after: after)
         })
         dismiss()
@@ -744,41 +775,5 @@ extension WordCardView {
     static var hasGlass: Bool {
         if #available(iOS 26, *) { return true }
         return false
-    }
-}
-
-/// The card's buttons on iOS 26: system glass (prominent for the primary action), so they
-/// share the system's metrics and stay legible on the glass sheet. Before iOS 26, plain
-/// buttons that draw their own background.
-struct GlassButtonStyle: ViewModifier {
-    var prominent = false
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *) {
-            if prominent {
-                content.buttonStyle(.glassProminent)
-            } else {
-                content.buttonStyle(.glass)
-            }
-        } else {
-            content.buttonStyle(.plain)
-        }
-    }
-}
-
-/// iOS 26, half-height card: the sheet is glass and the book shows through it, so the
-/// content sits on one opaque panel, concentric with the sheet (glass is for controls,
-/// not content). A UIKit colour on purpose: inside a glass sheet `.background` is the glass.
-private struct ContentPanel: ViewModifier {
-    var enabled: Bool
-
-    func body(content: Content) -> some View {
-        if #available(iOS 26, *), enabled {
-            content
-                .background(Color(uiColor: .secondarySystemBackground), in: ConcentricRectangle())
-                .padding(8)
-        } else {
-            content
-        }
     }
 }

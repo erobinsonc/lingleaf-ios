@@ -17,13 +17,20 @@ extension GrammarModel {
             }
         }
         if arguments.contains("-ui-testing-grammar-states") {
-            // irregular-past is Practiced (2 right answers on 2 days to 2 items); present-s is In Review.
+            // irregular-past and present-s are Practiced (2 right answers on 2 days to 2 items); then present-s goes to Review, so
+            // its row says In Review and its category still counts it as Practiced (S20).
             update { progress, today in
-                if let practiced = rule("irregular-past") {
+                for practiced in [rule("irregular-past"), rule("present-s")].compactMap({ $0 }) {
                     progress.answered(practiced, item: practiced.practice[1].id, right: true, day: today - 2, in: .tryIt)
                     progress.answered(practiced, item: practiced.practice[2].id, right: true, day: today - 1, in: .tryIt)
                 }
                 if let inReview = rule("present-s") { progress.addToReview(inReview, today: today) }
+            }
+        }
+        if arguments.contains("-ui-testing-grammar-review-due") {
+            // his-her-its is In Review and its items are due today: the Review rules card and row show (S25).
+            update { progress, today in
+                if let due = rule("his-her-its") { progress.addToReview(due, today: today - 1) }
             }
         }
         if arguments.contains("-ui-testing-grammar-seen") {

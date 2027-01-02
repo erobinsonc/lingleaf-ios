@@ -7,6 +7,7 @@ struct GrammarView: View {
     @Environment(AppModel.self) private var model
     @Environment(GrammarModel.self) private var grammar
     @State private var query = ""
+    @State private var isReviewing = false
     @State private var translator = GrammarTranslations()
 
     var body: some View {
@@ -35,6 +36,7 @@ struct GrammarView: View {
                     if let verb = IrregularVerbs.shared.verb(base: base) { VerbPageView(verb: verb) }
                 }
             }
+            .navigationDestination(isPresented: $isReviewing) { GrammarReviewSessionView(origin: .grammar) }
         }
     }
 
@@ -42,6 +44,11 @@ struct GrammarView: View {
 
     @ViewBuilder
     private func browse(_ rules: GrammarRules) -> some View {
+        // Only when a rule exercise is due (S25): no card otherwise, nothing at all with no rule in Review.
+        let due = GrammarRelease.showsReviewState ? dueRuleExercises(grammar, spanish: model.spanishEligible) : 0
+        if due > 0 {
+            Section { ReviewRulesCard(count: due) { isReviewing = true } }
+        }
         // The first row: every irregular verb.
         Section {
             NavigationLink(value: GrammarRoute.verbs) {
@@ -52,7 +59,7 @@ struct GrammarView: View {
             }
             .accessibilityIdentifier("grammar-irregular-verbs")
         }
-        let recent = GrammarRecent.shown(progress: grammar.progress, in: rules)
+        let recent = GrammarRecent.shown(progress: grammar.progress, in: rules, spanishFirst: model.spanishEligible)
         if !recent.isEmpty {
             Section {
                 ForEach(recent, id: \.id) { GrammarRuleRow(rule: $0) }
@@ -62,7 +69,7 @@ struct GrammarView: View {
         }
         switch GrammarListLayout.layout(ruleCount: rules.rules.count) {
         case .a:
-            ForEach(GrammarListLayout.sections(in: rules), id: \.category.id) { section in
+            ForEach(GrammarListLayout.sections(in: rules, spanishFirst: model.spanishEligible), id: \.category.id) { section in
                 Section {
                     ForEach(section.rules, id: \.id) { GrammarRuleRow(rule: $0) }
                 } header: {
@@ -73,14 +80,8 @@ struct GrammarView: View {
             }
         case .b:
             Section {
-                ForEach(GrammarListLayout.sections(in: rules), id: \.category.id) { section in
-                    NavigationLink(value: GrammarRoute.category(section.category.id)) {
-                        HStack {
-                            Text(verbatim: section.category.title.text(for: model.chromeLanguage)).font(.headline)
-                            Spacer(minLength: 8)
-                            Text(verbatim: GrammarLabels.ruleCount(section.rules.count)).foregroundStyle(Brand.secondaryText)
-                        }
-                    }
+                ForEach(GrammarListLayout.sections(in: rules, spanishFirst: model.spanishEligible), id: \.category.id) { section in
+                    GrammarCategoryRow(section: section)
                 }
             }
         }
@@ -106,6 +107,31 @@ struct GrammarView: View {
             SectionHeader("Rules").accessibilityAddTraits(.isHeader)
         }
         if !verbs.isEmpty { IrregularVerbResults(verbs: verbs, translator: translator) }
+    }
+}
+
+/// A category in layout B (SPEC S20): its title, and under it how many rules it has and, once one is Practiced, how many. Always
+/// stacked, like the "Irregular verbs" row: a Spanish title ("Palabras y partes de palabras") and its count do not fit one line.
+/// A screen reader says one element: "Words and word parts, 7 rules, 2 practiced".
+struct GrammarCategoryRow: View {
+    @Environment(AppModel.self) private var model
+    @Environment(GrammarModel.self) private var grammar
+    let section: GrammarListLayout.Section
+
+    var body: some View {
+        let title = section.category.title.text(for: model.chromeLanguage)
+        let practiced = GrammarListLayout.practicedCount(in: section.rules, progress: grammar.progress)
+        let spoken = GrammarLabels.categoryCount(rules: section.rules.count, practiced: practiced, separator: ", ")
+        NavigationLink(value: GrammarRoute.category(section.category.id)) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: title).font(.headline)
+                Text(verbatim: GrammarLabels.categoryCount(rules: section.rules.count, practiced: practiced))
+                    .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(Text(verbatim: title))
+            .accessibilityValue(Text(verbatim: spoken))
+        }
     }
 }
 
@@ -152,6 +178,8 @@ struct GrammarRuleRow: View {
                     stateLabel(state)
                 }
             }
+            // The separator starts at the title, not at the text of the state's label.
+            .alignmentGuide(.listRowSeparatorLeading) { $0[.leading] }
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Text(verbatim: "\(title), \(GrammarLabels.levelSpoken(rule.level))"))
             .accessibilityValue(Text(verbatim: GrammarLabels.state(state)))
@@ -163,8 +191,11 @@ struct GrammarRuleRow: View {
     private func stateLabel(_ state: RuleState) -> some View {
         switch state {
         case .practised:
-            Label { Text("Practiced") } icon: { Image(systemName: "checkmark.circle.fill") }
-                .font(.subheadline).foregroundStyle(Brand.secondaryText)
+            // The check in green, the word in the secondary colour: the word carries the meaning, not the colour.
+            Label { Text("Practiced").foregroundStyle(Brand.secondaryText) } icon: {
+                Image(systemName: "checkmark.circle.fill").foregroundStyle(Color("GrammarRight"))
+            }
+            .font(.subheadline)
         case .inReview:
             Label { Text("In Review") } icon: { Image(systemName: "arrow.triangle.2.circlepath") }
                 .font(.subheadline).foregroundStyle(Brand.secondaryText)

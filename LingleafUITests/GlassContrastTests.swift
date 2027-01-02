@@ -247,4 +247,60 @@ final class GlassContrastTests: XCTestCase {
         let pixels = bitmap([(rect(60, 20, 100, 10), black), (rect(60, 40, 100, 10), grey999)])
         XCTAssertFalse(Glass.isLegible(.staticText, rect(50, 15, 120, 40), strip: rect(0, 38, 300, 40), pixels: pixels))
     }
+
+    /// A list row in the strip: judged by its weakest text, never by its chevron or its separators.
+    func testARowIsMeasuredWithoutItsChevronSeparatorsAndCorners() throws {
+        let window = rect(0, 0, 300, 120), row = rect(16, 30, 268, 60)
+        let furniture: [Block] = [(rect(32, 30, 252, 1), 0xE6), (rect(32, 89, 252, 1), 0xE6), (rect(262, 55, 8, 12), 0xC4),
+                                  (rect(16, 78, 12, 12), 0xD0)]
+        let title: Block = (rect(32, 42, 100, 10), black)
+        let good = bitmap(furniture + [title, (rect(32, 66, 80, 8), 0x4D)])
+        XCTAssertGreaterThanOrEqual(try XCTUnwrap(Glass.rowContrast(row, window: window, pixels: good)), Glass.minimumContrast)
+        let weakLevel = bitmap(furniture + [title, (rect(32, 66, 80, 8), grey999)])
+        XCTAssertLessThan(try XCTUnwrap(Glass.rowContrast(row, window: window, pixels: weakLevel)), Glass.minimumContrast)
+        let weakState = bitmap(furniture + [title, (rect(190, 42, 60, 10), grey999)])
+        XCTAssertLessThan(try XCTUnwrap(Glass.rowContrast(row, window: window, pixels: weakState)), Glass.minimumContrast,
+                          "the state at the row's end counts")
+        XCTAssertNil(Glass.rowContrast(row, window: window, pixels: bitmap(furniture)), "no text is no proof")
+        XCTAssertNil(Glass.rowContrast(row, window: window, pixels: nil))
+    }
+
+    func testOnlyARowInTheStripAndClearOfTheBarRestsThere() {
+        let strip = rect(0, 60, 300, 32), bar = rect(0, 92, 300, 28)
+        XCTAssertTrue(Glass.restsInStrip(rect(16, 20, 268, 60), strip: strip, bars: bar))
+        XCTAssertFalse(Glass.restsInStrip(rect(16, 0, 268, 62), strip: strip, bars: bar), "2 pt are not enough")
+        XCTAssertFalse(Glass.restsInStrip(rect(16, 40, 268, 60), strip: strip, bars: bar), "under the bar: the other rule")
+        XCTAssertFalse(Glass.restsInStrip(rect(16, 40, 268, 40), strip: .null, bars: .null))
+    }
+
+    func testTheInkOfAnIconIsMeasuredWhole() {
+        let frame = rect(50, 30, 47, 47)
+        let icon: [Block] = [(rect(56, 36, 34, 34), 0x55), (rect(66, 46, 12, 14), 255)]
+        XCTAssertEqual(bitmap(icon).inkExtent(in: frame), CGSize(width: 34, height: 34))
+        XCTAssertNil(bitmap([]).inkExtent(in: frame))
+    }
+
+    /// A sentence row of the verb page: a short label, then longer lines. The label is the first line, whole.
+    func testAShortLabelAboveALongerLineIsTheFirstLine() {
+        let frame = rect(20, 10, 260, 90)
+        let letters: [Block] = [(rect(20, 16, 8, 11), black), (rect(30, 20, 40, 7), black), (rect(20, 36, 230, 16), black)]
+        XCTAssertEqual(bitmap(letters).firstLineInkHeight(in: frame, shaped: false), 11, "with its first, tall letter")
+        // The dot of an i above the line is not a line.
+        let dotted: [Block] = [(rect(40, 14, 5, 5), black), (rect(20, 22, 230, 16), black)]
+        XCTAssertEqual(bitmap(dotted).firstLineInkHeight(in: frame, shaped: false), 16)
+    }
+
+    /// The shape is told by the frame itself: a filled capsule's corners are still left out.
+    func testACapsuleBehindATextIsNotReadAsALine() {
+        let frame = rect(20, 20, 200, 48)
+        let page: UInt8 = 0x80
+        var blocks: [Block] = []
+        for y in 0..<48 {
+            let rise = 24 - min(Double(y) + 0.5, 47.5 - Double(y))
+            let curve = 24 - (576 - rise * rise).squareRoot()
+            blocks.append((rect(20 + Int(curve.rounded()), 20 + y, 200 - 2 * Int(curve.rounded()), 1), 255))
+        }
+        blocks.append((rect(80, 38, 80, 12), black))
+        XCTAssertEqual(bitmap(blocks, background: { _ in page }).firstLineInkHeight(in: frame, shaped: false), 12)
+    }
 }

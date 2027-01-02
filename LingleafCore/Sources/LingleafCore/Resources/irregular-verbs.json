@@ -19,7 +19,7 @@
   {"base": "set", "past": ["set"], "participle": ["set"], "ing": "setting", "s": "sets", "group": "aaa", "level": "B1", "es": ["poner, colocar", "ponerse (el sol)"], "freq": 497},
   {"base": "let", "past": ["let"], "participle": ["let"], "ing": "letting", "s": "lets", "group": "aaa", "level": "A2", "es": ["dejar, permitir"], "freq": 464},
   {"base": "hit", "past": ["hit"], "participle": ["hit"], "ing": "hitting", "s": "hits", "group": "aaa", "level": "A2", "es": ["golpear", "chocar con"], "freq": 308},
-  {"base": "cost", "past": ["cost"], "participle": ["cost"], "ing": "costing", "s": "costs", "group": "aaa", "level": "A1", "es": ["costar"], "nounFirst": true, "freq": 270},
+  {"base": "cost", "past": ["cost"], "participle": ["cost"], "ing": "costing", "s": "costs", "group": "aaa", "level": "A1", "es": ["costar"], "nounEs": ["costo"], "nounFirst": true, "freq": 270},
   {"base": "cut", "past": ["cut"], "participle": ["cut"], "ing": "cutting", "s": "cuts", "group": "aaa", "level": "A2", "es": ["cortar"], "freq": 241},
   {"base": "hurt", "past": ["hurt"], "participle": ["hurt"], "ing": "hurting", "s": "hurts", "group": "aaa", "level": "A2", "es": ["hacer daño", "doler"], "freq": 120},
   {"base": "spread", "past": ["spread"], "participle": ["spread"], "ing": "spreading", "s": "spreads", "group": "aaa", "level": "B1", "es": ["extender, untar", "propagarse"], "freq": 85},

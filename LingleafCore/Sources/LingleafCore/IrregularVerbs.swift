@@ -187,6 +187,7 @@ public struct IrregularVerbs: Sendable {
             try check(verb.present.count <= 2 && (verb.freq ?? 0) >= 0, "\(verb.base): present or freq")
             try check([verb.query, verb.gloss].compactMap { $0 }.allSatisfy(Self.isEnglish), "\(verb.base): query or gloss")
             try check(verb.sEs.map(Self.isSpanish) ?? true, "\(verb.base): sEs")
+            try check(verb.nounEs.map(Self.isSpanishMeanings) ?? true, "\(verb.base): noun meanings")
             if let homonym = verb.homonym {
                 try check(Self.isFormList(homonym.past) && Self.isFormList(homonym.participle), "\(verb.base): homonym forms")
                 try check(Self.isSpanishMeanings(homonym.es), "\(verb.base): homonym meanings")
@@ -324,7 +325,9 @@ enum IrregularVerbsError: Error, Equatable {
 }
 
 /// A verb of the table.
-public struct IrregularVerb: Equatable, Sendable {
+public struct IrregularVerb: Equatable, Sendable, Identifiable {
+    /// One entry per base in the table.
+    public var id: String { base }
     public let base: String
     /// Most common first; US spelling before UK ("gotten", "got").
     public let past: [String]
@@ -352,6 +355,8 @@ public struct IrregularVerb: Equatable, Sendable {
     public let query: String?
     /// A short English gloss of this sense ("recline"), when two translated rows come out the same.
     public let gloss: String?
+    /// What the base means as a noun, in Spanish, shown on the verb page ("cost" → "costo").
+    public let nounEs: [String]?
     /// The verb's meaning on a row against the twin's noun ("estar, encontrarse" against "mentira").
     public let sEs: String?
 
@@ -599,7 +604,7 @@ extension IrregularVerb: Decodable {
     public init(from decoder: Decoder) throws {
         let c = try decoder.strict(
             ["base", "past", "participle", "ing", "s", "group", "level", "es"],
-            optional: ["present", "spokenAs", "ipa", "homonym", "nounFirst", "freq", "query", "gloss", "sEs"]
+            optional: ["present", "spokenAs", "ipa", "homonym", "nounFirst", "freq", "query", "gloss", "sEs", "nounEs"]
         )
         base = try c.value("base")
         past = try c.value("past")
@@ -618,6 +623,7 @@ extension IrregularVerb: Decodable {
         query = try c.optional("query")
         gloss = try c.optional("gloss")
         sEs = try c.optional("sEs")
+        nounEs = try c.optional("nounEs")
     }
 }
 

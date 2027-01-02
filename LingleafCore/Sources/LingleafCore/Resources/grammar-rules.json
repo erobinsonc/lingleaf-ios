@@ -21,6 +21,27 @@
     "en": "Prepositions",
     "es": "Preposiciones"
    }
+  },
+  {
+   "id": "sounds",
+   "title": {
+    "en": "Sounds",
+    "es": "Sonidos"
+   }
+  },
+  {
+   "id": "words",
+   "title": {
+    "en": "Words and word parts",
+    "es": "Palabras y partes de palabras"
+   }
+  },
+  {
+   "id": "phrasal-verbs",
+   "title": {
+    "en": "Phrasal verbs",
+    "es": "Phrasal verbs"
+   }
   }
  ],
  "rules": [
@@ -3775,6 +3796,4153 @@
     "en": "Also with be: I am right, I am wrong (tener razón, estar equivocado).",
     "es": "También con be: I am right, I am wrong (tener razón, estar equivocado)."
    }
+  },
+  {
+   "id": "false-friends",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "False friends: actually, realize, library",
+    "es": "Falsos amigos: actually, realize, library"
+   },
+   "rule": {
+    "en": [
+     "Some English words look like Spanish words but mean something else.",
+     "actually = en realidad (not actualmente). For now, say currently or at the moment.",
+     "realize usually = darse cuenta. To «realizar» a plan or a job, say do or carry out.",
+     "library = biblioteca (not librería). A shop that sells books is a bookstore."
+    ],
+    "es": [
+     "Algunas palabras en inglés se parecen a palabras en español pero significan otra cosa.",
+     "actually = en realidad (no actualmente). Para «ahora», di currently o at the moment.",
+     "realize casi siempre = darse cuenta. Para «realizar» un plan o un trabajo, di do o carry out.",
+     "library = biblioteca (no librería). Una tienda que vende libros es una bookstore."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Actually, I live in Cali, not Bogotá.",
+     "es": "En realidad, vivo en Cali, no en Bogotá."
+    },
+    {
+     "en": "I realized that I forgot my keys.",
+     "es": "Me di cuenta de que olvidé mis llaves."
+    },
+    {
+     "en": "We borrow books from the library.",
+     "es": "Pedimos libros prestados en la biblioteca."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Actually, I live in Cali.",
+     "Currently, I live in Cali."
+    ],
+    "gloss": {
+     "en": "actually = in fact; currently = now.",
+     "es": "actually = en realidad; currently = ahora."
+    }
+   },
+   "note": {
+    "en": "Not every similar word is a trap: hospital, animal and idea mean the same in both languages.",
+    "es": "No todas las palabras parecidas son una trampa: hospital, animal e idea significan lo mismo en los dos idiomas."
+   },
+   "spanish": {
+    "en": "Spanish «actualmente» means now. English actually means in fact.",
+    "es": "En español «actualmente» es ahora. En inglés actually significa en realidad."
+   },
+   "aliases": [
+    "actually",
+    "realize",
+    "realise",
+    "library",
+    "false friends",
+    "falsos amigos",
+    "actualmente",
+    "realizar",
+    "librería",
+    "biblioteca",
+    "bookstore",
+    "cognados",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "false-friends-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He said he was tired, but ___ he was just bored.",
+     "options": [
+      "actually",
+      "currently",
+      "now"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "actually = in fact: it says what is really true.",
+       "es": "actually = en realidad: dice lo que de verdad pasa."
+      },
+      {
+       "en": "currently = now, at this time; it does not mean in fact.",
+       "es": "currently = ahora, en este momento; no significa en realidad."
+      },
+      {
+       "en": "now is about this moment, not about what is really true.",
+       "es": "now habla de este momento, no de lo que de verdad pasa."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ my homework before dinner.",
+     "options": [
+      "did",
+      "realized",
+      "noticed"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "did = hice: you do homework.",
+       "es": "did = hice: la tarea se hace."
+      },
+      {
+       "en": "realized = me di cuenta, not realicé: it does not fit homework.",
+       "es": "realized = me di cuenta, no realicé: no encaja con la tarea."
+      },
+      {
+       "en": "noticed = me fijé en algo; you do not notice homework before dinner.",
+       "es": "noticed = me fijé en algo; la tarea no se nota antes de la cena."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I borrow books from the ___ for free.",
+     "options": [
+      "library",
+      "bookstore",
+      "classroom"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "library = biblioteca: you borrow books there.",
+       "es": "library = biblioteca: ahí se piden libros prestados."
+      },
+      {
+       "en": "A bookstore sells books; you do not borrow them.",
+       "es": "En una bookstore se venden libros; no se piden prestados."
+      },
+      {
+       "en": "A classroom is a room for lessons, not for borrowing books.",
+       "es": "Una classroom es un salón de clases, no un lugar para pedir libros."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She works at the ___, where they sell new books.",
+     "options": [
+      "bookstore",
+      "library",
+      "school"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bookstore = librería: a shop that sells books.",
+       "es": "bookstore = librería: una tienda que vende libros."
+      },
+      {
+       "en": "library = biblioteca, which lends books and does not sell them.",
+       "es": "library = biblioteca, que presta libros y no los vende."
+      },
+      {
+       "en": "A school is for lessons, not for selling books.",
+       "es": "Una escuela (school) es para clases, no para vender libros."
+      }
+     ]
+    },
+    {
+     "id": "false-friends-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Actualmente vivo en Cali.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I currently live in Cali.",
+      "I actually live in Cali.",
+      "I actual live in Cali."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "currently = actualmente, ahora: right.",
+       "es": "currently = actualmente, ahora: correcto."
+      },
+      {
+       "en": "actually would mean en realidad, a different idea.",
+       "es": "actually significaría en realidad, otra idea."
+      },
+      {
+       "en": "The adverb is currently; actual is an adjective.",
+       "es": "El adverbio es currently; actual es un adjetivo."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "false-friends-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Me di cuenta de mi error.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I realized my mistake.",
+      "I realized of my mistake.",
+      "I noticed of my mistake."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "realized = me di cuenta: right.",
+       "es": "realized = me di cuenta: correcto."
+      },
+      {
+       "en": "English has no of here: I realized my mistake, not realized of.",
+       "es": "En inglés no va of aquí: I realized my mistake, no realized of."
+      },
+      {
+       "en": "noticed takes no of: I noticed my mistake.",
+       "es": "noticed no lleva of: I noticed my mistake."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "ed-sounds",
+   "category": "sounds",
+   "level": "A1",
+   "title": {
+    "en": "The three sounds of -ed",
+    "es": "Los tres sonidos de -ed"
+   },
+   "rule": {
+    "en": [
+     "A regular past verb ends in -ed, but -ed is said in three ways.",
+     "/t/ after the sounds p, k, f, s, sh, ch and th: walked, helped, washed.",
+     "/d/ after most other sounds: played, called, cleaned.",
+     "/ɪd/ after t or d, a new syllable: wanted, needed, decided."
+    ],
+    "es": [
+     "Un verbo regular en pasado termina en -ed, pero -ed se dice de tres maneras.",
+     "/t/ después de los sonidos p, k, f, s, sh, ch y th: walked, helped, washed.",
+     "/d/ después de la mayoría de los demás sonidos: played, called, cleaned.",
+     "/ɪd/ después de t o d, una sílaba nueva: wanted, needed, decided."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She walked home.",
+     "es": "Ella caminó a casa."
+    },
+    {
+     "en": "They played football.",
+     "es": "Ellos jugaron fútbol."
+    },
+    {
+     "en": "He wanted a coffee.",
+     "es": "Él quería un café."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I walked to school.",
+     "I wanted to go."
+    ],
+    "gloss": {
+     "en": "walked ends in /t/ and has one syllable; wanted ends in /ɪd/ and has two.",
+     "es": "walked termina en /t/ y tiene una sílaba; wanted termina en /ɪd/ y tiene dos."
+    }
+   },
+   "note": {
+    "en": "A few adjectives end in -ed said /ɪd/: naked, wicked, beloved.",
+    "es": "Unos pocos adjetivos terminan en -ed y se dicen /ɪd/: naked, wicked, beloved."
+   },
+   "spanish": {
+    "en": "In Spanish each ending (-ado, -ido) is always said the same way. English -ed is not: say the sound, not the letters.",
+    "es": "En español cada terminación (-ado, -ido) se dice siempre igual. En inglés -ed no: di el sonido, no las letras."
+   },
+   "aliases": [
+    "ed",
+    "-ed",
+    "past",
+    "pasado",
+    "pronunciation",
+    "pronunciación",
+    "walked",
+    "played",
+    "wanted",
+    "terminación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "sonidos",
+    "sounds"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ed-sounds-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "walked",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "walked ends in /t/: k is a voiceless sound.",
+       "es": "walked termina en /t/: la k es un sonido sordo."
+      },
+      {
+       "en": "It is not /d/: after k the ending is /t/.",
+       "es": "No es /d/: después de k la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "played",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after a vowel sound the ending is /d/.",
+       "es": "No es /t/: después de un sonido vocálico la terminación es /d/."
+      },
+      {
+       "en": "played ends in /d/: after the vowel sound of play.",
+       "es": "played termina en /d/: después del sonido vocálico de play."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "wanted",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after t you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de t se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after t you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de t se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "wanted ends in /ɪd/: after t the ending is a new syllable.",
+       "es": "wanted termina en /ɪd/: después de t la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "washed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "washed ends in /t/: after the sound sh.",
+       "es": "washed termina en /t/: después del sonido sh."
+      },
+      {
+       "en": "It is not /d/: after sh the ending is /t/.",
+       "es": "No es /d/: después de sh la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "called",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after l the ending is /d/.",
+       "es": "No es /t/: después de l la terminación es /d/."
+      },
+      {
+       "en": "called ends in /d/: after the sound l.",
+       "es": "called termina en /d/: después del sonido l."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "needed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after d you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after d you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "needed ends in /ɪd/: after d the ending is a new syllable.",
+       "es": "needed termina en /ɪd/: después de d la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-7",
+     "level": "A1",
+     "kind": "choose",
+     "text": "laughed",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "laughed ends in /t/: after the sound f.",
+       "es": "laughed termina en /t/: después del sonido f."
+      },
+      {
+       "en": "It is not /d/: gh sounds like f here, so the ending is /t/.",
+       "es": "No es /d/: aquí gh suena como f, así que la terminación es /t/."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-8",
+     "level": "A1",
+     "kind": "choose",
+     "text": "loved",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /t/: after v the ending is /d/.",
+       "es": "No es /t/: después de v la terminación es /d/."
+      },
+      {
+       "en": "loved ends in /d/: after the sound v.",
+       "es": "loved termina en /d/: después del sonido v."
+      },
+      {
+       "en": "It is not /ɪd/: that is only after t or d.",
+       "es": "No es /ɪd/: eso es solo después de t o d."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "ed-sounds-9",
+     "level": "A1",
+     "kind": "choose",
+     "text": "decided",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/t/ stop",
+      "/d/ bed",
+      "/ɪd/ need"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /t/: after d you add a syllable, /ɪd/.",
+       "es": "No es /t/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "It is not /d/: after d you add a syllable, /ɪd/.",
+       "es": "No es /d/: después de d se agrega una sílaba, /ɪd/."
+      },
+      {
+       "en": "decided ends in /ɪd/: after d the ending is a new syllable.",
+       "es": "decided termina en /ɪd/: después de d la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    }
+   ]
+  },
+  {
+   "id": "s-sounds",
+   "category": "sounds",
+   "level": "A1",
+   "title": {
+    "en": "The three sounds of -s",
+    "es": "Los tres sonidos de -s"
+   },
+   "rule": {
+    "en": [
+     "The ending -s (plural, he/she/it verbs, 's) is said in three ways.",
+     "/s/ after p, t, k and f: cats, books, stops.",
+     "/z/ after vowels and most other sounds: dogs, days, plays.",
+     "/ɪz/ after s, z, x, sh, ch and j (also -ge, -dge), a new syllable: buses, boxes, watches, pages."
+    ],
+    "es": [
+     "La terminación -s (plural, verbos con he/she/it, 's) se dice de tres maneras.",
+     "/s/ después de p, t, k y f: cats, books, stops.",
+     "/z/ después de vocales y de la mayoría de los demás sonidos: dogs, days, plays.",
+     "/ɪz/ después de s, z, x, sh, ch y j (también -ge, -dge), una sílaba nueva: buses, boxes, watches, pages."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Two cats and three dogs.",
+     "es": "Dos gatos y tres perros."
+    },
+    {
+     "en": "She watches TV.",
+     "es": "Ella ve la tele."
+    },
+    {
+     "en": "My brother plays football.",
+     "es": "Mi hermano juega fútbol."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "The cats sleep.",
+     "The dogs sleep."
+    ],
+    "gloss": {
+     "en": "cats ends in /s/; dogs ends in /z/.",
+     "es": "cats termina en /s/; dogs termina en /z/."
+    }
+   },
+   "note": {
+    "en": "Same rule for the plural of nouns, the verb after he, she or it, and 's.",
+    "es": "La misma regla vale para el plural de los sustantivos, el verbo después de he, she o it, y 's."
+   },
+   "spanish": {
+    "en": "In Spanish a final s is almost always /s/. In English dogs ends in /z/, like a buzz.",
+    "es": "En español la s final casi siempre suena /s/. En inglés dogs termina en /z/, como un zumbido."
+   },
+   "aliases": [
+    "s",
+    "-s",
+    "plural",
+    "pronunciation",
+    "pronunciación",
+    "cats",
+    "dogs",
+    "buses",
+    "terminación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "sonidos",
+    "sounds"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "s-sounds-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "cats",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "cats ends in /s/: after t.",
+       "es": "cats termina en /s/: después de t."
+      },
+      {
+       "en": "It is not /z/: after t the ending is /s/.",
+       "es": "No es /z/: después de t la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "dogs",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /s/: after g the ending is /z/.",
+       "es": "No es /s/: después de g la terminación es /z/."
+      },
+      {
+       "en": "dogs ends in /z/: after the voiced sound g.",
+       "es": "dogs termina en /z/: después del sonido sonoro g."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "buses",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after s you add a syllable, /ɪz/.",
+       "es": "No es /s/: después de s se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after s you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después de s se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "buses ends in /ɪz/: after s the ending is a new syllable.",
+       "es": "buses termina en /ɪz/: después de s la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "books",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "books ends in /s/: after k.",
+       "es": "books termina en /s/: después de k."
+      },
+      {
+       "en": "It is not /z/: after k the ending is /s/.",
+       "es": "No es /z/: después de k la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "plays",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 1,
+     "feedback": [
+      {
+       "en": "It is not /s/: after a vowel sound the ending is /z/.",
+       "es": "No es /s/: después de un sonido vocálico la terminación es /z/."
+      },
+      {
+       "en": "plays ends in /z/: after a vowel sound.",
+       "es": "plays termina en /z/: después de un sonido vocálico."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "watches",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after ch you add a syllable, /ɪz/.",
+       "es": "No es /s/: después de ch se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after ch you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después de ch se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "watches ends in /ɪz/: after ch the ending is a new syllable.",
+       "es": "watches termina en /ɪz/: después de ch la terminación es una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-7",
+     "level": "A1",
+     "kind": "choose",
+     "text": "laughs",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "laughs ends in /s/: after the sound f.",
+       "es": "laughs termina en /s/: después del sonido f."
+      },
+      {
+       "en": "It is not /z/: gh sounds like f here, so the ending is /s/.",
+       "es": "No es /z/: aquí gh suena como f, así que la terminación es /s/."
+      },
+      {
+       "en": "It is not /ɪz/: that is after s, z, x, sh, ch or j.",
+       "es": "No es /ɪz/: eso es después de s, z, x, sh, ch o j."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    },
+    {
+     "id": "s-sounds-8",
+     "level": "A1",
+     "kind": "choose",
+     "text": "pages",
+     "ask": {
+      "en": "Choose the sound at the end.",
+      "es": "Elige el sonido del final."
+     },
+     "options": [
+      "/s/ cats",
+      "/z/ dogs",
+      "/ɪz/ buses"
+     ],
+     "answer": 2,
+     "feedback": [
+      {
+       "en": "It is not /s/: after the j sound you add a syllable, /ɪz/.",
+       "es": "No es /s/: después del sonido j se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "It is not /z/ alone: after the j sound you add a syllable, /ɪz/.",
+       "es": "No es solo /z/: después del sonido j se agrega una sílaba, /ɪz/."
+      },
+      {
+       "en": "pages ends in /ɪz/: after the j sound of -ge, a new syllable.",
+       "es": "pages termina en /ɪz/: después del sonido j de -ge, una sílaba nueva."
+      }
+     ],
+     "fixedOrder": true,
+     "listen": true
+    }
+   ]
+  },
+  {
+   "id": "no-e-before-s",
+   "category": "sounds",
+   "level": "A1",
+   "title": {
+    "en": "No e- before s + consonant",
+    "es": "Sin e- antes de s + consonante"
+   },
+   "rule": {
+    "en": [
+     "Spanish puts e- before s + consonant: escuela, estado, especial.",
+     "English words that match them usually lose the e-: school, state, special.",
+     "Say the s first, then the next sound: student, not estudent."
+    ],
+    "es": [
+     "El español pone e- antes de s + consonante: escuela, estado, especial.",
+     "Las palabras en inglés que les corresponden casi siempre pierden la e-: school, state, special.",
+     "Di primero la s y luego el siguiente sonido: student, no estudent."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She goes to school by bus.",
+     "es": "Ella va a la escuela en bus."
+    },
+    {
+     "en": "I study Spanish at night.",
+     "es": "Estudio español de noche."
+    },
+    {
+     "en": "There is no space in my bag.",
+     "es": "No hay espacio en mi bolso."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "a special state",
+     "a school student"
+    ],
+    "gloss": {
+     "en": "special, state, school and student all start with s, with no e.",
+     "es": "special, state, school y student empiezan con s, sin e."
+    }
+   },
+   "note": {
+    "en": "Not every word loses it: escape, especially, estimate and establish keep the e.",
+    "es": "No toda palabra la pierde: escape, especially, estimate y establish conservan la e."
+   },
+   "spanish": {
+    "en": "Say a short s, like a hiss, then the next sound: s-kool, s-tate. In school, ch is said /k/.",
+    "es": "Di una s corta, como un silbido, y luego el siguiente sonido: s-kool, s-tate. En school, ch se dice /k/."
+   },
+   "aliases": [
+    "school",
+    "student",
+    "state",
+    "special",
+    "space",
+    "stomach",
+    "escuela",
+    "estudiante",
+    "estado",
+    "especial",
+    "pronunciation",
+    "pronunciación",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "sonidos",
+    "sounds"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "no-e-before-s-1",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "school",
+      "escape",
+      "essay"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "school = escuela: no e- in front of sch.",
+       "es": "school = escuela: sin e- delante de sch."
+      },
+      {
+       "en": "escape keeps the e at the start.",
+       "es": "escape conserva la e al principio."
+      },
+      {
+       "en": "essay keeps the e at the start.",
+       "es": "essay conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-2",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word that keeps the e at the start.",
+      "es": "Elige la palabra que conserva la e al principio."
+     },
+     "options": [
+      "escape",
+      "student",
+      "special"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "escape keeps the e: it is one of the exceptions.",
+       "es": "escape conserva la e: es una de las excepciones."
+      },
+      {
+       "en": "student = estudiante: it loses the e-.",
+       "es": "student = estudiante: pierde la e-."
+      },
+      {
+       "en": "special = especial: it loses the e-.",
+       "es": "special = especial: pierde la e-."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-3",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "state",
+      "estimate",
+      "establish"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "state = estado: no e- in front of st.",
+       "es": "state = estado: sin e- delante de st."
+      },
+      {
+       "en": "estimate keeps the e at the start.",
+       "es": "estimate conserva la e al principio."
+      },
+      {
+       "en": "establish keeps the e at the start.",
+       "es": "establish conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-4",
+     "level": "A1",
+     "kind": "choose",
+     "text": "es- + consonant",
+     "ask": {
+      "en": "Choose the word said without e at the start.",
+      "es": "Elige la palabra que se dice sin e al principio."
+     },
+     "options": [
+      "special",
+      "especially",
+      "escape"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "special = especial: no e- in front of sp.",
+       "es": "special = especial: sin e- delante de sp."
+      },
+      {
+       "en": "especially keeps the e at the start.",
+       "es": "especially conserva la e al principio."
+      },
+      {
+       "en": "escape keeps the e at the start.",
+       "es": "escape conserva la e al principio."
+      }
+     ]
+    },
+    {
+     "id": "no-e-before-s-5",
+     "level": "A1",
+     "kind": "choose",
+     "text": "estómago",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "stomach",
+      "estomach",
+      "stomac"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "stomach = estómago: no e- in front of st.",
+       "es": "stomach = estómago: sin e- delante de st."
+      },
+      {
+       "en": "estomach is not English: there is no e- before st.",
+       "es": "estomach no existe en inglés: no hay e- antes de st."
+      },
+      {
+       "en": "stomac is missing the h: stomach.",
+       "es": "A stomac le falta la h: stomach."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "no-e-before-s-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "espacio",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "space",
+      "espace",
+      "spase"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "space = espacio: no e- in front of sp.",
+       "es": "space = espacio: sin e- delante de sp."
+      },
+      {
+       "en": "espace is not English: there is no e- before sp.",
+       "es": "espace no existe en inglés: no hay e- antes de sp."
+      },
+      {
+       "en": "The spelling is space, with c, not spase.",
+       "es": "Se escribe space, con c, no spase."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "less-ful",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "-less and -ful: without and full of",
+    "es": "-less y -ful: sin y lleno de"
+   },
+   "rule": {
+    "en": [
+     "Many words with -less mean without: careless = sin cuidado, hopeless = sin esperanza, homeless = sin hogar.",
+     "-ful = full of: careful = con cuidado, helpful = que ayuda, peaceful = tranquilo.",
+     "care gives both: careful (with care), careless (without care).",
+     "-ful has one l: careful, not carefull."
+    ],
+    "es": [
+     "Muchas palabras con -less significan sin: careless = sin cuidado, hopeless = sin esperanza, homeless = sin hogar.",
+     "-ful = lleno de: careful = con cuidado, helpful = que ayuda, peaceful = tranquilo.",
+     "care da los dos: careful (con cuidado), careless (sin cuidado).",
+     "-ful lleva una sola l: careful, no carefull."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Be careful with the glass.",
+     "es": "Ten cuidado con el vaso."
+    },
+    {
+     "en": "The old man is homeless.",
+     "es": "El anciano no tiene hogar."
+    },
+    {
+     "en": "It was a peaceful morning.",
+     "es": "Fue una mañana tranquila."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "a careful driver",
+     "a careless driver"
+    ],
+    "gloss": {
+     "en": "careful = with care; careless = without care.",
+     "es": "careful = con cuidado; careless = sin cuidado."
+    }
+   },
+   "note": {
+    "en": "Careful with exceptions: priceless means very valuable, and awful means terrible.",
+    "es": "Cuidado con las excepciones: priceless significa muy valioso, y awful significa terrible."
+   },
+   "spanish": {
+    "en": "Spanish uses sin and lleno de; English glues -less and -ful to the end of the word.",
+    "es": "El español usa sin y lleno de; el inglés pega -less y -ful al final de la palabra."
+   },
+   "aliases": [
+    "less",
+    "-less",
+    "ful",
+    "-ful",
+    "without",
+    "sin",
+    "careful",
+    "careless",
+    "hopeless",
+    "sufijo",
+    "suffix",
+    "word parts",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "less-ful-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Be ___ with the glass; it breaks easily.",
+     "options": [
+      "careful",
+      "careless",
+      "carefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "careful = with care: right for a glass that breaks.",
+       "es": "careful = con cuidado: correcto para un vaso que se rompe."
+      },
+      {
+       "en": "careless = without care; that is the opposite.",
+       "es": "careless = sin cuidado; es lo contrario."
+      },
+      {
+       "en": "-ful has one l: careful.",
+       "es": "-ful lleva una sola l: careful."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "This pen is ___. It does not write.",
+     "options": [
+      "useless",
+      "useful",
+      "usefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "useless = without use: right.",
+       "es": "useless = sin uso: correcto."
+      },
+      {
+       "en": "useful = with use, good for something; the pen does not write.",
+       "es": "useful = útil; la pluma no escribe."
+      },
+      {
+       "en": "-ful has one l: useful, and it would be the opposite anyway.",
+       "es": "-ful lleva una sola l: useful, y además sería lo contrario."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The man has no home; he is ___.",
+     "options": [
+      "homeless",
+      "homeful",
+      "homeles"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "homeless = without a home: right.",
+       "es": "homeless = sin hogar: correcto."
+      },
+      {
+       "en": "homeful is not used: the word is homeless.",
+       "es": "homeful no se usa: la palabra es homeless."
+      },
+      {
+       "en": "-less has two s: homeless.",
+       "es": "-less lleva dos s: homeless."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-4",
+     "level": "A2",
+     "kind": "choose",
+     "text": "sin esperanza",
+     "ask": {
+      "en": "Choose the English word.",
+      "es": "Elige la palabra en inglés."
+     },
+     "options": [
+      "hopeless",
+      "hopeful",
+      "hopefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hopeless = sin esperanza: right.",
+       "es": "hopeless = sin esperanza: correcto."
+      },
+      {
+       "en": "hopeful = lleno de esperanza, the opposite.",
+       "es": "hopeful = con esperanza, lo contrario."
+      },
+      {
+       "en": "-ful has one l: hopeful.",
+       "es": "-ful lleva una sola l: hopeful."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "less-ful-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The sea was calm and quiet, a very ___ morning.",
+     "options": [
+      "peaceful",
+      "peaceless",
+      "peacefull"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "peaceful = full of peace, calm: right.",
+       "es": "peaceful = lleno de paz, tranquilo: correcto."
+      },
+      {
+       "en": "peaceless is not used: the word is peaceful.",
+       "es": "peaceless no se usa: la palabra es peaceful."
+      },
+      {
+       "en": "-ful has one l: peaceful.",
+       "es": "-ful lleva una sola l: peaceful."
+      }
+     ]
+    },
+    {
+     "id": "less-ful-6",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The painting is ___; no money can buy it.",
+     "options": [
+      "priceless",
+      "worthless",
+      "cheap"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "priceless = very valuable: an exception, it does not mean without price.",
+       "es": "priceless = muy valioso: es una excepción, no significa sin precio."
+      },
+      {
+       "en": "worthless = has no value, the opposite of this painting.",
+       "es": "worthless = no vale nada, lo contrario de este cuadro."
+      },
+      {
+       "en": "cheap = low price, the opposite of no money can buy it.",
+       "es": "cheap = de bajo precio, lo contrario de que ningún dinero lo compra."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ly-adverbs",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "-ly: how something is done",
+    "es": "-ly: cómo se hace algo"
+   },
+   "rule": {
+    "en": [
+     "Most adjectives take -ly to say how: slow → slowly, clear → clearly (like -mente).",
+     "-y becomes -ily: happy → happily, easy → easily.",
+     "Some words end in -ly but are adjectives: friendly, lovely, lonely, ugly. (early and daily are both.)",
+     "A few adverbs have no -ly: fast, hard, late. And hardly means almost not."
+    ],
+    "es": [
+     "La mayoría de los adjetivos llevan -ly para decir cómo: slow → slowly, clear → clearly (como -mente).",
+     "-y se vuelve -ily: happy → happily, easy → easily.",
+     "Algunas palabras terminan en -ly pero son adjetivos: friendly, lovely, lonely, ugly. (early y daily son las dos cosas.)",
+     "Algunos adverbios no llevan -ly: fast, hard, late. Y hardly significa casi no."
+    ]
+   },
+   "examples": [
+    {
+     "en": "She speaks very clearly.",
+     "es": "Ella habla muy claro."
+    },
+    {
+     "en": "He opened the door slowly.",
+     "es": "Él abrió la puerta despacio."
+    },
+    {
+     "en": "They finished the test easily.",
+     "es": "Terminaron la prueba fácilmente."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She works hard.",
+     "She hardly works."
+    ],
+    "gloss": {
+     "en": "hard = a lot; hardly = almost not.",
+     "es": "hard = mucho; hardly = casi no."
+    }
+   },
+   "note": {
+    "en": "Do not add -ly to fast: He drives fast, not fastly.",
+    "es": "No agregues -ly a fast: He drives fast, no fastly."
+   },
+   "spanish": {
+    "en": "English -ly is like Spanish -mente: rápidamente, claramente. But friendly is not an adverb.",
+    "es": "El -ly del inglés es como -mente en español: rápidamente, claramente. Pero friendly no es un adverbio."
+   },
+   "aliases": [
+    "ly",
+    "-ly",
+    "mente",
+    "-mente",
+    "adverb",
+    "adverbio",
+    "slowly",
+    "friendly",
+    "hardly",
+    "sufijo",
+    "suffix",
+    "word parts",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "ly-adverbs-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She sings very ___. Everyone listens.",
+     "options": [
+      "beautifully",
+      "beautiful",
+      "beautifuly"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "beautifully = in a beautiful way: an adverb for how she sings.",
+       "es": "beautifully = de manera hermosa: un adverbio para cómo canta."
+      },
+      {
+       "en": "beautiful is an adjective; here we need the adverb.",
+       "es": "beautiful es un adjetivo; aquí va el adverbio."
+      },
+      {
+       "en": "The spelling is beautifully, with two l.",
+       "es": "Se escribe beautifully, con dos l."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He drives very ___.",
+     "options": [
+      "fast",
+      "fastly",
+      "fasting"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "fast is both adjective and adverb: no -ly.",
+       "es": "fast es adjetivo y adverbio: sin -ly."
+      },
+      {
+       "en": "fastly is not used: fast is also the adverb.",
+       "es": "fastly no se usa: fast también es el adverbio."
+      },
+      {
+       "en": "fasting means not eating; it does not fit here.",
+       "es": "fasting significa no comer; no encaja aquí."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "They finished the test ___.",
+     "options": [
+      "easily",
+      "easy",
+      "ease"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "easily = in an easy way: -y becomes -ily.",
+       "es": "easily = de manera fácil: -y se vuelve -ily."
+      },
+      {
+       "en": "easy is an adjective; after finished we need the adverb.",
+       "es": "easy es un adjetivo; después de finished va el adverbio."
+      },
+      {
+       "en": "ease is a noun, not a way of doing something.",
+       "es": "ease es un sustantivo, no una manera de hacer algo."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The neighbours are very ___; they always say hello.",
+     "options": [
+      "friendly",
+      "friendlily",
+      "friend"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "friendly is an adjective, even with -ly: it describes the neighbours.",
+       "es": "friendly es un adjetivo, aunque lleve -ly: describe a los vecinos."
+      },
+      {
+       "en": "friendlily is not used here; friendly describes the people.",
+       "es": "friendlily no se usa; friendly describe a las personas."
+      },
+      {
+       "en": "friend is a noun; are very needs an adjective.",
+       "es": "friend es un sustantivo; are very necesita un adjetivo."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "He ___ speaks English; he only knows hello.",
+     "options": [
+      "hardly",
+      "hard",
+      "hardness"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hardly = almost not: he almost does not speak English.",
+       "es": "hardly = casi no: casi no habla inglés."
+      },
+      {
+       "en": "hard = a lot, and it goes after the verb: speaks hard; here it is in the wrong place.",
+       "es": "hard = mucho, y va después del verbo: speaks hard; aquí está mal ubicada."
+      },
+      {
+       "en": "hardness is a noun, not an adverb.",
+       "es": "hardness es un sustantivo, no un adverbio."
+      }
+     ]
+    },
+    {
+     "id": "ly-adverbs-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Ella canta felizmente.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "She sings happily.",
+      "She sings happy.",
+      "She sings happyly."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "happily = felizmente: -y becomes -ily.",
+       "es": "happily = felizmente: -y se vuelve -ily."
+      },
+      {
+       "en": "happy is an adjective; after sings we need the adverb.",
+       "es": "happy es un adjetivo; después de sings va el adverbio."
+      },
+      {
+       "en": "The spelling is happily, not happyly.",
+       "es": "Se escribe happily, no happyly."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "como-how-like-as",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «como»: how, like, as, such as, since",
+    "es": "«Como» en inglés: how, like, as, such as, since"
+   },
+   "rule": {
+    "en": [
+     "Spanish uses «como» for many ideas. English picks a different word for each one.",
+     "how = cómo (the way). like = como (similar to). as = como (your job or role). such as = como (an example).",
+     "since = como (cause). about = como (more or less). as if = como si."
+    ],
+    "es": [
+     "El español usa «como» para muchas ideas. El inglés elige una palabra distinta para cada una.",
+     "how = cómo (la manera). like = como (parecido a). as = como (tu trabajo o función). such as = como (ejemplo).",
+     "since = como (causa). about = como (más o menos). as if = como si."
+    ]
+   },
+   "examples": [
+    {
+     "en": "How did you do that?",
+     "es": "¿Cómo hiciste eso?"
+    },
+    {
+     "en": "You talk like your dad.",
+     "es": "Hablas como tu papá."
+    },
+    {
+     "en": "I work as a teacher.",
+     "es": "Trabajo como profesor."
+    },
+    {
+     "en": "I like fruits such as apples and pears.",
+     "es": "Me gustan frutas como las manzanas y las peras."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I work as a teacher.",
+     "I work like a teacher."
+    ],
+    "gloss": {
+     "en": "as = it is your job; like = you do it the way one would.",
+     "es": "as = es tu trabajo; like = lo haces como lo haría uno."
+    }
+   },
+   "note": {
+    "en": "In everyday speech like can also give an example; such as is the safer choice.",
+    "es": "En el habla diaria like también puede dar un ejemplo; such as es la opción más segura."
+   },
+   "spanish": {
+    "en": "Before you write «how», ask: am I asking about the way? If not, it is probably like, as, such as, since, about or as if.",
+    "es": "Antes de escribir «how», pregunta: ¿estoy preguntando por la manera? Si no, casi seguro es like, as, such as, since, about o as if."
+   },
+   "aliases": [
+    "como",
+    "cómo",
+    "how",
+    "like",
+    "as",
+    "such as",
+    "since",
+    "about",
+    "as if",
+    "words",
+    "como si",
+    "comparación",
+    "ejemplo",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "como-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "___ do you spell your name?",
+     "options": [
+      "How",
+      "Like",
+      "As"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "How = cómo: it asks about the way.",
+       "es": "How = cómo: pregunta por la manera."
+      },
+      {
+       "en": "like means similar to; it does not ask a question.",
+       "es": "like significa parecido a; no hace una pregunta."
+      },
+      {
+       "en": "as is for a job or role, not a question.",
+       "es": "as es para un trabajo o función, no una pregunta."
+      }
+     ]
+    },
+    {
+     "id": "como-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You talk ___ your dad.",
+     "options": [
+      "like",
+      "as",
+      "how"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "like = similar to: you sound like him.",
+       "es": "like = parecido a: hablas como él."
+      },
+      {
+       "en": "as with a person would mean you are your dad.",
+       "es": "as con una persona diría que eres tu papá."
+      },
+      {
+       "en": "how asks about the way; here we compare.",
+       "es": "how pregunta por la manera; aquí comparamos."
+      }
+     ]
+    },
+    {
+     "id": "como-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My sister is a nurse. She works ___ a nurse at City Hospital.",
+     "options": [
+      "as",
+      "like",
+      "such as"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "as = in the role of: she is a nurse.",
+       "es": "as = en la función de: ella es enfermera."
+      },
+      {
+       "en": "like a nurse = similar to one, but she is not one.",
+       "es": "like a nurse = parecida a una, pero no lo es."
+      },
+      {
+       "en": "such as gives an example; it is not a job.",
+       "es": "such as da un ejemplo; no es un trabajo."
+      }
+     ]
+    },
+    {
+     "id": "como-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I like fruits ___ apples, grapes and pears.",
+     "options": [
+      "such as",
+      "how",
+      "since"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "such as = como (for example).",
+       "es": "such as = como (por ejemplo)."
+      },
+      {
+       "en": "how asks about the way, not an example.",
+       "es": "how pregunta por la manera, no da un ejemplo."
+      },
+      {
+       "en": "since gives a cause, not an example.",
+       "es": "since da una causa, no un ejemplo."
+      }
+     ]
+    },
+    {
+     "id": "como-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "___ you are tired, we will go home.",
+     "options": [
+      "Since",
+      "How",
+      "About"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Since = como (cause): you are tired, so we go.",
+       "es": "Since = como (causa): estás cansado, así que nos vamos."
+      },
+      {
+       "en": "How asks about the way, not a cause.",
+       "es": "How pregunta por la manera, no da una causa."
+      },
+      {
+       "en": "About means more or less.",
+       "es": "About significa más o menos."
+      }
+     ]
+    },
+    {
+     "id": "como-6",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I have ___ twenty students in my class.",
+     "options": [
+      "about",
+      "as",
+      "such as"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "about = more or less: around twenty.",
+       "es": "about = más o menos: unos veinte."
+      },
+      {
+       "en": "as is for a role or a job.",
+       "es": "as es para una función o un trabajo."
+      },
+      {
+       "en": "such as introduces examples, not a number.",
+       "es": "such as introduce ejemplos, no un número."
+      }
+     ]
+    },
+    {
+     "id": "como-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "He talks ___ he knew everything.",
+     "options": [
+      "as if",
+      "such as",
+      "since"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "as if = como si: it is not true, it only seems so.",
+       "es": "as if = como si: no es verdad, solo lo parece."
+      },
+      {
+       "en": "such as is for examples.",
+       "es": "such as es para ejemplos."
+      },
+      {
+       "en": "since gives a cause and does not fit here.",
+       "es": "since da una causa y aquí no encaja."
+      }
+     ]
+    },
+    {
+     "id": "como-8",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Trabajo como profesor.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I work as a teacher.",
+      "I work like a teacher.",
+      "I work how a teacher."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Your job: as, not like.",
+       "es": "Tu trabajo: as, no like."
+      },
+      {
+       "en": "like a teacher = similar to one, not your job.",
+       "es": "like a teacher = parecido a uno, no tu trabajo."
+      },
+      {
+       "en": "how asks about the way; it does not fit here.",
+       "es": "how pregunta por la manera; aquí no encaja."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "como-9",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Habla como si fuera el jefe.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "He talks as if he were the boss.",
+      "He talks like if he is the boss.",
+      "He talks how the boss."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "como si = as if, with were.",
+       "es": "como si = as if, con were."
+      },
+      {
+       "en": "like if is not standard here; use as if.",
+       "es": "like if no es estándar aquí; usa as if."
+      },
+      {
+       "en": "how asks about the way; it does not fit here.",
+       "es": "how pregunta por la manera; aquí no encaja."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "esperar-wait-hope-expect",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «esperar»: wait, hope, expect",
+    "es": "«Esperar» en inglés: wait, hope, expect"
+   },
+   "rule": {
+    "en": [
+     "One Spanish verb, three English verbs: esperar.",
+     "wait for = esperar a alguien o algo: I wait for the bus.",
+     "hope = esperar que, because you want it: I hope you feel better.",
+     "expect = esperar, because you think it will happen: I expect rain."
+    ],
+    "es": [
+     "Un verbo en español, tres en inglés: esperar.",
+     "wait for = esperar a alguien o algo: I wait for the bus.",
+     "hope = esperar que, porque lo deseas: I hope you feel better.",
+     "expect = esperar, porque crees que va a pasar: I expect rain."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I am waiting for the bus.",
+     "es": "Estoy esperando el bus."
+    },
+    {
+     "en": "I hope you feel better.",
+     "es": "Espero que te mejores."
+    },
+    {
+     "en": "I expect the package on Monday.",
+     "es": "Espero el paquete el lunes."
+    },
+    {
+     "en": "They are expecting a baby.",
+     "es": "Están esperando un bebé."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I hope it rains.",
+     "I expect it to rain."
+    ],
+    "gloss": {
+     "en": "hope = you want it; expect = you think it will happen.",
+     "es": "hope = lo deseas; expect = crees que va a pasar."
+    }
+   },
+   "note": {
+    "en": "To say what or who you wait for, use wait for: wait for the bus, wait for Ana.",
+    "es": "Para decir qué o a quién esperas, usa wait for: wait for the bus, wait for Ana."
+   },
+   "spanish": {
+    "en": "Ask yourself: do I wait for it to arrive, want it, or think it will happen? Then pick wait for, hope or expect.",
+    "es": "Pregúntate: ¿estoy esperando a que llegue algo, lo deseo o creo que va a pasar? Luego elige wait for, hope o expect."
+   },
+   "aliases": [
+    "esperar",
+    "espero",
+    "esperando",
+    "wait",
+    "wait for",
+    "hope",
+    "expect",
+    "waiting",
+    "hoping",
+    "expecting",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "esperar-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I am ___ the bus. It is late.",
+     "options": [
+      "waiting for",
+      "waiting",
+      "hoping"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "waiting for = esperando: you wait for the bus.",
+       "es": "waiting for = esperando: esperas el bus."
+      },
+      {
+       "en": "wait needs for before the thing: waiting for the bus.",
+       "es": "wait lleva for antes de la cosa: waiting for the bus."
+      },
+      {
+       "en": "hoping needs something you want to happen; a bus is just something you wait for.",
+       "es": "hoping pide algo que deseas que pase; un bus es algo que esperas."
+      }
+     ]
+    },
+    {
+     "id": "esperar-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I ___ you feel better soon.",
+     "options": [
+      "hope",
+      "wait",
+      "expect"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "hope = espero que: you want it to happen.",
+       "es": "hope = espero que: deseas que pase."
+      },
+      {
+       "en": "wait needs for: wait for someone or something to arrive.",
+       "es": "wait pide for: wait for algo o alguien que llega."
+      },
+      {
+       "en": "expect means you think it will happen; here you want it.",
+       "es": "expect es creer que va a pasar; aquí lo deseas."
+      }
+     ]
+    },
+    {
+     "id": "esperar-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "We ___ for Ana at the door.",
+     "options": [
+      "wait",
+      "hope",
+      "expect"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wait for = esperar a alguien.",
+       "es": "wait for = esperar a alguien."
+      },
+      {
+       "en": "hope for needs a thing you want, not a person who is coming.",
+       "es": "hope for pide algo que deseas, no una persona que viene."
+      },
+      {
+       "en": "expect does not take for.",
+       "es": "expect no lleva for."
+      }
+     ]
+    },
+    {
+     "id": "esperar-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The forecast says rain, so I ___ rain tomorrow.",
+     "options": [
+      "expect",
+      "wait",
+      "hope"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "expect = you think it will happen.",
+       "es": "expect = crees que va a pasar."
+      },
+      {
+       "en": "wait needs for and an arrival.",
+       "es": "wait necesita for y una llegada."
+      },
+      {
+       "en": "hope for rain would mean you want it; here you only expect it.",
+       "es": "hope for rain diría que quieres lluvia; aquí solo la esperas."
+      }
+     ]
+    },
+    {
+     "id": "esperar-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "They are ___ a baby in May.",
+     "options": [
+      "expecting",
+      "waiting",
+      "hoping"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "expecting a baby = esperando un bebé.",
+       "es": "expecting a baby = esperando un bebé."
+      },
+      {
+       "en": "waiting a baby is not said in English; use expecting.",
+       "es": "waiting a baby no se dice en inglés; usa expecting."
+      },
+      {
+       "en": "hoping for a baby means they want one; a baby on the way is expecting.",
+       "es": "hoping for a baby es desear uno; si ya viene en camino, se dice expecting."
+      }
+     ]
+    },
+    {
+     "id": "esperar-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Espero que llueva.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I hope it rains.",
+      "I wait that it rains.",
+      "I expect that rains."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "espero que = I hope.",
+       "es": "espero que = I hope."
+      },
+      {
+       "en": "wait does not take that; use hope.",
+       "es": "wait no lleva that; usa hope."
+      },
+      {
+       "en": "expect that needs a real sentence: I expect that it will rain. Here you wish it, so hope fits.",
+       "es": "expect that pide una frase completa: I expect that it will rain. Aquí lo deseas, así que hope."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "esperar-7",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Te espero en la puerta.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I will wait for you at the door.",
+      "I will wait you at the door.",
+      "I will hope you at the door."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wait for + person = esperar a alguien.",
+       "es": "wait for + persona = esperar a alguien."
+      },
+      {
+       "en": "Do not drop for: wait for you.",
+       "es": "No quites for: wait for you."
+      },
+      {
+       "en": "hope does not mean wait for a person.",
+       "es": "hope no significa esperar a una persona."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "llevar-take-bring-carry-wear",
+   "category": "words",
+   "level": "B1",
+   "title": {
+    "en": "Spanish «llevar»: take, bring, carry, wear",
+    "es": "«Llevar» en inglés: take, bring, carry, wear"
+   },
+   "rule": {
+    "en": [
+     "Spanish «llevar» often needs four English verbs.",
+     "take = llevar to another place. bring = traer, toward the speaker or the listener.",
+     "carry = llevar in your hands or a bag. wear = llevar puesto."
+    ],
+    "es": [
+     "«Llevar» necesita a menudo cuatro verbos distintos en inglés.",
+     "take = llevar a otro lugar. bring = traer, hacia quien habla o quien escucha.",
+     "carry = llevar en las manos o en una bolsa. wear = llevar puesto."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Take an umbrella with you.",
+     "es": "Lleva un paraguas contigo."
+    },
+    {
+     "en": "Can you bring me a glass of water?",
+     "es": "¿Me traes un vaso de agua?"
+    },
+    {
+     "en": "He is wearing a blue shirt.",
+     "es": "Lleva una camisa azul."
+    },
+    {
+     "en": "She carries her books in a bag.",
+     "es": "Lleva sus libros en una bolsa."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Bring the cake to my house.",
+     "Take the cake to her house."
+    ],
+    "gloss": {
+     "en": "bring = toward the speaker or listener; take = to another place.",
+     "es": "bring = hacia quien habla o escucha; take = a otro lugar."
+    }
+   },
+   "note": {
+    "en": "llevar also counts time: «llevo dos años aquí» = I have been here for two years.",
+    "es": "llevar también cuenta tiempo: «llevo dos años aquí» = I have been here for two years."
+   },
+   "spanish": {
+    "en": "«Lleva una camisa azul» is He is wearing a blue shirt. He takes a blue shirt would mean he grabs it and goes.",
+    "es": "«Lleva una camisa azul» es He is wearing a blue shirt. He takes a blue shirt significaría que la agarra y se va."
+   },
+   "aliases": [
+    "llevar",
+    "llevo",
+    "lleva",
+    "traer",
+    "take",
+    "bring",
+    "carry",
+    "wear",
+    "wearing",
+    "llevar puesto",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "llevar-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She is ___ a red coat, so she looks warm.",
+     "options": [
+      "wearing",
+      "taking",
+      "bringing"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "wearing = lleva puesto: it is on her.",
+       "es": "wearing = lleva puesto: lo tiene puesto."
+      },
+      {
+       "en": "taking a coat means she grabs it and goes.",
+       "es": "taking a coat significa que lo agarra y se va."
+      },
+      {
+       "en": "bringing is for moving a thing to where we are.",
+       "es": "bringing es traer algo hasta donde estamos."
+      }
+     ]
+    },
+    {
+     "id": "llevar-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Please ___ me a glass of water.",
+     "options": [
+      "bring",
+      "take",
+      "wear"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bring = traer: to where I am.",
+       "es": "bring = traer: hasta donde estoy."
+      },
+      {
+       "en": "take goes away from me; I want it here.",
+       "es": "take se aleja de mí; lo quiero aquí."
+      },
+      {
+       "en": "wear is for clothes.",
+       "es": "wear es para la ropa."
+      }
+     ]
+    },
+    {
+     "id": "llevar-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Come to my house tomorrow and ___ your laptop.",
+     "options": [
+      "bring",
+      "take",
+      "wear"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "bring = to my house, where I am.",
+       "es": "bring = a mi casa, donde estoy."
+      },
+      {
+       "en": "take would be away from my house.",
+       "es": "take sería alejándose de mi casa."
+      },
+      {
+       "en": "wear is for clothes.",
+       "es": "wear es para la ropa."
+      }
+     ]
+    },
+    {
+     "id": "llevar-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She ___ her books in a heavy bag.",
+     "options": [
+      "carries",
+      "wears",
+      "dresses"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "carries = lleva: in her hands or in a bag.",
+       "es": "carries = lleva: en las manos o en una bolsa."
+      },
+      {
+       "en": "wears is for clothes on the body.",
+       "es": "wears es para ropa en el cuerpo."
+      },
+      {
+       "en": "dresses means puts on clothes.",
+       "es": "dresses significa vestirse."
+      }
+     ]
+    },
+    {
+     "id": "llevar-5",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Llevo dos años viviendo aquí.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I have lived here for two years.",
+      "I carry two years living here.",
+      "I take two years living here."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "llevo + time = I have lived here for two years.",
+       "es": "llevo + tiempo = I have lived here for two years."
+      },
+      {
+       "en": "carry is for things in your hands.",
+       "es": "carry es para cosas en las manos."
+      },
+      {
+       "en": "take counts how long a task needs (It takes two years); for how long you have been somewhere, use have lived.",
+       "es": "take cuenta cuánto dura una tarea (It takes two years); para cuánto llevas en un lugar, usa have lived."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "llevar-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Él lleva una camisa azul.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "He is wearing a blue shirt.",
+      "He is taking a blue shirt.",
+      "He is bringing a blue shirt."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "llevar for clothes = wear.",
+       "es": "llevar para ropa = wear."
+      },
+      {
+       "en": "taking a shirt means he grabs it and goes.",
+       "es": "taking a shirt significa que la agarra y se va."
+      },
+      {
+       "en": "bringing a shirt means he brings it to where we are.",
+       "es": "bringing a shirt significa que la trae hasta donde estamos."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "tiempo-time-times-weather",
+   "category": "words",
+   "level": "A2",
+   "title": {
+    "en": "Spanish «tiempo»: time, times, weather",
+    "es": "«Tiempo» en inglés: time, times, weather"
+   },
+   "rule": {
+    "en": [
+     "Spanish «tiempo» is time and weather. English splits the ideas.",
+     "time = tiempo: I do not have time. What time is it? = ¿Qué hora es?",
+     "times = veces: three times. weather = el tiempo: The weather is nice."
+    ],
+    "es": [
+     "«Tiempo» en español significa time y weather. El inglés separa las ideas.",
+     "time = tiempo: I do not have time. What time is it? = ¿Qué hora es?",
+     "times = veces: three times. weather = el tiempo: The weather is nice."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I do not have time today.",
+     "es": "Hoy no tengo tiempo."
+    },
+    {
+     "en": "I have seen this movie three times.",
+     "es": "He visto esta película tres veces."
+    },
+    {
+     "en": "What time is it?",
+     "es": "¿Qué hora es?"
+    },
+    {
+     "en": "The weather is nice today.",
+     "es": "Hoy hace buen tiempo."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "What time is it?",
+     "What is the weather like?"
+    ],
+    "gloss": {
+     "en": "time = the hour on the clock; weather = sun, rain or cold.",
+     "es": "time = la hora del reloj; weather = sol, lluvia o frío."
+    }
+   },
+   "note": {
+    "en": "Fixed phrases: on time = a tiempo; from time to time = de vez en cuando.",
+    "es": "Frases fijas: on time = a tiempo; from time to time = de vez en cuando."
+   },
+   "spanish": {
+    "en": "For «el clima» English says weather, never time. For «una vez» it says once, for «dos veces» twice, and from three on: three times.",
+    "es": "Para «el clima» el inglés dice weather, nunca time. Para «una vez» dice once; para «dos veces», twice; desde tres, three times."
+   },
+   "aliases": [
+    "tiempo",
+    "vez",
+    "veces",
+    "hora",
+    "time",
+    "times",
+    "weather",
+    "what time",
+    "clima",
+    "qué hora es",
+    "a tiempo",
+    "atajo",
+    "atajos",
+    "shortcut",
+    "shortcuts",
+    "tip",
+    "tips",
+    "palabras",
+    "words"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "tiempo-1",
+     "level": "A1",
+     "kind": "gap",
+     "text": "I do not have ___ to talk right now.",
+     "options": [
+      "time",
+      "times",
+      "weather"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "time = tiempo: how much you have.",
+       "es": "time = tiempo: cuánto tienes."
+      },
+      {
+       "en": "times = veces, not tiempo.",
+       "es": "times = veces, no tiempo."
+      },
+      {
+       "en": "weather is the sun, rain or cold.",
+       "es": "weather es el sol, la lluvia o el frío."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I see my grandmother three ___ a week.",
+     "options": [
+      "times",
+      "time",
+      "weathers"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "times = veces: three times.",
+       "es": "times = veces: three times."
+      },
+      {
+       "en": "With three, use the plural: times.",
+       "es": "Con three, usa el plural: times."
+      },
+      {
+       "en": "weathers does not count times.",
+       "es": "weathers no sirve para contar veces."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-3",
+     "level": "A1",
+     "kind": "gap",
+     "text": "What ___ is it? I think I am late.",
+     "options": [
+      "time",
+      "weather",
+      "times"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "What time is it? = ¿Qué hora es?",
+       "es": "What time is it? = ¿Qué hora es?"
+      },
+      {
+       "en": "What weather is it? is not said; ask What is the weather like?",
+       "es": "What weather is it? no se dice; pregunta What is the weather like?"
+      },
+      {
+       "en": "times does not fit this question.",
+       "es": "times no encaja en esta pregunta."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-4",
+     "level": "A1",
+     "kind": "gap",
+     "text": "The ___ is very nice today. Let us go to the park.",
+     "options": [
+      "weather",
+      "time",
+      "times"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "weather = el tiempo: sun, rain or cold.",
+       "es": "weather = el tiempo: sol, lluvia o frío."
+      },
+      {
+       "en": "time is the hour or how much you have.",
+       "es": "time es la hora o cuánto tienes."
+      },
+      {
+       "en": "times = veces; it is not the weather.",
+       "es": "times = veces; no es el clima."
+      }
+     ]
+    },
+    {
+     "id": "tiempo-5",
+     "level": "A2",
+     "kind": "choose",
+     "text": "¿Cuántas veces vas a Cartagena al año?",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "How many times do you go to Cartagena a year?",
+      "How much time do you go to Cartagena a year?",
+      "How many time do you go to Cartagena a year?"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "veces = times, plural.",
+       "es": "veces = times, en plural."
+      },
+      {
+       "en": "How much time asks about duration, not how many occasions.",
+       "es": "How much time pregunta la duración, no cuántas veces."
+      },
+      {
+       "en": "many needs the plural: times.",
+       "es": "many pide el plural: times."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "tiempo-6",
+     "level": "A1",
+     "kind": "choose",
+     "text": "Hoy hace buen tiempo.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "The weather is nice today.",
+      "Today makes good time.",
+      "Today is good time."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "el tiempo = the weather.",
+       "es": "el tiempo = the weather."
+      },
+      {
+       "en": "hace is not make here; say the weather is nice.",
+       "es": "hace no es make aquí; di the weather is nice."
+      },
+      {
+       "en": "time is the clock, not the weather.",
+       "es": "time es el reloj, no el clima."
+      }
+     ],
+     "textLang": "es"
+    }
+   ]
+  },
+  {
+   "id": "phrasal-routine",
+   "category": "phrasal-verbs",
+   "level": "A2",
+   "title": {
+    "en": "Every day: wake up, get up, put on",
+    "es": "Cada día: wake up, get up, put on"
+   },
+   "rule": {
+    "en": [
+     "A phrasal verb is a verb + a small word (up, on, off, out). Together they have their own meaning.",
+     "wake up = stop sleeping. get up = leave the bed.",
+     "put on = start to wear. take off = remove clothes.",
+     "go out = leave the house, often to have fun."
+    ],
+    "es": [
+     "Un phrasal verb es un verbo + una palabra corta (up, on, off, out). Juntos tienen su propio significado.",
+     "wake up = despertarse. get up = levantarse de la cama.",
+     "put on = ponerse ropa. take off = quitarse ropa.",
+     "go out = salir de casa, a menudo a divertirse."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I wake up at six, but I get up at seven.",
+     "es": "Me despierto a las seis, pero me levanto a las siete."
+    },
+    {
+     "en": "Put on your coat. It's cold.",
+     "es": "Ponte el abrigo. Hace frío."
+    },
+    {
+     "en": "He took off his shoes at the door.",
+     "es": "Se quitó los zapatos en la puerta."
+    },
+    {
+     "en": "We go out on Fridays.",
+     "es": "Salimos los viernes."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I woke up at six.",
+     "I got up at seven."
+    ],
+    "gloss": {
+     "en": "woke up = my eyes opened; got up = I left the bed.",
+     "es": "woke up = abrí los ojos; got up = salí de la cama."
+    }
+   },
+   "note": {
+    "en": "take off is also for planes: The plane took off at nine.",
+    "es": "take off también es despegar: The plane took off at nine."
+   },
+   "spanish": {
+    "en": "Spanish says «me levanto», with «me». English needs up, and no me: I get up.",
+    "es": "En español dices «me levanto», con «me». En inglés va up, y sin me: I get up."
+   },
+   "aliases": [
+    "wake up",
+    "woke up",
+    "get up",
+    "got up",
+    "put on",
+    "take off",
+    "took off",
+    "go out",
+    "despertarse",
+    "levantarse",
+    "ponerse",
+    "quitarse",
+    "salir",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs",
+    "verbos frasales",
+    "verbos compuestos"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-routine-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The baby slept all night and ___ at six.",
+     "options": [
+      "woke up",
+      "took off",
+      "put on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "woke up = stopped sleeping.",
+       "es": "woke up = se despertó."
+      },
+      {
+       "en": "took off is for clothes or planes.",
+       "es": "took off es para la ropa o los aviones."
+      },
+      {
+       "en": "put on is for clothes: put on a coat.",
+       "es": "put on es para la ropa: put on a coat."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "It's cold outside. ___ your coat before you leave.",
+     "options": [
+      "Put on",
+      "Take off",
+      "Get up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Put on = start to wear it.",
+       "es": "Put on = ponte el abrigo."
+      },
+      {
+       "en": "Take off = remove it. You need it outside!",
+       "es": "Take off = quítate el abrigo. ¡Afuera lo necesitas!"
+      },
+      {
+       "en": "Get up = leave the bed.",
+       "es": "Get up = levántate de la cama."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Please ___ your wet shoes. The floor is clean.",
+     "options": [
+      "take off",
+      "put on",
+      "wake up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "take off = remove them.",
+       "es": "take off = quitarse."
+      },
+      {
+       "en": "put on = start to wear them. They are wet!",
+       "es": "put on = ponerse. ¡Están mojados!"
+      },
+      {
+       "en": "wake up = stop sleeping.",
+       "es": "wake up = despertarse."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "She was awake at seven, but she stayed in bed. At nine she ___.",
+     "options": [
+      "got up",
+      "woke up",
+      "put on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "got up = left the bed.",
+       "es": "got up = se levantó de la cama."
+      },
+      {
+       "en": "She was already awake at seven.",
+       "es": "Ya estaba despierta a las siete."
+      },
+      {
+       "en": "put on is for clothes.",
+       "es": "put on es para la ropa."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "On Friday we stayed at home, but on Saturday we ___ with friends.",
+     "options": [
+      "went out",
+      "put on",
+      "woke up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "went out = left the house to have fun.",
+       "es": "went out = salimos a divertirnos."
+      },
+      {
+       "en": "put on is for clothes.",
+       "es": "put on es para la ropa."
+      },
+      {
+       "en": "woke up = stopped sleeping.",
+       "es": "woke up = nos despertamos."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-routine-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Me levanto a las siete.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I get up at seven.",
+      "I wake up at seven.",
+      "I go out at seven."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "get up = levantarse.",
+       "es": "get up = levantarse."
+      },
+      {
+       "en": "wake up = despertarse.",
+       "es": "wake up = despertarse."
+      },
+      {
+       "en": "go out = salir.",
+       "es": "go out = salir."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-routine-7",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The plane ___ at nine and landed at noon.",
+     "options": [
+      "took off",
+      "got up",
+      "put on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "took off = left the ground.",
+       "es": "took off = despegó."
+      },
+      {
+       "en": "got up is for people: they leave the bed.",
+       "es": "got up es para personas: se levantan de la cama."
+      },
+      {
+       "en": "put on is for clothes.",
+       "es": "put on es para la ropa."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-movement",
+   "category": "phrasal-verbs",
+   "level": "A2",
+   "title": {
+    "en": "Moving: come in, sit down, go back",
+    "es": "Moverse: come in, sit down, go back"
+   },
+   "rule": {
+    "en": [
+     "The small word shows the direction: in = inside, away = far from here, back = to the same place again.",
+     "come back = return here. go back = return there.",
+     "sit down = take a seat. stand up = get on your feet."
+    ],
+    "es": [
+     "La palabra corta muestra la dirección: in = adentro, away = lejos de aquí, back = de vuelta al mismo lugar.",
+     "come back = volver aquí. go back = volver allá.",
+     "sit down = sentarse. stand up = ponerse de pie."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Come in and sit down.",
+     "es": "Pasa y siéntate."
+    },
+    {
+     "en": "I'll come back tomorrow.",
+     "es": "Vuelvo mañana."
+    },
+    {
+     "en": "She forgot her keys and went back to the house.",
+     "es": "Olvidó las llaves y volvió a la casa."
+    },
+    {
+     "en": "The cat ran away.",
+     "es": "El gato se escapó."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Come back soon.",
+     "Go back to your seat."
+    ],
+    "gloss": {
+     "en": "come back = here, to this place; go back = there, to another place.",
+     "es": "come back = aquí, a este lugar; go back = allá, a otro lugar."
+    }
+   },
+   "note": {
+    "en": "back can also mean to return something: give back = return a thing, call back = return a call.",
+    "es": "back también es devolver: give back = devolver una cosa, call back = devolver una llamada."
+   },
+   "spanish": {
+    "en": "Spanish has one verb for each idea: entrar, volver, sentarse. Everyday English often uses a short verb + a small word: Come in!",
+    "es": "El español tiene un verbo para cada idea: entrar, volver, sentarse. El inglés cotidiano suele usar un verbo corto + una palabra corta: Come in!"
+   },
+   "aliases": [
+    "come in",
+    "come back",
+    "go back",
+    "went back",
+    "go away",
+    "run away",
+    "sit down",
+    "stand up",
+    "entrar",
+    "pasar",
+    "volver",
+    "regresar",
+    "sentarse",
+    "pararse",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs",
+    "verbos frasales",
+    "verbos compuestos"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-movement-1",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Don't wait outside in the rain. ___ and get warm.",
+     "options": [
+      "Come in",
+      "Stand up",
+      "Go away"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "Come in = enter. I am inside.",
+       "es": "Come in = entra. Yo estoy adentro."
+      },
+      {
+       "en": "Stand up = get on your feet.",
+       "es": "Stand up = ponte de pie."
+      },
+      {
+       "en": "Go away = leave this place.",
+       "es": "Go away = vete."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-2",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I left my phone at school, so I ___ to get it.",
+     "options": [
+      "went back",
+      "came in",
+      "sat down"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "went back = returned there.",
+       "es": "went back = volví allá."
+      },
+      {
+       "en": "came in = entered this place.",
+       "es": "came in = entré aquí."
+      },
+      {
+       "en": "sat down = took a seat.",
+       "es": "sat down = me senté."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-3",
+     "level": "A2",
+     "kind": "gap",
+     "text": "You look tired, and here is a chair. Please ___.",
+     "options": [
+      "sit down",
+      "stand up",
+      "go back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "sit down = take the chair.",
+       "es": "sit down = siéntate en la silla."
+      },
+      {
+       "en": "stand up is the opposite: on your feet.",
+       "es": "stand up es lo contrario: ponerse de pie."
+      },
+      {
+       "en": "go back = return to another place.",
+       "es": "go back = volver a otro lugar."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-4",
+     "level": "A2",
+     "kind": "gap",
+     "text": "Everyone was sitting, but I ___ to see better.",
+     "options": [
+      "stood up",
+      "sat down",
+      "came back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "stood up = got on my feet.",
+       "es": "stood up = me puse de pie."
+      },
+      {
+       "en": "sat down = took a seat: I would see less.",
+       "es": "sat down = me senté: vería menos."
+      },
+      {
+       "en": "came back = returned here.",
+       "es": "came back = volví aquí."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-5",
+     "level": "A2",
+     "kind": "gap",
+     "text": "I'm going to the shop. Wait for me here. I'll ___ in ten minutes.",
+     "options": [
+      "come back",
+      "go back",
+      "stand up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "come back = return here, to you.",
+       "es": "come back = volver aquí, contigo."
+      },
+      {
+       "en": "go back = return to another place. You are waiting here: come back.",
+       "es": "go back = volver a otro lugar. Tú esperas aquí: come back."
+      },
+      {
+       "en": "stand up = get on my feet.",
+       "es": "stand up = ponerme de pie."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-movement-6",
+     "level": "A2",
+     "kind": "choose",
+     "text": "Pasa y siéntate.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "Come in and sit down.",
+      "Come back and sit down.",
+      "Come in and stand up."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "come in = pasar; sit down = sentarse.",
+       "es": "come in = pasar; sit down = sentarse."
+      },
+      {
+       "en": "come back = volver.",
+       "es": "come back = volver."
+      },
+      {
+       "en": "stand up = ponerse de pie.",
+       "es": "stand up = ponerse de pie."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-movement-7",
+     "level": "A2",
+     "kind": "gap",
+     "text": "The dog ran at the birds. They flew ___, and we never saw them again.",
+     "options": [
+      "away",
+      "in",
+      "back"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "away = far from here.",
+       "es": "away = lejos de aquí."
+      },
+      {
+       "en": "in = inside a place.",
+       "es": "in = dentro de un lugar."
+      },
+      {
+       "en": "back = to this place again.",
+       "es": "back = de vuelta a este lugar."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-look",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "Look for, look after, look up, find out",
+    "es": "Look for, look after, look up, find out"
+   },
+   "rule": {
+    "en": [
+     "look for = try to find. look after = take care of.",
+     "look up = find a word or a fact in a book or online.",
+     "find out = get information you did not have."
+    ],
+    "es": [
+     "look for = buscar. look after = cuidar.",
+     "look up = buscar una palabra o un dato en un libro o en internet.",
+     "find out = averiguar, enterarse."
+    ]
+   },
+   "examples": [
+    {
+     "en": "I'm looking for my keys.",
+     "es": "Estoy buscando mis llaves."
+    },
+    {
+     "en": "My sister looks after the children.",
+     "es": "Mi hermana cuida a los niños."
+    },
+    {
+     "en": "I looked up the word in a dictionary.",
+     "es": "Busqué la palabra en un diccionario."
+    },
+    {
+     "en": "We found out the truth.",
+     "es": "Nos enteramos de la verdad."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "I'm looking for my dog.",
+     "I'm looking after my dog."
+    ],
+    "gloss": {
+     "en": "looking for = I can't find it; looking after = I take care of it.",
+     "es": "looking for = no lo encuentro; looking after = lo cuido."
+    }
+   },
+   "note": {
+    "en": "look forward to = wait for something with pleasure. Use a noun or -ing after it: I look forward to seeing you.",
+    "es": "look forward to = esperar algo con muchas ganas. Después va un sustantivo o -ing: I look forward to seeing you."
+   },
+   "spanish": {
+    "en": "«Buscar» is look for when you want to find a thing, and look up when you want a fact. Spanish needs no small word, so for is easy to forget.",
+    "es": "«Buscar» es look for si quieres encontrar una cosa y look up si quieres un dato. En español no hace falta una palabra corta, por eso es fácil olvidar for."
+   },
+   "aliases": [
+    "look for",
+    "looking for",
+    "look after",
+    "look up",
+    "look forward to",
+    "find out",
+    "found out",
+    "buscar",
+    "cuidar",
+    "averiguar",
+    "enterarse",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs",
+    "verbos frasales",
+    "verbos compuestos"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-look-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I can't find my glasses. Can you help me ___ them?",
+     "options": [
+      "look for",
+      "look after",
+      "find out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for = try to find.",
+       "es": "look for = buscar."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "find out is for information, not things.",
+       "es": "find out es para información, no para cosas."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We are going out tonight. Who will ___ the baby?",
+     "options": [
+      "look after",
+      "look up",
+      "look for"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      },
+      {
+       "en": "look for = try to find. The baby is not lost.",
+       "es": "look for = buscar. El bebé no está perdido."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I didn't know what it meant, so I ___ the word in a dictionary.",
+     "options": [
+      "looked up",
+      "looked after",
+      "looked"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "The small word is missing: up.",
+       "es": "Falta la palabra corta: up."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "It was a secret. How did you ___ about the party?",
+     "options": [
+      "find out",
+      "look after",
+      "look for"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "find out = get information you did not have.",
+       "es": "find out = enterarse."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look for = try to find a thing or a person.",
+       "es": "look for = buscar una cosa o a una persona."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "He is a nurse. He ___ sick people.",
+     "options": [
+      "looks after",
+      "looks up",
+      "finds out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "looks after = takes care of.",
+       "es": "looks after = cuida."
+      },
+      {
+       "en": "looks up = finds a word or a fact.",
+       "es": "looks up = busca una palabra o un dato."
+      },
+      {
+       "en": "finds out = gets information.",
+       "es": "finds out = averigua."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-look-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "Estoy buscando mis llaves.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "I'm looking for my keys.",
+      "I'm looking after my keys.",
+      "I'm looking up my keys."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for = try to find.",
+       "es": "look for = buscar algo que no encuentras."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up is for words and facts.",
+       "es": "look up es para palabras y datos."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-look-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I'm looking ___ to seeing you next week.",
+     "options": [
+      "forward",
+      "after",
+      "up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look forward to = wait with pleasure.",
+       "es": "look forward to = esperar algo con muchas ganas."
+      },
+      {
+       "en": "look after = take care of.",
+       "es": "look after = cuidar."
+      },
+      {
+       "en": "look up = find a word or a fact.",
+       "es": "look up = buscar una palabra o un dato."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-story",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "In stories: go on, give up, end up, turn out",
+    "es": "En los cuentos: go on, give up, end up, turn out"
+   },
+   "rule": {
+    "en": [
+     "go on = continue, or happen. give up = stop trying.",
+     "end up = finish in a place or situation you did not plan.",
+     "turn out = be something in the end, often a surprise. grow up = become an adult."
+    ],
+    "es": [
+     "go on = seguir, o pasar (ocurrir). give up = rendirse.",
+     "end up = terminar en un lugar o una situación sin planearlo.",
+     "turn out = resultar ser, a menudo por sorpresa. grow up = crecer, hacerse adulto."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Go on, I'm listening.",
+     "es": "Sigue, te escucho."
+    },
+    {
+     "en": "Don't give up. You're almost there.",
+     "es": "No te rindas. Ya casi llegas."
+    },
+    {
+     "en": "We got lost and ended up in a small village.",
+     "es": "Nos perdimos y terminamos en un pueblo pequeño."
+    },
+    {
+     "en": "The old man turned out to be a king.",
+     "es": "El anciano resultó ser un rey."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "She went on.",
+     "She gave up."
+    ],
+    "gloss": {
+     "en": "went on = she continued; gave up = she stopped trying.",
+     "es": "went on = siguió; gave up = se rindió."
+    }
+   },
+   "note": {
+    "en": "give up + -ing = stop a habit: He gave up smoking.",
+    "es": "give up + -ing = dejar un hábito: He gave up smoking."
+   },
+   "spanish": {
+    "en": "«Terminamos en la playa», without a plan, is We ended up at the beach. finish is for a task: I finished my homework.",
+    "es": "«Terminamos en la playa», sin planearlo, es We ended up at the beach. finish es para una tarea: I finished my homework."
+   },
+   "aliases": [
+    "go on",
+    "went on",
+    "give up",
+    "gave up",
+    "end up",
+    "ended up",
+    "turn out",
+    "turned out",
+    "grow up",
+    "grew up",
+    "seguir",
+    "rendirse",
+    "terminar",
+    "resultar",
+    "crecer",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs",
+    "verbos frasales",
+    "verbos compuestos"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-story-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "The puzzle was hard, but she didn't ___. She finished it at midnight.",
+     "options": [
+      "give up",
+      "go on",
+      "turn out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = rendirse."
+      },
+      {
+       "en": "go on = continue. She did continue!",
+       "es": "go on = seguir. ¡Ella sí siguió!"
+      },
+      {
+       "en": "turn out = be something in the end.",
+       "es": "turn out = resultar ser."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I can hear shouting in the street. What's ___?",
+     "options": [
+      "going on",
+      "giving up",
+      "ending up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "going on = happening.",
+       "es": "going on = pasando."
+      },
+      {
+       "en": "giving up = not trying any more.",
+       "es": "giving up = rindiéndose."
+      },
+      {
+       "en": "ending up needs a place or situation.",
+       "es": "ending up necesita un lugar o una situación."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "We took the wrong bus and ___ at the beach.",
+     "options": [
+      "ended up",
+      "turned out",
+      "went on"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "ended up = arrived there with no plan.",
+       "es": "ended up = terminamos allí sin planearlo."
+      },
+      {
+       "en": "turned out is for a surprise, not a place: he turned out to be a king.",
+       "es": "turned out es para una sorpresa, no para un lugar: he turned out to be a king."
+      },
+      {
+       "en": "went on = continued. The beach is where the trip finished.",
+       "es": "went on = siguió. La playa es donde terminó el viaje."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Everyone thought he was poor, but he ___ to be very rich.",
+     "options": [
+      "turned out",
+      "gave up",
+      "ended up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "turned out to be = was in the end, a surprise.",
+       "es": "turned out to be = resultó ser, para sorpresa de todos."
+      },
+      {
+       "en": "gave up = stopped trying.",
+       "es": "gave up = se rindió."
+      },
+      {
+       "en": "ended up takes -ing, not to be: he ended up being rich.",
+       "es": "ended up va con -ing, no con to be: he ended up being rich."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "She was born in Peru and ___ there. At eighteen she moved to Chile.",
+     "options": [
+      "grew up",
+      "gave up",
+      "turned out"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "grew up = went from child to adult.",
+       "es": "grew up = creció, se hizo adulta."
+      },
+      {
+       "en": "gave up = stopped trying.",
+       "es": "gave up = se rindió."
+      },
+      {
+       "en": "turned out = was something in the end.",
+       "es": "turned out = resultó ser."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-story-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "No te rindas.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "Don't give up.",
+      "Don't go on.",
+      "Don't end up."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = rendirse."
+      },
+      {
+       "en": "go on = continue: the opposite.",
+       "es": "go on = seguir: lo contrario."
+      },
+      {
+       "en": "end up = finish somewhere with no plan.",
+       "es": "end up = terminar en algún lugar sin planearlo."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-story-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Please ___. I want to hear the end of the story.",
+     "options": [
+      "go on",
+      "give up",
+      "end up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "go on = continue.",
+       "es": "go on = sigue."
+      },
+      {
+       "en": "give up = stop trying.",
+       "es": "give up = ríndete."
+      },
+      {
+       "en": "end up = finish somewhere with no plan.",
+       "es": "end up = terminar en algún lugar sin planearlo."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "phrasal-it",
+   "category": "phrasal-verbs",
+   "level": "B1",
+   "title": {
+    "en": "Pick it up, look for it: word order",
+    "es": "Pick it up, look for it: el orden"
+   },
+   "rule": {
+    "en": [
+     "With many phrasal verbs, a noun can go at the end or in the middle: Pick up the book. Pick the book up.",
+     "With these verbs, it, him, her, us, them go in the middle: Pick it up.",
+     "Some phrasal verbs never separate: look for it, look after him."
+    ],
+    "es": [
+     "En muchos phrasal verbs, el sustantivo va al final o en el medio: Pick up the book. Pick the book up.",
+     "Con estos verbos, it, him, her, us, them van en el medio: Pick it up.",
+     "Algunos phrasal verbs nunca se separan: look for it, look after him."
+    ]
+   },
+   "examples": [
+    {
+     "en": "Turn off the light.",
+     "es": "Apaga la luz."
+    },
+    {
+     "en": "The TV is too loud. Turn it off.",
+     "es": "El televisor tiene el volumen muy alto. Apágalo."
+    },
+    {
+     "en": "My shoes are here. I'll put them on.",
+     "es": "Mis zapatos están aquí. Me los pongo."
+    },
+    {
+     "en": "Where is my book? I'm looking for it.",
+     "es": "¿Dónde está mi libro? Lo estoy buscando."
+    }
+   ],
+   "contrast": {
+    "forms": [
+     "Pick it up.",
+     "Look for it."
+    ],
+    "gloss": {
+     "en": "pick up separates; look for does not.",
+     "es": "pick up se separa; look for no."
+    }
+   },
+   "note": {
+    "en": "pick up = take something from the floor. It also means to collect a person: I'll pick you up at six.",
+    "es": "pick up = recoger del suelo. También es pasar por una persona: I'll pick you up at six."
+   },
+   "spanish": {
+    "en": "Spanish joins it to the verb: «apágalo». English puts it between the verb and the small word: Turn it off.",
+    "es": "En español, «lo» se une al verbo: «apágalo». En inglés, it va entre el verbo y la palabra corta: Turn it off."
+   },
+   "aliases": [
+    "pick up",
+    "pick it up",
+    "turn on",
+    "turn off",
+    "turn it off",
+    "put it on",
+    "take it off",
+    "separable",
+    "recoger",
+    "apagar",
+    "encender",
+    "prender",
+    "phrasal",
+    "phrasal verb",
+    "phrasal verbs",
+    "verbos frasales",
+    "verbos compuestos"
+   ],
+   "books": {
+    "mode": "none"
+   },
+   "practice": [
+    {
+     "id": "phrasal-it-1",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Your coat is on the floor. Please ___.",
+     "options": [
+      "pick it up",
+      "pick up it",
+      "pick up"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: pick it up.",
+       "es": "it no puede ir al final: pick it up."
+      },
+      {
+       "en": "Say what: pick it up.",
+       "es": "Falta decir qué: pick it up."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-2",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Nobody is watching the TV. Can you ___?",
+     "options": [
+      "turn it off",
+      "turn off it",
+      "turn it"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: turn it off.",
+       "es": "it no puede ir al final: turn it off."
+      },
+      {
+       "en": "The small word is missing: off.",
+       "es": "Falta la palabra corta: off."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-3",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I love these shoes. I ___ this morning.",
+     "options": [
+      "put them on",
+      "put on them",
+      "put them"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "them goes in the middle.",
+       "es": "them va en el medio."
+      },
+      {
+       "en": "them can't go at the end: put them on.",
+       "es": "them no puede ir al final: put them on."
+      },
+      {
+       "en": "The small word is missing: on.",
+       "es": "Falta la palabra corta: on."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-4",
+     "level": "B1",
+     "kind": "gap",
+     "text": "I lost my keys. I'm ___.",
+     "options": [
+      "looking for them",
+      "looking them for",
+      "looking them"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look for never separates.",
+       "es": "look for nunca se separa."
+      },
+      {
+       "en": "look for never separates: looking for them.",
+       "es": "look for nunca se separa: looking for them."
+      },
+      {
+       "en": "The small word is missing: for.",
+       "es": "Falta la palabra corta: for."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-5",
+     "level": "B1",
+     "kind": "gap",
+     "text": "Our train arrives at six. Dad will ___.",
+     "options": [
+      "pick us up",
+      "pick up us",
+      "pick us"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "us goes in the middle.",
+       "es": "us va en el medio."
+      },
+      {
+       "en": "us can't go at the end: pick us up.",
+       "es": "us no puede ir al final: pick us up."
+      },
+      {
+       "en": "The small word is missing: up.",
+       "es": "Falta la palabra corta: up."
+      }
+     ]
+    },
+    {
+     "id": "phrasal-it-6",
+     "level": "B1",
+     "kind": "choose",
+     "text": "La luz está encendida. Apágala.",
+     "ask": {
+      "en": "Choose the English sentence.",
+      "es": "Elige la frase en inglés."
+     },
+     "options": [
+      "The light is on. Turn it off.",
+      "The light is on. Turn off it.",
+      "The light is on. Turn it on."
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "it goes in the middle.",
+       "es": "it va en el medio."
+      },
+      {
+       "en": "it can't go at the end: turn it off.",
+       "es": "it no puede ir al final: turn it off."
+      },
+      {
+       "en": "turn on = encender; turn off = apagar.",
+       "es": "turn on = encender; turn off = apagar."
+      }
+     ],
+     "textLang": "es"
+    },
+    {
+     "id": "phrasal-it-7",
+     "level": "B1",
+     "kind": "gap",
+     "text": "My grandmother is ill, so I'm ___.",
+     "options": [
+      "looking after her",
+      "looking her after",
+      "looking her"
+     ],
+     "answer": 0,
+     "feedback": [
+      {
+       "en": "look after never separates.",
+       "es": "look after nunca se separa."
+      },
+      {
+       "en": "look after never separates: looking after her.",
+       "es": "look after nunca se separa: looking after her."
+      },
+      {
+       "en": "The small word is missing: after.",
+       "es": "Falta la palabra corta: after."
+      }
+     ]
+    }
+   ]
   }
  ]
 }

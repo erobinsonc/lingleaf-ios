@@ -22,7 +22,8 @@ base="${BASE_REF:?}"; head_ref="${HEAD_REF:?}"; sha="${HEAD_SHA:?}"
 
 # Fresh base tip, by explicit refspec (no credentials needed: the repository is public).
 git fetch --quiet --no-tags origin "+refs/heads/$base:refs/remotes/origin/$base" || decide full "could not fetch the base"
-git cat-file -e "$sha^{commit}" 2>/dev/null || decide full "head commit not in the checkout"
+# No lazy fetch: in the partial clone git would otherwise download a missing commit instead of saying that it is missing.
+GIT_NO_LAZY_FETCH=1 git cat-file -e "$sha^{commit}" 2>/dev/null || decide full "head commit not in the checkout"
 
 if [ "$base" = "main" ] && [ "$head_ref" = "develop" ] && [ "${SAME_REPO:-false}" = "true" ]; then
   if git merge-base --is-ancestor "refs/remotes/origin/main" "$sha"; then

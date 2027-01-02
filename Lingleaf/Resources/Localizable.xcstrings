@@ -133,6 +133,98 @@
         }
       }
     },
+    "%lld exercises due": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise due"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises due"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicio para hoy"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicios para hoy"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld ejercicios para hoy"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld exercises tomorrow.": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercise tomorrow."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld exercises tomorrow."
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicio."
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicios."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Mañana tienes %lld ejercicios."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "%lld minutes a day": {
       "localizations": {
         "es": {
@@ -182,6 +274,53 @@
                 "stringUnit": {
                   "state": "translated",
                   "value": "Quedan %lld para hoy."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld practiced": {
+      "comment": "How many rules of a Grammar category are Practiced, shown after the rule count on the category row (\"7 rules · 2 practiced\") and read by VoiceOver.",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practiced"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practiced"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicada"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicadas"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld practicadas"
                 }
               }
             }
@@ -367,12 +506,32 @@
         }
       }
     },
-    "A condition (how something is)": {
+    "50+ exercises due": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cómo está algo"
+            "value": "Más de 50 ejercicios para hoy"
+          }
+        }
+      }
+    },
+    "50+ exercises tomorrow.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mañana tienes más de 50 ejercicios."
+          }
+        }
+      }
+    },
+    "50+ more due today.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quedan más de 50 para hoy."
           }
         }
       }
@@ -393,6 +552,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Agregar frase anterior"
+          }
+        }
+      }
+    },
+    "Add to Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Agregar al Repaso"
           }
         }
       }
@@ -433,6 +602,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Todos los niveles"
+          }
+        }
+      }
+    },
+    "Also a noun: %@": {
+      "comment": "Shown under the verb meanings when the base form is also a noun (cost: costo). Spanish translation language only.",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "También es sustantivo: %@"
           }
         }
       }
@@ -494,12 +674,22 @@
         }
       }
     },
-    "Asking about before now": {
+    "Asking if something has happened": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Preguntar sobre antes de ahora"
+            "value": "Preguntar si algo ha pasado"
+          }
+        }
+      }
+    },
+    "Back to Grammar": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Volver a Gramática"
           }
         }
       }
@@ -510,6 +700,106 @@
           "stringUnit": {
             "state": "translated",
             "value": "Volver a la regla"
+          }
+        }
+      }
+    },
+    "Before another past moment": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de otro momento del pasado"
+          }
+        }
+      }
+    },
+    "Didn’t (past negative)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Didn’t (negativo en pasado)"
+          }
+        }
+      }
+    },
+    "Done to someone or something": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lo que le hacen a alguien o a algo"
+          }
+        }
+      }
+    },
+    "Exercise %lld of %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ejercicio %lld de %lld"
+          }
+        }
+      }
+    },
+    "Habits and facts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Costumbres y hechos"
+          }
+        }
+      }
+    },
+    "He, she, it: habits and facts": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Él, ella (he, she, it): costumbres y hechos"
+          }
+        }
+      }
+    },
+    "How something is": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cómo está algo"
+          }
+        }
+      }
+    },
+    "Marked as known": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marcada como conocida"
+          }
+        }
+      }
+    },
+    "No words to learn": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No hay palabras por aprender"
+          }
+        }
+      }
+    },
+    "Open a story": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abrir un cuento"
           }
         }
       }
@@ -563,16 +853,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Antes de ahora"
-          }
-        }
-      }
-    },
-    "Before that": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Antes de eso"
           }
         }
       }
@@ -728,16 +1008,6 @@
         }
       }
     },
-    "Didn't (past negative)": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Didn't (negativo en pasado)"
-          }
-        }
-      }
-    },
     "Discover": {
       "localizations": {
         "es": {
@@ -778,16 +1048,6 @@
         }
       }
     },
-    "Done to something": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lo que le hacen a algo"
-          }
-        }
-      }
-    },
     "Download": {
       "localizations": {
         "es": {
@@ -824,16 +1084,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Elemental"
-          }
-        }
-      }
-    },
-    "Every day": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos los días"
           }
         }
       }
@@ -1383,12 +1633,12 @@
         }
       }
     },
-    "No known words yet.": {
+    "No known words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no tienes palabras conocidas."
+            "value": "Aún no tienes palabras conocidas"
           }
         }
       }
@@ -1433,12 +1683,12 @@
         }
       }
     },
-    "No words yet. While reading, tap a word and choose Save word.": {
+    "No words yet": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
-            "value": "Aún no hay palabras. Mientras lees, toca una palabra y elige Guardar palabra."
+            "value": "Aún no hay palabras"
           }
         }
       }
@@ -1479,16 +1729,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "OK"
-          }
-        }
-      }
-    },
-    "One person, every day": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Una persona, todos los días"
           }
         }
       }
@@ -1812,6 +2052,16 @@
         }
       }
     },
+    "Remove from Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar del Repaso"
+          }
+        }
+      }
+    },
     "Remove from Words": {
       "localizations": {
         "es": {
@@ -1918,6 +2168,52 @@
         }
       }
     },
+    "Review %lld words": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld word"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Review %lld words"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabra"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Repasar %lld palabras"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "Review again": {
       "localizations": {
         "es": {
@@ -1944,6 +2240,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progreso del repaso"
+          }
+        }
+      }
+    },
+    "Review rules": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasar reglas"
+          }
+        }
+      }
+    },
+    "Review rules · %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Repasar reglas · %@"
           }
         }
       }
@@ -2184,6 +2500,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Seguimos buscando. Project Gutenberg puede tardar."
+          }
+        }
+      }
+    },
+    "Tap “I know it” on a word to see it here.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toca “Ya la sé” en una palabra para verla aquí."
           }
         }
       }
@@ -2500,6 +2826,16 @@
         }
       }
     },
+    "While reading, tap a word and choose “Save word”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mientras lees, toca una palabra y elige “Guardar palabra”."
+          }
+        }
+      }
+    },
     "Why not the others?": {
       "localizations": {
         "es": {
@@ -2790,6 +3126,16 @@
         }
       }
     },
+    "“%@” added to Review. Starts tomorrow.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” agregada al Repaso. Empieza mañana."
+          }
+        }
+      }
+    },
     "“%@” added to your library.": {
       "localizations": {
         "es": {
@@ -2847,6 +3193,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” marcada como conocida"
+          }
+        }
+      }
+    },
+    "“%@” removed from Review": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” quitada del Repaso"
           }
         }
       }
@@ -3107,6 +3463,46 @@
           "stringUnit": {
             "state": "translated",
             "value": "Ningún verbo coincide. Prueba con el verbo o su significado, como go o ir."
+          }
+        }
+      }
+    },
+    "Done": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo"
+          }
+        }
+      }
+    },
+    "Saved to Words": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Guardada en Palabras"
+          }
+        }
+      }
+    },
+    "Will save: %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se guardará: %@"
+          }
+        }
+      }
+    },
+    "Opens the verb’s page": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abre la página del verbo"
           }
         }
       }
