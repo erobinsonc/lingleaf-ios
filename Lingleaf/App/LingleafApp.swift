@@ -172,7 +172,9 @@ final class AppModel {
     /// as on a device without internet. The speaker records instead of speaking.
     /// `language` is saved as the translation language; nothing is picked from the device.
     private static func uiTesting(offline: Bool, language: String?, due: Bool) -> AppModel {
-        let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        // With -ui-testing-folder=<UUID> a second launch finds the files of the first.
+        let folder = UITestMode.folder ?? UUID()
+        let dir = FileManager.default.temporaryDirectory.appending(path: folder.uuidString, directoryHint: .isDirectory)
         let http = ClosureFetcher { url in
             if offline { throw NetworkError("The Internet connection appears to be offline.") }
             guard url.contains("dictionaryapi.dev") else { return HttpResponse(status: 404, text: "") }

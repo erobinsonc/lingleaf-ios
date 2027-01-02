@@ -121,6 +121,8 @@ public struct VocabWord: Codable, Identifiable, Hashable, Sendable {
     func bounded() -> VocabWord {
         var word = self
         word.word = TextTools.truncated(self.word, Self.maxWord)
+        // `Srs.intervals` is read at this place.
+        word.box = min(max(box, 0), Srs.intervals.count)
         word.createdAt = min(max(createdAt, Self.dateRange.lowerBound), Self.dateRange.upperBound)
         word.nextReview = min(max(nextReview, Self.dateRange.lowerBound), Self.dateRange.upperBound)
         // Without invisible formatting (bidi overrides, zero-width): it is shown and read aloud.

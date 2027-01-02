@@ -25,9 +25,13 @@ final class LibraryProgressTests: XCTestCase {
                 + "\(number)" + #", "addedAt": "2026-10-01T10:00:00Z", "progressParagraph": 0}]"#
             let now = Date(timeIntervalSince1970: 1_790_000_000)
             storage.files["reading-log.json"] = #"{"\#(dayKey(now, calendar: .current))": \#(number)}"#
+            storage.files["words.json"] = #"[{"word": "sea", "translation": "mar", "phonetic": "", "context": "", "source": "T", "#
+                + #""learned": false, "box": \#(number), "createdAt": "2026-08-01T10:00:00Z", "nextReview": "2026-08-02T10:00:00Z"}]"#
             let library = Library(storage: storage, now: { now })
             library.load()
             XCTAssertEqual(library.state.books.count, 1)
+            XCTAssertEqual(library.state.words.count, 1)
+            library.answerReview("sea", correct: true)
             library.updateProgress("1", paragraph: 2)
             library.markSeen("1", paragraph: 3)
             library.addReadingTime(60)

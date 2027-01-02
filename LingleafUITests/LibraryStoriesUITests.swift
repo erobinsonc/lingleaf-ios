@@ -107,6 +107,37 @@ final class LibraryStoriesUITests: XCTestCase {
         XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10), "a downloaded classic opens")
     }
 
+    /// iOS closes an app in the background without a word (SPEC S2): the place reached is there when it opens again.
+    func testThePlaceStaysWhenTheAppIsClosedInTheBackground() {
+        let folder = "-ui-testing-folder=\(UUID().uuidString)"
+        func openTheStory() {
+            launch([folder])
+            XCTAssertTrue(row("The Red Boat").waitForExistence(timeout: 10))
+            row("The Red Boat").tap()
+            XCTAssertTrue(app.links.firstMatch.waitForExistence(timeout: 10))
+            // The reader goes to the saved place, and only then counts where the learner scrolls.
+            RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        }
+        /// How much has been read, in percent.
+        func progress() -> Int {
+            let value = app.progressIndicators["Reading progress"].firstMatch.value as? String ?? ""
+            return Int(value.filter(\.isNumber)) ?? -1
+        }
+        openTheStory()
+        let start = progress()
+        XCTAssertGreaterThanOrEqual(start, 0, "the bar says a percentage")
+        app.swipeUp()
+        app.swipeUp()
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        let reached = progress()
+        XCTAssertGreaterThan(reached, start, "the story is longer than the screen")
+        XCUIDevice.shared.press(.home)
+        let left = expectation(for: NSPredicate { app, _ in (app as? XCUIApplication)?.state != .runningForeground }, evaluatedWith: app)
+        wait(for: [left], timeout: 10)
+        openTheStory()
+        XCTAssertGreaterThanOrEqual(progress(), reached)
+    }
+
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
     func testALibraryThatCannotBeReadSaysSo() {
         launch(["-ui-testing-locked-books"])
