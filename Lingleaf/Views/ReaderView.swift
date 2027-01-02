@@ -204,6 +204,8 @@ struct ReaderView: View {
                 stopTimer()
                 // No reading aloud without the text on screen.
                 reading?.pause()
+                // iOS can close the app from here without a word: the place reached is kept now, not only on leaving the book.
+                model.library.flush()
             }
         }
         .onChange(of: position) { _, newValue in
