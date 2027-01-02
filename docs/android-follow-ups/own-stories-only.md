@@ -21,6 +21,8 @@ Not started on Android (paused); SPEC.md differs between the repos until this is
       "asleep" in "fell asleep"; "hung" in "hung up", not only "up"), and a one-word sense is
       on a form of its word: port `StoryGroupsTests`.
 - [ ] The place reached in a book is saved when the app leaves the screen, not only on leaving the reader (S2).
+- [ ] The progress bar counts a paragraph only when its first line is in view, not when the list prepares it (S2): check that
+      "The Red Boat" doesn't open at 100%.
 - [ ] Numbers of a restored backup that would close the app are brought into range on load (SPEC, Principles): a negative number of
       paragraphs, the seconds read in a day, a word's review step. Port `testReadingGoesOnWithAbsurdRestoredNumbers`.
 - [ ] A saved file that can't be read is never written over, Grammar progress too, and the app says so (SPEC, "Saved files that

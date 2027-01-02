@@ -215,6 +215,7 @@ struct ReaderView: View {
 
     private func reader(_ paragraphs: [String]) -> some View {
         let fontSize = model.state.settings.fontSize
+        let height = viewportHeight
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: fontSize * 0.9) {
@@ -258,13 +259,18 @@ struct ReaderView: View {
                                 }
                             }
                             .id(index)
-                            // On screen as the lazy stack shows it (not `onScrollVisibilityChange`, which with
+                            // How much has been read follows the furthest paragraph seen, the last one included (the resume
+                            // place is the top one, which is never the last). Measured, its first line in view: the lazy stack
+                            // also prepares paragraphs below the screen, and a short story said 100% as it opened.
+                            .onGeometryChange(for: Bool.self) {
+                                $0.frame(in: .named(Self.readerSpace)).minY + fontSize <= height
+                            } action: { isSeen in
+                                if isSeen { model.library.markSeen(bookID, paragraph: index) }
+                            }
+                            // Near the screen, as the lazy stack prepares it (not `onScrollVisibilityChange`, which with
                             // `scrollPosition(id:)` kept the app busy after a flick).
                             .onAppear {
                                 visible.indices.insert(index)
-                                // How much has been read follows the furthest paragraph seen, the last one included
-                                // (the resume place is the top one, which is never the last).
-                                model.library.markSeen(bookID, paragraph: index)
                                 // The sentence being read is back on screen: follow it again.
                                 if reading?.current?.paragraph == index { following = true }
                             }
