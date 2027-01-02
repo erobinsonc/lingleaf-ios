@@ -73,10 +73,10 @@ expect 1 "verify: total size over 50 MiB" "$here/verify-screenshots.sh" "$t/big"
 
 out="$("$here/verify-screenshots.sh" "$t/big" 2>&1)"
 if printf '%s' "$out" | grep -q 'Total size over the limit'; then echo "ok   verify: the total is what refuses it"; else echo "FAIL verify: refused for another reason: $out"; fail=1; fi
-mkdir "$t/many"; png "$t/many/f1.png"; for i in $(seq 2 241); do cp "$t/many/f1.png" "$t/many/f$i.png"; done
-expect 1 "verify: 241 files" "$here/verify-screenshots.sh" "$t/many"
-rm "$t/many/f241.png"
-expect 0 "verify: 240 files" env GITHUB_OUTPUT="$t/o" "$here/verify-screenshots.sh" "$t/many"
+mkdir "$t/many"; png "$t/many/f1.png"; for i in $(seq 2 301); do cp "$t/many/f1.png" "$t/many/f$i.png"; done
+expect 1 "verify: 301 files" "$here/verify-screenshots.sh" "$t/many"
+rm "$t/many/f301.png"
+expect 0 "verify: 300 files" env GITHUB_OUTPUT="$t/o" "$here/verify-screenshots.sh" "$t/many"
 
 mkdir "$t/inj"; png "$t/inj/$(printf 'a\n::error::pwned.png')"
 out="$("$here/verify-screenshots.sh" "$t/inj" 2>&1)"
