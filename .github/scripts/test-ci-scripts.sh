@@ -334,7 +334,7 @@ cat > "$sim/bin/xcrun" <<'EOF'
 d="$(dirname "$0")/.."; echo "$*" >> "$d/calls"
 [ "$2" = launch ] || exit 0
 n="$(head -n 1 "$d/times")"; sed 1d "$d/times" > "$d/rest"; [ -s "$d/rest" ] && mv "$d/rest" "$d/times"
-[ "$n" = x ] && exit 1
+[ "$n" = x ] && { echo "::error::no $d"; exit 1; }
 exec sleep "$n"
 EOF
 chmod +x "$sim/bin/xcrun"
@@ -342,14 +342,16 @@ settle() { # <launches wanted> <text wanted> <name> <times...>
   local want="$1" text="$2" name="$3" out rc n; shift 3; printf '%s\n' "$@" > "$sim/times"; : > "$sim/calls"
   out="$(PATH="$sim/bin:$PATH" QUICK_SECONDS=1 LIMIT_SECONDS=6 LAUNCH_SECONDS=3 PAUSE_SECONDS=0 bash "$here/settle-simulator.sh" ID 2>&1)"; rc=$?
   n="$(grep -c "simctl launch" "$sim/calls")"
-  if [ $rc -eq 0 ] && grep -qF "$text" <<< "$out" && { [ "$want" = any ] || [ "$n" = "$want" ]; }; then ok "settle-simulator.sh: $name"
+  if grep "simctl launch" "$sim/calls" | grep -qv " com\.apple\.Preferences$"; then bad "settle-simulator.sh: $name: it opened another app"
+  elif grep -qF "::error" <<< "$out"; then bad "settle-simulator.sh: $name: simctl's text reached the log as a command"
+  elif [ $rc -eq 0 ] && grep -qF "$text" <<< "$out" && { [ "$want" = any ] || [ "$n" = "$want" ]; }; then ok "settle-simulator.sh: $name"
   else bad "settle-simulator.sh: $name (rc=$rc, $n launches: $out)"; fi
 }
 settle 2 "settled after" "two quick launches are enough" 0
 settle 4 "settled after" "a slow launch starts the count again" 0 2.5 0 0
 settle 3 "settled after" "a failed launch is not a quick one" x 0 0
+settle 3 "s): error" "a failed launch says why" x 0 0
 settle any "::warning::" "a launch that hangs is stopped, and it gives up with a warning" 30
-grep -q "app.lingleaf" "$sim/calls" && bad "settle-simulator.sh: it opened Lingleaf" || ok "settle-simulator.sh: it never opens Lingleaf"
 rm -rf "$sim"
 grep -A1 -F 'simctl bootstatus "$UDID" -b' "$root/.github/workflows/ios.yml" | grep -qF 'bash .github/scripts/settle-simulator.sh "$UDID"' \
   && ok "ios.yml: the tests wait for the simulator to settle" || bad "ios.yml: the tests start before the simulator settles"

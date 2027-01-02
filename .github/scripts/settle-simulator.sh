@@ -18,12 +18,14 @@ while [ "$settled" -lt 2 ]; do
     exit 0
   fi
   before=$SECONDS
-  if perl -e 'alarm shift; exec @ARGV or exit 127' "$one" xcrun simctl launch --terminate-running-process "$udid" "$app" >/dev/null 2>&1; then
+  if said="$(perl -e 'alarm shift; exec @ARGV or exit 127' "$one" xcrun simctl launch --terminate-running-process "$udid" "$app" 2>&1)"; then
     took=$((SECONDS - before))
     echo "Settings opened in $took s"
     if [ "$took" -le "$quick" ]; then settled=$((settled + 1)); else settled=0; fi
   else
-    echo "Settings did not open ($((SECONDS - before)) s)"
+    # Why, as plain text: one short line that can't be a workflow command.
+    why="$(tail -n 1 <<< "$said" | LC_ALL=C tr -cd '[:alnum:] .,_()=-' | cut -c1-200)"
+    echo "Settings did not open ($((SECONDS - before)) s): $why"
     settled=0
   fi
   sleep "${PAUSE_SECONDS:-2}"
