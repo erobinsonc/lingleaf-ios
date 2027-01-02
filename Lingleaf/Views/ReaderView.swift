@@ -98,6 +98,10 @@ struct ReaderView: View {
     /// Whether the reader scrolls to follow the sentence being read; scrolling by hand stops it
     /// until that sentence is back on screen.
     @State private var following = true
+    /// The text is still, its place restored: when what is on screen is measured (`restingPlace`).
+    @State private var isAtRest = false
+    /// Counts the presses of Play and Previous sentence, which bring the sentence back on screen.
+    @State private var returns = 0
     /// When the bottom bar appears, VoiceOver moves to Pause: the button it was on is gone.
     @AccessibilityFocusState private var pauseFocused: Bool
 
@@ -215,7 +219,6 @@ struct ReaderView: View {
 
     private func reader(_ paragraphs: [String]) -> some View {
         let fontSize = model.state.settings.fontSize
-        let place = linePlace
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: fontSize * 0.9) {
@@ -232,7 +235,8 @@ struct ReaderView: View {
                                     AccessibilityRotorEntry(Text("\(word.word), learning"), textRange: word.range)
                                 }
                             }
-                            .background { voicePlace(index, paragraphs[index], place, proxy) }
+                            .background { voicePlace(index, paragraphs[index], proxy) }
+                            .background { restingPlace(index, paragraphs[index]) }
                             .background {
                                 // Measured once, when a word of this paragraph is tapped.
                                 if let selected = selection, selected.paragraph == index {
@@ -250,12 +254,6 @@ struct ReaderView: View {
                                 }
                             }
                             .id(index)
-                            // How much has been read follows the furthest paragraph seen, the last one included (the resume
-                            // place is the top one, which is never the last). Measured, its first line in view: the lazy stack
-                            // also prepares paragraphs below the screen, and a short story said 100% as it opened.
-                            .onGeometryChange(for: Bool.self) { place.isSeen($0.frame(in: .named(Self.readerSpace))) } action: { isSeen in
-                                if isSeen { model.library.markSeen(bookID, paragraph: index) }
-                            }
                             // Near the screen, as the lazy stack prepares it (not `onScrollVisibilityChange`, which with
                             // `scrollPosition(id:)` kept the app busy after a flick).
                             .onAppear { visible.indices.insert(index) }
@@ -271,17 +269,17 @@ struct ReaderView: View {
             .scrollPosition(id: $position, anchor: .top)
             // Scrolling by hand while reading aloud: stop following until the sentence is back.
             .onScrollPhaseChange { _, phase in
-                if phase == .interacting {
-                    visible.isMovedByHand = true
-                    following = false
-                } else if phase == .idle {
-                    visible.isMovedByHand = false
-                    if let current = reading?.current, visible.sentence == current { following = true }
-                }
+                if phase == .interacting { following = false }
+                isAtRest = phase == .idle
             }
             // The next sentence is in a paragraph off screen: bring it into view.
             .onChange(of: reading?.current?.paragraph) { _, paragraph in
                 guard let paragraph, following, !visible.indices.contains(paragraph) else { return }
+                withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(paragraph, anchor: UnitPoint(x: 0, y: 0.1)) }
+            }
+            // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
+            .onChange(of: returns) {
+                guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
                 withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(paragraph, anchor: UnitPoint(x: 0, y: 0.1)) }
             }
             .coordinateSpace(.named(Self.readerSpace))
@@ -296,6 +294,7 @@ struct ReaderView: View {
                 Task {
                     try? await Task.sleep(for: .milliseconds(500))
                     restored = true
+                    isAtRest = true
                 }
             }
         }
@@ -307,33 +306,44 @@ struct ReaderView: View {
         LinePlace(line: UIFontMetrics(forTextStyle: .body).scaledValue(for: model.state.settings.fontSize), height: viewportHeight)
     }
 
-    /// Behind the paragraph being read: each new sentence scrolls if it left the screen, and a scroll by hand tells whether
-    /// the sentence is still on it.
+    /// Behind the paragraph being read: each new sentence scrolls if it left the screen, and so does Play.
     @ViewBuilder
-    private func voicePlace(_ index: Int, _ text: String, _ place: LinePlace, _ proxy: ScrollViewProxy) -> some View {
+    private func voicePlace(_ index: Int, _ text: String, _ proxy: ScrollViewProxy) -> some View {
         if let current = reading?.current, current.paragraph == index {
-            let fraction = current.fraction(of: text)
             GeometryReader { geometry in
-                Color.clear.onChange(of: current, initial: true) {
-                    follow(current, in: geometry.frame(in: .named(Self.readerSpace)), text: text, proxy: proxy)
-                }
-            }
-            .onGeometryChange(for: Bool.self) {
-                place.isInView($0.frame(in: .named(Self.readerSpace)), at: fraction)
-            } action: { isInView in
-                noteSentence(current, isInView: isInView)
+                Color.clear
+                    .onChange(of: current, initial: true) {
+                        follow(current, in: geometry.frame(in: .named(Self.readerSpace)), text: text, proxy: proxy)
+                    }
+                    .onChange(of: returns) {
+                        follow(current, in: geometry.frame(in: .named(Self.readerSpace)), text: text, proxy: proxy)
+                    }
             }
         }
     }
 
-    /// The sentence being read came on screen or left it. On screen, the reader follows it (again), unless a hand is
-    /// moving the text: then once it rests.
-    private func noteSentence(_ sentence: SentencePosition, isInView: Bool) {
-        if isInView {
-            visible.sentence = sentence
-            if !visible.isMovedByHand { following = true }
-        } else if visible.sentence == sentence {
-            visible.sentence = nil
+    /// Measured once each time the text comes to rest, never while it moves: a measure of every paragraph during the scroll
+    /// (`onGeometryChange`), with `scrollPosition(id:)`, kept the app busy for good after a swipe.
+    @ViewBuilder
+    private func restingPlace(_ index: Int, _ text: String) -> some View {
+        if isAtRest {
+            GeometryReader { geometry in
+                Color.clear
+                    .onAppear { rested(index, in: geometry.frame(in: .named(Self.readerSpace)), text: text) }
+                    // The voice moves the text with no animation under Reduce Motion, and then no scroll comes to rest.
+                    .onChange(of: reading?.current) { rested(index, in: geometry.frame(in: .named(Self.readerSpace)), text: text) }
+            }
+        }
+    }
+
+    private func rested(_ index: Int, in frame: CGRect, text: String) {
+        // How much has been read follows the furthest paragraph seen, the last one included (the resume place is the top one,
+        // which is never the last). Its first line in view: the lazy stack also prepares paragraphs below the screen, and a
+        // short story said 100% as it opened.
+        if linePlace.isSeen(frame) { model.library.markSeen(bookID, paragraph: index) }
+        // The sentence being read is on screen after a scroll by hand: follow it again.
+        if let current = reading?.current, current.paragraph == index, linePlace.isInView(frame, at: current.fraction(of: text)) {
+            following = true
         }
     }
 
@@ -343,7 +353,8 @@ struct ReaderView: View {
     private func follow(_ sentence: SentencePosition, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
         guard viewportHeight > 0, !text.isEmpty else { return }
         let fraction = sentence.fraction(of: text)
-        noteSentence(sentence, isInView: linePlace.isInView(frame, at: fraction))
+        // Scrolled by hand before, and the voice is back on the screen.
+        if isAtRest, linePlace.isInView(frame, at: fraction) { following = true }
         guard following else { return }
         let sentenceY = frame.minY + frame.height * fraction
         guard sentenceY > viewportHeight * 0.85 || sentenceY < 0 else { return }
@@ -363,6 +374,7 @@ struct ReaderView: View {
             Button {
                 following = true
                 reading.previous()
+                returns += 1
             } label: {
                 Label(repeating ? LocalizedStringKey("Add previous sentence") : "Previous sentence", systemImage: "backward.end")
             }
@@ -372,6 +384,7 @@ struct ReaderView: View {
                 } else {
                     following = true
                     reading.play()
+                    returns += 1
                 }
             } label: {
                 if reading.isReading {
@@ -637,8 +650,4 @@ extension SentencePosition {
 /// switching each scroll feature off in turn on CI).
 final class VisibleParagraphs {
     var indices: Set<Int> = []
-    /// The sentence being read, while it is on screen.
-    var sentence: SentencePosition?
-    /// The learner is scrolling, until the text rests.
-    var isMovedByHand = false
 }

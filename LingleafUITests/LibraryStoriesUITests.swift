@@ -145,6 +145,7 @@ final class LibraryStoriesUITests: XCTestCase {
         XCTAssertGreaterThanOrEqual(progress(), reached)
         XCTAssertFalse(isAtTheBeginning(), "it opens where the learner was, not only with its bar as it was")
         for _ in 0..<4 { app.swipeUp() }
+        RunLoop.current.run(until: Date().addingTimeInterval(1))
         XCTAssertEqual(progress(), 100, "the last paragraph is on screen: the story is read")
     }
 
@@ -160,13 +161,37 @@ final class LibraryStoriesUITests: XCTestCase {
         XCTAssertFalse(later.exists && later.isHittable, "below the screen")
         app.buttons["Read aloud"].tap()
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        let top = app.links["sea"].firstMatch.frame.minY
         let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         middle.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46)),
                      withVelocity: .slow, thenHoldForDuration: 0.2)
+        XCTAssertLessThan(app.links["sea"].firstMatch.frame.minY, top, "the hand moved the text")
         XCTAssertFalse(later.exists && later.isHittable, "still below the screen: the scroll was a small one")
         let deadline = Date().addingTimeInterval(40)
         while Date() < deadline, !(later.exists && later.isHittable) { RunLoop.current.run(until: Date().addingTimeInterval(1)) }
         XCTAssertTrue(later.exists && later.isHittable, "the text went on with the voice")
+    }
+
+    /// Paused and scrolled away by hand: Play brings the sentence it reads back on screen (SPEC S6).
+    func testPlayBringsTheSentenceBackOnScreen() {
+        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        scroll(to: row("The Red Boat"))
+        row("The Red Boat").tap()
+        // Words that only the story's first two paragraphs have.
+        let words = ["sea", "ten", "brown", "morning", "warm", "blue", "waves"]
+        func isAtTheVoice() -> Bool { words.contains { app.links[$0].firstMatch.exists && app.links[$0].firstMatch.isHittable } }
+        XCTAssertTrue(app.links["brown"].firstMatch.waitForExistence(timeout: 10))
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        app.buttons["Read aloud"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        app.buttons["Pause"].tap()
+        XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5))
+        for _ in 0..<3 { app.swipeUp() }
+        XCTAssertFalse(isAtTheVoice(), "the paused sentence is off the screen")
+        app.buttons["Play"].tap()
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline, !isAtTheVoice() { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+        XCTAssertTrue(isAtTheVoice(), "Play shows the sentence it reads")
     }
 
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.

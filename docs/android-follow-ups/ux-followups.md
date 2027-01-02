@@ -74,3 +74,9 @@ Not done: item 15 (the maintainer does not understand "keep before[] of merged c
   `testProgressFollowsTheFurthestParagraphSeenAndNeverGoesBack`, `testAOneParagraphBookIsReadOnceItHasBeenOnScreen`,
   `testABookSavedBeforeFurthestParagraphLoadsWithItsPlaceAndAValueOutsideTheBookIsBroughtIn`,
   `testOpeningABookWhoseTextLostInvisibleParagraphsMovesTheFurthestParagraphToo`.
+
+## Following the voice after a scroll by hand (0.5.2)
+- **Rule (SPEC S6):** after a scroll by hand, the reader follows the voice again once the text rests with the sentence being
+  read on screen, or when a new sentence starts on screen. "Play" and "Previous sentence" always bring the sentence back.
+- **Android:** `ReaderScreen.kt` resumes as soon as the sentence's paragraph shows, even in the middle of the gesture. Measure
+  the sentence, not the paragraph, and wait until `LazyListState.isScrollInProgress` is false.
