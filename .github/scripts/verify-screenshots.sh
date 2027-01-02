@@ -7,8 +7,8 @@ set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 dir="${1:?directory}"
 out="${GITHUB_OUTPUT:-/dev/null}"
-# The tours of 0.5.1 make about 200 files: room for a few screens more, no further.
-max_files=240
+# The tours of 0.5.2 make about 270 files: room for a few screens more, no further.
+max_files=300
 max_bytes=$((5 * 1024 * 1024))
 max_total=$((50 * 1024 * 1024))
 total=0
