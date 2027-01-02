@@ -237,6 +237,12 @@ final class LibraryStoriesUITests: XCTestCase {
         alert.buttons["Continue"].tap()
         XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5), "the Library keeps saying it")
         XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label BEGINSWITH %@", "You removed")).firstMatch.exists)
+        // Said before the learner looks for a file, not after.
+        let notNow = app.alerts["Your library can't be opened right now. Import the book later."]
+        app.buttons["library-import"].tap()
+        XCTAssertTrue(notNow.waitForExistence(timeout: 5), "no file to choose: it says that it can't be imported now")
+        notNow.buttons["OK"].tap()
+        XCTAssertTrue(notNow.waitForNonExistence(timeout: 5))
         app.tabBars.buttons["Words"].tap()
         XCTAssertTrue(app.staticTexts["No words yet"].waitForExistence(timeout: 5), "the words can be read: nothing to say there")
         launch(["-ui-testing-locked-words"])

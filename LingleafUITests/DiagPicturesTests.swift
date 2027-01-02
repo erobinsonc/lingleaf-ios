@@ -7,7 +7,7 @@ final class DiagPicturesTests: XCTestCase {
     private func open(_ arguments: [String], dark: Bool, large: Bool = false) {
         app.terminate()
         XCUIDevice.shared.appearance = dark ? .dark : .light
-        app.launchArguments = ["-ui-testing"] + arguments + ["-AppleLanguages", "(es)", "-AppleLocale", "es_CO"]
+        app.launchArguments = ["-ui-testing"] + (dark ? ["-dark-mode"] : []) + arguments + ["-AppleLanguages", "(es)", "-AppleLocale", "es_CO"]
             + (large ? ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"] : [])
         app.launch()
         RunLoop.current.run(until: Date().addingTimeInterval(4))
@@ -39,6 +39,19 @@ final class DiagPicturesTests: XCTestCase {
             app.swipeUp(velocity: .slow)
             RunLoop.current.run(until: Date().addingTimeInterval(1))
         }
+        open([], dark: true, large: true)
+        app.swipeUp(velocity: .slow)
+        let level = app.buttons["library-level"].firstMatch
+        print("DIAG level \(level.label) | \(String(describing: level.value)) | \(level.frame)")
+        app.tapAtRest(level)
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        picture("level-menu-dark-ax5")
+        let easiest = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'A1' AND NOT (identifier == 'library-level')")).firstMatch
+        print("DIAG A1 in the menu \(easiest.exists)")
+        if easiest.exists { easiest.tap() }
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        picture("level-chosen-dark-ax5")
+        open(["-ui-testing-removed-story"], dark: false, large: true)
         let removed = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Cuentos quitados")).firstMatch
         for _ in 0..<25 where !(removed.exists && removed.isHittable) { app.swipeUp() }
         removed.tap()

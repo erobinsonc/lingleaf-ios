@@ -35,7 +35,7 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b > /dev/null
           bash .github/scripts/settle-simulator.sh "$UDID"
           RUNS=(build/Build/Products/*.xctestrun)
-          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" > test.log 2>&1 || true
+          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" "-only-testing:LingleafUITests/LibraryStoriesUITests/testALibraryThatCannotBeReadSaysSo" "-only-testing:LingleafUITests/LibraryStoriesUITests/testTheLevelMenuShowsTheStoriesOfThatLevel" > test.log 2>&1 || true
           grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 3000
       - name: What the app saw
         if: always()

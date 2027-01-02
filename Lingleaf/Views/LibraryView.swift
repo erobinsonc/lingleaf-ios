@@ -52,7 +52,7 @@ struct LibraryView: View {
                 }
             }
             .toolbar {
-                Button { importing = true } label: {
+                Button { chooseFile() } label: {
                     Label("Import your own book (.txt)", systemImage: "plus")
                 }
             }
@@ -71,20 +71,14 @@ struct LibraryView: View {
     private func stories(_ state: LibraryState) -> some View {
         let level = state.settings.storyLevel
         let stories = state.stories(level: level)
-        Picker("Level", selection: Binding(get: { level }, set: { choose($0) })) {
-            Text("All levels").tag(String?.none)
-            ForEach(BundledStory.levels, id: \.self) { Text(verbatim: GrammarLabels.level($0)).tag(String?.some($0)) }
-        }
-        .pickerStyle(.menu)
-        // On two lines at the largest text sizes its first letters touched the card's edge.
-        .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
-        .accessibilityIdentifier("library-level")
+        levelMenu(level)
+            .accessibilityIdentifier("library-level")
         ForEach(stories) { bookLink($0) }
         if stories.isEmpty, !state.booksAreLocked {
             Text(noStories(level))
                 .foregroundStyle(Brand.secondaryText)
         }
-        Button { importing = true } label: {
+        Button { chooseFile() } label: {
             Label("Import your own book (.txt)", systemImage: "square.and.arrow.down")
         }
         .accessibilityIdentifier("library-import")
@@ -96,6 +90,37 @@ struct LibraryView: View {
         Text(Credits.storiesNotice)
             .font(.footnote)
             .foregroundStyle(Brand.secondaryText)
+    }
+
+    /// The system's row gives the menu the height of one line: at the largest text sizes "All levels" takes two, and "Level"
+    /// touched the card's edge. There the row is drawn here, with the same menu.
+    @ViewBuilder
+    private func levelMenu(_ level: String?) -> some View {
+        let picker = Picker("Level", selection: Binding(get: { level }, set: { choose($0) })) {
+            Text("All levels").tag(String?.none)
+            ForEach(BundledStory.levels, id: \.self) { Text(verbatim: GrammarLabels.level($0)).tag(String?.some($0)) }
+        }
+        if typeSize.isAccessibilitySize {
+            let chosen = level.map { Text(verbatim: GrammarLabels.level($0)) } ?? Text("All levels")
+            Menu {
+                picker.pickerStyle(.inline).labelsHidden()
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Level").foregroundStyle(Color.primary)
+                    HStack {
+                        chosen.multilineTextAlignment(.leading)
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small).accessibilityHidden(true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text("Level"))
+            .accessibilityValue(chosen)
+        } else {
+            picker.pickerStyle(.menu)
+        }
     }
 
     private func bookLink(_ book: Book) -> some View {
@@ -119,13 +144,23 @@ struct LibraryView: View {
         }
     }
 
+    /// Says that nothing can be imported now before the learner looks for a file, not after.
+    private func chooseFile() {
+        imported = nil
+        if canImport() { importing = true }
+    }
+
+    /// With the library unreadable an imported book would be gone when it opens again.
+    private func canImport() -> Bool {
+        guard model.state.booksAreLocked else { return true }
+        message = String(localized: "Your library can't be opened right now. Import the book later.")
+        return false
+    }
+
     private func importFile(_ result: Result<URL, Error>) {
         imported = nil
-        // It would be gone when the library opens again.
-        guard !model.state.booksAreLocked else {
-            message = String(localized: "Your library can't be opened right now. Import the book later.")
-            return
-        }
+        // It can have become unreadable since the file was chosen.
+        guard canImport() else { return }
         do {
             let url = try result.get()
             let access = url.startAccessingSecurityScopedResource()
