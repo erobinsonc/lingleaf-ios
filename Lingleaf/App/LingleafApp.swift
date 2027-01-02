@@ -193,6 +193,12 @@ final class AppModel {
         let speaker = Speaker()
         let storage = FileStorage(directory: dir)
         if UITestMode.arguments.contains("-ui-testing-own-books") { Library.storeOwnBooksForUITests(in: storage) }
+        if UITestMode.arguments.contains("-ui-testing-locked-words") {
+            // A learner who used the app before: with a file locked, a library without stories gets none (`addNewStories`).
+            let earlier = Library(storage: storage)
+            earlier.load()
+            earlier.addNewStories(text: Self.storyText)
+        }
         for name in ["books", "words"] where UITestMode.arguments.contains("-ui-testing-locked-\(name)") {
             // A folder at the file's name: it is there and can't be read.
             try? FileManager.default.createDirectory(at: dir.appending(path: "\(name).json"), withIntermediateDirectories: true)

@@ -145,13 +145,13 @@ final class LingleafUITests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Words put back as before"].waitForExistence(timeout: 5))
     }
 
-    /// About says the recommended books are public domain worldwide; the US-only notice is for search results.
-    func testAboutSaysTheRecommendedBooksArePublicDomainWorldwide() {
+    /// About says where the app's own stories come from. The app offers no other books, so it promises nothing about them.
+    func testAboutSaysWhereTheStoriesComeFrom() {
         app.tabBars.buttons["Settings"].tap()
-        let worldwide = app.staticTexts["Recommended books are public domain worldwide."]
-        for _ in 0..<8 where !worldwide.exists { app.swipeUp() }
-        XCTAssertTrue(worldwide.exists)
-        XCTAssertFalse(app.staticTexts["Project Gutenberg books are public domain in the US. Elsewhere, check your country's laws."].exists)
+        let stories = app.staticTexts["Our stories were written with AI help. Anyone can use them freely."]
+        for _ in 0..<8 where !stories.exists { app.swipeUp() }
+        XCTAssertTrue(stories.exists)
+        XCTAssertFalse(app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", "Gutenberg")).firstMatch.exists)
     }
 
     /// A fast flick in the reader must leave the app idle: it used to stay busy for minutes (every

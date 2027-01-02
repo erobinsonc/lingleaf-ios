@@ -123,12 +123,21 @@ extension LingleafUITests {
         try visit("Your books", true)
         app.navigationBars.buttons.element(boundBy: 0).tap()
         // The shortest level: the link is below the stories.
-        app.tapAtRest(app.buttons["library-level"].firstMatch)
+        let level = app.buttons["library-level"].firstMatch
+        dragDown(to: level)
+        app.tapAtRest(level)
         app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A1 ")).firstMatch.tap()
         let removed = app.buttons["library-removed-stories"]
+        dragDown(to: removed)
         app.tapAtRest(removed)
         XCTAssertTrue(app.navigationBars["Removed stories"].waitForExistence(timeout: 10))
         try visit("Removed stories", true)
+    }
+
+    /// Goes down a list to an element below, a third of a screen at a time and held so it does not glide: at the largest size a
+    /// flick carried the level menu from below the screen to above it, each way, and it was never seen (run 53236226302).
+    private func dragDown(to element: XCUIElement) {
+        for _ in 0..<40 where !element.exists { drag(from: 0.7, to: 0.4, held: true) }
     }
 
     /// Drags the open word card to full height. A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll
