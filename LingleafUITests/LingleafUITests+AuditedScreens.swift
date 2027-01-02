@@ -83,7 +83,15 @@ extension LingleafUITests {
         // The audit has just changed the text size and put it back: the page can still be moving (run 52895005228).
         app.tapAtRest(app.links["beach"].firstMatch)
         let cardOpened = app.buttons["Save word"].waitForExistence(timeout: 10)
-        if !cardOpened { app.logWhatIsInFront("no word card after tapping \"beach\"") }
+        if !cardOpened {
+            app.logWhatIsInFront("no word card after tapping \"beach\"")
+            // Cause unknown (0 in 146 tries, twice in CI). For the log only, the test fails all the same: was one tap lost, or
+            // does the page no longer answer?
+            let beach = app.links["beach"].firstMatch
+            print("LOSTTAP frame \(beach.frame), hittable \(beach.isHittable)")
+            beach.tap()
+            print("LOSTTAP a second tap opens the card: \(app.buttons["Save word"].waitForExistence(timeout: 10))")
+        }
         XCTAssertTrue(cardOpened, "the word card opens")
         // The card as learners first see it: half height, on iOS 26 a glass sheet over the book.
         try visit("Word card (half height)", false)
