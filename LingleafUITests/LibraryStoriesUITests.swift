@@ -198,6 +198,31 @@ final class LibraryStoriesUITests: XCTestCase {
         let deadline = Date().addingTimeInterval(10)
         while Date() < deadline, !isAtTheVoice() { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
         XCTAssertTrue(isAtTheVoice(), "Play shows the sentence it reads")
+        // Once it went back to where the hand had left it, as soon as the scroll ended.
+        RunLoop.current.run(until: Date().addingTimeInterval(2))
+        XCTAssertTrue(isAtTheVoice(), "and the text stays there")
+    }
+
+    /// A word tapped while reading aloud moves up, clear of its card (SPEC S17), and the sentence being read doesn't bring it
+    /// down again.
+    func testAWordTappedWhileReadingAloudStaysAboveItsCard() {
+        launch()
+        scroll(to: row("The Red Boat"))
+        row("The Red Boat").tap()
+        let word = app.links["barks"].firstMatch
+        XCTAssertTrue(word.waitForExistence(timeout: 10))
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        app.buttons["Read aloud"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        let height = app.windows.firstMatch.frame.height
+        XCTAssertGreaterThan(word.frame.midY, height * 0.45, "its card would cover it")
+        word.tap()
+        XCTAssertTrue(app.buttons["Save word"].waitForExistence(timeout: 10))
+        RunLoop.current.run(until: Date().addingTimeInterval(2))
+        // The text is out of reach behind the card: it is measured once the card is closed, and nothing moves it then.
+        app.buttons["I know it"].tap()
+        XCTAssertTrue(app.buttons["I know it"].waitForNonExistence(timeout: 10), "the card closes")
+        XCTAssertLessThan(word.frame.midY, height * 0.4, "the tapped word stayed above its card")
     }
 
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
