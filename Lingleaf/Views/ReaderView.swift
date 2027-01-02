@@ -214,6 +214,7 @@ struct ReaderView: View {
         }
         .onChange(of: position) { _, newValue in
             if restored, let newValue { model.library.updateProgress(bookID, paragraph: newValue) }
+            Diag.log("POSITION \(String(describing: newValue))")
             // A jump with no animation (Reduce Motion) has no scroll phase.
             measureAtRest()
         }
@@ -258,8 +259,14 @@ struct ReaderView: View {
                             .id(index)
                             // Near the screen, as the lazy stack prepares it (not `onScrollVisibilityChange`, which with
                             // `scrollPosition(id:)` kept the app busy after a flick).
-                            .onAppear { visible.indices.insert(index) }
-                            .onDisappear { visible.indices.remove(index) }
+                            .onAppear {
+                                Diag.log("HERE \(index)")
+                                visible.indices.insert(index)
+                            }
+                            .onDisappear {
+                                Diag.log("GONE \(index)")
+                                visible.indices.remove(index)
+                            }
                     }
                 }
                 .scrollTargetLayout()
@@ -278,7 +285,9 @@ struct ReaderView: View {
             }
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
+                Diag.log("RETURN current=\(String(describing: reading?.current)) indices=\(visible.indices.sorted()) position=\(String(describing: position)) moving=\(visible.isMoving)")
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
+                Diag.log("SCROLL far to \(paragraph)")
                 withAnimation(reduceMotion ? nil : .default) { proxy.scrollTo(paragraph, anchor: UnitPoint(x: 0, y: 0.1)) }
             }
             .coordinateSpace(.named(Self.readerSpace))
@@ -382,6 +391,7 @@ struct ReaderView: View {
         let fraction = sentence.fraction(of: text)
         // Scrolled by hand before, and the voice is back on the screen.
         if !visible.isMoving, linePlace.isInView(frame, at: fraction) { following = true }
+        Diag.log("FOLLOW \(sentence) frame=\(frame) height=\(viewportHeight) following=\(following) moving=\(visible.isMoving)")
         guard following else { return }
         let sentenceY = frame.minY + frame.height * fraction
         guard sentenceY > viewportHeight * 0.85 || sentenceY < 0 else { return }

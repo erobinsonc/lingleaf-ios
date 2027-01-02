@@ -151,25 +151,28 @@ final class LibraryStoriesUITests: XCTestCase {
 
     /// A small scroll by hand leaves the sentence being read on screen: the reader goes on following the voice (SPEC S6).
     func testReadingAloudIsFollowedAfterASmallScroll() {
-        // Large text, so the voice leaves the first screen after a few sentences.
-        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        // The largest text: the story's first paragraph alone is taller than the screen.
+        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         scroll(to: row("The Red Boat"))
         row("The Red Boat").tap()
-        let later = app.links["waves"].firstMatch
-        XCTAssertTrue(app.links["brown"].firstMatch.waitForExistence(timeout: 10))
+        // Near the start of each sentence of the second paragraph, and nowhere else in the story.
+        let words = ["morning", "warm", "blue", "likes"]
+        func isFurtherOn() -> Bool { words.contains { app.links[$0].firstMatch.exists && app.links[$0].firstMatch.isHittable } }
+        let house = app.links["house"].firstMatch
+        XCTAssertTrue(house.waitForExistence(timeout: 10))
         RunLoop.current.run(until: Date().addingTimeInterval(1.5))
-        XCTAssertFalse(later.exists && later.isHittable, "below the screen")
+        XCTAssertFalse(isFurtherOn(), "the second paragraph is below the screen")
         app.buttons["Read aloud"].tap()
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
-        let top = app.links["sea"].firstMatch.frame.minY
+        let top = house.frame.minY
         let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
         middle.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46)),
                      withVelocity: .slow, thenHoldForDuration: 0.2)
-        XCTAssertLessThan(app.links["sea"].firstMatch.frame.minY, top, "the hand moved the text")
-        XCTAssertFalse(later.exists && later.isHittable, "still below the screen: the scroll was a small one")
+        XCTAssertLessThan(house.frame.minY, top, "the hand moved the text")
+        XCTAssertFalse(isFurtherOn(), "still below the screen: the scroll was a small one")
         let deadline = Date().addingTimeInterval(40)
-        while Date() < deadline, !(later.exists && later.isHittable) { RunLoop.current.run(until: Date().addingTimeInterval(1)) }
-        XCTAssertTrue(later.exists && later.isHittable, "the text went on with the voice")
+        while Date() < deadline, !isFurtherOn() { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+        XCTAssertTrue(isFurtherOn(), "the text went on with the voice")
     }
 
     /// Paused and scrolled away by hand: Play brings the sentence it reads back on screen (SPEC S6).
