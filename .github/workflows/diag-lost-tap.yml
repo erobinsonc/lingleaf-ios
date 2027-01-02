@@ -8,13 +8,14 @@ permissions:
 jobs:
   taps:
     name: taps ${{ matrix.test }}
-    runs-on: macos-15
+    runs-on: ${{ matrix.machine }}
     timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {test: reader-reduce-motion, only: "LibraryStoriesUITests", reduce: "1"}
+          - {test: reader-reduce-motion, only: "LibraryStoriesUITests", reduce: "1", machine: macos-15}
+          - {test: reader-reduce-motion-26, only: "LibraryStoriesUITests", reduce: "1", machine: macos-26}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
