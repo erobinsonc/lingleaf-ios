@@ -274,12 +274,12 @@ struct ReaderView: View {
             // The next sentence is in a paragraph off screen: bring it into view.
             .onChange(of: reading?.current?.paragraph) { _, paragraph in
                 guard let paragraph, following, !visible.indices.contains(paragraph) else { return }
-                jump(to: paragraph)
+                jump(to: paragraph, proxy)
             }
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
-                jump(to: paragraph)
+                jump(to: paragraph, proxy)
             }
             .coordinateSpace(.named(Self.readerSpace))
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
@@ -383,10 +383,15 @@ struct ReaderView: View {
     }
 
     /// Scrolls to a paragraph that may not be prepared. By `position`, never by the proxy: the proxy leaves `position` on the
-    /// old paragraph, and the next redraw took the text back there.
-    private func jump(to paragraph: Int) {
+    /// old paragraph, and the next redraw took the text back there. That old paragraph can be the one to go to (the text
+    /// followed the voice from it, by the proxy): setting it again moves nothing, and there the proxy is right.
+    private func jump(to paragraph: Int, _ proxy: ScrollViewProxy) {
         visible.broughtBack = nil
-        withAnimation(reduceMotion ? nil : .default) { position = paragraph }
+        withAnimation(reduceMotion ? nil : .default) {
+            if position == paragraph { proxy.scrollTo(paragraph, anchor: .top) } else { position = paragraph }
+        }
+        // With no animation there is no scroll phase, and here no change of `position` either.
+        if reduceMotion { measureAtRest() }
     }
 
     /// Keeps the sentence being read on screen: when it starts below 85 % of the visible
