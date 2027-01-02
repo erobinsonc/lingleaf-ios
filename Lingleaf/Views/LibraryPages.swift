@@ -48,6 +48,8 @@ struct RemovedStoriesView: View {
             }
         }
         .navigationTitle("Removed stories")
+        // A large title is one line, cut at the largest text sizes ("Removed st…").
+        .navigationBarTitleDisplayMode(typeSize.isAccessibilitySize ? .inline : .automatic)
         .alert("“\(failed)” can't be put back right now. Try again later.", isPresented: $hasFailed) {
             Button("OK", role: .cancel) {}
         }

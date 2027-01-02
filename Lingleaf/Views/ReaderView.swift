@@ -398,7 +398,6 @@ struct ReaderView: View {
     /// old paragraph, and the next redraw took the text back there. That old paragraph can be the one to go to (the text
     /// followed the voice from it, by the proxy): setting it again moves nothing, and there the proxy is right.
     private func jump(to paragraph: Int, _ proxy: ScrollViewProxy) {
-        Diag.log("JUMP \(paragraph) position=\(String(describing: position)) reduce=\(reduceMotion)")
         visible.owesSentence = true
         visible.settled = nil
         withAnimation(reduceMotion ? nil : .default) {

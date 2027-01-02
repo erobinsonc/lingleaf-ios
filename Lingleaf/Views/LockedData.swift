@@ -6,7 +6,8 @@ import LingleafCore
 extension View {
     func lockedDataAlert(_ model: AppModel, _ grammar: GrammarModel) -> some View {
         alert("Some of your data can't be opened", isPresented: Bindable(model).showsLockedAlert) {
-            Button("Try again") { model.readLockedFiles(grammar, asked: true) }.keyboardShortcut(.defaultAction)
+            // No `.defaultAction`: iOS 26 fills that button with the tint and writes on it in white, 1.7:1 on the dark mode's mint.
+            Button("Try again") { model.readLockedFiles(grammar, asked: true) }
             Button("Continue", role: .cancel) {}
         } message: {
             // swiftlint:disable:next line_length
