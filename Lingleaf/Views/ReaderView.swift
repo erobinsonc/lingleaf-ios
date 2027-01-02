@@ -270,7 +270,7 @@ struct ReaderView: View {
             }
             .scrollPosition(id: $position, anchor: .top)
             // Scrolling by hand while reading aloud: stop following until the sentence is back.
-            .onScrollPhaseChange { _, phase in scrolled(phase) }
+            .onScrollPhaseChange { _, phase in scrolled(phase, proxy) }
             // The next sentence is in a paragraph off screen: bring it into view.
             .onChange(of: reading?.current?.paragraph) { _, paragraph in
                 guard let paragraph, following, !visible.indices.contains(paragraph) else { return }
@@ -278,8 +278,6 @@ struct ReaderView: View {
             }
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
-                visible.owesSentence = true
-                visible.settled = nil
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
                 jump(to: paragraph, proxy)
             }
@@ -347,7 +345,7 @@ struct ReaderView: View {
         }
     }
 
-    private func scrolled(_ phase: ScrollPhase) {
+    private func scrolled(_ phase: ScrollPhase, _ proxy: ScrollViewProxy) {
         if phase == .interacting {
             following = false
             visible.owesSentence = false
@@ -359,7 +357,14 @@ struct ReaderView: View {
             if rests > 0 { rests = 0 }
         case .idle where visible.isMoving:
             visible.isMoving = false
-            measureAtRest()
+            // Play during a flick, and the flick took the sentence's paragraph away: no row is left to bring it back. Once.
+            if visible.owesSentence, selection == nil, let current = reading?.current, visible.settled != current,
+               !visible.indices.contains(current.paragraph) {
+                jump(to: current.paragraph, proxy)
+                visible.settled = current
+            } else {
+                measureAtRest()
+            }
         default: // A finger on the screen that hasn't moved the text.
             break
         }
@@ -437,7 +442,7 @@ struct ReaderView: View {
             Button {
                 following = true
                 reading.previous()
-                returns += 1
+                bringSentenceBack()
             } label: {
                 Label(repeating ? LocalizedStringKey("Add previous sentence") : "Previous sentence", systemImage: "backward.end")
             }
@@ -447,7 +452,7 @@ struct ReaderView: View {
                 } else {
                     following = true
                     reading.play()
-                    returns += 1
+                    bringSentenceBack()
                 }
             } label: {
                 if reading.isReading {
@@ -471,6 +476,15 @@ struct ReaderView: View {
         guard let paragraphs, let start = ReadAloud.start(paragraphs, paragraph, offset: offset) else { return }
         following = true
         reading?.read(paragraphs, from: start)
+        // The same sentence as before, paused, is no new one: nothing else would bring it back.
+        bringSentenceBack()
+    }
+
+    /// The learner asked for the voice: its sentence comes back on screen, now or when the text comes to rest.
+    private func bringSentenceBack() {
+        visible.owesSentence = true
+        visible.settled = nil
+        returns += 1
     }
 
     /// The card covers up to 70 % of the reader (`CardHeight`): when the tapped word is
