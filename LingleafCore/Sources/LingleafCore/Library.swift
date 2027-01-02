@@ -24,9 +24,10 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     /// nor deleted.
     var hasOwnText: Bool { fileName.hasPrefix("book-") }
 
-    /// Its place kept inside the book, whatever a restored file says.
+    /// Its length a length and its place inside the book, whatever a restored file says.
     func bounded() -> Book {
         var book = self
+        book.paragraphCount = max(paragraphCount, 0)
         book.progressParagraph = min(max(progressParagraph, 0), max(paragraphCount, 1) - 1)
         book.furthestParagraph = furthestParagraph.map { min(max($0, 0), max(paragraphCount, 1) - 1) }
         return book
@@ -236,7 +237,8 @@ public final class Library {
         var ids: Set<String> = []
         loaded.words = (decode([VocabWord].self, "words.json") ?? []).map { $0.bounded() }
             .filter { !$0.word.isEmpty && ids.insert($0.id).inserted }
-        loaded.readingLog = decode([String: Int].self, "reading-log.json") ?? [:]
+        // No day has more seconds than these: a huge number in a restored file would overflow at the next minute read.
+        loaded.readingLog = (decode([String: Int].self, "reading-log.json") ?? [:]).mapValues { min(max($0, 0), 86_400) }
         loaded.settings = (decode(Settings.self, "settings.json") ?? Settings()).bounded()
         loaded.corrections = loadCorrections()?.corrections ?? []
         loaded.lockedFiles = locked
