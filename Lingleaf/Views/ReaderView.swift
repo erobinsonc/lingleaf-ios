@@ -98,7 +98,7 @@ struct ReaderView: View {
     /// Whether the reader scrolls to follow the sentence being read; scrolling by hand stops it
     /// until that sentence is back on screen.
     @State private var following = true
-    /// Counts the times the text came to rest in a new place: what is on screen is measured then (`restingPlace`).
+    /// Counts the measures of what is on screen since the text came to rest (`restingPlace`); 0 while it moves.
     @State private var rests = 0
     /// Counts the presses of Play and Previous sentence, which bring the sentence back on screen.
     @State private var returns = 0
@@ -346,6 +346,8 @@ struct ReaderView: View {
         switch phase {
         case .interacting, .decelerating, .animating:
             visible.isMoving = true
+            // No row keeps its measure while the text moves.
+            if rests > 0 { rests = 0 }
         case .idle where visible.isMoving:
             visible.isMoving = false
             measureAtRest()
