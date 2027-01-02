@@ -70,14 +70,8 @@ struct LibraryView: View {
     private func stories(_ state: LibraryState) -> some View {
         let level = state.settings.storyLevel
         let stories = state.stories(level: level)
-        Picker("Level", selection: Binding(get: { level }, set: { choose($0) })) {
-            Text("All levels").tag(String?.none)
-            ForEach(BundledStory.levels, id: \.self) { Text(verbatim: GrammarLabels.level($0)).tag(String?.some($0)) }
-        }
-        .pickerStyle(.menu)
-        // On two lines at the largest text sizes its first letters touched the card's edge.
-        .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
-        .accessibilityIdentifier("library-level")
+        levelMenu(level)
+            .accessibilityIdentifier("library-level")
         ForEach(stories) { bookLink($0) }
         if stories.isEmpty, !state.booksAreLocked {
             Text(noStories(level))
@@ -95,6 +89,37 @@ struct LibraryView: View {
         Text(Credits.storiesNotice)
             .font(.footnote)
             .foregroundStyle(Brand.secondaryText)
+    }
+
+    /// The system's row gives the menu the height of one line: at the largest text sizes "All levels" takes two, and "Level"
+    /// touched the card's edge. There the row is drawn here, with the same menu.
+    @ViewBuilder
+    private func levelMenu(_ level: String?) -> some View {
+        let picker = Picker("Level", selection: Binding(get: { level }, set: { choose($0) })) {
+            Text("All levels").tag(String?.none)
+            ForEach(BundledStory.levels, id: \.self) { Text(verbatim: GrammarLabels.level($0)).tag(String?.some($0)) }
+        }
+        if typeSize.isAccessibilitySize {
+            let chosen = level.map { Text(verbatim: GrammarLabels.level($0)) } ?? Text("All levels")
+            Menu {
+                picker.pickerStyle(.inline).labelsHidden()
+            } label: {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Level").foregroundStyle(Color.primary)
+                    HStack {
+                        chosen.multilineTextAlignment(.leading)
+                        Spacer(minLength: 8)
+                        Image(systemName: "chevron.up.chevron.down").imageScale(.small).accessibilityHidden(true)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+            }
+            .accessibilityLabel(Text("Level"))
+            .accessibilityValue(chosen)
+        } else {
+            picker.pickerStyle(.menu)
+        }
     }
 
     private func bookLink(_ book: Book) -> some View {
