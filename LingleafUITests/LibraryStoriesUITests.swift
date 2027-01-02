@@ -148,6 +148,27 @@ final class LibraryStoriesUITests: XCTestCase {
         XCTAssertEqual(progress(), 100, "the last paragraph is on screen: the story is read")
     }
 
+    /// A small scroll by hand leaves the sentence being read on screen: the reader goes on following the voice (SPEC S6).
+    func testReadingAloudIsFollowedAfterASmallScroll() {
+        // Large text, so the voice leaves the first screen after a few sentences.
+        launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityL"])
+        scroll(to: row("The Red Boat"))
+        row("The Red Boat").tap()
+        let later = app.links["waves"].firstMatch
+        XCTAssertTrue(app.links["brown"].firstMatch.waitForExistence(timeout: 10))
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        XCTAssertFalse(later.exists && later.isHittable, "below the screen")
+        app.buttons["Read aloud"].tap()
+        XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46)),
+                     withVelocity: .slow, thenHoldForDuration: 0.2)
+        XCTAssertFalse(later.exists && later.isHittable, "still below the screen: the scroll was a small one")
+        let deadline = Date().addingTimeInterval(40)
+        while Date() < deadline, !(later.exists && later.isHittable) { RunLoop.current.run(until: Date().addingTimeInterval(1)) }
+        XCTAssertTrue(later.exists && later.isHittable, "the text went on with the voice")
+    }
+
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.
     func testALibraryThatCannotBeReadSaysSo() {
         launch(["-ui-testing-locked-books"])
