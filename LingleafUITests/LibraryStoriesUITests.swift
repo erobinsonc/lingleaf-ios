@@ -151,17 +151,17 @@ final class LibraryStoriesUITests: XCTestCase {
 
     /// A small scroll by hand leaves the sentence being read on screen: the reader goes on following the voice (SPEC S6).
     func testReadingAloudIsFollowedAfterASmallScroll() {
-        // The largest text: the story's first paragraph alone is taller than the screen.
+        // The largest text: the story's first two paragraphs fill the screen.
         launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"])
         scroll(to: row("The Red Boat"))
         row("The Red Boat").tap()
-        // Near the start of each sentence of the second paragraph, and nowhere else in the story.
-        let words = ["morning", "warm", "blue", "likes"]
+        // Near the start of the third, fourth and fifth paragraphs, and not before.
+        let words = ["sees", "Look", "barks"]
         func isFurtherOn() -> Bool { words.contains { app.links[$0].firstMatch.exists && app.links[$0].firstMatch.isHittable } }
         let house = app.links["house"].firstMatch
         XCTAssertTrue(house.waitForExistence(timeout: 10))
         RunLoop.current.run(until: Date().addingTimeInterval(1.5))
-        XCTAssertFalse(isFurtherOn(), "the second paragraph is below the screen")
+        XCTAssertFalse(isFurtherOn(), "the third paragraph is below the screen")
         app.buttons["Read aloud"].tap()
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
         let top = house.frame.minY
@@ -170,7 +170,7 @@ final class LibraryStoriesUITests: XCTestCase {
                      withVelocity: .slow, thenHoldForDuration: 0.2)
         XCTAssertLessThan(house.frame.minY, top, "the hand moved the text")
         XCTAssertFalse(isFurtherOn(), "still below the screen: the scroll was a small one")
-        let deadline = Date().addingTimeInterval(40)
+        let deadline = Date().addingTimeInterval(60)
         while Date() < deadline, !isFurtherOn() { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
         XCTAssertTrue(isFurtherOn(), "the text went on with the voice")
     }

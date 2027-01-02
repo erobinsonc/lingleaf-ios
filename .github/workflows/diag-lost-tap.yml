@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [testPlayBringsTheSentenceBackOnScreen, testReadingAloudIsFollowedAfterASmallScroll]
+        test: [LibraryStoriesUITests/testPlayBringsTheSentenceBackOnScreen, LibraryStoriesUITests/testReadingAloudIsFollowedAfterASmallScroll, DiagLostTapTests/testSameLaunch, LingleafUITests/testAccessibilityAudit]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -33,8 +33,8 @@ jobs:
           xcrun simctl bootstatus "$UDID" -b > /dev/null
           bash .github/scripts/settle-simulator.sh "$UDID"
           RUNS=(build/Build/Products/*.xctestrun)
-          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/LibraryStoriesUITests/$TEST" > test.log 2>&1 || true
-          grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 250
+          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" > test.log 2>&1 || true
+          grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 400
       - name: What the app saw
         if: always()
         run: tail -n 6000 /tmp/lingleaf-diag.log || echo "nothing logged"
