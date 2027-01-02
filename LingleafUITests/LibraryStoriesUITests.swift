@@ -178,12 +178,15 @@ final class LibraryStoriesUITests: XCTestCase {
         scroll(to: row("The Red Boat"))
         row("The Red Boat").tap()
         // Words that only the story's first two paragraphs have.
-        let words = ["sea", "ten", "brown", "morning", "warm", "blue", "waves"]
+        let words = ["ten", "brown", "morning", "warm", "blue", "waves"]
         func isAtTheVoice() -> Bool { words.contains { app.links[$0].firstMatch.exists && app.links[$0].firstMatch.isHittable } }
         XCTAssertTrue(app.links["brown"].firstMatch.waitForExistence(timeout: 10))
         RunLoop.current.run(until: Date().addingTimeInterval(1.5))
         app.buttons["Read aloud"].tap()
         XCTAssertTrue(app.buttons["Pause"].waitForExistence(timeout: 5))
+        // Repeating, the voice stays on its sentence: only Play can bring the text back.
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Repeat sentence")).firstMatch.tap()
+        XCTAssertTrue(app.staticTexts["Repeating 1 sentence"].waitForExistence(timeout: 5))
         app.buttons["Pause"].tap()
         XCTAssertTrue(app.buttons["Play"].waitForExistence(timeout: 5))
         for _ in 0..<3 { app.swipeUp() }
