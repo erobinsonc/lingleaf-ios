@@ -42,6 +42,36 @@ final class DiagLostTapTests: XCTestCase {
         print("DIAG same TOTAL lost \(lost) of 60")
     }
 
+    /// A long stretch on repeat starts again at a paragraph far above, the one `position` still holds.
+    func testLoopGoesBackFar() {
+        continueAfterFailure = true
+        app.launchArguments = ["-ui-testing", "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+                               "-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        let story = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "The Red Boat")).firstMatch
+        for _ in 0..<8 where !(story.exists && story.isHittable) { app.swipeUp() }
+        story.tap()
+        _ = app.links["house"].firstMatch.waitForExistence(timeout: 10)
+        RunLoop.current.run(until: Date().addingTimeInterval(1.5))
+        app.buttons["Read aloud"].tap()
+        let middle = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.46)),
+                     withVelocity: .slow, thenHoldForDuration: 0.2)
+        let far = app.links["barks"].firstMatch
+        let deadline = Date().addingTimeInterval(90)
+        while Date() < deadline, !(far.exists && far.isHittable) { RunLoop.current.run(until: Date().addingTimeInterval(0.5)) }
+        print("DIAG loop reached barks: \(far.exists)")
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "Repeat sentence")).firstMatch.tap()
+        let add = app.buttons["Add previous sentence"]
+        for _ in 0..<16 where add.waitForExistence(timeout: 3) && add.isEnabled { add.tap() }
+        let house = app.links["house"].firstMatch
+        for second in 0..<100 {
+            let seen = house.exists && house.isHittable
+            print("DIAG loop \(second) house \(seen) barks \(far.exists && far.isHittable)")
+            RunLoop.current.run(until: Date().addingTimeInterval(1))
+        }
+    }
+
     private func run(_ name: String, rounds: Int, before: () -> Void) {
         continueAfterFailure = true
         var lost = 0

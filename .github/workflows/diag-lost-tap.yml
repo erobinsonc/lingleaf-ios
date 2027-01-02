@@ -13,7 +13,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        test: [LibraryStoriesUITests/testReadingAloudIsFollowedAfterASmallScroll, DiagLostTapTests/testSameLaunch]
+        include:
+          - {test: reader, only: "LibraryStoriesUITests"}
+          - {test: reader-reduce-motion, only: "LibraryStoriesUITests", reduce: "1"}
+          - {test: loop-far, only: "DiagLostTapTests/testLoopGoesBackFar"}
+          - {test: word-with-the-code-before, only: "LibraryStoriesUITests/testAWordTappedWhileReadingAloudStaysAboveItsCard", before: "1"}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -23,18 +27,22 @@ jobs:
         run: brew install xcodegen
       - name: Test
         env:
-          TEST: ${{ matrix.test }}
+          TEST: ${{ matrix.only }}
+          REDUCE: ${{ matrix.reduce }}
+          BEFORE: ${{ matrix.before }}
         run: |
           set -o pipefail
+          if [ -n "$BEFORE" ]; then cp .github/ReaderView.before.txt Lingleaf/Views/ReaderView.swift; fi
           xcodegen generate
           read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py)
           xcodebuild build-for-testing -project Lingleaf.xcodeproj -scheme Lingleaf -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
           xcrun simctl boot "$UDID" || true
           xcrun simctl bootstatus "$UDID" -b > /dev/null
+          if [ -n "$REDUCE" ]; then xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; fi
           bash .github/scripts/settle-simulator.sh "$UDID"
           RUNS=(build/Build/Products/*.xctestrun)
           xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" > test.log 2>&1 || true
-          grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 400
+          grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 900
       - name: What the app saw
         if: always()
         run: tail -n 6000 /tmp/lingleaf-diag.log || echo "nothing logged"

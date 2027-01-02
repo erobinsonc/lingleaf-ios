@@ -275,12 +275,13 @@ struct ReaderView: View {
             // The next sentence is in a paragraph off screen: bring it into view.
             .onChange(of: reading?.current?.paragraph) { _, paragraph in
                 guard let paragraph, following, !visible.indices.contains(paragraph) else { return }
-                jump(to: paragraph)
+                jump(to: paragraph, proxy)
             }
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
+                visible.owesSentence = true
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
-                jump(to: paragraph)
+                jump(to: paragraph, proxy)
             }
             .coordinateSpace(.named(Self.readerSpace))
             .onGeometryChange(for: CGSize.self) { $0.size } action: { size in
@@ -348,7 +349,10 @@ struct ReaderView: View {
 
     private func scrolled(_ phase: ScrollPhase) {
         Diag.log("PHASE \(phase) position=\(String(describing: position))")
-        if phase == .interacting { following = false }
+        if phase == .interacting {
+            following = false
+            visible.owesSentence = false
+        }
         switch phase {
         case .interacting, .decelerating, .animating:
             visible.isMoving = true
@@ -368,7 +372,7 @@ struct ReaderView: View {
 
     private func rested(_ index: Int, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
         guard !visible.isMoving else { return }
-        Diag.log("RESTED \(index) y=\(frame.minY) h=\(frame.height)")
+        Diag.log("RESTED \(index) y=\(frame.minY) owes=\(visible.owesSentence) selection=\(selection != nil)")
         // How much has been read follows the furthest paragraph seen, the last one included (the resume place is the top one,
         // which is never the last). Its first line in view: the lazy stack also prepares paragraphs below the screen, and a
         // short story said 100% as it opened.
@@ -377,20 +381,27 @@ struct ReaderView: View {
         if linePlace.isInView(frame, at: current.fraction(of: text)) {
             // After a scroll by hand: follow it again.
             following = true
-        } else if following, visible.broughtBack != current {
-            // A jump stops at the start of the paragraph, and this sentence is further down. Once for each sentence: its
-            // place is an estimate, and a wrong one must not scroll for ever.
-            visible.broughtBack = current
+            visible.owesSentence = false
+        } else if following, visible.owesSentence, selection == nil {
+            // A jump stops at the start of the paragraph, and this sentence is further down. Only once: its place is an
+            // estimate, and a wrong one must not scroll for ever. Never on its own, or under a card: the text moved up to
+            // show a tapped word (`reveal`) came down again behind its card.
+            visible.owesSentence = false
             follow(current, in: frame, text: text, proxy: proxy)
         }
     }
 
     /// Scrolls to a paragraph that may not be prepared. By `position`, never by the proxy: the proxy leaves `position` on the
-    /// old paragraph, and the next redraw took the text back there.
-    private func jump(to paragraph: Int) {
-        visible.broughtBack = nil
-        Diag.log("JUMP \(paragraph)")
-        withAnimation(reduceMotion ? nil : .default) { position = paragraph }
+    /// old paragraph, and the next redraw took the text back there. That old paragraph can be the one to go to (the text
+    /// followed the voice from it, by the proxy): setting it again moves nothing, and there the proxy is right.
+    private func jump(to paragraph: Int, _ proxy: ScrollViewProxy) {
+        Diag.log("JUMP \(paragraph) position=\(String(describing: position)) reduce=\(reduceMotion)")
+        visible.owesSentence = true
+        withAnimation(reduceMotion ? nil : .default) {
+            if position == paragraph { proxy.scrollTo(paragraph, anchor: .top) } else { position = paragraph }
+        }
+        // With no animation there is no scroll phase, and here no change of `position` either.
+        if reduceMotion { measureAtRest() }
     }
 
     /// Keeps the sentence being read on screen: when it starts below 85 % of the visible
@@ -398,12 +409,18 @@ struct ReaderView: View {
     /// `reveal`). Not while the reader is scrolled away by hand.
     private func follow(_ sentence: SentencePosition, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
         guard viewportHeight > 0, !text.isEmpty else { return }
-        Diag.log("FOLLOW \(sentence) frame=\(frame) height=\(viewportHeight) following=\(following) moving=\(visible.isMoving)")
+        Diag.log("FOLLOW \(sentence) y=\(frame.minY) h=\(frame.height) height=\(viewportHeight) following=\(following) moving=\(visible.isMoving) owes=\(visible.owesSentence)")
         let fraction = sentence.fraction(of: text)
         // While the text moves its place is not the final one: `rested` looks again.
-        guard !visible.isMoving else { return }
+        guard !visible.isMoving else {
+            if following { visible.owesSentence = true }
+            return
+        }
         // Scrolled by hand before, and the voice is back on the screen.
-        if linePlace.isInView(frame, at: fraction) { following = true }
+        if linePlace.isInView(frame, at: fraction) {
+            following = true
+            visible.owesSentence = false
+        }
         guard following else { return }
         let sentenceY = frame.minY + frame.height * fraction
         guard sentenceY > viewportHeight * 0.85 || sentenceY < 0 else { return }
@@ -604,6 +621,8 @@ struct ReaderView: View {
         // The story's own sense, if it has one for this word, comes before every general rule.
         let story = storySenses?.hit(paragraph: index, range: WordRange(start, end))
         let group = story?.group?.range
+        // From here the tapped word rules where the text is (`reveal`).
+        visible.owesSentence = false
         selection = WordSelection(
             word: TextTools.substring(paragraph, WordRange(start, end)),
             sentence: sentence,
@@ -700,8 +719,9 @@ extension SentencePosition {
 /// switching each scroll feature off in turn on CI).
 final class VisibleParagraphs {
     var indices: Set<Int> = []
-    /// The sentence last brought on screen after a jump to its paragraph.
-    var broughtBack: SentencePosition?
+    /// The sentence being read has yet to be brought on screen, when the text comes to rest: after a jump to its paragraph,
+    /// "Play" or "Previous sentence", or a sentence that began while the text moved.
+    var owesSentence = false
     /// The text is moving, by hand or by itself.
     var isMoving = false
 }
