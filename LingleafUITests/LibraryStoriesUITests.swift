@@ -129,4 +129,23 @@ final class LibraryStoriesUITests: XCTestCase {
         XCTAssertTrue(app.buttons["locked-data-try-again"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.staticTexts["No words yet"].exists)
     }
+
+    /// The minutes inside the goal's ring grow up to the last size that shows the ring. Above it a bar takes its place, and the
+    /// text that says the same minutes stays.
+    func testTheRingsMinutesGrowUntilTheBarTakesOver() {
+        func minutes(_ size: String) -> XCUIElement {
+            launch(["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategory\(size)"])
+            XCTAssertTrue(app.navigationBars["Library"].waitForExistence(timeout: 10))
+            return app.staticTexts["daily-goal-minutes"]
+        }
+        let normal = minutes("L")
+        XCTAssertTrue(normal.waitForExistence(timeout: 10))
+        let height = normal.frame.height
+        let largestWithRing = minutes("XXXL")
+        XCTAssertTrue(largestWithRing.waitForExistence(timeout: 10))
+        // `.title2` goes from a line of 28 pt to one of 34 (Apple's Dynamic Type sizes).
+        XCTAssertGreaterThanOrEqual(largestWithRing.frame.height, height * 1.15)
+        XCTAssertFalse(minutes("AccessibilityXXXL").exists, "a bar instead of the ring")
+        XCTAssertTrue(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "min today")).firstMatch.exists)
+    }
 }

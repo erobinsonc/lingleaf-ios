@@ -13,19 +13,18 @@ struct DailyGoalCard: View {
         let goal = model.state.settings.dailyGoalMinutes
         let seconds = model.state.readingLog.isEmpty ? 0 : model.library.secondsToday()
         let fraction = min(1, Double(seconds) / Double(max(goal, 1) * 60))
-        Group {
-            if typeSize.isAccessibilitySize {
-                VStack(alignment: .leading, spacing: 8) {
-                    texts(goal: goal, minutes: seconds / 60, done: fraction >= 1)
-                    ProgressView(value: fraction)
-                        .tint(Brand.ink)
-                        .accessibilityHidden(true)
-                }
-            } else {
-                HStack(spacing: 16) {
-                    ring(fraction: fraction, minutes: seconds / 60)
-                    VStack(alignment: .leading, spacing: 4) { texts(goal: goal, minutes: seconds / 60, done: fraction >= 1) }
-                }
+        let isLarge = typeSize.isAccessibilitySize
+        // One layout that changes, not two cards: the texts stay the same views and grow in place when the size changes.
+        let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 16))
+        layout {
+            if !isLarge { ring(fraction: fraction, minutes: seconds / 60) }
+            VStack(alignment: .leading, spacing: isLarge ? 8 : 4) {
+                texts(goal: goal, minutes: seconds / 60, done: fraction >= 1)
+            }
+            if isLarge {
+                ProgressView(value: fraction)
+                    .tint(Brand.ink)
+                    .accessibilityHidden(true)
             }
         }
         .padding(.vertical, 6)
@@ -56,8 +55,9 @@ struct DailyGoalCard: View {
                 Image(systemName: "checkmark").font(.title2.bold()).foregroundStyle(Brand.ink)
                     .accessibilityHidden(true)
             } else {
+                // Identified for the UI tests: it gives way to the bar at the largest sizes, so its growth is measured apart.
                 Text("\(minutes)").font(.title2.bold().monospacedDigit())
-                    .accessibilityHidden(true)
+                    .accessibilityHidden(true).accessibilityIdentifier("daily-goal-minutes")
             }
         }
         .frame(width: ringSize, height: ringSize)

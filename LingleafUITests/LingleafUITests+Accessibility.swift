@@ -40,7 +40,8 @@ extension LingleafUITests {
             let large = measureAuditedScreens(largest: true)
             for screen in Self.auditedScreens {
                 guard let findings = typeFindings[screen] else { continue }
-                let settled = Self.settle(findings, normal: normal[screen] ?? [:], large: large[screen] ?? [:])
+                let sizes = Self.withSharedRows(screen, normal: normal, large: large)
+                let settled = Self.settle(findings, normal: sizes.normal, large: sizes.large)
                 settled.refuted.forEach { print($0) }
                 issues += settled.counted
             }
@@ -130,7 +131,9 @@ extension LingleafUITests {
                         // strip is measured like any text (a grey line there is reported, wherever the row ends).
                         if flagged.frame.intersects(bars) {
                             if Glass.isExemptUnderBar(flagged.frame, strip: strip, pixels: pixels) { return true }
-                        } else if Glass.isLegible(flagged.elementType, flagged.frame, strip: strip, pixels: pixels) {
+                        } else if Glass.isLegible(flagged.elementType, flagged.frame, strip: strip, pixels: pixels)
+                                    || (flagged.identifier == "book-cover-initial" && flagged.frame.intersects(strip)
+                                        && Glass.isCoverLetterLegible(flagged.frame, pixels: pixels)) {
                             // The blur above the bar: accepted only for a label whose own pixels measure at WCAG AA
                             // against its local background (a Library row measures 19:1).
                             return true
@@ -358,6 +361,10 @@ extension LingleafUITests {
         // (1×1 pt, nearly transparent); users never see it and live builds don't have it.
         if [lastSpokenID, spokenLogID].contains(issue.element?.identifier ?? "") { return true }
         switch (screen, issue.auditType) {
+        case (_, .dynamicType) where issue.element?.identifier == "daily-goal-minutes":
+            // The minutes inside the ring give way to a bar at the largest sizes, so they can't be measured there. That they
+            // grow as long as they show is measured by `LibraryStoriesUITests.testTheRingsMinutesGrowUntilTheBarTakesOver`.
+            return true
         case ("Word card (half height)", .textClipped):
             // At half height the card's text continues in its ScrollView; iOS 26 draws the
             // medium sheet slightly scaled and reports all of it as clipped. The test drags

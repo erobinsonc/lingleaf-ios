@@ -229,6 +229,17 @@ extension LingleafUITests {
         XCTAssertEqual(grown.refuted.count, 1)
     }
 
+    func testOwnBooksScreenTakesBothSizesFromTheLibraryOrNone() {
+        let screen = "Library with own books", goal = Self.typeKey(.staticText, "Goal"), row = Self.typeKey(.staticText, "Row")
+        let normal = ["Library": Self.sizes(Self.text("Goal", 22), Self.text("Row", 22)), screen: Self.sizes(Self.text("Goal", 20))]
+        let large = ["Library": Self.sizes(Self.text("Goal", 66)), screen: TypeSizes()]
+        let shared = Self.withSharedRows(screen, normal: normal, large: large)
+        XCTAssertEqual(shared.normal[goal]?.heights, [22], "both sizes from the Library")
+        XCTAssertEqual(shared.large[goal]?.heights, [66])
+        XCTAssertNil(shared.normal[row], "measured at one size only")
+        XCTAssertTrue(Self.withSharedRows("Words", normal: normal, large: large).normal.isEmpty, "no other screen borrows")
+    }
+
     /// A finding the measurement refutes is logged with the measured heights, and not counted.
     func testARefutedFindingIsLoggedNotCounted() {
         let finding = (key: Self.typeKey(.staticText, "Grows"), line: "[Screen] 'Grows'")
@@ -279,6 +290,20 @@ extension LingleafUITests {
             counted.append(finding.line)
         }
         return (counted, refuted)
+    }
+
+    /// The Library of a learner with own books is measured on its first screen only. An element not measured there at both
+    /// sizes takes both of its measurements from "Library", the same view: never one size from each.
+    static func withSharedRows(_ screen: String, normal: [String: TypeSizes],
+                               large: [String: TypeSizes]) -> (normal: TypeSizes, large: TypeSizes) {
+        var own = (normal: normal[screen] ?? [:], large: large[screen] ?? [:])
+        guard screen == "Library with own books", let small = normal["Library"], let big = large["Library"] else { return own }
+        for (key, measure) in small where own.normal[key] == nil || own.large[key] == nil {
+            guard let grown = big[key] else { continue }
+            own.normal[key] = measure
+            own.large[key] = grown
+        }
+        return own
     }
 
     /// Opens every audited screen at one size and measures it, by screen.

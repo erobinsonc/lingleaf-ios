@@ -53,6 +53,18 @@ enum Glass {
         return ratio >= minimumContrast
     }
 
+    /// True for a book's cover whose letter, measured on the screenshot against the cover's own colour, reaches WCAG AA.
+    /// The audit reports the letter with the frame of the whole cover (44 × 62 pt), so the page around it and the blur on the
+    /// cover's lower edge would be read as its background and its ink: only the middle, where the letter is, is measured.
+    static func isCoverLetterLegible(_ cover: CGRect, pixels: Pixels?) -> Bool {
+        let letter = cover.insetBy(dx: coverInset.width, dy: coverInset.height)
+        guard !letter.isNull, let ratio = pixels?.textContrast(in: letter) else { return false }
+        return ratio >= minimumContrast
+    }
+
+    /// From the cover's edge to the box of its letter (`.title2` at the audit's size: a line of 28 pt, centred).
+    private static let coverInset = CGSize(width: 8, height: 16)
+
     /// True for an element that reaches into the strip and ends before the bar.
     static func restsInStrip(_ frame: CGRect, strip: CGRect, bars: CGRect) -> Bool {
         guard !strip.isNull, !frame.intersects(bars) else { return false }
