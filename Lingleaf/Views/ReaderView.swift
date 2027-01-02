@@ -214,7 +214,6 @@ struct ReaderView: View {
         }
         .onChange(of: position) { _, newValue in
             if restored, let newValue { model.library.updateProgress(bookID, paragraph: newValue) }
-            Diag.log("POSITION \(String(describing: newValue))")
             // A jump with no animation (Reduce Motion) has no scroll phase.
             measureAtRest()
         }
@@ -271,7 +270,7 @@ struct ReaderView: View {
             }
             .scrollPosition(id: $position, anchor: .top)
             // Scrolling by hand while reading aloud: stop following until the sentence is back.
-            .onScrollPhaseChange { _, phase in scrolled(phase) }
+            .onScrollPhaseChange { _, phase in scrolled(phase, proxy) }
             // The next sentence is in a paragraph off screen: bring it into view.
             .onChange(of: reading?.current?.paragraph) { _, paragraph in
                 guard let paragraph, following, !visible.indices.contains(paragraph) else { return }
@@ -279,7 +278,6 @@ struct ReaderView: View {
             }
             // Play, with the paused sentence's paragraph far from the screen; a near one does it itself (`voicePlace`).
             .onChange(of: returns) {
-                visible.owesSentence = true
                 guard let paragraph = reading?.current?.paragraph, !visible.indices.contains(paragraph) else { return }
                 jump(to: paragraph, proxy)
             }
@@ -347,8 +345,7 @@ struct ReaderView: View {
         }
     }
 
-    private func scrolled(_ phase: ScrollPhase) {
-        Diag.log("PHASE \(phase) position=\(String(describing: position))")
+    private func scrolled(_ phase: ScrollPhase, _ proxy: ScrollViewProxy) {
         if phase == .interacting {
             following = false
             visible.owesSentence = false
@@ -360,7 +357,14 @@ struct ReaderView: View {
             if rests > 0 { rests = 0 }
         case .idle where visible.isMoving:
             visible.isMoving = false
-            measureAtRest()
+            // Play during a flick, and the flick took the sentence's paragraph away: no row is left to bring it back. Once.
+            if visible.owesSentence, selection == nil, let current = reading?.current, visible.settled != current,
+               !visible.indices.contains(current.paragraph) {
+                jump(to: current.paragraph, proxy)
+                visible.settled = current
+            } else {
+                measureAtRest()
+            }
         default: // A finger on the screen that hasn't moved the text.
             break
         }
@@ -372,7 +376,6 @@ struct ReaderView: View {
 
     private func rested(_ index: Int, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
         guard !visible.isMoving else { return }
-        Diag.log("RESTED \(index) y=\(frame.minY) owes=\(visible.owesSentence) selection=\(selection != nil)")
         // How much has been read follows the furthest paragraph seen, the last one included (the resume place is the top one,
         // which is never the last). Its first line in view: the lazy stack also prepares paragraphs below the screen, and a
         // short story said 100% as it opened.
@@ -383,10 +386,10 @@ struct ReaderView: View {
             following = true
             visible.owesSentence = false
         } else if following, visible.owesSentence, selection == nil {
-            // A jump stops at the start of the paragraph, and this sentence is further down. Only once: its place is an
-            // estimate, and a wrong one must not scroll for ever. Never on its own, or under a card: the text moved up to
-            // show a tapped word (`reveal`) came down again behind its card.
+            // A jump stops at the start of the paragraph, and this sentence is further down. Never when it isn't owed, or
+            // under a card: the text moved up to show a tapped word (`reveal`) came down again behind its card.
             visible.owesSentence = false
+            visible.settled = current
             follow(current, in: frame, text: text, proxy: proxy)
         }
     }
@@ -397,6 +400,7 @@ struct ReaderView: View {
     private func jump(to paragraph: Int, _ proxy: ScrollViewProxy) {
         Diag.log("JUMP \(paragraph) position=\(String(describing: position)) reduce=\(reduceMotion)")
         visible.owesSentence = true
+        visible.settled = nil
         withAnimation(reduceMotion ? nil : .default) {
             if position == paragraph { proxy.scrollTo(paragraph, anchor: .top) } else { position = paragraph }
         }
@@ -409,11 +413,10 @@ struct ReaderView: View {
     /// `reveal`). Not while the reader is scrolled away by hand.
     private func follow(_ sentence: SentencePosition, in frame: CGRect, text: String, proxy: ScrollViewProxy) {
         guard viewportHeight > 0, !text.isEmpty else { return }
-        Diag.log("FOLLOW \(sentence) y=\(frame.minY) h=\(frame.height) height=\(viewportHeight) following=\(following) moving=\(visible.isMoving) owes=\(visible.owesSentence)")
         let fraction = sentence.fraction(of: text)
         // While the text moves its place is not the final one: `rested` looks again.
         guard !visible.isMoving else {
-            if following { visible.owesSentence = true }
+            if following, visible.settled != sentence { visible.owesSentence = true }
             return
         }
         // Scrolled by hand before, and the voice is back on the screen.
@@ -440,7 +443,7 @@ struct ReaderView: View {
             Button {
                 following = true
                 reading.previous()
-                returns += 1
+                bringSentenceBack()
             } label: {
                 Label(repeating ? LocalizedStringKey("Add previous sentence") : "Previous sentence", systemImage: "backward.end")
             }
@@ -450,7 +453,7 @@ struct ReaderView: View {
                 } else {
                     following = true
                     reading.play()
-                    returns += 1
+                    bringSentenceBack()
                 }
             } label: {
                 if reading.isReading {
@@ -474,6 +477,15 @@ struct ReaderView: View {
         guard let paragraphs, let start = ReadAloud.start(paragraphs, paragraph, offset: offset) else { return }
         following = true
         reading?.read(paragraphs, from: start)
+        // The same sentence as before, paused, is no new one: nothing else would bring it back.
+        bringSentenceBack()
+    }
+
+    /// The learner asked for the voice: its sentence comes back on screen, now or when the text comes to rest.
+    private func bringSentenceBack() {
+        visible.owesSentence = true
+        visible.settled = nil
+        returns += 1
     }
 
     /// The card covers up to 70 % of the reader (`CardHeight`): when the tapped word is
@@ -602,7 +614,6 @@ struct ReaderView: View {
     }
 
     private func handle(_ url: URL) {
-        Diag.log("LINK \(url)")
         guard url.scheme == "lingleaf",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
               let index = items.first(where: { $0.name == "p" })?.value.flatMap(Int.init),
@@ -722,6 +733,9 @@ final class VisibleParagraphs {
     /// The sentence being read has yet to be brought on screen, when the text comes to rest: after a jump to its paragraph,
     /// "Play" or "Previous sentence", or a sentence that began while the text moved.
     var owesSentence = false
+    /// The sentence `rested` last moved the text for: once each, so a wrong estimate can't scroll for ever, not even if the
+    /// lazy stack makes its row again during that scroll.
+    var settled: SentencePosition?
     /// The text is moving, by hand or by itself.
     var isMoving = false
 }
