@@ -32,7 +32,8 @@ UI behaviour to mirror (Compose):
 - Words: "Fixed"/"Corregida" tag on rows whose spelling a still-open correction ended on.
 - Settings > About > Privacy policy: Custom Tab; the Spanish app opens
   `PRIVACY.md#política-de-privacidad-de-lingleaf-resumen-en-español` (percent-encoded).
-- #14 (maintainer decision): About says "Recommended books are public domain worldwide." ("Los libros recomendados son
+- Superseded by `own-stories-only.md` (no recommended books, no Discover), kept for the record:
+  #14 (maintainer decision): About says "Recommended books are public domain worldwide." ("Los libros recomendados son
   de dominio público en todo el mundo."); the US-specific notice ("Project Gutenberg books are public domain in the US.
   Elsewhere, check your country's laws.") appears only under Discover's search results.
 - Reader performance (found with the iOS UI tests): a fast flick in the reader kept the app busy because the set of
@@ -67,8 +68,15 @@ Not done: item 15 (the maintainer does not understand "keep before[] of merged c
   the furthest, only when the resume place changes.
 - **Stripped text:** when a stored book loses invisible-only paragraphs, the resume place and the furthest each move back by
   the number of such paragraphs before them, counted for each alone (nil stays nil).
-- **Android:** call `raise` for every visible index of the list (`LazyListState.layoutInfo.visibleItemsInfo`), including the
+- **Android:** call `raise` for every index of the list whose first line is in view (`LazyListState.layoutInfo.visibleItemsInfo`, where
+  the item's `offset` plus a line of text fits in the viewport: that list also has items showing a single pixel), including the
   last one, not only the first; clamp to the book; in memory, persisted by `flush()`; keep it out of Compose state that recomposes the list on every scroll step. Core tests to mirror:
   `testProgressFollowsTheFurthestParagraphSeenAndNeverGoesBack`, `testAOneParagraphBookIsReadOnceItHasBeenOnScreen`,
   `testABookSavedBeforeFurthestParagraphLoadsWithItsPlaceAndAValueOutsideTheBookIsBroughtIn`,
   `testOpeningABookWhoseTextLostInvisibleParagraphsMovesTheFurthestParagraphToo`.
+
+## Following the voice after a scroll by hand (0.5.2)
+- **Rule (SPEC S6):** after a scroll by hand, the reader follows the voice again once the text rests with the sentence being
+  read on screen, or when a new sentence starts on screen. "Play" and "Previous sentence" always bring the sentence back.
+- **Android:** `ReaderScreen.kt` resumes as soon as the sentence's paragraph shows, even in the middle of the gesture. Measure
+  the sentence, not the paragraph, and wait until `LazyListState.isScrollInProgress` is false.

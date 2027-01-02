@@ -7,6 +7,7 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     public let fileName: String
     public internal(set) var paragraphCount: Int
     public var level: String?
+    /// Set in a book downloaded from Project Gutenberg by version 0.5.1 or older: it stays the learner's own.
     public var gutenbergID: Int?
     public let addedAt: Date
     public var lastOpenedAt: Date?
@@ -16,9 +17,21 @@ public struct Book: Codable, Identifiable, Hashable, Sendable {
     /// existed: its `progressParagraph` stands in.
     public var furthestParagraph: Int?
 
+    /// When the learner last opened it, or else added it.
+    var lastUsedAt: Date { lastOpenedAt ?? addedAt }
+
     /// A restored file could name another of the app's files ("words.json") as a book's text: that one is never written
     /// nor deleted.
     var hasOwnText: Bool { fileName.hasPrefix("book-") }
+
+    /// Its length a length and its place inside the book, whatever a restored file says.
+    func bounded() -> Book {
+        var book = self
+        book.paragraphCount = max(paragraphCount, 0)
+        book.progressParagraph = min(max(progressParagraph, 0), max(paragraphCount, 1) - 1)
+        book.furthestParagraph = furthestParagraph.map { min(max($0, 0), max(paragraphCount, 1) - 1) }
+        return book
+    }
 }
 
 /// A word the user chose to learn or marked as known. `word` is the lowercased base form.
@@ -108,6 +121,8 @@ public struct VocabWord: Codable, Identifiable, Hashable, Sendable {
     func bounded() -> VocabWord {
         var word = self
         word.word = TextTools.truncated(self.word, Self.maxWord)
+        // `Srs.intervals` is read at this place.
+        word.box = min(max(box, 0), Srs.intervals.count)
         word.createdAt = min(max(createdAt, Self.dateRange.lowerBound), Self.dateRange.upperBound)
         word.nextReview = min(max(nextReview, Self.dateRange.lowerBound), Self.dateRange.upperBound)
         // Without invisible formatting (bidi overrides, zero-width): it is shown and read aloud.
@@ -167,118 +182,6 @@ public struct VocabWord: Codable, Identifiable, Hashable, Sendable {
     public func isDue(_ now: Date) -> Bool { !learned && nextReview <= now && waitsForMeaning != true }
 }
 
-public struct Settings: Codable, Equatable, Sendable {
-    public var dailyGoalMinutes = 10
-    public var fontSize = 20.0
-    /// AVSpeechUtterance rate (0…1, 0.5 is normal).
-    public var speechRate = 0.45
-    public var targetLanguage: String?
-    /// The language of the Grammar rule text (SPEC S21): true "Español", false "English"; nil until the learner
-    /// chooses (then `GrammarLanguage.effective` decides) and never nil again after a choice.
-    public var grammarInSpanish: Bool?
-
-    public init() {}
-
-    /// Within the ranges Settings offers: a restored or edited settings file can't make the
-    /// streak count forever (a goal of 0) or the reader unreadable.
-    public func bounded() -> Settings {
-        var settings = self
-        settings.dailyGoalMinutes = min(max(dailyGoalMinutes, 5), 60)
-        settings.targetLanguage = targetLanguage.flatMap(TranslationLanguages.bounded)
-        settings.fontSize = fontSize.isFinite ? min(max(fontSize, 14), 34) : Settings().fontSize
-        settings.speechRate = speechRate.isFinite ? min(max(speechRate, 0.3), 0.6) : Settings().speechRate
-        return settings
-    }
-
-    public init(from decoder: Decoder) throws {
-        let c = try decoder.container(keyedBy: CodingKeys.self)
-        let defaults = Settings()
-        dailyGoalMinutes = try c.decodeIfPresent(Int.self, forKey: .dailyGoalMinutes) ?? defaults.dailyGoalMinutes
-        fontSize = try c.decodeIfPresent(Double.self, forKey: .fontSize) ?? defaults.fontSize
-        speechRate = try c.decodeIfPresent(Double.self, forKey: .speechRate) ?? defaults.speechRate
-        targetLanguage = try c.decodeIfPresent(String.self, forKey: .targetLanguage)
-        // Only a real boolean counts: a number, a string or null reads as absent (the settings file stays readable).
-        grammarInSpanish = try? c.decode(Bool.self, forKey: .grammarInSpanish)
-    }
-}
-
-public struct LibraryState: Equatable, Sendable {
-    public var books: [Book] = []
-    public var readingLog: [String: Int] = [:]
-    public var settings = Settings()
-    /// Words corrected to match their sentences, shown on Words until closed (SPEC S18).
-    public var corrections: [Correction] = []
-
-    public init() {}
-
-    public var words: [VocabWord] = [] {
-        didSet {
-            let learning = words.filter { !$0.learned }
-            learningWords = Set(learning.map(\.word))
-            learningIndex = LearningIndex(learning)
-        }
-    }
-
-    /// Base forms of words being learned, kept up to date with `words`: the reader asks for
-    /// every word it shows, so it must not rebuild the set each time.
-    public private(set) var learningWords: Set<String> = []
-    /// The words being learned, by form and sense, for the underline.
-    public private(set) var learningIndex = LearningIndex()
-
-    /// The saved word spelled `base`: the one without a sense first, else the first saved.
-    public func word(_ base: String) -> VocabWord? {
-        let key = VocabWord.key(base)
-        return words.first { $0.word == key && $0.sense == nil } ?? words.first { $0.word == key }
-    }
-
-    /// The saved word spelled `base` with exactly `sense`.
-    public func word(_ base: String, sense: String?) -> VocabWord? {
-        let id = VocabWord.id(VocabWord.key(base), sense)
-        return words.first { $0.id == id }
-    }
-
-    /// How Words and Review name `word` (SPEC S4): its spelling, or "to wind" / "the wind" when
-    /// another sense of the spelling is saved too, or always for a spelling that is also another
-    /// word (a homograph, a base mostly a noun, a verb with a twin). Two verb senses add their first
-    /// meaning: "to lie (estar acostado, tumbarse)" / "to lie (mentir)" (the table's in Spanish, else
-    /// the first group of the translated one), except `withMeaning` false (Review's prompt).
-    public func displayName(_ word: VocabWord, withMeaning: Bool = true) -> String {
-        guard let sense = word.sense else { return word.word }
-        let others = words.filter { $0.word == word.word && $0.sense != nil && $0.id != word.id }
-        // Two senses of one story word are told apart by their meanings: "get (ponerse)" / "get (agarrar)".
-        if Sense.isStory(sense) {
-            guard withMeaning, !others.isEmpty else { return word.word }
-            let first = word.translation.components(separatedBy: " · ").first ?? ""
-            let short = first.prefix { $0 != "," && $0 != "(" }.trimmingCharacters(in: .whitespaces)
-            return short.isEmpty ? word.word : "\(word.word) (\(short))"
-        }
-        // "break" (a rest) saved without a sense beside the verb: the verb is "to break".
-        let hasPlain = words.contains { $0.word == word.word && $0.sense == nil }
-        guard !others.isEmpty || hasPlain || IrregularVerbs.shared.namesItsSense(word.word) else { return word.word }
-        if sense == Sense.noun { return "the \(word.word)" }
-        // Review's prompt names it without its meaning: recall comes first (SPEC S7).
-        guard withMeaning, others.contains(where: { $0.sense != Sense.noun }) else { return "to \(word.word)" }
-        let translated = word.translation.components(separatedBy: " · ").first?.trimmingCharacters(in: .whitespaces) ?? ""
-        let meaning = ReadingTranslation.isSpanish(settings.targetLanguage)
-            ? IrregularVerbs.shared.spanishMeaning(of: word.word, sense: sense, all: false)
-            : translated.isEmpty ? nil : translated
-        return meaning.map { "to \(word.word) (\($0))" } ?? "to \(word.word)"
-    }
-
-    /// Whether Review's prompt also shows the saved sentence, without its translation (SPEC S7): the
-    /// label alone doesn't tell the sense, because two senses of the spelling are saved or because it
-    /// is a verb with a regular twin (lie, hang) saved as the verb or as the twin.
-    public func promptShowsSentence(_ word: VocabWord) -> Bool {
-        guard let sense = word.sense, !word.context.isEmpty, TextTools.normalize(word.context) != word.word else { return false }
-        if words.filter({ $0.word == word.word && $0.sense != nil }).count >= 2 { return true }
-        return (sense == Sense.verb || sense == Sense.homonym) && IrregularVerbs.shared.verb(base: word.word)?.homonym != nil
-    }
-
-    public var lastOpened: Book? {
-        books.filter { $0.lastOpenedAt != nil }.max { $0.lastOpenedAt! < $1.lastOpenedAt! }
-    }
-}
-
 /// Why a file could not be imported.
 public enum ImportError: Error, Equatable {
     /// The file has no text once the Gutenberg header and footer are removed.
@@ -310,8 +213,9 @@ public final class Library {
     }()
 
     private static let maxSessionSeconds = 3600
+    private var booksMade = 0
     /// Files that are there and could not be read: never written over (`Stored.locked`).
-    private(set) var locked: Set<String> = []
+    private var locked: Set<String> = []
     /// Some of what the learner saved can't be read now: what changes meanwhile in those files is not saved.
     public var hasLockedFiles: Bool { !locked.isEmpty }
 
@@ -324,86 +228,114 @@ public final class Library {
     public func load() {
         locked = []
         var loaded = LibraryState()
-        // Progress stays inside the book, whatever a restored file says.
-        loaded.books = (decode([Book].self, "books.json") ?? []).map { book in
-            var book = book
-            book.progressParagraph = min(max(book.progressParagraph, 0), max(book.paragraphCount, 1) - 1)
-            book.furthestParagraph = book.furthestParagraph.map { min(max($0, 0), max(book.paragraphCount, 1) - 1) }
-            return book
+        loaded.books = (decode([Book].self, "books.json") ?? []).map { $0.bounded() }
+        // Only the app's own stories, and only while the library has no copy: a removal or a return that was cut
+        // short between its two files leaves the book in the library.
+        loaded.removedBooks = (decode([Book].self, Self.removedKey) ?? []).map { $0.bounded() }.filter {
+            BundledStory.shelfStory(for: $0) != nil && BundledStory.libraryCopy(of: $0.title, in: loaded.books) == nil
         }
+        loaded.offeredStories = Set(decode([String].self, Self.offeredKey) ?? []).intersection(BundledStory.shelf.map(\.resource))
         // Saved before contexts were capped, or restored from a backup: within bounds, once per id.
         var ids: Set<String> = []
         loaded.words = (decode([VocabWord].self, "words.json") ?? []).map { $0.bounded() }
             .filter { !$0.word.isEmpty && ids.insert($0.id).inserted }
-        loaded.readingLog = decode([String: Int].self, "reading-log.json") ?? [:]
+        // No day has more seconds than these: a huge number in a restored file would overflow at the next minute read.
+        loaded.readingLog = (decode([String: Int].self, "reading-log.json") ?? [:]).mapValues { min(max($0, 0), 86_400) }
         loaded.settings = (decode(Settings.self, "settings.json") ?? Settings()).bounded()
-        // Without the words Undo could not put them back: the card waits for them.
-        loaded.corrections = locked.contains("words.json") ? [] : loadCorrections()?.corrections ?? []
+        loaded.corrections = loadCorrections()?.corrections ?? []
+        loaded.lockedFiles = locked
         state = loaded
     }
 
     /// Reads everything again when some file could not be read before: an app that iOS started before the device was
     /// first unlocked is still running when the learner opens it. Until all of them can be read nothing changes, so what the
     /// learner does meanwhile stays on screen.
-    public func reloadIfLocked(_ stories: () -> [BundledStory]) {
+    public func reloadIfLocked(text: (ShelfStory) -> String?) {
         guard hasLockedFiles, !locked.contains(where: { if case .locked = storage.stored($0) { true } else { false } }) else { return }
         load()
-        seedIfNeeded(stories)
-        addNewStoriesIfNeeded(stories)
+        addNewStories(text: text)
     }
 
-    /// Adds the bundled stories the first time the app runs. `stories` is in the order the Library should
-    /// show them, top to bottom; the Library lists the newest book first, so they are added in reverse.
-    public func seedIfNeeded(_ stories: () -> [BundledStory]) {
-        // With a file locked, what the library has is not known now: `reloadIfLocked` or the next launch tries again.
-        guard !hasLockedFiles, case .none = storage.stored("seeded") else { return }
-        for story in stories().reversed() {
-            addBook(title: story.title, author: BundledStory.author, text: story.text, level: story.level)
+    /// Nil when it can't be read now: that is not "never written".
+    private func hasMark(_ name: String) -> Bool? {
+        switch storage.stored(name) {
+        case .none: false
+        case .content, .damaged: true
+        case .locked: nil
         }
-        storage.write("seeded", "1")
-        storage.write(Self.storiesV2Key, "1")
     }
 
-    static let storiesV2Key = "seeded-stories-v2"
+    static let removedKey = "removed-stories.json"
+    static let offeredKey = "offered-stories.json"
+    private static let seededKey = "seeded"
+    /// Written by 0.4 to 0.5.1 once an install had the 18 stories with senses.
+    private static let storiesV2Key = "seeded-stories-v2"
 
-    /// Once, for an install that was seeded before the 18 stories with senses (SPEC S1): adds only those
-    /// 18 (never the first three), below the learner's books, in the order A1 to C2, as ordinary books
-    /// that can be deleted. The books the learner has keep their places. A story already in the library
-    /// is not added again.
-    public func addNewStoriesIfNeeded(_ stories: () -> [BundledStory]) {
-        guard !hasLockedFiles, case .none = storage.stored(Self.storiesV2Key), storage.read("seeded") != nil else { return }
-        let new = stories().filter(\.hasSenses)
-        // The mark is written once the books are saved, and only when there was something to add: a failed
-        // launch (or a story list that did not load) tries again at the next one.
-        guard !new.isEmpty else { return }
-        let before = state.books.count
-        for story in new.reversed() where BundledStory.libraryCopy(of: story.title, in: state.books) == nil {
-            addBook(title: story.title, author: BundledStory.author, text: story.text, level: story.level)
+    /// Gives the library each of the app's own stories once (SPEC S1): all of them on a first launch, and after an
+    /// update the ones it was never given, so a story the learner removed never comes back by itself. `text` reads a
+    /// story of the app; one that can't be read is tried again at the next launch.
+    public func addNewStories(text: (ShelfStory) -> String?) {
+        // What it was given, or has, is not known now: `reloadIfLocked` or the next launch tries again.
+        guard locked.isEmpty else { return }
+        var offered = state.offeredStories
+        if offered.isEmpty {
+            // An install from before the record: what it was given is known by its marks.
+            guard let isSeeded = hasMark(Self.seededKey), let hasV2 = hasMark(Self.storiesV2Key) else { return }
+            if isSeeded { offered = hasV2 ? BundledStory.offeredBefore : Set(BundledStory.firstThree) }
         }
-        // The new books went to the end of the list, which the Library shows first: move them to the start.
-        let added = state.books[before...]
-        state.books = Array(added) + state.books[..<before]
-        saveBooks()
-        storage.write(Self.storiesV2Key, "1")
+        var added: [Book] = []
+        for story in BundledStory.shelf where !offered.contains(story.resource) {
+            if BundledStory.libraryCopy(of: story.title, in: state.books) == nil,
+               !state.removedBooks.contains(where: { $0.title == story.title }) {
+                guard let text = text(story) else { continue }
+                added.append(makeBook(title: story.title, author: BundledStory.author, text: text, level: story.level))
+            }
+            offered.insert(story.resource)
+        }
+        guard offered != state.offeredStories else { return }
+        var new = state
+        new.books = added + state.books
+        new.offeredStories = offered
+        state = new
+        // The books first: a launch cut short here gives the stories again only if they were not saved.
+        if !added.isEmpty { saveBooks() }
+        save(offered.sorted(), Self.offeredKey)
+        storage.write(Self.seededKey, "1")
     }
 
     // MARK: Books
 
     @discardableResult
-    public func addBook(title: String, author: String, text original: String, level: String? = nil, gutenbergID: Int? = nil) -> Book {
-        // Without invisible formatting characters (bidi overrides, zero-width, byte-order mark): the
-        // text is shown, read aloud and cut into words and sentences.
-        let text = TextTools.stripFormat(original)
-        let id = "\(Int(now().timeIntervalSince1970 * 1000))-\(state.books.count)"
-        let book = Book(
-            id: id, title: TextTools.cleanLabel(title), author: TextTools.cleanLabel(author), fileName: "book-\(id).txt",
-            paragraphCount: TextTools.splitParagraphs(text).count,
-            level: level, gutenbergID: gutenbergID, addedAt: now(), lastOpenedAt: nil, progressParagraph: 0
-        )
-        storage.write(book.fileName, text)
+    public func addBook(title: String, author: String, text: String, level: String? = nil) -> Book {
+        let book = makeBook(title: title, author: author, text: text, level: level)
         state.books.append(book)
         saveBooks()
         return book
+    }
+
+    /// Stores the text of a new book and returns the book, not yet in the library.
+    private func makeBook(title: String, author: String, text original: String, level: String?) -> Book {
+        // Without invisible formatting characters (bidi overrides, zero-width, byte-order mark): the
+        // text is shown, read aloud and cut into words and sentences.
+        let text = TextTools.stripFormat(original)
+        let id = newBookID()
+        let book = Book(
+            id: id, title: TextTools.cleanLabel(title), author: TextTools.cleanLabel(author), fileName: "book-\(id).txt",
+            paragraphCount: TextTools.splitParagraphs(text).count,
+            level: level, gutenbergID: nil, addedAt: now(), lastOpenedAt: nil, progressParagraph: 0
+        )
+        storage.write(book.fileName, text)
+        return book
+    }
+
+    /// The time and a number that no other book has, so two books never share an id (nor a text file).
+    private func newBookID() -> String {
+        let used = Set((state.books + state.removedBooks).map(\.id))
+        while true {
+            booksMade += 1
+            let id = "\(Int(now().timeIntervalSince1970 * 1000))-\(booksMade)"
+            if !used.contains(id) { return id }
+        }
     }
 
     /// Title for an imported file: the file name without its last extension,
@@ -414,21 +346,76 @@ public final class Library {
         return title.isEmpty ? "Book" : title
     }
 
-    /// Adds an imported plain-text file: the Gutenberg header and footer are removed
+    /// Adds an imported plain-text file: the header and footer of a Gutenberg file are removed
     /// and the author is "—". Throws, adding nothing, when no text is left.
     /// The 10 MB size check happens before the file is read (see `Limits.maxBytes`).
     @discardableResult
     public func importText(fileName: String, text: String) throws -> Book {
-        let body = GutenbergClient.stripBoilerplate(text)
+        let body = ImportedText.withoutLicense(text)
         guard !body.isEmpty else { throw ImportError.empty }
         return addBook(title: Self.importTitle(fileName: fileName), author: "—", text: body)
     }
 
+    /// Deletes a book of the learner's with its text. The library's copy of one of the app's own stories is only
+    /// removed: it keeps its place, and `restoreStory` puts it back (SPEC S9).
     public func deleteBook(_ id: String) {
         guard let book = state.books.first(where: { $0.id == id }) else { return }
-        if book.hasOwnText { storage.delete(book.fileName) }
-        state.books.removeAll { $0.id == id }
+        // A story moves between two files: with one of them locked its place would be lost.
+        let isStory = state.isOwnStory(book)
+        guard !isStory || !state.booksAreLocked else { return }
+        var new = state
+        new.books.removeAll { $0.id == id }
+        if isStory {
+            new.removedBooks.append(book)
+            state = new
+            save(state.removedBooks, Self.removedKey)
+            saveBooks()
+        } else {
+            state = new
+            saveBooks()
+            if book.hasOwnText { storage.delete(book.fileName) }
+        }
+    }
+
+    /// Puts a story the learner removed back in the library, at the place where they left it; from the app's `text`,
+    /// at its beginning, when it was deleted before removed stories kept their place. Nil when neither can be read, or a file of the
+    /// library is locked (see `deleteBook`).
+    @discardableResult
+    public func restoreStory(_ story: ShelfStory, text: () -> String?) -> Book? {
+        if let copy = BundledStory.libraryCopy(of: story.title, in: state.books) { return copy }
+        guard !state.booksAreLocked else { return nil }
+        var new = state
+        let kept = new.removedBooks.first { $0.title == story.title }
+        new.removedBooks.removeAll { $0.title == story.title }
+        let book: Book
+        if let kept, case .locked = storage.stored(kept.fileName) {
+            // Its text is there: a new copy would lose the place.
+            return nil
+        } else if let kept, storage.read(kept.fileName) != nil {
+            book = kept
+        } else if let text = text() {
+            book = makeBook(title: story.title, author: BundledStory.author, text: text, level: story.level)
+        } else {
+            return nil
+        }
+        new.books.append(book)
+        state = new
         saveBooks()
+        save(state.removedBooks, Self.removedKey)
+        return book
+    }
+
+    /// Why a book opened without text.
+    public enum NoText { case empty, locked, lost }
+
+    /// The book's text is there but can't be read now (locked), or it is missing or damaged (lost); else it has none.
+    public func noTextReason(_ id: String) -> NoText {
+        guard let book = state.books.first(where: { $0.id == id }) else { return .lost }
+        return switch storage.stored(book.fileName) {
+        case .content: .empty
+        case .locked: .locked
+        case .none, .damaged: .lost
+        }
     }
 
     /// Marks the book as opened and returns its paragraphs.

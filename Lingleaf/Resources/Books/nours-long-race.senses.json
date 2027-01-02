@@ -265,6 +265,19 @@
    }
   },
   {
+   "p": 15,
+   "start": 37,
+   "end": 39,
+   "text": "up",
+   "sense": "move_up",
+   "chunk": {
+    "start": 30,
+    "end": 39,
+    "text": "moving up",
+    "es": "subiendo puestos"
+   }
+  },
+  {
    "p": 16,
    "start": 19,
    "end": 23,
@@ -275,6 +288,32 @@
     "end": 30,
     "text": "the last time around",
     "es": "la última vuelta"
+   }
+  },
+  {
+   "p": 16,
+   "start": 24,
+   "end": 30,
+   "text": "around",
+   "sense": "lap_around",
+   "chunk": {
+    "start": 10,
+    "end": 30,
+    "text": "the last time around",
+    "es": "la última vuelta"
+   }
+  },
+  {
+   "p": 16,
+   "start": 113,
+   "end": 119,
+   "text": "finish",
+   "sense": "finish_line",
+   "chunk": {
+    "start": 113,
+    "end": 124,
+    "text": "finish line",
+    "es": "línea de meta"
    }
   },
   {

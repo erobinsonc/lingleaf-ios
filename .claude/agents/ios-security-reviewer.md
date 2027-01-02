@@ -10,7 +10,7 @@ The code is public: assume attackers read it. Any outside byte is hostile, even 
 ## Check (OWASP MASTG, iOS)
 1. **Network**: App Transport Security without `NSAllowsArbitraryLoads` or per-domain exceptions; `URLSessionFetcher` refuses non-HTTPS and caps size; only the hosts in README.
 2. **Storage**: files only in the app container; Data Protection class on saved files; nothing sensitive in `UserDefaults`, caches or logs; backups contain nothing that would harm the learner.
-3. **Decoders**: anything outside that reaches ImageIO/UIKit/AVFoundation is format-allowlisted, size-capped and downsampled (`CoverLoader`).
+3. **Decoders**: anything outside that reaches ImageIO/UIKit/AVFoundation is format-allowlisted, size-capped and downsampled. Today nothing from outside reaches one: a change that adds a path is a finding to justify.
 4. **Unsafe code**: `Unsafe*Pointer`, `try!`/force unwraps on outside data, `NSKeyedUnarchiver` without secure coding, regex on unbounded input, `String(format:)` with outside format strings.
 5. **Platform surface**: URL schemes and universal links (none unless reviewed), pasteboard use, app switcher snapshot, `openURL` with outside URLs, `Link`/`AttributedString(markdown:)` on outside text.
 6. **Release build**: test-only code only under `#if DEBUG` (launch arguments like `-ui-testing` ignored in Release), no debug logging of user content, `os_log` privacy on outside data.

@@ -9,7 +9,7 @@ Lingleaf ships two native apps that must behave the same: lingleaf-ios and lingl
 ## Check
 1. SPEC.md is identical in both repositories (diff them if lingleaf-android is cloned next to this repo, e.g. ../lingleaf-android).
 2. Every scenario touched by the change has a test here, and the same intent is tested in lingleaf-android (or a follow-up is noted).
-3. Shared logic (text tools, base forms, spaced repetition, streak, Gutenberg/dictionary parsing) has the same rules and the same test cases on both platforms.
+3. Shared logic (text tools, base forms, spaced repetition, streak, dictionary parsing) has the same rules and the same test cases on both platforms.
 4. Strings: same set of user-facing messages in both apps.
 Flag drift as 🟠 with the exact place on each side.
 

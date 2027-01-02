@@ -512,6 +512,13 @@
    "ipa": "raɪt bæk",
    "es": "contestar (por escrito)",
    "kind": "chunk"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -520,6 +527,19 @@
    "start": 73,
    "end": 79,
    "text": "climbs",
+   "sense": "climb_up",
+   "chunk": {
+    "start": 73,
+    "end": 82,
+    "text": "climbs up",
+    "es": "sube por"
+   }
+  },
+  {
+   "p": 1,
+   "start": 80,
+   "end": 82,
+   "text": "up",
    "sense": "climb_up",
    "chunk": {
     "start": 73,
@@ -539,6 +559,45 @@
     "end": 233,
     "text": "walks down",
     "es": "baja"
+   }
+  },
+  {
+   "p": 1,
+   "start": 229,
+   "end": 233,
+   "text": "down",
+   "sense": "walk_down",
+   "chunk": {
+    "start": 223,
+    "end": 233,
+    "text": "walks down",
+    "es": "baja"
+   }
+  },
+  {
+   "p": 2,
+   "start": 8,
+   "end": 12,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 8,
+    "end": 15,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
+   "start": 13,
+   "end": 15,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 8,
+    "end": 15,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {
@@ -576,6 +635,45 @@
   },
   {
    "p": 2,
+   "start": 83,
+   "end": 86,
+   "text": "kit",
+   "sense": "drum_kit",
+   "chunk": {
+    "start": 78,
+    "end": 86,
+    "text": "drum kit",
+    "es": "batería"
+   }
+  },
+  {
+   "p": 2,
+   "start": 125,
+   "end": 129,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 125,
+    "end": 132,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
+   "start": 130,
+   "end": 132,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 125,
+    "end": 132,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 2,
    "start": 133,
    "end": 141,
    "text": "practice",
@@ -590,6 +688,32 @@
   },
   {
    "p": 2,
+   "start": 186,
+   "end": 190,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 186,
+    "end": 193,
+    "text": "used to",
+    "es": "solían"
+   }
+  },
+  {
+   "p": 2,
+   "start": 191,
+   "end": 193,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 186,
+    "end": 193,
+    "text": "used to",
+    "es": "solían"
+   }
+  },
+  {
+   "p": 2,
    "start": 194,
    "end": 198,
    "text": "bang",
@@ -599,6 +723,45 @@
     "end": 210,
     "text": "bang on the wall",
     "es": "golpear la pared"
+   }
+  },
+  {
+   "p": 2,
+   "start": 199,
+   "end": 201,
+   "text": "on",
+   "sense": "bang_on",
+   "chunk": {
+    "start": 194,
+    "end": 210,
+    "text": "bang on the wall",
+    "es": "golpear la pared"
+   }
+  },
+  {
+   "p": 2,
+   "start": 212,
+   "end": 214,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 212,
+    "end": 222,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 2,
+   "start": 215,
+   "end": 218,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 212,
+    "end": 222,
+    "text": "In the end",
+    "es": "Al final"
    }
   },
   {
@@ -663,6 +826,19 @@
   },
   {
    "p": 3,
+   "start": 99,
+   "end": 103,
+   "text": "into",
+   "sense": "turn_into",
+   "chunk": {
+    "start": 89,
+    "end": 109,
+    "text": "turn them into music",
+    "es": "convertirlos en música"
+   }
+  },
+  {
+   "p": 3,
    "start": 118,
    "end": 126,
    "text": "recorded",
@@ -673,6 +849,19 @@
    "start": 174,
    "end": 181,
    "text": "carries",
+   "sense": "carry_up",
+   "chunk": {
+    "start": 174,
+    "end": 200,
+    "text": "carries people up the hill",
+    "es": "sube a la gente por la colina"
+   }
+  },
+  {
+   "p": 3,
+   "start": 189,
+   "end": 191,
+   "text": "up",
    "sense": "carry_up",
    "chunk": {
     "start": 174,
@@ -697,6 +886,19 @@
   },
   {
    "p": 3,
+   "start": 296,
+   "end": 299,
+   "text": "sea",
+   "sense": "sea_lion",
+   "chunk": {
+    "start": 296,
+    "end": 305,
+    "text": "sea lions",
+    "es": "leones marinos"
+   }
+  },
+  {
+   "p": 3,
    "start": 300,
    "end": 305,
    "text": "lions",
@@ -706,6 +908,19 @@
     "end": 305,
     "text": "sea lions",
     "es": "leones marinos"
+   }
+  },
+  {
+   "p": 6,
+   "start": 65,
+   "end": 67,
+   "text": "at",
+   "sense": "at_lunch",
+   "chunk": {
+    "start": 65,
+    "end": 73,
+    "text": "at lunch",
+    "es": "a la hora de comer"
    }
   },
   {
@@ -723,9 +938,35 @@
   },
   {
    "p": 6,
+   "start": 139,
+   "end": 142,
+   "text": "had",
+   "sense": "headphones_on",
+   "chunk": {
+    "start": 139,
+    "end": 160,
+    "text": "had his headphones on",
+    "es": "llevaba los audífonos puestos"
+   }
+  },
+  {
+   "p": 6,
    "start": 147,
    "end": 157,
    "text": "headphones",
+   "sense": "headphones_on",
+   "chunk": {
+    "start": 139,
+    "end": 160,
+    "text": "had his headphones on",
+    "es": "llevaba los audífonos puestos"
+   }
+  },
+  {
+   "p": 6,
+   "start": 158,
+   "end": 160,
+   "text": "on",
    "sense": "headphones_on",
    "chunk": {
     "start": 139,
@@ -740,6 +981,19 @@
    "end": 195,
    "text": "beat",
    "sense": "beat_music"
+  },
+  {
+   "p": 9,
+   "start": 68,
+   "end": 74,
+   "text": "opened",
+   "sense": "open_wide",
+   "chunk": {
+    "start": 59,
+    "end": 79,
+    "text": "Her eyes opened wide",
+    "es": "Abrió los ojos como platos"
+   }
   },
   {
    "p": 9,
@@ -765,6 +1019,32 @@
     "end": 133,
     "text": "sounds like the city",
     "es": "suena como la ciudad"
+   }
+  },
+  {
+   "p": 9,
+   "start": 120,
+   "end": 124,
+   "text": "like",
+   "sense": "sound_like",
+   "chunk": {
+    "start": 113,
+    "end": 133,
+    "text": "sounds like the city",
+    "es": "suena como la ciudad"
+   }
+  },
+  {
+   "p": 10,
+   "start": 15,
+   "end": 19,
+   "text": "went",
+   "sense": "face_hot",
+   "chunk": {
+    "start": 10,
+    "end": 23,
+    "text": "face went hot",
+    "es": "se le encendió la cara"
    }
   },
   {
@@ -837,6 +1117,19 @@
   },
   {
    "p": 15,
+   "start": 9,
+   "end": 12,
+   "text": "out",
+   "sense": "find_out",
+   "chunk": {
+    "start": 3,
+    "end": 12,
+    "text": "found out",
+    "es": "se enteró"
+   }
+  },
+  {
+   "p": 15,
    "start": 59,
    "end": 63,
    "text": "math",
@@ -850,9 +1143,35 @@
   },
   {
    "p": 15,
+   "start": 64,
+   "end": 69,
+   "text": "class",
+   "sense": "math_class",
+   "chunk": {
+    "start": 59,
+    "end": 69,
+    "text": "math class",
+    "es": "clase de matemáticas"
+   }
+  },
+  {
+   "p": 15,
    "start": 70,
    "end": 76,
    "text": "leaned",
+   "sense": "lean_forward",
+   "chunk": {
+    "start": 70,
+    "end": 84,
+    "text": "leaned forward",
+    "es": "se inclinó hacia delante"
+   }
+  },
+  {
+   "p": 15,
+   "start": 77,
+   "end": 84,
+   "text": "forward",
    "sense": "lean_forward",
    "chunk": {
     "start": 70,
@@ -883,6 +1202,45 @@
   },
   {
    "p": 17,
+   "start": 23,
+   "end": 25,
+   "text": "at",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 23,
+    "end": 39,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 17,
+   "start": 26,
+   "end": 29,
+   "text": "the",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 23,
+    "end": 39,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 17,
+   "start": 30,
+   "end": 34,
+   "text": "same",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 23,
+    "end": 39,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 17,
    "start": 35,
    "end": 39,
    "text": "time",
@@ -900,6 +1258,32 @@
    "end": 50,
    "text": "Strangers",
    "sense": "stranger"
+  },
+  {
+   "p": 18,
+   "start": 0,
+   "end": 2,
+   "text": "At",
+   "sense": "at_lunch",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "At lunch",
+    "es": "a la hora de comer"
+   }
+  },
+  {
+   "p": 18,
+   "start": 3,
+   "end": 8,
+   "text": "lunch",
+   "sense": "at_lunch",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "At lunch",
+    "es": "a la hora de comer"
+   }
   },
   {
    "p": 21,
@@ -929,6 +1313,32 @@
   },
   {
    "p": 21,
+   "start": 125,
+   "end": 128,
+   "text": "out",
+   "sense": "take_out",
+   "chunk": {
+    "start": 120,
+    "end": 138,
+    "text": "took out her phone",
+    "es": "sacó el celular"
+   }
+  },
+  {
+   "p": 21,
+   "start": 157,
+   "end": 162,
+   "text": "right",
+   "sense": "right_now",
+   "chunk": {
+    "start": 157,
+    "end": 166,
+    "text": "right now",
+    "es": "en este momento"
+   }
+  },
+  {
+   "p": 21,
    "start": 163,
    "end": 166,
    "text": "now",
@@ -946,6 +1356,32 @@
    "end": 86,
    "text": "miss",
    "sense": "miss_long"
+  },
+  {
+   "p": 25,
+   "start": 103,
+   "end": 107,
+   "text": "made",
+   "sense": "make_sound",
+   "chunk": {
+    "start": 103,
+    "end": 115,
+    "text": "made a sound",
+    "es": "sonó"
+   }
+  },
+  {
+   "p": 25,
+   "start": 108,
+   "end": 109,
+   "text": "a",
+   "sense": "make_sound",
+   "chunk": {
+    "start": 103,
+    "end": 115,
+    "text": "made a sound",
+    "es": "sonó"
+   }
   },
   {
    "p": 25,
@@ -1002,6 +1438,19 @@
   },
   {
    "p": 27,
+   "start": 12,
+   "end": 14,
+   "text": "up",
+   "sense": "sit_up",
+   "chunk": {
+    "start": 8,
+    "end": 14,
+    "text": "sat up",
+    "es": "se incorporó"
+   }
+  },
+  {
+   "p": 27,
    "start": 24,
    "end": 28,
    "text": "live",
@@ -1012,6 +1461,19 @@
    "start": 3,
    "end": 8,
    "text": "wrote",
+   "sense": "write_back",
+   "chunk": {
+    "start": 3,
+    "end": 13,
+    "text": "wrote back",
+    "es": "contestó"
+   }
+  },
+  {
+   "p": 28,
+   "start": 9,
+   "end": 13,
+   "text": "back",
    "sense": "write_back",
    "chunk": {
     "start": 3,
@@ -1056,6 +1518,19 @@
   },
   {
    "p": 30,
+   "start": 10,
+   "end": 13,
+   "text": "off",
+   "sense": "turn_off",
+   "chunk": {
+    "start": 3,
+    "end": 23,
+    "text": "turned off his phone",
+    "es": "apagó el celular"
+   }
+  },
+  {
+   "p": 30,
    "start": 42,
    "end": 49,
    "text": "ceiling",
@@ -1067,6 +1542,32 @@
    "end": 77,
    "text": "drums",
    "sense": "drums"
+  },
+  {
+   "p": 30,
+   "start": 103,
+   "end": 107,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 103,
+    "end": 110,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 30,
+   "start": 108,
+   "end": 110,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 103,
+    "end": 110,
+    "text": "used to",
+    "es": "solía"
+   }
   },
   {
    "p": 30,
@@ -1124,10 +1625,36 @@
    }
   },
   {
+   "p": 38,
+   "start": 149,
+   "end": 153,
+   "text": "down",
+   "sense": "slow_down",
+   "chunk": {
+    "start": 142,
+    "end": 153,
+    "text": "slowed down",
+    "es": "se calmó"
+   }
+  },
+  {
    "p": 41,
    "start": 77,
    "end": 83,
    "text": "looked",
+   "sense": "look_over",
+   "chunk": {
+    "start": 77,
+    "end": 102,
+    "text": "looked over the whole bay",
+    "es": "daban a toda la bahía"
+   }
+  },
+  {
+   "p": 41,
+   "start": 84,
+   "end": 88,
+   "text": "over",
    "sense": "look_over",
    "chunk": {
     "start": 77,
@@ -1226,6 +1753,19 @@
   },
   {
    "p": 44,
+   "start": 80,
+   "end": 82,
+   "text": "up",
+   "sense": "set_up",
+   "chunk": {
+    "start": 76,
+    "end": 93,
+    "text": "set up her tablet",
+    "es": "preparó la tableta"
+   }
+  },
+  {
+   "p": 44,
    "start": 109,
    "end": 113,
    "text": "line",
@@ -1237,6 +1777,19 @@
    "end": 140,
    "text": "screen",
    "sense": "screen_display"
+  },
+  {
+   "p": 47,
+   "start": 3,
+   "end": 10,
+   "text": "pressed",
+   "sense": "press_play",
+   "chunk": {
+    "start": 3,
+    "end": 15,
+    "text": "pressed play",
+    "es": "presionó play"
+   }
   },
   {
    "p": 47,
@@ -1266,6 +1819,45 @@
   },
   {
    "p": 47,
+   "start": 99,
+   "end": 101,
+   "text": "in",
+   "sense": "come_in_sound",
+   "chunk": {
+    "start": 94,
+    "end": 101,
+    "text": "came in",
+    "es": "entró"
+   }
+  },
+  {
+   "p": 47,
+   "start": 112,
+   "end": 115,
+   "text": "sea",
+   "sense": "sea_lion",
+   "chunk": {
+    "start": 112,
+    "end": 121,
+    "text": "sea lions",
+    "es": "leones marinos"
+   }
+  },
+  {
+   "p": 47,
+   "start": 116,
+   "end": 121,
+   "text": "lions",
+   "sense": "sea_lion",
+   "chunk": {
+    "start": 112,
+    "end": 121,
+    "text": "sea lions",
+    "es": "leones marinos"
+   }
+  },
+  {
+   "p": 47,
    "start": 136,
    "end": 140,
    "text": "beat",
@@ -1277,6 +1869,19 @@
    "end": 214,
    "text": "screen",
    "sense": "screen_display"
+  },
+  {
+   "p": 48,
+   "start": 98,
+   "end": 103,
+   "text": "front",
+   "sense": "front_row",
+   "chunk": {
+    "start": 98,
+    "end": 107,
+    "text": "front row",
+    "es": "primera fila"
+   }
   },
   {
    "p": 48,
@@ -1327,6 +1932,19 @@
   },
   {
    "p": 53,
+   "start": 18,
+   "end": 22,
+   "text": "high",
+   "sense": "high_five",
+   "chunk": {
+    "start": 16,
+    "end": 27,
+    "text": "a high five",
+    "es": "un choque de manos"
+   }
+  },
+  {
+   "p": 53,
    "start": 23,
    "end": 27,
    "text": "five",
@@ -1343,6 +1961,19 @@
    "start": 30,
    "end": 34,
    "text": "Come",
+   "sense": "come_back",
+   "chunk": {
+    "start": 30,
+    "end": 39,
+    "text": "Come back",
+    "es": "Vuelve"
+   }
+  },
+  {
+   "p": 53,
+   "start": 35,
+   "end": 39,
+   "text": "back",
    "sense": "come_back",
    "chunk": {
     "start": 30,
@@ -1387,9 +2018,35 @@
   },
   {
    "p": 57,
+   "start": 91,
+   "end": 93,
+   "text": "up",
+   "sense": "halfway_up",
+   "chunk": {
+    "start": 83,
+    "end": 93,
+    "text": "Halfway up",
+    "es": "A mitad de subida"
+   }
+  },
+  {
+   "p": 57,
    "start": 110,
    "end": 114,
    "text": "took",
+   "sense": "take_out",
+   "chunk": {
+    "start": 110,
+    "end": 128,
+    "text": "took out his phone",
+    "es": "sacó el celular"
+   }
+  },
+  {
+   "p": 57,
+   "start": 115,
+   "end": 118,
+   "text": "out",
    "sense": "take_out",
    "chunk": {
     "start": 110,
@@ -1417,6 +2074,19 @@
    "start": 58,
    "end": 62,
    "text": "Walk",
+   "sense": "walk_up",
+   "chunk": {
+    "start": 58,
+    "end": 76,
+    "text": "Walk up the stairs",
+    "es": "Sube las escaleras"
+   }
+  },
+  {
+   "p": 59,
+   "start": 63,
+   "end": 65,
+   "text": "up",
    "sense": "walk_up",
    "chunk": {
     "start": 58,

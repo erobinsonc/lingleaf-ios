@@ -375,6 +375,13 @@
    "ipa": "ˈwɪndoʊ",
    "es": "ventana (en una pantalla)",
    "kind": "word"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "ˈjustə",
+   "es": "antes (hacía), solía",
+   "kind": "chunk"
   }
  },
  "entries": [
@@ -429,6 +436,32 @@
   },
   {
    "p": 3,
+   "start": 88,
+   "end": 92,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 88,
+    "end": 95,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 3,
+   "start": 93,
+   "end": 95,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 88,
+    "end": 95,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 3,
    "start": 96,
    "end": 101,
    "text": "drive",
@@ -468,6 +501,19 @@
    "end": 100,
    "text": "speaker",
    "sense": "speaker_small"
+  },
+  {
+   "p": 5,
+   "start": 120,
+   "end": 126,
+   "text": "sticky",
+   "sense": "sticky_rice",
+   "chunk": {
+    "start": 120,
+    "end": 131,
+    "text": "sticky rice",
+    "es": "arroz glutinoso"
+   }
   },
   {
    "p": 5,
@@ -553,6 +599,19 @@
   },
   {
    "p": 13,
+   "start": 134,
+   "end": 137,
+   "text": "let",
+   "sense": "let_win",
+   "chunk": {
+    "start": 134,
+    "end": 145,
+    "text": "let him win",
+    "es": "le había dejado ganar"
+   }
+  },
+  {
+   "p": 13,
    "start": 142,
    "end": 145,
    "text": "win",
@@ -579,6 +638,19 @@
   },
   {
    "p": 13,
+   "start": 170,
+   "end": 175,
+   "text": "hands",
+   "sense": "shake_hands",
+   "chunk": {
+    "start": 164,
+    "end": 175,
+    "text": "shook hands",
+    "es": "se dieron la mano"
+   }
+  },
+  {
+   "p": 13,
    "start": 207,
    "end": 211,
    "text": "Long",
@@ -595,6 +667,32 @@
     "end": 223,
     "text": "walked away",
     "es": "se marchó"
+   }
+  },
+  {
+   "p": 13,
+   "start": 219,
+   "end": 223,
+   "text": "away",
+   "sense": "walk_away",
+   "chunk": {
+    "start": 212,
+    "end": 223,
+    "text": "walked away",
+    "es": "se marchó"
+   }
+  },
+  {
+   "p": 15,
+   "start": 58,
+   "end": 60,
+   "text": "as",
+   "sense": "as_usual",
+   "chunk": {
+    "start": 58,
+    "end": 66,
+    "text": "as usual",
+    "es": "como de costumbre"
    }
   },
   {
@@ -640,6 +738,32 @@
   },
   {
    "p": 17,
+   "start": 132,
+   "end": 136,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 132,
+    "end": 139,
+    "text": "used to",
+    "es": "solían"
+   }
+  },
+  {
+   "p": 17,
+   "start": 137,
+   "end": 139,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 132,
+    "end": 139,
+    "text": "used to",
+    "es": "solían"
+   }
+  },
+  {
+   "p": 17,
    "start": 140,
    "end": 144,
    "text": "play",
@@ -664,6 +788,19 @@
    "end": 213,
    "text": "pieces",
    "sense": "piece_chess"
+  },
+  {
+   "p": 17,
+   "start": 214,
+   "end": 218,
+   "text": "back",
+   "sense": "put_back",
+   "chunk": {
+    "start": 199,
+    "end": 218,
+    "text": "put the pieces back",
+    "es": "volvió a guardar las piezas"
+   }
   },
   {
    "p": 19,
@@ -714,6 +851,19 @@
   },
   {
    "p": 21,
+   "start": 126,
+   "end": 128,
+   "text": "of",
+   "sense": "lots_of",
+   "chunk": {
+    "start": 121,
+    "end": 128,
+    "text": "Lots of",
+    "es": "Mucha"
+   }
+  },
+  {
+   "p": 21,
    "start": 136,
    "end": 140,
    "text": "play",
@@ -734,10 +884,49 @@
   },
   {
    "p": 22,
+   "start": 6,
+   "end": 8,
+   "text": "of",
+   "sense": "lots_of",
+   "chunk": {
+    "start": 1,
+    "end": 8,
+    "text": "Lots of",
+    "es": "Mucha"
+   }
+  },
+  {
+   "p": 22,
    "start": 16,
    "end": 20,
    "text": "play",
    "sense": "play_game"
+  },
+  {
+   "p": 23,
+   "start": 18,
+   "end": 22,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 18,
+    "end": 25,
+    "text": "used to",
+    "es": "solías"
+   }
+  },
+  {
+   "p": 23,
+   "start": 23,
+   "end": 25,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 18,
+    "end": 25,
+    "text": "used to",
+    "es": "solías"
+   }
   },
   {
    "p": 25,
@@ -794,6 +983,19 @@
    "end": 27,
    "text": "board",
    "sense": "board_chess"
+  },
+  {
+   "p": 29,
+   "start": 64,
+   "end": 70,
+   "text": "opened",
+   "sense": "open_wide",
+   "chunk": {
+    "start": 55,
+    "end": 75,
+    "text": "his eyes opened wide",
+    "es": "abrió los ojos como platos"
+   }
   },
   {
    "p": 29,
@@ -863,10 +1065,36 @@
    }
   },
   {
+   "p": 31,
+   "start": 135,
+   "end": 139,
+   "text": "away",
+   "sense": "ride_away",
+   "chunk": {
+    "start": 130,
+    "end": 139,
+    "text": "rode away",
+    "es": "se fue en bici"
+   }
+  },
+  {
    "p": 32,
    "start": 22,
    "end": 26,
    "text": "came",
+   "sense": "come_back",
+   "chunk": {
+    "start": 22,
+    "end": 31,
+    "text": "came back",
+    "es": "volvió"
+   }
+  },
+  {
+   "p": 32,
+   "start": 27,
+   "end": 31,
+   "text": "back",
    "sense": "come_back",
    "chunk": {
     "start": 22,
@@ -918,6 +1146,19 @@
   },
   {
    "p": 33,
+   "start": 203,
+   "end": 206,
+   "text": "all",
+   "sense": "above_all",
+   "chunk": {
+    "start": 197,
+    "end": 206,
+    "text": "Above all",
+    "es": "Sobre todo"
+   }
+  },
+  {
+   "p": 33,
    "start": 251,
    "end": 256,
    "text": "piece",
@@ -956,6 +1197,19 @@
    "start": 31,
    "end": 35,
    "text": "held",
+   "sense": "hold_out",
+   "chunk": {
+    "start": 31,
+    "end": 57,
+    "text": "held the tablet out to her",
+    "es": "le tendió la tableta"
+   }
+  },
+  {
+   "p": 43,
+   "start": 47,
+   "end": 50,
+   "text": "out",
    "sense": "hold_out",
    "chunk": {
     "start": 31,
@@ -1040,6 +1294,19 @@
    }
   },
   {
+   "p": 49,
+   "start": 131,
+   "end": 133,
+   "text": "up",
+   "sense": "set_up_board",
+   "chunk": {
+    "start": 127,
+    "end": 153,
+    "text": "set up the real chessboard",
+    "es": "colocó las piezas en el tablero de verdad"
+   }
+  },
+  {
    "p": 50,
    "start": 7,
    "end": 13,
@@ -1095,6 +1362,32 @@
    }
   },
   {
+   "p": 52,
+   "start": 59,
+   "end": 65,
+   "text": "around",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 52,
+    "end": 65,
+    "text": "turned around",
+    "es": "se dieron la vuelta"
+   }
+  },
+  {
+   "p": 53,
+   "start": 38,
+   "end": 41,
+   "text": "the",
+   "sense": "the_kind",
+   "chunk": {
+    "start": 38,
+    "end": 51,
+    "text": "the kind that",
+    "es": "de esas que"
+   }
+  },
+  {
    "p": 53,
    "start": 42,
    "end": 46,
@@ -1109,9 +1402,35 @@
   },
   {
    "p": 53,
+   "start": 47,
+   "end": 51,
+   "text": "that",
+   "sense": "the_kind",
+   "chunk": {
+    "start": 38,
+    "end": 51,
+    "text": "the kind that",
+    "es": "de esas que"
+   }
+  },
+  {
+   "p": 53,
    "start": 104,
    "end": 111,
    "text": "wasting",
+   "sense": "waste_time",
+   "chunk": {
+    "start": 104,
+    "end": 119,
+    "text": "wasting my time",
+    "es": "haciéndome perder el tiempo"
+   }
+  },
+  {
+   "p": 53,
+   "start": 115,
+   "end": 119,
+   "text": "time",
    "sense": "waste_time",
    "chunk": {
     "start": 104,
@@ -1262,6 +1581,19 @@
   },
   {
    "p": 62,
+   "start": 131,
+   "end": 136,
+   "text": "think",
+   "sense": "think_hard",
+   "chunk": {
+    "start": 131,
+    "end": 146,
+    "text": "think very hard",
+    "es": "pensar muchísimo"
+   }
+  },
+  {
+   "p": 62,
    "start": 142,
    "end": 146,
    "text": "hard",
@@ -1298,6 +1630,45 @@
     "end": 132,
     "text": "looks up",
     "es": "levanta la vista"
+   }
+  },
+  {
+   "p": 63,
+   "start": 130,
+   "end": 132,
+   "text": "up",
+   "sense": "look_up",
+   "chunk": {
+    "start": 124,
+    "end": 132,
+    "text": "looks up",
+    "es": "levanta la vista"
+   }
+  },
+  {
+   "p": 63,
+   "start": 165,
+   "end": 169,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 165,
+    "end": 172,
+    "text": "used to",
+    "es": "solía"
+   }
+  },
+  {
+   "p": 63,
+   "start": 170,
+   "end": 172,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 165,
+    "end": 172,
+    "text": "used to",
+    "es": "solía"
    }
   },
   {

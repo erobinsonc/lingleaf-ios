@@ -6,7 +6,7 @@ extension ScreenTour {
     /// exercise answered and the end of the session.
     func ruleReviewTour(_ labels: Labels) {
         launch(labels, ["-ui-testing", "-ui-testing-grammar-review-due"])
-        tab(2)
+        tab(1)
         XCTAssertTrue(app.descendants(matching: .any)["words-review-rules"].waitForExistence(timeout: 10), "the row in Words")
         snap("64-words-review-rules-row")
         app.tabBars.buttons[labels.grammarTab].tap()

@@ -327,6 +327,34 @@ echo "x86_64" > "$app.debug.dylib"; universal fail "the app's library for Intel 
 both; rm "$app"; universal fail "an app without its program"
 rm -rf "$uni/p"/*; universal fail "no app at all"
 rm -rf "$uni"
+# settle-simulator.sh, with a stand-in for xcrun that takes as long (s) as each line of `times` says; "x" fails.
+sim="$(mktemp -d)"; mkdir "$sim/bin"
+cat > "$sim/bin/xcrun" <<'EOF'
+#!/bin/sh
+d="$(dirname "$0")/.."; echo "$*" >> "$d/calls"
+[ "$2" = launch ] || exit 0
+n="$(head -n 1 "$d/times")"; sed 1d "$d/times" > "$d/rest"; [ -s "$d/rest" ] && mv "$d/rest" "$d/times"
+[ "$n" = x ] && { echo "::error::no $d"; exit 1; }
+exec sleep "$n"
+EOF
+chmod +x "$sim/bin/xcrun"
+settle() { # <launches wanted> <text wanted> <name> <times...>
+  local want="$1" text="$2" name="$3" out rc n; shift 3; printf '%s\n' "$@" > "$sim/times"; : > "$sim/calls"
+  out="$(PATH="$sim/bin:$PATH" QUICK_SECONDS=1 LIMIT_SECONDS=6 LAUNCH_SECONDS=3 PAUSE_SECONDS=0 bash "$here/settle-simulator.sh" ID 2>&1)"; rc=$?
+  n="$(grep -c "simctl launch" "$sim/calls")"
+  if grep "simctl launch" "$sim/calls" | grep -qv " com\.apple\.Preferences$"; then bad "settle-simulator.sh: $name: it opened another app"
+  elif grep -qF "::error" <<< "$out"; then bad "settle-simulator.sh: $name: simctl's text reached the log as a command"
+  elif [ $rc -eq 0 ] && grep -qF "$text" <<< "$out" && { [ "$want" = any ] || [ "$n" = "$want" ]; }; then ok "settle-simulator.sh: $name"
+  else bad "settle-simulator.sh: $name (rc=$rc, $n launches: $out)"; fi
+}
+settle 2 "settled after" "two quick launches are enough" 0
+settle 4 "settled after" "a slow launch starts the count again" 0 2.5 0 0
+settle 3 "settled after" "a failed launch is not a quick one" x 0 0
+settle 3 "s): error" "a failed launch says why" x 0 0
+settle any "::warning::" "a launch that hangs is stopped, and it gives up with a warning" 30
+rm -rf "$sim"
+grep -A1 -F 'simctl bootstatus "$UDID" -b' "$root/.github/workflows/ios.yml" | grep -qF 'bash .github/scripts/settle-simulator.sh "$UDID"' \
+  && ok "ios.yml: the tests wait for the simulator to settle" || bad "ios.yml: the tests start before the simulator settles"
 retry_if ios.yml core "{ always() }"; retry_if ios.yml app "{ always() }"; retry_if security.yml codeql-gate "{ always() && "
 # A full-history checkout without the filter downloads every old screenshot and runs into the job's time limit.
 awk '/fetch-depth: 0/{n++; getline; if ($0 !~ /^ *filter: blob:none/) bad=1} END{exit !(n==2 && !bad)}' "$root/.github/workflows/ios.yml" \

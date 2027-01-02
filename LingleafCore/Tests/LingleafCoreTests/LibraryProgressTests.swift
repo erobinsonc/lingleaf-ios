@@ -17,6 +17,30 @@ final class LibraryProgressTests: XCTestCase {
         return library
     }
 
+    /// Numbers that only a tampered backup has, at the ends of their type: reading goes on instead of closing the app.
+    func testReadingGoesOnWithAbsurdRestoredNumbers() {
+        for number in [Int.min, -1, Int.max] {
+            let storage = MemoryStorage()
+            storage.files["books.json"] = #"[{"id": "1", "title": "T", "author": "A", "fileName": "book-1.txt", "paragraphCount": "#
+                + "\(number)" + #", "addedAt": "2026-10-01T10:00:00Z", "progressParagraph": 0}]"#
+            let now = Date(timeIntervalSince1970: 1_790_000_000)
+            storage.files["reading-log.json"] = #"{"\#(dayKey(now, calendar: .current))": \#(number)}"#
+            storage.files["words.json"] = #"[{"word": "sea", "translation": "mar", "phonetic": "", "context": "", "source": "T", "#
+                + #""learned": false, "box": \#(number), "createdAt": "2026-08-01T10:00:00Z", "nextReview": "2026-08-02T10:00:00Z"}]"#
+            let library = Library(storage: storage, now: { now })
+            library.load()
+            XCTAssertEqual(library.state.books.count, 1)
+            XCTAssertEqual(library.state.books.first?.paragraphCount, max(number, 0))
+            XCTAssertEqual(library.state.words.map(\.box), [number < 0 ? 0 : 5])
+            XCTAssertEqual(library.secondsToday(), number < 0 ? 0 : 86_400)
+            library.answerReview("sea", correct: true)
+            library.updateProgress("1", paragraph: 2)
+            library.markSeen("1", paragraph: 3)
+            library.addReadingTime(60)
+            XCTAssertGreaterThanOrEqual(library.secondsToday(), 60)
+        }
+    }
+
     func testRestoredReadingProgressStaysInsideTheBook() throws {
         let book = library().addBook(title: "T", author: "A", text: "One.\n\nTwo.")
         let saved = try XCTUnwrap(storage.files["books.json"])
@@ -130,7 +154,7 @@ final class LibraryProgressTests: XCTestCase {
 
     func testOpenProgressAndDeleteABook() {
         let library = library()
-        let book = library.addBook(title: "Alice", author: "Lewis Carroll", text: "One.\n\nTwo.\n\nThree.", level: "B2", gutenbergID: 11)
+        let book = library.addBook(title: "Alice", author: "Lewis Carroll", text: "One.\n\nTwo.\n\nThree.", level: "B2")
         XCTAssertEqual(library.openBook(book.id), ["One.", "Two.", "Three."])
         XCTAssertEqual(library.state.lastOpened?.id, book.id)
 

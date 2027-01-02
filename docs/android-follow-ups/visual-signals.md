@@ -13,7 +13,7 @@ UI behaviour to mirror (Compose, Material 3):
 - Words: with words due, a full-width filled button "Review N words" / "Repasar N palabras" (plural forms) as the first
   row. Empty Learning: "No words yet" (or "No words to learn" when every saved word is known), the "Save word" line and
   "Open a story" opening the Library tab. Empty Known: "No known words yet" and the "I know it" line.
-- Discover chips "A1 · Beginner"; chip and badge descriptions "Level A1, Beginner".
+- Level badges are described as "Level A1, Beginner" (Discover and its chips are gone: `own-stories-only.md`).
 - Grammar list: the Practiced check tinted with the right-answer colour, the word in the secondary colour.
 - Daily goal: a check inside the ring when the goal is met (hidden from TalkBack).
 

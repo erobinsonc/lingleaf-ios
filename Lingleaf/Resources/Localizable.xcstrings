@@ -41,52 +41,6 @@
         }
       }
     },
-    "%lld books found": {
-      "localizations": {
-        "en": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld book found"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld books found"
-                }
-              }
-            }
-          }
-        },
-        "es": {
-          "variations": {
-            "plural": {
-              "one": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld libro encontrado"
-                }
-              },
-              "many": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld libros encontrados"
-                }
-              },
-              "other": {
-                "stringUnit": {
-                  "state": "translated",
-                  "value": "%lld libros encontrados"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
     "%lld days in a row": {
       "localizations": {
         "en": {
@@ -586,16 +540,6 @@
         }
       }
     },
-    "All": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Todos"
-          }
-        }
-      }
-    },
     "All levels": {
       "localizations": {
         "es": {
@@ -877,26 +821,6 @@
         }
       }
     },
-    "Cancel": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar"
-          }
-        }
-      }
-    },
-    "Cancel download": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cancelar descarga"
-          }
-        }
-      }
-    },
     "Close": {
       "comment": "Closes the Undo message when it doesn't time out (VoiceOver or Switch Control on).",
       "localizations": {
@@ -1008,16 +932,6 @@
         }
       }
     },
-    "Discover": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descubrir"
-          }
-        }
-      }
-    },
     "Don't mix up": {
       "localizations": {
         "es": {
@@ -1064,16 +978,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Descargar idioma"
-          }
-        }
-      }
-    },
-    "Downloading %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descargando %@"
           }
         }
       }
@@ -1182,52 +1086,12 @@
       },
       "comment": "Heading on an irregular verb's page: its word forms (take, took, taken...)."
     },
-    "Free classics from Project Gutenberg.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Clásicos gratuitos de Project Gutenberg."
-          }
-        }
-      }
-    },
     "Full definition shown": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Definición completa mostrada"
-          }
-        }
-      }
-    },
-    "Get": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obtener"
-          }
-        }
-      }
-    },
-    "Get %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Obtener %@"
-          }
-        }
-      }
-    },
-    "Get a book in Discover or import a .txt file.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Consigue un libro en Descubrir o importa un archivo .txt."
           }
         }
       }
@@ -1312,16 +1176,6 @@
         }
       }
     },
-    "Import a .txt file": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Importar un archivo .txt"
-          }
-        }
-      }
-    },
     "In a story": {
       "localizations": {
         "es": {
@@ -1378,16 +1232,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "En el texto: %@"
-          }
-        }
-      }
-    },
-    "In your library": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En tu biblioteca"
           }
         }
       }
@@ -1613,16 +1457,6 @@
         }
       }
     },
-    "No books found. Try another title or author.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No encontramos libros. Prueba con otro título o autor."
-          }
-        }
-      }
-    },
     "No definition available.": {
       "localizations": {
         "es": {
@@ -1639,16 +1473,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aún no tienes palabras conocidas"
-          }
-        }
-      }
-    },
-    "No recommended books at this level.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No hay libros recomendados en este nivel."
           }
         }
       }
@@ -1693,16 +1517,6 @@
         }
       }
     },
-    "Not available": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No disponible"
-          }
-        }
-      }
-    },
     "Not sure": {
       "localizations": {
         "es": {
@@ -1733,32 +1547,12 @@
         }
       }
     },
-    "Our stories and free classics from Project Gutenberg.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nuestros cuentos y clásicos gratuitos de Project Gutenberg."
-          }
-        }
-      }
-    },
     "Our stories were written with AI help. Anyone can use them freely.": {
       "localizations": {
         "es": {
           "stringUnit": {
             "state": "translated",
             "value": "Nuestros cuentos se escribieron con ayuda de IA. Cualquiera puede usarlos libremente."
-          }
-        }
-      }
-    },
-    "Our story": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cuento propio"
           }
         }
       }
@@ -1865,26 +1659,6 @@
         }
       }
     },
-    "Project Gutenberg books are public domain in the US. Elsewhere, check your country's laws.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los libros de Project Gutenberg son de dominio público en EE. UU. En otros países, revisa las leyes locales."
-          }
-        }
-      }
-    },
-    "Project Gutenberg didn't answer. Try again.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Project Gutenberg no respondió. Inténtalo de nuevo."
-          }
-        }
-      }
-    },
     "Proper name": {
       "localizations": {
         "es": {
@@ -1951,26 +1725,6 @@
         }
       }
     },
-    "Read": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leer"
-          }
-        }
-      }
-    },
-    "Read %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Leer %@"
-          }
-        }
-      }
-    },
     "Read %lld minutes a day": {
       "localizations": {
         "es": {
@@ -2031,26 +1785,6 @@
         }
       },
       "comment": "Section of the Grammar list: the last rules opened."
-    },
-    "Recommended books are public domain worldwide.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los libros recomendados son de dominio público en todo el mundo."
-          }
-        }
-      }
-    },
-    "Recommended for learners": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recomendados para aprender"
-          }
-        }
-      }
     },
     "Remove from Review": {
       "localizations": {
@@ -2124,36 +1858,6 @@
                 }
               }
             }
-          }
-        }
-      }
-    },
-    "Results": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Resultados"
-          }
-        }
-      }
-    },
-    "Retry": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar"
-          }
-        }
-      }
-    },
-    "Retry %@": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar %@"
           }
         }
       }
@@ -2354,16 +2058,6 @@
         }
       }
     },
-    "Searching Project Gutenberg…": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Buscando en Project Gutenberg…"
-          }
-        }
-      }
-    },
     "See other rules": {
       "localizations": {
         "es": {
@@ -2494,16 +2188,6 @@
         }
       }
     },
-    "Still searching. Project Gutenberg can be slow.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Seguimos buscando. Project Gutenberg puede tardar."
-          }
-        }
-      }
-    },
     "Tap “I know it” on a word to see it here.": {
       "localizations": {
         "es": {
@@ -2575,16 +2259,6 @@
         }
       }
     },
-    "This book isn't available right now.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Este libro no está disponible en este momento."
-          }
-        }
-      }
-    },
     "This device has no English voice. Add one in Settings > Accessibility > Spoken Content > Voices.": {
       "localizations": {
         "es": {
@@ -2601,16 +2275,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Esta regla ya está Practicada"
-          }
-        }
-      }
-    },
-    "Title or author": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Título o autor"
           }
         }
       }
@@ -2756,16 +2420,6 @@
         }
       }
     },
-    "Unknown author": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autor desconocido"
-          }
-        }
-      }
-    },
     "Upper intermediate": {
       "localizations": {
         "es": {
@@ -2886,26 +2540,6 @@
         }
       }
     },
-    "You're offline. Connect to the internet to download it.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin conexión. Conéctate a internet para descargarlo."
-          }
-        }
-      }
-    },
-    "You're offline. Connect to the internet to search.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin conexión. Conéctate a internet para buscar."
-          }
-        }
-      }
-    },
     "You've finished today's practice for this rule. Try another rule, or come back tomorrow.": {
       "localizations": {
         "es": {
@@ -2942,16 +2576,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Tus libros"
-          }
-        }
-      }
-    },
-    "Your library is empty": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tu biblioteca está vacía"
           }
         }
       }
@@ -3166,16 +2790,6 @@
         }
       }
     },
-    "“%@” is in your library.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” está en tu biblioteca."
-          }
-        }
-      }
-    },
     "“%@” is now “%@”": {
       "comment": "VoiceOver label of a corrected word line: the old word, then the new one.",
       "localizations": {
@@ -3243,16 +2857,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "“%@” abre una pregunta sobre el presente."
-          }
-        }
-      }
-    },
-    "“%@” will be removed from your library. Your saved words stay.": {
-      "localizations": {
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "“%@” se quitará de tu biblioteca. Tus palabras guardadas se conservan."
           }
         }
       }
@@ -3503,6 +3107,403 @@
           "stringUnit": {
             "state": "translated",
             "value": "Abre la página del verbo"
+          }
+        }
+      }
+    },
+    "Our stories": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nuestros cuentos"
+          }
+        }
+      }
+    },
+    "Level": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nivel"
+          }
+        }
+      }
+    },
+    "See all · %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ver todos · %lld"
+          }
+        }
+      }
+    },
+    "Import your own book (.txt)": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Importar tu propio libro (.txt)"
+          }
+        }
+      }
+    },
+    "Removed stories · %lld": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentos quitados · %lld"
+          }
+        }
+      }
+    },
+    "Removed stories": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cuentos quitados"
+          }
+        }
+      }
+    },
+    "Put back": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar"
+          }
+        }
+      }
+    },
+    "Put back %@": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recuperar %@"
+          }
+        }
+      }
+    },
+    "Remove story?": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "¿Quitar cuento?"
+          }
+        }
+      }
+    },
+    "Remove": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitar"
+          }
+        }
+      }
+    },
+    "“%@” will leave your library. You can put it back from “Removed stories”. Your place and your saved words stay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” saldrá de tu biblioteca. Puedes recuperarlo en “Cuentos quitados”. Se conservan tu avance y tus palabras guardadas."
+          }
+        }
+      }
+    },
+    "All our stories are in your library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Todos nuestros cuentos están en tu biblioteca."
+          }
+        }
+      }
+    },
+    "%lld stories": {
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld story"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld stories"
+                }
+              }
+            }
+          }
+        },
+        "es": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cuento"
+                }
+              },
+              "many": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cuentos"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld cuentos"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Read": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        }
+      }
+    },
+    "“%@” is back in your library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” está de nuevo en tu biblioteca."
+          }
+        }
+      }
+    },
+    "“%@” and your place in it will be deleted. This can't be undone. Your saved words stay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” y tu avance en él se eliminarán. No se puede deshacer. Tus palabras guardadas se conservan."
+          }
+        }
+      }
+    },
+    "You removed the stories at this level. You can put them back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitaste los cuentos de este nivel. Puedes recuperarlos en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "You removed all the stories. You can put them back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quitaste todos los cuentos. Puedes recuperarlos en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "“%@” removed. You can put it back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se quitó “%@”. Puedes recuperarlo en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "“%@” deleted.": {
+      "comment": "A book was deleted from the Library",
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se eliminó “%@”."
+          }
+        }
+      }
+    },
+    "“%@” and your place in it will be deleted. You can't download it again in Lingleaf. Your saved words stay.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” y tu avance en él se eliminarán. No podrás volver a descargarlo en Lingleaf. Tus palabras guardadas se conservan."
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelar"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reintentar"
+          }
+        }
+      }
+    },
+    "Continue": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuar"
+          }
+        }
+      }
+    },
+    "You have no books of your own. You can import one (.txt) from the Library.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tienes libros propios. Puedes importar uno (.txt) desde Biblioteca."
+          }
+        }
+      }
+    },
+    "Some of your data can't be opened": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden abrir algunos de tus datos"
+          }
+        }
+      }
+    },
+    "Nothing was deleted. Try again, or restart your device. If you continue, some of what you do now won't be saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se eliminó nada. Reintenta o reinicia tu dispositivo. Si continúas, parte de lo que hagas ahora no se guardará."
+          }
+        }
+      }
+    },
+    "Some of your data can't be opened. What you do now may not be saved.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se pueden abrir algunos de tus datos. Es posible que lo que hagas ahora no se guarde."
+          }
+        }
+      }
+    },
+    "“%@” can't be put back right now. Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se puede recuperar “%@” ahora. Inténtalo más tarde."
+          }
+        }
+      }
+    },
+    "This book can't be opened right now.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Este libro no se puede abrir ahora."
+          }
+        }
+      }
+    },
+    "Try again later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Inténtalo más tarde."
+          }
+        }
+      }
+    },
+    "The text is missing or damaged.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El texto falta o está dañado."
+          }
+        }
+      }
+    },
+    "Delete the book and import it again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elimina el libro e impórtalo de nuevo."
+          }
+        }
+      }
+    },
+    "Remove this story and put it back from “Removed stories”.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quita este cuento y recupéralo en “Cuentos quitados”."
+          }
+        }
+      }
+    },
+    "Your library can't be opened right now. Import the book later.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tu biblioteca no se puede abrir ahora. Importa el libro más tarde."
+          }
+        }
+      }
+    },
+    "Your data is open again.": {
+      "localizations": {
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tus datos ya se pueden abrir."
           }
         }
       }

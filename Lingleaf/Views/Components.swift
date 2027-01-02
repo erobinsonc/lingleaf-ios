@@ -53,20 +53,9 @@ enum Credits {
     static var privacyPolicyForApp: URL {
         Bundle.main.preferredLocalizations.first == "es" ? privacyPolicySpanishURL : privacyPolicyURL
     }
-    /// Project Gutenberg vouches only for the US; the learner checks the rest.
-    static let publicDomainNotice: LocalizedStringResource =
-        "Project Gutenberg books are public domain in the US. Elsewhere, check your country's laws."
-
-    /// About: the recommended books (authors who died in 1925 or earlier) are public domain worldwide.
-    static let recommendedPublicDomain: LocalizedStringResource = "Recommended books are public domain worldwide."
-
     /// Where the app's own stories come from: written with AI help, free for anyone to use.
     static let storiesNotice: LocalizedStringResource =
         "Our stories were written with AI help. Anyone can use them freely."
-
-    /// What a row of one of the app's own stories says where a book shows its author: the one place to
-    /// change its name ("Our story"; maybe "App story" or "AI story"), with its translation in the string catalog.
-    static let storyRowLabel: LocalizedStringResource = "Our story"
 
     /// At the end of a definition on the word card: its source and license, and whether the app cut it.
     static func definitionSource(shortened: Bool) -> LocalizedStringResource {
@@ -122,9 +111,6 @@ struct ContentView: View {
             LibraryView()
                 .tabItem { Label("Library", systemImage: "books.vertical") }
                 .tag(AppTab.library)
-            DiscoverView()
-                .tabItem { Label("Discover", systemImage: "magnifyingglass") }
-                .tag(AppTab.discover)
             WordsView()
                 .tabItem { Label("Words", systemImage: "rectangle.stack") }
                 .badge(due)
@@ -189,21 +175,51 @@ struct LevelBadge: View {
     }
 }
 
+/// The name of a level beside its badge ("A1" · "Beginner"). The badge says it to a screen reader.
+struct LevelName: View {
+    let level: String
+
+    var body: some View {
+        Text(GrammarLabels.levelName(level)).font(.subheadline).foregroundStyle(Brand.secondaryText)
+            .accessibilityHidden(true)
+    }
+}
+
+/// A story's level: its badge and its name, one under the other at the largest text sizes, so the name never breaks.
+struct StoryLevel: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
+    let level: String
+
+    var body: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 6))
+        layout {
+            LevelBadge(level: level)
+            LevelName(level: level)
+        }
+    }
+}
+
+/// A book in a list. At the largest text sizes its title takes the whole width and every line it needs: beside the cover,
+/// two lines would cut most titles and the learner could not tell one story from another.
 struct BookRow: View {
+    @Environment(\.dynamicTypeSize) private var typeSize
     let book: Book
 
     var body: some View {
+        let isLarge = typeSize.isAccessibilitySize
         HStack(spacing: 14) {
-            BookCover(title: book.title)
+            if !isLarge { BookCover(title: book.title) }
             VStack(alignment: .leading, spacing: 4) {
-                Text(book.title).font(.headline).lineLimit(2)
-                HStack(spacing: 6) {
-                    if let level = book.level { LevelBadge(level: level) }
-                    // The app's own stories say so, instead of the author they are all saved under.
-                    if BundledStory.shelfStory(for: book) != nil {
-                        Text(Credits.storyRowLabel).font(.subheadline).foregroundStyle(Brand.secondaryText)
-                    } else {
-                        Text(book.author).font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(1)
+                Text(book.title).font(.headline).lineLimit(isLarge ? nil : 2)
+                // One of the app's own stories says its level's name, not the author they are all saved under.
+                if let story = BundledStory.shelfStory(for: book) {
+                    StoryLevel(level: story.level)
+                } else {
+                    let layout = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 6))
+                    layout {
+                        if let level = book.level { LevelBadge(level: level) }
+                        Text(book.author).font(.subheadline).foregroundStyle(Brand.secondaryText).lineLimit(isLarge ? nil : 1)
                     }
                 }
                 if book.progress > 0 {
@@ -212,49 +228,6 @@ struct BookRow: View {
             }
         }
         .padding(.vertical, 4)
-        .accessibilityElement(children: .combine)
-    }
-}
-
-struct DailyGoalCard: View {
-    @Environment(AppModel.self) private var model
-    /// The ring grows with Dynamic Type so the minutes inside it keep fitting.
-    @ScaledMetric(relativeTo: .title2) private var ringSize: CGFloat = 64
-
-    var body: some View {
-        let goal = model.state.settings.dailyGoalMinutes
-        let seconds = model.state.readingLog.isEmpty ? 0 : model.library.secondsToday()
-        let streak = model.state.readingLog.isEmpty ? 0 : model.library.streak()
-        let minutes = seconds / 60
-        let fraction = min(1, Double(seconds) / Double(max(goal, 1) * 60))
-        HStack(spacing: 16) {
-            ZStack {
-                Circle().stroke(Color.secondary.opacity(0.2), lineWidth: 8)
-                Circle()
-                    .trim(from: 0, to: fraction)
-                    .stroke(Brand.ink, style: StrokeStyle(lineWidth: 8, lineCap: .round))
-                    .rotationEffect(.degrees(-90))
-                // Hidden from VoiceOver: the headline and "N of M min today" below already say it.
-                if fraction >= 1 {
-                    Image(systemName: "checkmark").font(.title2.bold()).foregroundStyle(Brand.ink)
-                        .accessibilityHidden(true)
-                } else {
-                    Text("\(minutes)").font(.title2.bold().monospacedDigit())
-                        .accessibilityHidden(true)
-                }
-            }
-            .frame(width: ringSize, height: ringSize)
-            VStack(alignment: .leading, spacing: 4) {
-                Text(fraction >= 1 ? "Today's goal done!" : "Read \(goal) minutes a day").font(.headline)
-                Text("\(minutes) of \(goal) min today").foregroundStyle(Brand.secondaryText)
-                if streak > 0 {
-                    Label("\(streak) days in a row", systemImage: "flame.fill")
-                        .font(.subheadline)
-                        .foregroundStyle(Brand.streak)
-                }
-            }
-        }
-        .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
     }
 }

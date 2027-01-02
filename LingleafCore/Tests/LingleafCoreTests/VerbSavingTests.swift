@@ -130,8 +130,9 @@ final class VerbSavingTests: XCTestCase {
                 }
             }
         }
-        // Only two of them are the verb: "the whole class go" and "let a meeting run".
-        XCTAssertEqual(excluded.count, 46, "of \(count):\n" + excluded.joined(separator: "\n"))
+        // Only six of them are the verb: "the whole class go", "let a meeting run", "let a jar stand", "let this leave my shop",
+        // "his back hurt" and "So stand still".
+        XCTAssertEqual(excluded.count, 77, "of \(count):\n" + excluded.joined(separator: "\n"))
     }
 
     func testTheReaderAndTheCardAgree() throws {

@@ -271,7 +271,7 @@ extension Library {
     @discardableResult
     public func undoCorrections() -> Int {
         // With the words locked the record would go and no word would change.
-        guard !locked.contains("words.json"), let record = loadCorrections() else { return 0 }
+        guard !state.wordsAreLocked, let record = loadCorrections() else { return 0 }
         var words = state.words
         // What can be undone: an entry still as the correction left it, or one merged into an
         // entry still there. Every such entry leaves first, so an original whose id another

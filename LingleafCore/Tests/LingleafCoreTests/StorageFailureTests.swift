@@ -1,7 +1,8 @@
 import XCTest
 @testable import LingleafCore
 
-/// A file that can't be read is never lost.
+/// A file that can't be read is never lost: the app saves at launch when an update brings stories, before the learner
+/// does anything.
 final class StorageFailureTests: XCTestCase {
     private var directory = FileManager.default.temporaryDirectory
 
@@ -12,18 +13,12 @@ final class StorageFailureTests: XCTestCase {
 
     override func tearDownWithError() throws { try FileManager.default.removeItem(at: directory) }
 
-    private static let stories = [
-        BundledStory(title: "The Red Boat", level: "A1", text: "One.\n\nTwo."),
-        BundledStory(title: "A Day at the Market", level: "A2", text: "A short story."),
-    ]
-
     private func url(_ name: String) -> URL { directory.appendingPathComponent(name) }
 
     private func launch(maxBytes: Int = Limits.maxBytes) -> Library {
         let library = Library(storage: FileStorage(directory: directory, maxBytes: maxBytes))
         library.load()
-        library.seedIfNeeded { Self.stories }
-        library.addNewStoriesIfNeeded { Self.stories }
+        library.addNewStories { "The text of \($0.title)." }
         return library
     }
 
@@ -32,7 +27,7 @@ final class StorageFailureTests: XCTestCase {
         try Data("an older one".utf8).write(to: url("books.json.corrupt"))
         try damaged.write(to: url("books.json"))
         let library = launch()
-        XCTAssertEqual(library.state.books.count, Self.stories.count)
+        XCTAssertEqual(library.state.books.count, BundledStory.shelf.count)
         XCTAssertEqual(try Data(contentsOf: url("books.json.corrupt")), damaged)
         XCTAssertNotEqual(try Data(contentsOf: url("books.json")), damaged, "the library is saved again")
     }
@@ -51,66 +46,112 @@ final class StorageFailureTests: XCTestCase {
         let storage = MemoryStorage()
         let before = Library(storage: storage)
         before.load()
-        before.seedIfNeeded { Self.stories }
+        before.addNewStories { _ in "Text." }
         before.saveWord("sea", learned: false)
         let mine = before.addBook(title: "Mine", author: "—", text: "Text.")
         let saved = storage.files
+        storage.files["offered-stories.json"] = #"["the-red-boat"]"#
 
-        // The mark of the stories too: it must not read as "never had them".
-        storage.locked = ["books.json", "words.json", "seeded"]
+        storage.locked = ["books.json", "words.json"]
         let library = Library(storage: storage)
         library.load()
-        library.seedIfNeeded { Self.stories }
-        library.addNewStoriesIfNeeded { Self.stories }
+        library.addNewStories { _ in "Text." }
         XCTAssertTrue(library.hasLockedFiles)
         XCTAssertTrue(library.state.books.isEmpty, "no stories while what the library holds is not known")
         XCTAssertNil(library.beginCorrections(), "words that can't be read don't count as none left to correct")
         library.addBook(title: "Another", author: "—", text: "Text.")
         library.saveWord("boat", learned: false)
-        library.updateSettings { $0.dailyGoalMinutes = 25 }
+        library.updateSettings { $0.storyLevel = "B1" }
         XCTAssertEqual(storage.files["books.json"], saved["books.json"])
         XCTAssertEqual(storage.files["words.json"], saved["words.json"])
         XCTAssertNotEqual(storage.files["settings.json"], saved["settings.json"], "the files that can be read are saved")
 
-        library.reloadIfLocked { Self.stories }
+        library.reloadIfLocked { _ in "Text." }
         XCTAssertTrue(library.hasLockedFiles, "still locked")
+        XCTAssertTrue(library.state.booksAreLocked && library.state.wordsAreLocked)
         XCTAssertNotNil(library.state.word("boat"), "what is on screen stays")
         storage.locked = []
-        library.reloadIfLocked { Self.stories }
+        library.reloadIfLocked { _ in "Text." }
         XCTAssertFalse(library.hasLockedFiles)
         XCTAssertNotNil(library.state.books.first { $0.id == mine.id })
-        XCTAssertEqual(library.state.books.count, Self.stories.count + 1, "each story once")
+        XCTAssertEqual(library.state.books.count, BundledStory.shelf.count + 1)
         XCTAssertEqual(library.state.words.map(\.word), ["sea"])
-        XCTAssertEqual(library.state.settings.dailyGoalMinutes, 25)
         library.saveWord("boat", learned: false)
-        library.reloadIfLocked { [] }
+        library.reloadIfLocked { _ in nil }
         XCTAssertEqual(library.state.words.count, 2, "with nothing locked it changes nothing")
         XCTAssertNotEqual(storage.files["words.json"], saved["words.json"])
     }
 
-    func testAMarkThatCannotBeReadIsNotAFirstLaunch() {
+    /// A story moves between two files, and Undo of the corrections too: with one of the two locked nothing moves.
+    func testNothingMovesBetweenALockedFileAndAnother() throws {
         let storage = MemoryStorage()
-        storage.files["seeded"] = "1"
-        storage.locked = ["seeded"]
-        let library = Library(storage: storage)
-        library.load()
-        library.seedIfNeeded { Self.stories }
-        XCTAssertTrue(library.state.books.isEmpty)
+        func launch() -> Library {
+            let library = Library(storage: storage)
+            library.load()
+            library.addNewStories { _ in "One.\n\nTwo." }
+            return library
+        }
+        let story = try XCTUnwrap(BundledStory.shelf.first)
+        let first = launch()
+        let book = try XCTUnwrap(first.state.books.first { $0.title == story.title })
+        first.updateProgress(book.id, paragraph: 1)
+        storage.locked = ["removed-stories.json"]
+        let noRemoved = launch()
+        noRemoved.deleteBook(book.id)
+        XCTAssertNotNil(noRemoved.state.books.first { $0.id == book.id })
+        let mine = noRemoved.addBook(title: "Mine", author: "—", text: "Text.")
+        noRemoved.deleteBook(mine.id)
+        XCTAssertNil(noRemoved.state.books.first { $0.id == mine.id }, "a book of the learner's has one file")
+
+        storage.locked = []
+        launch().deleteBook(book.id)
+        let removed = storage.files["removed-stories.json"]
+        storage.locked = ["books.json"]
+        XCTAssertNil(launch().restoreStory(story) { "One.\n\nTwo." })
+        XCTAssertEqual(storage.files["removed-stories.json"], removed)
+
+        storage.files["corrections.json"] = #"{"corrections": [{"from": "left", "to": "leave"}], "changes": []}"#
+        storage.locked = ["words.json"]
+        let noWords = launch()
+        XCTAssertFalse(noWords.state.corrections.isEmpty)
+        XCTAssertEqual(noWords.undoCorrections(), 0)
+        XCTAssertNotNil(storage.files["corrections.json"], "it can still be undone later")
     }
 
-    func testUndoKeepsTheCorrectionsWhileTheWordsAreLocked() {
+    func testTheReadingTimeAndTheSettingsSayThatTheyAreLocked() {
         let storage = MemoryStorage()
-        storage.files["corrections.json"] = #"{"corrections": [{"from": "left", "to": "leave"}], "changes": []}"#
-        storage.files["words.json"] = "[]"
-        storage.locked = ["words.json"]
+        storage.locked = ["reading-log.json", "settings.json"]
         let library = Library(storage: storage)
         library.load()
-        XCTAssertTrue(library.state.corrections.isEmpty, "nothing on screen offers an Undo that can't work")
-        XCTAssertEqual(library.undoCorrections(), 0)
-        XCTAssertNotNil(storage.files["corrections.json"], "it can still be undone later")
+        XCTAssertTrue(library.state.readingLogIsLocked && library.state.settingsAreLocked)
+        XCTAssertFalse(library.state.booksAreLocked || library.state.wordsAreLocked)
+    }
+
+    func testABookWhoseTextCannotBeReadIsNotAnEmptyOne() {
+        let storage = MemoryStorage()
+        let library = Library(storage: storage)
+        library.load()
+        let book = library.addBook(title: "Mine", author: "—", text: "Text.")
+        XCTAssertEqual(library.noTextReason(book.id), .empty)
+        storage.locked = [book.fileName]
+        XCTAssertEqual(library.noTextReason(book.id), .locked)
         storage.locked = []
-        library.reloadIfLocked { [] }
-        XCTAssertFalse(library.state.corrections.isEmpty)
+        storage.files[book.fileName] = nil
+        XCTAssertEqual(library.noTextReason(book.id), .lost)
+        XCTAssertEqual(library.noTextReason("none"), .lost)
+    }
+
+    func testAMarkThatCannotBeReadIsNotAFirstLaunch() {
+        for mark in ["seeded", "seeded-stories-v2"] {
+            let storage = MemoryStorage()
+            storage.files = ["seeded": "1", "seeded-stories-v2": "1"]
+            storage.locked = [mark]
+            let library = Library(storage: storage)
+            library.load()
+            library.addNewStories { _ in "Text." }
+            XCTAssertTrue(library.state.books.isEmpty, mark)
+            XCTAssertNil(storage.files["offered-stories.json"], mark)
+        }
     }
 
     func testCorrectionsWaitWhileTheirMarkIsLocked() {
@@ -139,6 +180,21 @@ final class StorageFailureTests: XCTestCase {
         library.load()
         XCTAssertFalse(library.openBook("1").isEmpty)
         XCTAssertEqual(storage.files["words.json"], words)
+    }
+
+    func testPutBackWaitsForAStoryWhoseTextIsLocked() throws {
+        let storage = MemoryStorage()
+        let library = Library(storage: storage)
+        library.load()
+        library.addNewStories { _ in "One.\n\nTwo." }
+        let story = try XCTUnwrap(BundledStory.shelf.first)
+        let book = try XCTUnwrap(library.state.books.first { $0.title == story.title })
+        library.updateProgress(book.id, paragraph: 1)
+        library.deleteBook(book.id)
+        storage.locked = [book.fileName]
+        XCTAssertNil(library.restoreStory(story) { "One.\n\nTwo." }, "a new copy would lose the place")
+        storage.locked = []
+        XCTAssertEqual(library.restoreStory(story) { nil }?.progressParagraph, 1)
     }
 
     /// A folder at the name stands for a file that is there and can't be read (permissions don't stop root).

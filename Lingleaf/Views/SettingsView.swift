@@ -11,6 +11,7 @@ struct SettingsView: View {
         let settings = model.state.settings
         NavigationStack {
             Form {
+                if model.state.settingsAreLocked { LockedDataSection() }
                 Section(header: SectionHeader("Daily goal")) {
                     Stepper(
                         "\(settings.dailyGoalMinutes) minutes a day",
@@ -85,8 +86,6 @@ struct SettingsView: View {
                     }
                     VStack(alignment: .leading, spacing: 6) {
                         Text("No accounts, no ads, no tracking.")
-                        // The US-specific notice is under Discover's search results only.
-                        Text(Credits.recommendedPublicDomain)
                         Text(Credits.storiesNotice)
                         Text(Credits.definitionsCredit)
                             .accessibilityHint(Text("Contains links"))

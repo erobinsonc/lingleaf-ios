@@ -1,6 +1,6 @@
 # Lingleaf privacy policy
 
-_Last updated: 2026-11-02. For Lingleaf for iOS and Lingleaf for Android._
+_Last updated: 2026-12-31. For Lingleaf for iOS and Lingleaf for Android._
 
 Lingleaf is a free, open-source app for learning English by reading books.
 
@@ -23,9 +23,10 @@ see your IP address and the app version. They have their own privacy policies.
   sends that word and its dictionary form (for example "stole" and "steal") to get
   its definition and how to say it (phonetic spelling). The definitions come from
   Wiktionary.
-- **Project Gutenberg** (`gutendex.com`, `www.gutenberg.org`): when you open
-  Discover, the app loads book covers; when you search or download a book, it sends
-  your search words and the book you chose.
+- **Project Gutenberg** (`gutendex.com`, `www.gutenberg.org`), only in the Android app
+  and in iOS versions up to 0.5.1: when you open Discover, the app loads book covers;
+  when you search or download a book, it sends your search words and the book you
+  chose. Later iOS versions download no books and never connect to it.
 - **Translation on iOS**: Apple Translation works on your device. iOS downloads each
   language from Apple once (it asks you first). Your words and sentences are not
   sent to Apple.
@@ -38,8 +39,8 @@ see your IP address and the app version. They have their own privacy policies.
 
 ## Ages
 
-Lingleaf is for ages 13 and up. The Project Gutenberg catalog has books written for
-adults.
+Lingleaf is for ages 13 and up. The Project Gutenberg catalog (see above) has books
+written for adults.
 
 ## Changes and contact
 
@@ -62,8 +63,10 @@ versión de la app:
 
 - **Free Dictionary API**: recibe la palabra en inglés que tocas y su forma de
   diccionario, para mostrar su definición y su pronunciación (de Wiktionary).
-- **Project Gutenberg**: envía las portadas de los libros que ves en Descubrir y
-  recibe tus búsquedas y los libros que descargas.
+- **Project Gutenberg**, solo en la app de Android y en las versiones de iOS hasta la
+  0.5.1: envía las portadas de los libros que ves en Descubrir y recibe tus búsquedas
+  y los libros que descargas. Las versiones posteriores de iOS no descargan libros ni
+  se conectan a este servicio.
 - **Traducción en iOS**: Apple Translation funciona en tu dispositivo; no se envían
   palabras ni frases a Apple. iOS descarga cada idioma una vez.
 - **Traducción en Android**: Google ML Kit funciona en tu dispositivo. Descarga cada
@@ -71,6 +74,7 @@ versión de la app:
   dispositivo, versión del sistema y de la app, datos de rendimiento y un
   identificador de esta instalación. No se envían palabras ni frases a Google.
 
-Lingleaf es para personas de 13 años en adelante. Si tienes preguntas, escribe a
+Lingleaf es para personas de 13 años en adelante. El catálogo de Project
+Gutenberg (ver arriba) tiene libros escritos para adultos. Si tienes preguntas, escribe a
 lingleaf.feedback@gmail.com o déjalas en
 https://github.com/erobinsonc/lingleaf-ios/issues.

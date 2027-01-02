@@ -880,15 +880,28 @@
   },
   {
    "p": 1,
-   "start": 241,
-   "end": 247,
-   "text": "panels",
+   "start": 235,
+   "end": 240,
+   "text": "solar",
    "sense": "solar_lamp",
    "chunk": {
     "start": 229,
     "end": 247,
     "text": "small solar panels",
     "es": "pequeños paneles solares"
+   }
+  },
+  {
+   "p": 1,
+   "start": 289,
+   "end": 300,
+   "text": "electricity",
+   "sense": "power_grid",
+   "chunk": {
+    "start": 289,
+    "end": 308,
+    "text": "electricity network",
+    "es": "red eléctrica"
    }
   },
   {
@@ -916,6 +929,19 @@
    "start": 44,
    "end": 50,
    "text": "called",
+   "sense": "call_into2",
+   "chunk": {
+    "start": 44,
+    "end": 70,
+    "text": "called her into his office",
+    "es": "la llamó a su despacho"
+   }
+  },
+  {
+   "p": 2,
+   "start": 55,
+   "end": 59,
+   "text": "into",
    "sense": "call_into2",
    "chunk": {
     "start": 44,
@@ -962,6 +988,45 @@
     "end": 23,
     "text": "sat up straight",
     "es": "se enderezó"
+   }
+  },
+  {
+   "p": 4,
+   "start": 12,
+   "end": 14,
+   "text": "up",
+   "sense": "sit_up_straight",
+   "chunk": {
+    "start": 8,
+    "end": 23,
+    "text": "sat up straight",
+    "es": "se enderezó"
+   }
+  },
+  {
+   "p": 4,
+   "start": 15,
+   "end": 23,
+   "text": "straight",
+   "sense": "sit_up_straight",
+   "chunk": {
+    "start": 8,
+    "end": 23,
+    "text": "sat up straight",
+    "es": "se enderezó"
+   }
+  },
+  {
+   "p": 5,
+   "start": 94,
+   "end": 101,
+   "text": "getting",
+   "sense": "get_married",
+   "chunk": {
+    "start": 94,
+    "end": 109,
+    "text": "getting married",
+    "es": "se casa"
    }
   },
   {
@@ -1048,6 +1113,45 @@
   },
   {
    "p": 9,
+   "start": 107,
+   "end": 111,
+   "text": "into",
+   "sense": "check_in",
+   "chunk": {
+    "start": 99,
+    "end": 125,
+    "text": "checked into a small hotel",
+    "es": "se registró en un hotel pequeño"
+   }
+  },
+  {
+   "p": 9,
+   "start": 146,
+   "end": 149,
+   "text": "had",
+   "sense": "have_shower",
+   "chunk": {
+    "start": 146,
+    "end": 158,
+    "text": "had a shower",
+    "es": "se duchó"
+   }
+  },
+  {
+   "p": 9,
+   "start": 150,
+   "end": 151,
+   "text": "a",
+   "sense": "have_shower",
+   "chunk": {
+    "start": 146,
+    "end": 158,
+    "text": "had a shower",
+    "es": "se duchó"
+   }
+  },
+  {
+   "p": 9,
    "start": 152,
    "end": 158,
    "text": "shower",
@@ -1071,6 +1175,19 @@
    "start": 214,
    "end": 216,
    "text": "go",
+   "sense": "go_through",
+   "chunk": {
+    "start": 214,
+    "end": 235,
+    "text": "go through her slides",
+    "es": "repasar sus diapositivas"
+   }
+  },
+  {
+   "p": 9,
+   "start": 217,
+   "end": 224,
+   "text": "through",
    "sense": "go_through",
    "chunk": {
     "start": 214,
@@ -1108,9 +1225,35 @@
   },
   {
    "p": 11,
+   "start": 22,
+   "end": 28,
+   "text": "button",
+   "sense": "power_button",
+   "chunk": {
+    "start": 16,
+    "end": 28,
+    "text": "power button",
+    "es": "botón de encendido"
+   }
+  },
+  {
+   "p": 11,
    "start": 49,
    "end": 56,
    "text": "plugged",
+   "sense": "plug_in",
+   "chunk": {
+    "start": 49,
+    "end": 71,
+    "text": "plugged in the charger",
+    "es": "enchufó el cargador"
+   }
+  },
+  {
+   "p": 11,
+   "start": 57,
+   "end": 59,
+   "text": "in",
    "sense": "plug_in",
    "chunk": {
     "start": 49,
@@ -1147,9 +1290,35 @@
   },
   {
    "p": 11,
+   "start": 142,
+   "end": 146,
+   "text": "down",
+   "sense": "upside_down",
+   "chunk": {
+    "start": 135,
+    "end": 146,
+    "text": "upside down",
+    "es": "boca abajo"
+   }
+  },
+  {
+   "p": 11,
    "start": 179,
    "end": 183,
    "text": "fall",
+   "sense": "fall_out",
+   "chunk": {
+    "start": 179,
+    "end": 193,
+    "text": "fall out of it",
+    "es": "caerse de dentro"
+   }
+  },
+  {
+   "p": 11,
+   "start": 184,
+   "end": 187,
+   "text": "out",
    "sense": "fall_out",
    "chunk": {
     "start": 179,
@@ -1163,6 +1332,19 @@
    "start": 171,
    "end": 177,
    "text": "repair",
+   "sense": "repair_shop",
+   "chunk": {
+    "start": 171,
+    "end": 182,
+    "text": "repair shop",
+    "es": "taller de reparaciones"
+   }
+  },
+  {
+   "p": 12,
+   "start": 178,
+   "end": 182,
+   "text": "shop",
    "sense": "repair_shop",
    "chunk": {
     "start": 171,
@@ -1207,6 +1389,19 @@
   },
   {
    "p": 16,
+   "start": 50,
+   "end": 54,
+   "text": "fall",
+   "sense": "fall_asleep",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "fall asleep",
+    "es": "se dormirán"
+   }
+  },
+  {
+   "p": 16,
    "start": 55,
    "end": 61,
    "text": "asleep",
@@ -1227,6 +1422,45 @@
   },
   {
    "p": 17,
+   "start": 97,
+   "end": 101,
+   "text": "with",
+   "sense": "eyes_closed",
+   "chunk": {
+    "start": 97,
+    "end": 118,
+    "text": "with your eyes closed",
+    "es": "con los ojos cerrados"
+   }
+  },
+  {
+   "p": 17,
+   "start": 102,
+   "end": 106,
+   "text": "your",
+   "sense": "eyes_closed",
+   "chunk": {
+    "start": 97,
+    "end": 118,
+    "text": "with your eyes closed",
+    "es": "con los ojos cerrados"
+   }
+  },
+  {
+   "p": 17,
+   "start": 107,
+   "end": 111,
+   "text": "eyes",
+   "sense": "eyes_closed",
+   "chunk": {
+    "start": 97,
+    "end": 118,
+    "text": "with your eyes closed",
+    "es": "con los ojos cerrados"
+   }
+  },
+  {
+   "p": 17,
    "start": 112,
    "end": 118,
    "text": "closed",
@@ -1235,6 +1469,32 @@
     "start": 97,
     "end": 118,
     "text": "with your eyes closed",
+    "es": "con los ojos cerrados"
+   }
+  },
+  {
+   "p": 18,
+   "start": 23,
+   "end": 27,
+   "text": "with",
+   "sense": "eyes_closed",
+   "chunk": {
+    "start": 23,
+    "end": 42,
+    "text": "with my eyes closed",
+    "es": "con los ojos cerrados"
+   }
+  },
+  {
+   "p": 18,
+   "start": 31,
+   "end": 35,
+   "text": "eyes",
+   "sense": "eyes_closed",
+   "chunk": {
+    "start": 23,
+    "end": 42,
+    "text": "with my eyes closed",
     "es": "con los ojos cerrados"
    }
   },
@@ -1273,6 +1533,19 @@
   },
   {
    "p": 19,
+   "start": 19,
+   "end": 21,
+   "text": "up",
+   "sense": "hang_up",
+   "chunk": {
+    "start": 14,
+    "end": 21,
+    "text": "hung up",
+    "es": "colgó"
+   }
+  },
+  {
+   "p": 19,
    "start": 27,
    "end": 31,
    "text": "kept",
@@ -1290,6 +1563,19 @@
    "end": 40,
    "text": "desk",
    "sense": "desk"
+  },
+  {
+   "p": 20,
+   "start": 151,
+   "end": 154,
+   "text": "sat",
+   "sense": "sit_still",
+   "chunk": {
+    "start": 151,
+    "end": 160,
+    "text": "sat still",
+    "es": "se quedó quieta"
+   }
   },
   {
    "p": 20,
@@ -1340,10 +1626,62 @@
   },
   {
    "p": 22,
+   "start": 80,
+   "end": 82,
+   "text": "of",
+   "sense": "not_much_of",
+   "chunk": {
+    "start": 68,
+    "end": 89,
+    "text": "wasn't much of a plan",
+    "es": "no era gran cosa como plan"
+   }
+  },
+  {
+   "p": 22,
+   "start": 83,
+   "end": 84,
+   "text": "a",
+   "sense": "not_much_of",
+   "chunk": {
+    "start": 68,
+    "end": 89,
+    "text": "wasn't much of a plan",
+    "es": "no era gran cosa como plan"
+   }
+  },
+  {
+   "p": 22,
    "start": 120,
    "end": 126,
    "text": "slides",
    "sense": "slide_present"
+  },
+  {
+   "p": 24,
+   "start": 50,
+   "end": 52,
+   "text": "on",
+   "sense": "edge_city",
+   "chunk": {
+    "start": 50,
+    "end": 73,
+    "text": "on the edge of the city",
+    "es": "en las afueras de la ciudad"
+   }
+  },
+  {
+   "p": 24,
+   "start": 53,
+   "end": 56,
+   "text": "the",
+   "sense": "edge_city",
+   "chunk": {
+    "start": 50,
+    "end": 73,
+    "text": "on the edge of the city",
+    "es": "en las afueras de la ciudad"
+   }
   },
   {
    "p": 24,
@@ -1356,6 +1694,45 @@
     "end": 73,
     "text": "on the edge of the city",
     "es": "en las afueras de la ciudad"
+   }
+  },
+  {
+   "p": 24,
+   "start": 62,
+   "end": 64,
+   "text": "of",
+   "sense": "edge_city",
+   "chunk": {
+    "start": 50,
+    "end": 73,
+    "text": "on the edge of the city",
+    "es": "en las afueras de la ciudad"
+   }
+  },
+  {
+   "p": 24,
+   "start": 65,
+   "end": 68,
+   "text": "the",
+   "sense": "edge_city",
+   "chunk": {
+    "start": 50,
+    "end": 73,
+    "text": "on the edge of the city",
+    "es": "en las afueras de la ciudad"
+   }
+  },
+  {
+   "p": 24,
+   "start": 114,
+   "end": 120,
+   "text": "banana",
+   "sense": "banana_plant",
+   "chunk": {
+    "start": 114,
+    "end": 127,
+    "text": "banana plants",
+    "es": "plataneras"
    }
   },
   {
@@ -1384,6 +1761,19 @@
    "end": 31,
    "text": "chairwoman",
    "sense": "chairwoman"
+  },
+  {
+   "p": 25,
+   "start": 98,
+   "end": 105,
+   "text": "reading",
+   "sense": "reading_glasses",
+   "chunk": {
+    "start": 98,
+    "end": 113,
+    "text": "reading glasses",
+    "es": "lentes de lectura"
+   }
   },
   {
    "p": 25,
@@ -1482,6 +1872,19 @@
   },
   {
    "p": 33,
+   "start": 40,
+   "end": 46,
+   "text": "around",
+   "sense": "pass_around",
+   "chunk": {
+    "start": 23,
+    "end": 55,
+    "text": "passed the lamps around the room",
+    "es": "fue pasando las lámparas por la sala"
+   }
+  },
+  {
+   "p": 33,
    "start": 105,
    "end": 109,
    "text": "body",
@@ -1519,6 +1922,32 @@
     "end": 248,
     "text": "turn them on and off",
     "es": "encenderlas y apagarlas"
+   }
+  },
+  {
+   "p": 33,
+   "start": 238,
+   "end": 240,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 228,
+    "end": 248,
+    "text": "turn them on and off",
+    "es": "encenderlas y apagarlas"
+   }
+  },
+  {
+   "p": 35,
+   "start": 37,
+   "end": 41,
+   "text": "gets",
+   "sense": "get_dark",
+   "chunk": {
+    "start": 28,
+    "end": 46,
+    "text": "after it gets dark",
+    "es": "cuando anochece"
    }
   },
   {
@@ -1561,10 +1990,36 @@
    }
   },
   {
+   "p": 36,
+   "start": 69,
+   "end": 73,
+   "text": "hand",
+   "sense": "raise_hand",
+   "chunk": {
+    "start": 58,
+    "end": 73,
+    "text": "raised her hand",
+    "es": "levantó la mano"
+   }
+  },
+  {
    "p": 37,
    "start": 79,
    "end": 83,
    "text": "gone",
+   "sense": "go_up",
+   "chunk": {
+    "start": 75,
+    "end": 86,
+    "text": "had gone up",
+    "es": "había subido"
+   }
+  },
+  {
+   "p": 37,
+   "start": 84,
+   "end": 86,
+   "text": "up",
    "sense": "go_up",
    "chunk": {
     "start": 75,
@@ -1656,11 +2111,37 @@
    }
   },
   {
+   "p": 39,
+   "start": 143,
+   "end": 150,
+   "text": "forward",
+   "sense": "lean_forward2",
+   "chunk": {
+    "start": 135,
+    "end": 150,
+    "text": "leaning forward",
+    "es": "inclinados hacia delante"
+   }
+  },
+  {
    "p": 41,
    "start": 191,
    "end": 195,
    "text": "save",
    "sense": "save_money"
+  },
+  {
+   "p": 41,
+   "start": 219,
+   "end": 225,
+   "text": "school",
+   "sense": "school_fees",
+   "chunk": {
+    "start": 219,
+    "end": 230,
+    "text": "school fees",
+    "es": "tasas escolares"
+   }
   },
   {
    "p": 41,
@@ -1696,6 +2177,19 @@
    }
   },
   {
+   "p": 42,
+   "start": 53,
+   "end": 59,
+   "text": "around",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 36,
+    "end": 59,
+    "text": "turned the paper around",
+    "es": "giró el papel"
+   }
+  },
+  {
    "p": 43,
    "start": 24,
    "end": 30,
@@ -1713,6 +2207,32 @@
     "end": 103,
     "text": "crossed his arms",
     "es": "se cruzó de brazos"
+   }
+  },
+  {
+   "p": 45,
+   "start": 99,
+   "end": 103,
+   "text": "arms",
+   "sense": "cross_arms",
+   "chunk": {
+    "start": 87,
+    "end": 103,
+    "text": "crossed his arms",
+    "es": "se cruzó de brazos"
+   }
+  },
+  {
+   "p": 47,
+   "start": 9,
+   "end": 13,
+   "text": "went",
+   "sense": "go_quiet",
+   "chunk": {
+    "start": 0,
+    "end": 19,
+    "text": "The room went quiet",
+    "es": "La sala se quedó en silencio"
    }
   },
   {
@@ -1743,6 +2263,19 @@
   },
   {
    "p": 48,
+   "start": 15,
+   "end": 18,
+   "text": "for",
+   "sense": "speak_for",
+   "chunk": {
+    "start": 9,
+    "end": 31,
+    "text": "speak for that company",
+    "es": "responder de esa empresa"
+   }
+  },
+  {
+   "p": 48,
    "start": 115,
    "end": 122,
    "text": "trained",
@@ -1760,6 +2293,19 @@
    "start": 4,
    "end": 10,
    "text": "picked",
+   "sense": "pick_up",
+   "chunk": {
+    "start": 4,
+    "end": 20,
+    "text": "picked up a lamp",
+    "es": "tomó una lámpara"
+   }
+  },
+  {
+   "p": 49,
+   "start": 11,
+   "end": 13,
+   "text": "up",
    "sense": "pick_up",
    "chunk": {
     "start": 4,
@@ -1845,6 +2391,19 @@
   },
   {
    "p": 51,
+   "start": 82,
+   "end": 85,
+   "text": "out",
+   "sense": "take_out",
+   "chunk": {
+    "start": 77,
+    "end": 95,
+    "text": "took out her phone",
+    "es": "sacó el celular"
+   }
+  },
+  {
+   "p": 51,
    "start": 245,
    "end": 249,
    "text": "Mama",
@@ -1856,6 +2415,32 @@
    "end": 291,
    "text": "kept",
    "sense": "kept_promise"
+  },
+  {
+   "p": 54,
+   "start": 50,
+   "end": 56,
+   "text": "repair",
+   "sense": "repair_shop",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "repair shop",
+    "es": "taller de reparaciones"
+   }
+  },
+  {
+   "p": 54,
+   "start": 57,
+   "end": 61,
+   "text": "shop",
+   "sense": "repair_shop",
+   "chunk": {
+    "start": 50,
+    "end": 61,
+    "text": "repair shop",
+    "es": "taller de reparaciones"
+   }
   },
   {
    "p": 54,
@@ -1900,6 +2485,45 @@
   },
   {
    "p": 56,
+   "start": 124,
+   "end": 128,
+   "text": "back",
+   "sense": "come_back_life",
+   "chunk": {
+    "start": 119,
+    "end": 136,
+    "text": "came back to life",
+    "es": "volvió a la vida"
+   }
+  },
+  {
+   "p": 56,
+   "start": 129,
+   "end": 131,
+   "text": "to",
+   "sense": "come_back_life",
+   "chunk": {
+    "start": 119,
+    "end": 136,
+    "text": "came back to life",
+    "es": "volvió a la vida"
+   }
+  },
+  {
+   "p": 56,
+   "start": 132,
+   "end": 136,
+   "text": "life",
+   "sense": "come_back_life",
+   "chunk": {
+    "start": 119,
+    "end": 136,
+    "text": "came back to life",
+    "es": "volvió a la vida"
+   }
+  },
+  {
+   "p": 56,
    "start": 159,
    "end": 165,
    "text": "slides",
@@ -1925,6 +2549,32 @@
    "end": 53,
    "text": "saved",
    "sense": "save_file"
+  },
+  {
+   "p": 62,
+   "start": 114,
+   "end": 118,
+   "text": "wait",
+   "sense": "wait_and_see",
+   "chunk": {
+    "start": 114,
+    "end": 126,
+    "text": "wait and see",
+    "es": "esperar a ver"
+   }
+  },
+  {
+   "p": 62,
+   "start": 119,
+   "end": 122,
+   "text": "and",
+   "sense": "wait_and_see",
+   "chunk": {
+    "start": 114,
+    "end": 126,
+    "text": "wait and see",
+    "es": "esperar a ver"
+   }
   },
   {
    "p": 62,
@@ -1968,6 +2618,19 @@
   },
   {
    "p": 63,
+   "start": 159,
+   "end": 163,
+   "text": "arms",
+   "sense": "cross_arms",
+   "chunk": {
+    "start": 151,
+    "end": 163,
+    "text": "crossed arms",
+    "es": "brazos cruzados"
+   }
+  },
+  {
+   "p": 63,
    "start": 182,
    "end": 186,
    "text": "Mama",
@@ -1986,6 +2649,19 @@
    "end": 158,
    "text": "delivery",
    "sense": "delivery"
+  },
+  {
+   "p": 65,
+   "start": 201,
+   "end": 206,
+   "text": "heart",
+   "sense": "heart_jump",
+   "chunk": {
+    "start": 197,
+    "end": 213,
+    "text": "her heart jumped",
+    "es": "le daba un vuelco el corazón"
+   }
   },
   {
    "p": 65,
@@ -2030,6 +2706,19 @@
   },
   {
    "p": 68,
+   "start": 35,
+   "end": 39,
+   "text": "shoe",
+   "sense": "shoe_size",
+   "chunk": {
+    "start": 35,
+    "end": 44,
+    "text": "shoe size",
+    "es": "número de pie"
+   }
+  },
+  {
+   "p": 68,
    "start": 40,
    "end": 44,
    "text": "size",
@@ -2047,6 +2736,19 @@
    "end": 56,
    "text": "Mama",
    "sense": "mama_title"
+  },
+  {
+   "p": 68,
+   "start": 104,
+   "end": 107,
+   "text": "all",
+   "sense": "all_right",
+   "chunk": {
+    "start": 104,
+    "end": 113,
+    "text": "all right",
+    "es": "bien"
+   }
   },
   {
    "p": 68,
@@ -2119,6 +2821,19 @@
   },
   {
    "p": 74,
+   "start": 8,
+   "end": 12,
+   "text": "held",
+   "sense": "hold_breath",
+   "chunk": {
+    "start": 8,
+    "end": 23,
+    "text": "held her breath",
+    "es": "contuvo la respiración"
+   }
+  },
+  {
+   "p": 74,
    "start": 17,
    "end": 23,
    "text": "breath",
@@ -2178,6 +2893,19 @@
    }
   },
   {
+   "p": 76,
+   "start": 46,
+   "end": 50,
+   "text": "down",
+   "sense": "put_down",
+   "chunk": {
+    "start": 42,
+    "end": 60,
+    "text": "put down the phone",
+    "es": "colgó el teléfono"
+   }
+  },
+  {
    "p": 77,
    "start": 1,
    "end": 5,
@@ -2202,6 +2930,19 @@
    "start": 38,
    "end": 44,
    "text": "turned",
+   "sense": "turn_up",
+   "chunk": {
+    "start": 38,
+    "end": 57,
+    "text": "turned up the music",
+    "es": "subió la música"
+   }
+  },
+  {
+   "p": 79,
+   "start": 45,
+   "end": 47,
+   "text": "up",
    "sense": "turn_up",
    "chunk": {
     "start": 38,
@@ -2258,6 +2999,19 @@
    "end": 12,
    "text": "training",
    "sense": "training"
+  },
+  {
+   "p": 82,
+   "start": 13,
+   "end": 17,
+   "text": "took",
+   "sense": "take_place",
+   "chunk": {
+    "start": 13,
+    "end": 23,
+    "text": "took place",
+    "es": "tuvo lugar"
+   }
   },
   {
    "p": 82,
@@ -2344,6 +3098,32 @@
   },
   {
    "p": 85,
+   "start": 0,
+   "end": 2,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 85,
+   "start": 3,
+   "end": 6,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 0,
+    "end": 10,
+    "text": "In the end",
+    "es": "Al final"
+   }
+  },
+  {
+   "p": 85,
    "start": 7,
    "end": 10,
    "text": "end",
@@ -2371,9 +3151,35 @@
   },
   {
    "p": 88,
+   "start": 42,
+   "end": 46,
+   "text": "Keep",
+   "sense": "away_from",
+   "chunk": {
+    "start": 42,
+    "end": 83,
+    "text": "Keep your laptop away from the bus window",
+    "es": "Mantén la laptop lejos de la ventanilla del autobús"
+   }
+  },
+  {
+   "p": 88,
    "start": 59,
    "end": 63,
    "text": "away",
+   "sense": "away_from",
+   "chunk": {
+    "start": 42,
+    "end": 83,
+    "text": "Keep your laptop away from the bus window",
+    "es": "Mantén la laptop lejos de la ventanilla del autobús"
+   }
+  },
+  {
+   "p": 88,
+   "start": 64,
+   "end": 68,
+   "text": "from",
    "sense": "away_from",
    "chunk": {
     "start": 42,

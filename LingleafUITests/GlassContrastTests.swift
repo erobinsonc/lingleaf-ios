@@ -155,6 +155,17 @@ final class GlassContrastTests: XCTestCase {
         XCTAssertTrue(Glass.isExemptUnderBar(cover, strip: rect(0, 70, 300, 24), pixels: pixels))
     }
 
+    /// The audit gives a cover's letter the frame of the whole cover: the letter is judged, not the cover's edges.
+    func testACoversLetterIsMeasuredAgainstTheCover() {
+        let cover = rect(10, 20, 44, 62), letter = rect(24, 43, 16, 16), blur = rect(10, 78, 44, 4)
+        let dark: UInt8 = 0x50, white: UInt8 = 255
+        XCTAssertTrue(Glass.isCoverLetterLegible(cover, pixels: bitmap([(cover, dark), (letter, white), (blur, 0x58)])))
+        XCTAssertFalse(Glass.isCoverLetterLegible(cover, pixels: bitmap([(cover, dark), (letter, 0x70)])), "a weak letter")
+        XCTAssertFalse(Glass.isCoverLetterLegible(cover, pixels: bitmap([(cover, grey999), (letter, white)])), "a pale cover")
+        XCTAssertFalse(Glass.isCoverLetterLegible(cover, pixels: bitmap([(cover, dark)])), "no letter to measure")
+        XCTAssertFalse(Glass.isCoverLetterLegible(cover, pixels: nil))
+    }
+
     /// A bitmap of 1 px anti-aliased strokes (half, full, half coverage) of `ink` on `paper`, like thin footnote text.
     private func thinText(ink: UInt8, paper: UInt8, rows: Range<Int> = 40..<50) -> Pixels {
         let width = 300, height = 120

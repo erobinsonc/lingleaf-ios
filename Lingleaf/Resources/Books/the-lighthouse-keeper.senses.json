@@ -1,0 +1,1280 @@
+{
+ "schemaVersion": 1,
+ "story": "the-lighthouse-keeper",
+ "senses": {
+  "keep": {
+   "lemma": "keep",
+   "pos": "verb",
+   "ipa": "kip",
+   "es": "cuidar, encargarse de",
+   "kind": "word",
+   "en": "to take care of"
+  },
+  "lighthouse": {
+   "lemma": "lighthouse",
+   "pos": "noun",
+   "ipa": "ˈlaɪtˌhaʊs",
+   "es": "faro",
+   "kind": "word"
+  },
+  "rocky": {
+   "lemma": "rocky",
+   "pos": "adjective",
+   "ipa": "ˈrɑki",
+   "es": "rocoso",
+   "kind": "word"
+  },
+  "edge": {
+   "lemma": "edge",
+   "pos": "noun",
+   "ipa": "ɛdʒ",
+   "es": "orilla, borde",
+   "kind": "word"
+  },
+  "bay": {
+   "lemma": "bay",
+   "pos": "noun",
+   "ipa": "beɪ",
+   "es": "bahía",
+   "kind": "word"
+  },
+  "disappear": {
+   "lemma": "disappear",
+   "pos": "verb",
+   "ipa": "ˌdɪsəˈpɪr",
+   "es": "desaparecer",
+   "kind": "word"
+  },
+  "hill": {
+   "lemma": "hill",
+   "pos": "noun",
+   "ipa": "hɪl",
+   "es": "colina",
+   "kind": "word"
+  },
+  "climb": {
+   "lemma": "climb",
+   "pos": "verb",
+   "ipa": "klaɪm",
+   "es": "subir",
+   "kind": "word"
+  },
+  "step": {
+   "lemma": "step",
+   "pos": "noun",
+   "ipa": "stɛp",
+   "es": "escalón",
+   "kind": "word"
+  },
+  "tower": {
+   "lemma": "tower",
+   "pos": "noun",
+   "ipa": "ˈtaʊər",
+   "es": "torre",
+   "kind": "word"
+  },
+  "light": {
+   "lemma": "light",
+   "pos": "verb",
+   "ipa": "laɪt",
+   "es": "encender",
+   "kind": "word",
+   "en": "to make something start to burn"
+  },
+  "put_out": {
+   "lemma": "put out",
+   "pos": "phrasal verb",
+   "ipa": "pʊt aʊt",
+   "es": "apagar",
+   "kind": "chunk"
+  },
+  "miss": {
+   "lemma": "miss",
+   "pos": "verb",
+   "ipa": "mɪs",
+   "es": "faltar a, perderse",
+   "kind": "word"
+  },
+  "single": {
+   "lemma": "single",
+   "pos": "adjective",
+   "ipa": "ˈsɪŋɡəl",
+   "es": "uno solo",
+   "kind": "word"
+  },
+  "apart_from": {
+   "lemma": "apart from",
+   "pos": "phrase",
+   "ipa": "əˈpɑrt frʌm",
+   "es": "aparte de",
+   "kind": "chunk"
+  },
+  "resident": {
+   "lemma": "resident",
+   "pos": "noun",
+   "ipa": "ˈrɛzɪdənt",
+   "es": "habitante",
+   "kind": "word"
+  },
+  "seabird": {
+   "lemma": "seabird",
+   "pos": "noun",
+   "ipa": "ˈsibɝd",
+   "es": "ave marina",
+   "kind": "word"
+  },
+  "simply": {
+   "lemma": "simply",
+   "pos": "adverb",
+   "ipa": "ˈsɪmpli",
+   "es": "simplemente",
+   "kind": "word"
+  },
+  "stay": {
+   "lemma": "stay",
+   "pos": "verb",
+   "ipa": "steɪ",
+   "es": "quedarse",
+   "kind": "word"
+  },
+  "mind": {
+   "lemma": "mind",
+   "pos": "verb",
+   "ipa": "maɪnd",
+   "es": "molestarle (algo a alguien)",
+   "kind": "word"
+  },
+  "solitude": {
+   "lemma": "solitude",
+   "pos": "noun",
+   "ipa": "ˈsɑləˌtud",
+   "es": "soledad",
+   "kind": "word"
+  },
+  "matter": {
+   "lemma": "matter",
+   "pos": "verb",
+   "ipa": "ˈmætər",
+   "es": "importar",
+   "kind": "word"
+  },
+  "government": {
+   "lemma": "government",
+   "pos": "noun",
+   "ipa": "ˈɡʌvərmənt",
+   "es": "gobierno",
+   "kind": "word"
+  },
+  "replace": {
+   "lemma": "replace",
+   "pos": "verb",
+   "ipa": "rɪˈpleɪs",
+   "es": "reemplazar",
+   "kind": "word"
+  },
+  "turn_on": {
+   "lemma": "turn on",
+   "pos": "phrasal verb",
+   "ipa": "tɝn ɑn",
+   "es": "encenderse",
+   "kind": "chunk"
+  },
+  "by_itself": {
+   "lemma": "by itself",
+   "pos": "phrase",
+   "ipa": "baɪ ɪtˈsɛlf",
+   "es": "por sí solo",
+   "kind": "chunk"
+  },
+  "keeper": {
+   "lemma": "keeper",
+   "pos": "noun",
+   "ipa": "ˈkipər",
+   "es": "guardián, encargado",
+   "kind": "word"
+  },
+  "by_the_end_of": {
+   "lemma": "by the end of",
+   "pos": "phrase",
+   "ipa": "baɪ ðə ɛnd əv",
+   "es": "antes de que termine",
+   "kind": "chunk"
+  },
+  "fold": {
+   "lemma": "fold",
+   "pos": "verb",
+   "ipa": "foʊld",
+   "es": "doblar",
+   "kind": "word"
+  },
+  "carefully": {
+   "lemma": "carefully",
+   "pos": "adverb",
+   "ipa": "ˈkɛrfəli",
+   "es": "con cuidado",
+   "kind": "word"
+  },
+  "seem": {
+   "lemma": "seem",
+   "pos": "verb",
+   "ipa": "sim",
+   "es": "parecer",
+   "kind": "word"
+  },
+  "follow": {
+   "lemma": "follow",
+   "pos": "verb",
+   "ipa": "ˈfɑloʊ",
+   "es": "seguir",
+   "kind": "word"
+  },
+  "neighbor": {
+   "lemma": "neighbor",
+   "pos": "noun",
+   "ipa": "ˈneɪbər",
+   "es": "vecino",
+   "kind": "word",
+   "variety": "AmE"
+  },
+  "nothing": {
+   "lemma": "nothing",
+   "pos": "noun",
+   "ipa": "ˈnʌθɪŋ",
+   "es": "nada",
+   "kind": "word"
+  },
+  "whether": {
+   "lemma": "whether",
+   "pos": "adverb",
+   "ipa": "ˈwɛðər",
+   "es": "si (una cosa u otra)",
+   "kind": "word"
+  },
+  "relieved": {
+   "lemma": "relieved",
+   "pos": "adjective",
+   "ipa": "rɪˈlivd",
+   "es": "aliviado",
+   "kind": "word"
+  },
+  "storm": {
+   "lemma": "storm",
+   "pos": "noun",
+   "ipa": "stɔrm",
+   "es": "tormenta",
+   "kind": "word"
+  },
+  "hit": {
+   "lemma": "hit",
+   "pos": "verb",
+   "ipa": "hɪt",
+   "es": "golpear",
+   "kind": "word"
+  },
+  "coast": {
+   "lemma": "coast",
+   "pos": "noun",
+   "ipa": "koʊst",
+   "es": "costa",
+   "kind": "word"
+  },
+  "cable": {
+   "lemma": "cable",
+   "pos": "noun",
+   "ipa": "ˈkeɪbəl",
+   "es": "cable",
+   "kind": "word"
+  },
+  "mainland": {
+   "lemma": "mainland",
+   "pos": "noun",
+   "ipa": "ˈmeɪnˌlænd",
+   "es": "tierra firme",
+   "kind": "word"
+  },
+  "install": {
+   "lemma": "install",
+   "pos": "verb",
+   "ipa": "ɪnˈstɔl",
+   "es": "instalar",
+   "kind": "word"
+  },
+  "go_dark": {
+   "lemma": "go dark",
+   "pos": "phrase",
+   "ipa": "ɡoʊ dɑrk",
+   "es": "apagarse, quedarse a oscuras",
+   "kind": "chunk"
+  },
+  "hesitate": {
+   "lemma": "hesitate",
+   "pos": "verb",
+   "ipa": "ˈhɛzəˌteɪt",
+   "es": "dudar, vacilar",
+   "kind": "word"
+  },
+  "oil": {
+   "lemma": "oil",
+   "pos": "noun",
+   "ipa": "ɔɪl",
+   "es": "aceite",
+   "kind": "word"
+  },
+  "storage_room": {
+   "lemma": "storage room",
+   "pos": "noun",
+   "ipa": "ˈstɔrɪdʒ rum",
+   "es": "bodega, cuarto de guardar cosas",
+   "kind": "chunk"
+  },
+  "shake": {
+   "lemma": "shake",
+   "pos": "verb",
+   "ipa": "ʃeɪk",
+   "es": "temblar",
+   "kind": "word"
+  },
+  "attempt": {
+   "lemma": "attempt",
+   "pos": "noun",
+   "ipa": "əˈtɛmpt",
+   "es": "intento",
+   "kind": "word"
+  },
+  "flame": {
+   "lemma": "flame",
+   "pos": "noun",
+   "ipa": "fleɪm",
+   "es": "llama (de fuego)",
+   "kind": "word"
+  },
+  "catch": {
+   "lemma": "catch",
+   "pos": "verb",
+   "ipa": "kætʃ",
+   "es": "prender (el fuego)",
+   "kind": "word",
+   "en": "to start to burn"
+  },
+  "far_away": {
+   "lemma": "far away",
+   "pos": "phrase",
+   "ipa": "fɑr əˈweɪ",
+   "es": "muy lejos",
+   "kind": "chunk"
+  },
+  "fight": {
+   "lemma": "fight",
+   "pos": "verb",
+   "ipa": "faɪt",
+   "es": "luchar",
+   "kind": "word"
+  },
+  "wave": {
+   "lemma": "wave",
+   "pos": "noun",
+   "ipa": "weɪv",
+   "es": "ola",
+   "kind": "word"
+  },
+  "captain": {
+   "lemma": "captain",
+   "pos": "noun",
+   "ipa": "ˈkæptən",
+   "es": "capitán",
+   "kind": "word"
+  },
+  "lose_one_s_way": {
+   "lemma": "lose one's way",
+   "pos": "phrase",
+   "ipa": "luz wʌnz weɪ",
+   "es": "perderse",
+   "kind": "chunk"
+  },
+  "head": {
+   "lemma": "head",
+   "pos": "verb",
+   "ipa": "hɛd",
+   "es": "dirigirse",
+   "kind": "word",
+   "en": "to go toward a place"
+  },
+  "straight": {
+   "lemma": "straight",
+   "pos": "adverb",
+   "ipa": "streɪt",
+   "es": "directo",
+   "kind": "word"
+  },
+  "suddenly": {
+   "lemma": "suddenly",
+   "pos": "adverb",
+   "ipa": "ˈsʌdənli",
+   "es": "de repente",
+   "kind": "word"
+  },
+  "wheel": {
+   "lemma": "wheel",
+   "pos": "noun",
+   "ipa": "wil",
+   "es": "timón",
+   "kind": "word"
+  },
+  "just_in_time": {
+   "lemma": "just in time",
+   "pos": "phrase",
+   "ipa": "dʒʌst ɪn taɪm",
+   "es": "justo a tiempo",
+   "kind": "chunk"
+  },
+  "thank": {
+   "lemma": "thank",
+   "pos": "verb",
+   "ipa": "θæŋk",
+   "es": "agradecer",
+   "kind": "word"
+  },
+  "show": {
+   "lemma": "show",
+   "pos": "verb",
+   "ipa": "ʃoʊ",
+   "es": "mostrar",
+   "kind": "word"
+  },
+  "enormous": {
+   "lemma": "enormous",
+   "pos": "adjective",
+   "ipa": "ɪˈnɔrməs",
+   "es": "enorme",
+   "kind": "word"
+  },
+  "lens": {
+   "lemma": "lens",
+   "pos": "noun",
+   "ipa": "lɛnz",
+   "es": "lente",
+   "kind": "word"
+  },
+  "powerful": {
+   "lemma": "powerful",
+   "pos": "adjective",
+   "ipa": "ˈpaʊərfəl",
+   "es": "potente",
+   "kind": "word"
+  },
+  "older": {
+   "lemma": "older",
+   "pos": "adjective",
+   "ipa": "ˈoʊldər",
+   "es": "mayor (de edad)",
+   "kind": "word"
+  },
+  "for_the_first_time": {
+   "lemma": "for the first time",
+   "pos": "phrase",
+   "ipa": "fɔr ðə fɝst taɪm",
+   "es": "por primera vez",
+   "kind": "chunk"
+  },
+  "repair": {
+   "lemma": "repair",
+   "pos": "verb",
+   "ipa": "rɪˈpɛr",
+   "es": "reparar",
+   "kind": "word"
+  },
+  "forget": {
+   "lemma": "forget",
+   "pos": "verb",
+   "ipa": "fərˈɡɛt",
+   "es": "olvidar",
+   "kind": "word"
+  },
+  "guide": {
+   "lemma": "guide",
+   "pos": "verb",
+   "ipa": "ɡaɪd",
+   "es": "guiar",
+   "kind": "word"
+  }
+ },
+ "entries": [
+  {
+   "p": 0,
+   "start": 27,
+   "end": 31,
+   "text": "kept",
+   "sense": "keep"
+  },
+  {
+   "p": 0,
+   "start": 36,
+   "end": 46,
+   "text": "lighthouse",
+   "sense": "lighthouse"
+  },
+  {
+   "p": 0,
+   "start": 54,
+   "end": 59,
+   "text": "rocky",
+   "sense": "rocky"
+  },
+  {
+   "p": 0,
+   "start": 74,
+   "end": 78,
+   "text": "edge",
+   "sense": "edge"
+  },
+  {
+   "p": 0,
+   "start": 86,
+   "end": 89,
+   "text": "bay",
+   "sense": "bay"
+  },
+  {
+   "p": 0,
+   "start": 117,
+   "end": 128,
+   "text": "disappeared",
+   "sense": "disappear"
+  },
+  {
+   "p": 0,
+   "start": 140,
+   "end": 145,
+   "text": "hills",
+   "sense": "hill"
+  },
+  {
+   "p": 0,
+   "start": 150,
+   "end": 157,
+   "text": "climbed",
+   "sense": "climb"
+  },
+  {
+   "p": 0,
+   "start": 185,
+   "end": 190,
+   "text": "steps",
+   "sense": "step"
+  },
+  {
+   "p": 0,
+   "start": 209,
+   "end": 214,
+   "text": "tower",
+   "sense": "tower"
+  },
+  {
+   "p": 0,
+   "start": 219,
+   "end": 222,
+   "text": "lit",
+   "sense": "light"
+  },
+  {
+   "p": 0,
+   "start": 279,
+   "end": 282,
+   "text": "put",
+   "sense": "put_out",
+   "chunk": {
+    "start": 279,
+    "end": 289,
+    "text": "put it out",
+    "es": "apagarla"
+   }
+  },
+  {
+   "p": 0,
+   "start": 286,
+   "end": 289,
+   "text": "out",
+   "sense": "put_out",
+   "chunk": {
+    "start": 279,
+    "end": 289,
+    "text": "put it out",
+    "es": "apagarla"
+   }
+  },
+  {
+   "p": 0,
+   "start": 304,
+   "end": 310,
+   "text": "missed",
+   "sense": "miss"
+  },
+  {
+   "p": 0,
+   "start": 313,
+   "end": 319,
+   "text": "single",
+   "sense": "single"
+  },
+  {
+   "p": 1,
+   "start": 32,
+   "end": 37,
+   "text": "Apart",
+   "sense": "apart_from",
+   "chunk": {
+    "start": 32,
+    "end": 42,
+    "text": "Apart from",
+    "es": "aparte de"
+   }
+  },
+  {
+   "p": 1,
+   "start": 38,
+   "end": 42,
+   "text": "from",
+   "sense": "apart_from",
+   "chunk": {
+    "start": 32,
+    "end": 42,
+    "text": "Apart from",
+    "es": "aparte de"
+   }
+  },
+  {
+   "p": 1,
+   "start": 59,
+   "end": 68,
+   "text": "residents",
+   "sense": "resident"
+  },
+  {
+   "p": 1,
+   "start": 86,
+   "end": 94,
+   "text": "seabirds",
+   "sense": "seabird"
+  },
+  {
+   "p": 1,
+   "start": 167,
+   "end": 173,
+   "text": "simply",
+   "sense": "simply"
+  },
+  {
+   "p": 1,
+   "start": 185,
+   "end": 189,
+   "text": "stay",
+   "sense": "stay"
+  },
+  {
+   "p": 1,
+   "start": 285,
+   "end": 289,
+   "text": "mind",
+   "sense": "mind"
+  },
+  {
+   "p": 1,
+   "start": 294,
+   "end": 302,
+   "text": "solitude",
+   "sense": "solitude"
+  },
+  {
+   "p": 1,
+   "start": 366,
+   "end": 374,
+   "text": "mattered",
+   "sense": "matter"
+  },
+  {
+   "p": 2,
+   "start": 68,
+   "end": 78,
+   "text": "government",
+   "sense": "government"
+  },
+  {
+   "p": 2,
+   "start": 94,
+   "end": 101,
+   "text": "replace",
+   "sense": "replace"
+  },
+  {
+   "p": 2,
+   "start": 149,
+   "end": 153,
+   "text": "turn",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 149,
+    "end": 156,
+    "text": "turn on",
+    "es": "encenderse"
+   }
+  },
+  {
+   "p": 2,
+   "start": 154,
+   "end": 156,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 149,
+    "end": 156,
+    "text": "turn on",
+    "es": "encenderse"
+   }
+  },
+  {
+   "p": 2,
+   "start": 165,
+   "end": 167,
+   "text": "by",
+   "sense": "by_itself",
+   "chunk": {
+    "start": 165,
+    "end": 174,
+    "text": "by itself",
+    "es": "por sí solo"
+   }
+  },
+  {
+   "p": 2,
+   "start": 168,
+   "end": 174,
+   "text": "itself",
+   "sense": "by_itself",
+   "chunk": {
+    "start": 165,
+    "end": 174,
+    "text": "by itself",
+    "es": "por sí solo"
+   }
+  },
+  {
+   "p": 2,
+   "start": 183,
+   "end": 189,
+   "text": "keeper",
+   "sense": "keeper"
+  },
+  {
+   "p": 2,
+   "start": 244,
+   "end": 246,
+   "text": "by",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 247,
+   "end": 250,
+   "text": "the",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 251,
+   "end": 254,
+   "text": "end",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 255,
+   "end": 257,
+   "text": "of",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 2,
+   "start": 258,
+   "end": 261,
+   "text": "the",
+   "sense": "by_the_end_of",
+   "chunk": {
+    "start": 244,
+    "end": 266,
+    "text": "by the end of the year",
+    "es": "antes de que terminara el año"
+   }
+  },
+  {
+   "p": 3,
+   "start": 40,
+   "end": 46,
+   "text": "folded",
+   "sense": "fold"
+  },
+  {
+   "p": 3,
+   "start": 50,
+   "end": 59,
+   "text": "carefully",
+   "sense": "carefully"
+  },
+  {
+   "p": 3,
+   "start": 134,
+   "end": 140,
+   "text": "seemed",
+   "sense": "seem"
+  },
+  {
+   "p": 4,
+   "start": 18,
+   "end": 26,
+   "text": "followed",
+   "sense": "follow"
+  },
+  {
+   "p": 4,
+   "start": 91,
+   "end": 100,
+   "text": "neighbors",
+   "sense": "neighbor"
+  },
+  {
+   "p": 4,
+   "start": 125,
+   "end": 132,
+   "text": "nothing",
+   "sense": "nothing"
+  },
+  {
+   "p": 4,
+   "start": 172,
+   "end": 179,
+   "text": "whether",
+   "sense": "whether"
+  },
+  {
+   "p": 4,
+   "start": 188,
+   "end": 196,
+   "text": "relieved",
+   "sense": "relieved"
+  },
+  {
+   "p": 5,
+   "start": 36,
+   "end": 41,
+   "text": "storm",
+   "sense": "storm"
+  },
+  {
+   "p": 5,
+   "start": 42,
+   "end": 45,
+   "text": "hit",
+   "sense": "hit"
+  },
+  {
+   "p": 5,
+   "start": 50,
+   "end": 55,
+   "text": "coast",
+   "sense": "coast"
+  },
+  {
+   "p": 5,
+   "start": 107,
+   "end": 113,
+   "text": "cables",
+   "sense": "cable"
+  },
+  {
+   "p": 5,
+   "start": 147,
+   "end": 155,
+   "text": "mainland",
+   "sense": "mainland"
+  },
+  {
+   "p": 5,
+   "start": 198,
+   "end": 207,
+   "text": "installed",
+   "sense": "install"
+  },
+  {
+   "p": 5,
+   "start": 233,
+   "end": 237,
+   "text": "went",
+   "sense": "go_dark",
+   "chunk": {
+    "start": 233,
+    "end": 242,
+    "text": "went dark",
+    "es": "se apagó"
+   }
+  },
+  {
+   "p": 5,
+   "start": 238,
+   "end": 242,
+   "text": "dark",
+   "sense": "go_dark",
+   "chunk": {
+    "start": 233,
+    "end": 242,
+    "text": "went dark",
+    "es": "se apagó"
+   }
+  },
+  {
+   "p": 6,
+   "start": 14,
+   "end": 22,
+   "text": "hesitate",
+   "sense": "hesitate"
+  },
+  {
+   "p": 6,
+   "start": 40,
+   "end": 43,
+   "text": "oil",
+   "sense": "oil"
+  },
+  {
+   "p": 6,
+   "start": 60,
+   "end": 67,
+   "text": "storage",
+   "sense": "storage_room",
+   "chunk": {
+    "start": 60,
+    "end": 72,
+    "text": "storage room",
+    "es": "bodega"
+   }
+  },
+  {
+   "p": 6,
+   "start": 68,
+   "end": 72,
+   "text": "room",
+   "sense": "storage_room",
+   "chunk": {
+    "start": 60,
+    "end": 72,
+    "text": "storage room",
+    "es": "bodega"
+   }
+  },
+  {
+   "p": 6,
+   "start": 153,
+   "end": 160,
+   "text": "shaking",
+   "sense": "shake"
+  },
+  {
+   "p": 6,
+   "start": 194,
+   "end": 202,
+   "text": "attempts",
+   "sense": "attempt"
+  },
+  {
+   "p": 6,
+   "start": 208,
+   "end": 213,
+   "text": "flame",
+   "sense": "flame"
+  },
+  {
+   "p": 6,
+   "start": 214,
+   "end": 220,
+   "text": "caught",
+   "sense": "catch"
+  },
+  {
+   "p": 7,
+   "start": 0,
+   "end": 3,
+   "text": "Far",
+   "sense": "far_away",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "Far away",
+    "es": "muy lejos"
+   }
+  },
+  {
+   "p": 7,
+   "start": 4,
+   "end": 8,
+   "text": "away",
+   "sense": "far_away",
+   "chunk": {
+    "start": 0,
+    "end": 8,
+    "text": "Far away",
+    "es": "muy lejos"
+   }
+  },
+  {
+   "p": 7,
+   "start": 35,
+   "end": 43,
+   "text": "fighting",
+   "sense": "fight"
+  },
+  {
+   "p": 7,
+   "start": 56,
+   "end": 61,
+   "text": "waves",
+   "sense": "wave"
+  },
+  {
+   "p": 7,
+   "start": 67,
+   "end": 74,
+   "text": "captain",
+   "sense": "captain"
+  },
+  {
+   "p": 7,
+   "start": 79,
+   "end": 83,
+   "text": "lost",
+   "sense": "lose_one_s_way",
+   "chunk": {
+    "start": 79,
+    "end": 91,
+    "text": "lost his way",
+    "es": "se había perdido"
+   }
+  },
+  {
+   "p": 7,
+   "start": 88,
+   "end": 91,
+   "text": "way",
+   "sense": "lose_one_s_way",
+   "chunk": {
+    "start": 79,
+    "end": 91,
+    "text": "lost his way",
+    "es": "se había perdido"
+   }
+  },
+  {
+   "p": 7,
+   "start": 112,
+   "end": 119,
+   "text": "heading",
+   "sense": "head"
+  },
+  {
+   "p": 7,
+   "start": 120,
+   "end": 128,
+   "text": "straight",
+   "sense": "straight"
+  },
+  {
+   "p": 7,
+   "start": 147,
+   "end": 155,
+   "text": "Suddenly",
+   "sense": "suddenly"
+  },
+  {
+   "p": 7,
+   "start": 189,
+   "end": 194,
+   "text": "wheel",
+   "sense": "wheel"
+  },
+  {
+   "p": 7,
+   "start": 195,
+   "end": 199,
+   "text": "just",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 7,
+   "start": 200,
+   "end": 202,
+   "text": "in",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 7,
+   "start": 203,
+   "end": 207,
+   "text": "time",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 195,
+    "end": 207,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 8,
+   "start": 52,
+   "end": 57,
+   "text": "thank",
+   "sense": "thank"
+  },
+  {
+   "p": 8,
+   "start": 173,
+   "end": 179,
+   "text": "showed",
+   "sense": "show"
+  },
+  {
+   "p": 8,
+   "start": 214,
+   "end": 222,
+   "text": "enormous",
+   "sense": "enormous"
+  },
+  {
+   "p": 8,
+   "start": 223,
+   "end": 227,
+   "text": "lens",
+   "sense": "lens"
+  },
+  {
+   "p": 8,
+   "start": 251,
+   "end": 259,
+   "text": "powerful",
+   "sense": "powerful"
+  },
+  {
+   "p": 9,
+   "start": 38,
+   "end": 43,
+   "text": "older",
+   "sense": "older"
+  },
+  {
+   "p": 10,
+   "start": 13,
+   "end": 16,
+   "text": "for",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 17,
+   "end": 20,
+   "text": "the",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 21,
+   "end": 26,
+   "text": "first",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 27,
+   "end": 31,
+   "text": "time",
+   "sense": "for_the_first_time",
+   "chunk": {
+    "start": 13,
+    "end": 31,
+    "text": "for the first time",
+    "es": "por primera vez"
+   }
+  },
+  {
+   "p": 10,
+   "start": 71,
+   "end": 79,
+   "text": "repaired",
+   "sense": "repair"
+  },
+  {
+   "p": 10,
+   "start": 179,
+   "end": 188,
+   "text": "forgotten",
+   "sense": "forget"
+  },
+  {
+   "p": 10,
+   "start": 333,
+   "end": 338,
+   "text": "guide",
+   "sense": "guide"
+  }
+ ]
+}

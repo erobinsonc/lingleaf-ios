@@ -910,6 +910,19 @@
   },
   {
    "p": 1,
+   "start": 122,
+   "end": 125,
+   "text": "too",
+   "sense": "far_too",
+   "chunk": {
+    "start": 118,
+    "end": 131,
+    "text": "far too heavy",
+    "es": "demasiado pesada"
+   }
+  },
+  {
+   "p": 1,
    "start": 206,
    "end": 215,
    "text": "strangers",
@@ -921,6 +934,19 @@
    "end": 223,
    "text": "either",
    "sense": "either_neither"
+  },
+  {
+   "p": 1,
+   "start": 320,
+   "end": 322,
+   "text": "at",
+   "sense": "at_once_same",
+   "chunk": {
+    "start": 320,
+    "end": 327,
+    "text": "at once",
+    "es": "a la vez"
+   }
   },
   {
    "p": 1,
@@ -962,6 +988,32 @@
    }
   },
   {
+   "p": 2,
+   "start": 324,
+   "end": 327,
+   "text": "out",
+   "sense": "look_out_over",
+   "chunk": {
+    "start": 317,
+    "end": 342,
+    "text": "looked out over the water",
+    "es": "daba al agua"
+   }
+  },
+  {
+   "p": 2,
+   "start": 328,
+   "end": 332,
+   "text": "over",
+   "sense": "look_out_over",
+   "chunk": {
+    "start": 317,
+    "end": 342,
+    "text": "looked out over the water",
+    "es": "daba al agua"
+   }
+  },
+  {
    "p": 3,
    "start": 4,
    "end": 12,
@@ -981,6 +1033,19 @@
    "end": 169,
    "text": "trash",
    "sense": "trash"
+  },
+  {
+   "p": 3,
+   "start": 273,
+   "end": 276,
+   "text": "was",
+   "sense": "be_gone",
+   "chunk": {
+    "start": 270,
+    "end": 281,
+    "text": "He was gone",
+    "es": "Ya se había ido"
+   }
   },
   {
    "p": 3,
@@ -1010,9 +1075,61 @@
   },
   {
    "p": 4,
+   "start": 78,
+   "end": 80,
+   "text": "in",
+   "sense": "hold_in_place",
+   "chunk": {
+    "start": 73,
+    "end": 86,
+    "text": "held in place",
+    "es": "sujeto"
+   }
+  },
+  {
+   "p": 4,
+   "start": 81,
+   "end": 86,
+   "text": "place",
+   "sense": "hold_in_place",
+   "chunk": {
+    "start": 73,
+    "end": 86,
+    "text": "held in place",
+    "es": "sujeto"
+   }
+  },
+  {
+   "p": 4,
    "start": 132,
    "end": 137,
    "text": "piece",
+   "sense": "piece_paper",
+   "chunk": {
+    "start": 130,
+    "end": 146,
+    "text": "a piece of paper",
+    "es": "una hoja de papel"
+   }
+  },
+  {
+   "p": 4,
+   "start": 138,
+   "end": 140,
+   "text": "of",
+   "sense": "piece_paper",
+   "chunk": {
+    "start": 130,
+    "end": 146,
+    "text": "a piece of paper",
+    "es": "una hoja de papel"
+   }
+  },
+  {
+   "p": 4,
+   "start": 141,
+   "end": 146,
+   "text": "paper",
    "sense": "piece_paper",
    "chunk": {
     "start": 130,
@@ -1072,6 +1189,19 @@
   },
   {
    "p": 7,
+   "start": 143,
+   "end": 151,
+   "text": "cleaning",
+   "sense": "cleaning_schedule",
+   "chunk": {
+    "start": 143,
+    "end": 160,
+    "text": "cleaning schedule",
+    "es": "turnos de limpieza"
+   }
+  },
+  {
+   "p": 7,
    "start": 152,
    "end": 160,
    "text": "schedule",
@@ -1088,6 +1218,19 @@
    "start": 407,
    "end": 415,
    "text": "master's",
+   "sense": "masters",
+   "chunk": {
+    "start": 407,
+    "end": 422,
+    "text": "master's degree",
+    "es": "máster"
+   }
+  },
+  {
+   "p": 7,
+   "start": 416,
+   "end": 422,
+   "text": "degree",
    "sense": "masters",
    "chunk": {
     "start": 407,
@@ -1117,6 +1260,45 @@
    }
   },
   {
+   "p": 8,
+   "start": 165,
+   "end": 167,
+   "text": "up",
+   "sense": "carry_up",
+   "chunk": {
+    "start": 157,
+    "end": 178,
+    "text": "carried up the stairs",
+    "es": "subida por las escaleras"
+   }
+  },
+  {
+   "p": 9,
+   "start": 106,
+   "end": 111,
+   "text": "How's",
+   "sense": "hows_it_going",
+   "chunk": {
+    "start": 106,
+    "end": 120,
+    "text": "How's it going",
+    "es": "¿Qué tal?"
+   }
+  },
+  {
+   "p": 9,
+   "start": 112,
+   "end": 114,
+   "text": "it",
+   "sense": "hows_it_going",
+   "chunk": {
+    "start": 106,
+    "end": 120,
+    "text": "How's it going",
+    "es": "¿Qué tal?"
+   }
+  },
+  {
    "p": 9,
    "start": 115,
    "end": 120,
@@ -1143,11 +1325,37 @@
    }
   },
   {
+   "p": 9,
+   "start": 168,
+   "end": 172,
+   "text": "back",
+   "sense": "go_back",
+   "chunk": {
+    "start": 163,
+    "end": 172,
+    "text": "went back",
+    "es": "volvían"
+   }
+  },
+  {
    "p": 10,
    "start": 15,
    "end": 20,
    "text": "notes",
    "sense": "note_paper"
+  },
+  {
+   "p": 10,
+   "start": 102,
+   "end": 105,
+   "text": "the",
+   "sense": "last_of",
+   "chunk": {
+    "start": 102,
+    "end": 122,
+    "text": "the last of the milk",
+    "es": "lo que quedaba de la leche"
+   }
   },
   {
    "p": 10,
@@ -1164,10 +1372,62 @@
   },
   {
    "p": 10,
+   "start": 111,
+   "end": 113,
+   "text": "of",
+   "sense": "last_of",
+   "chunk": {
+    "start": 102,
+    "end": 122,
+    "text": "the last of the milk",
+    "es": "lo que quedaba de la leche"
+   }
+  },
+  {
+   "p": 10,
+   "start": 114,
+   "end": 117,
+   "text": "the",
+   "sense": "last_of",
+   "chunk": {
+    "start": 102,
+    "end": 122,
+    "text": "the last of the milk",
+    "es": "lo que quedaba de la leche"
+   }
+  },
+  {
+   "p": 10,
    "start": 234,
    "end": 242,
    "text": "schedule",
    "sense": "schedule_rota"
+  },
+  {
+   "p": 10,
+   "start": 252,
+   "end": 255,
+   "text": "for",
+   "sense": "for_reason",
+   "chunk": {
+    "start": 252,
+    "end": 264,
+    "text": "for a reason",
+    "es": "por algo"
+   }
+  },
+  {
+   "p": 10,
+   "start": 256,
+   "end": 257,
+   "text": "a",
+   "sense": "for_reason",
+   "chunk": {
+    "start": 252,
+    "end": 264,
+    "text": "for a reason",
+    "es": "por algo"
+   }
   },
   {
    "p": 10,
@@ -1195,6 +1455,19 @@
    "end": 206,
    "text": "note",
    "sense": "note_paper"
+  },
+  {
+   "p": 11,
+   "start": 207,
+   "end": 209,
+   "text": "in",
+   "sense": "in_reply",
+   "chunk": {
+    "start": 207,
+    "end": 215,
+    "text": "in reply",
+    "es": "como respuesta"
+   }
   },
   {
    "p": 11,
@@ -1280,6 +1553,19 @@
   },
   {
    "p": 16,
+   "start": 120,
+   "end": 122,
+   "text": "on",
+   "sense": "put_on_clothes2",
+   "chunk": {
+    "start": 116,
+    "end": 131,
+    "text": "put on her coat",
+    "es": "se puso el abrigo"
+   }
+  },
+  {
+   "p": 16,
    "start": 247,
    "end": 255,
    "text": "checking",
@@ -1327,6 +1613,32 @@
   },
   {
    "p": 20,
+   "start": 254,
+   "end": 256,
+   "text": "at",
+   "sense": "at_the_latest",
+   "chunk": {
+    "start": 254,
+    "end": 267,
+    "text": "at the latest",
+    "es": "como muy tarde"
+   }
+  },
+  {
+   "p": 20,
+   "start": 257,
+   "end": 260,
+   "text": "the",
+   "sense": "at_the_latest",
+   "chunk": {
+    "start": 254,
+    "end": 267,
+    "text": "at the latest",
+    "es": "como muy tarde"
+   }
+  },
+  {
+   "p": 20,
    "start": 261,
    "end": 267,
    "text": "latest",
@@ -1343,6 +1655,32 @@
    "start": 7,
    "end": 11,
    "text": "came",
+   "sense": "come_and_go",
+   "chunk": {
+    "start": 7,
+    "end": 20,
+    "text": "came and went",
+    "es": "llegó y pasó"
+   }
+  },
+  {
+   "p": 21,
+   "start": 12,
+   "end": 15,
+   "text": "and",
+   "sense": "come_and_go",
+   "chunk": {
+    "start": 7,
+    "end": 20,
+    "text": "came and went",
+    "es": "llegó y pasó"
+   }
+  },
+  {
+   "p": 21,
+   "start": 16,
+   "end": 20,
+   "text": "went",
    "sense": "come_and_go",
    "chunk": {
     "start": 7,
@@ -1450,6 +1788,19 @@
   },
   {
    "p": 24,
+   "start": 224,
+   "end": 226,
+   "text": "up",
+   "sense": "hang_up",
+   "chunk": {
+    "start": 219,
+    "end": 226,
+    "text": "hung up",
+    "es": "colgó"
+   }
+  },
+  {
+   "p": 24,
    "start": 232,
    "end": 236,
    "text": "kept",
@@ -1490,6 +1841,45 @@
   },
   {
    "p": 26,
+   "start": 168,
+   "end": 170,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 161,
+    "end": 179,
+    "text": "turned on the oven",
+    "es": "encendió el horno"
+   }
+  },
+  {
+   "p": 26,
+   "start": 222,
+   "end": 226,
+   "text": "with",
+   "sense": "hands_out",
+   "chunk": {
+    "start": 222,
+    "end": 240,
+    "text": "with her hands out",
+    "es": "con las manos extendidas"
+   }
+  },
+  {
+   "p": 26,
+   "start": 231,
+   "end": 236,
+   "text": "hands",
+   "sense": "hands_out",
+   "chunk": {
+    "start": 222,
+    "end": 240,
+    "text": "with her hands out",
+    "es": "con las manos extendidas"
+   }
+  },
+  {
+   "p": 26,
    "start": 237,
    "end": 240,
    "text": "out",
@@ -1524,6 +1914,32 @@
   },
   {
    "p": 29,
+   "start": 78,
+   "end": 81,
+   "text": "had",
+   "sense": "no_idea",
+   "chunk": {
+    "start": 78,
+    "end": 89,
+    "text": "had no idea",
+    "es": "no tenía ni idea"
+   }
+  },
+  {
+   "p": 29,
+   "start": 82,
+   "end": 84,
+   "text": "no",
+   "sense": "no_idea",
+   "chunk": {
+    "start": 78,
+    "end": 89,
+    "text": "had no idea",
+    "es": "no tenía ni idea"
+   }
+  },
+  {
+   "p": 29,
    "start": 85,
    "end": 89,
    "text": "idea",
@@ -1540,6 +1956,19 @@
    "start": 4,
    "end": 10,
    "text": "pulled",
+   "sense": "pull_up",
+   "chunk": {
+    "start": 4,
+    "end": 33,
+    "text": "pulled a chair up to the oven",
+    "es": "acercó una silla al horno"
+   }
+  },
+  {
+   "p": 30,
+   "start": 19,
+   "end": 21,
+   "text": "up",
    "sense": "pull_up",
    "chunk": {
     "start": 4,
@@ -1578,6 +2007,19 @@
   },
   {
    "p": 32,
+   "start": 156,
+   "end": 159,
+   "text": "get",
+   "sense": "get_sick",
+   "chunk": {
+    "start": 156,
+    "end": 164,
+    "text": "get sick",
+    "es": "me pongo enferma"
+   }
+  },
+  {
+   "p": 32,
    "start": 160,
    "end": 164,
    "text": "sick",
@@ -1587,6 +2029,19 @@
     "end": 164,
     "text": "get sick",
     "es": "me pongo enferma"
+   }
+  },
+  {
+   "p": 32,
+   "start": 184,
+   "end": 187,
+   "text": "was",
+   "sense": "right_correct",
+   "chunk": {
+    "start": 180,
+    "end": 202,
+    "text": "She was probably right",
+    "es": "Seguramente tenía razón"
    }
   },
   {
@@ -1613,6 +2068,45 @@
     "end": 22,
     "text": "It occurred to Valeria",
     "es": "A Valeria se le ocurrió"
+   }
+  },
+  {
+   "p": 33,
+   "start": 12,
+   "end": 14,
+   "text": "to",
+   "sense": "it_occurred",
+   "chunk": {
+    "start": 0,
+    "end": 22,
+    "text": "It occurred to Valeria",
+    "es": "A Valeria se le ocurrió"
+   }
+  },
+  {
+   "p": 33,
+   "start": 83,
+   "end": 88,
+   "text": "might",
+   "sense": "might_as_well",
+   "chunk": {
+    "start": 83,
+    "end": 96,
+    "text": "might as well",
+    "es": "ya puestas, mejor"
+   }
+  },
+  {
+   "p": 33,
+   "start": 89,
+   "end": 91,
+   "text": "as",
+   "sense": "might_as_well",
+   "chunk": {
+    "start": 83,
+    "end": 96,
+    "text": "might as well",
+    "es": "ya puestas, mejor"
    }
   },
   {
@@ -1649,6 +2143,19 @@
    }
   },
   {
+   "p": 35,
+   "start": 15,
+   "end": 17,
+   "text": "up",
+   "sense": "light_up",
+   "chunk": {
+    "start": 11,
+    "end": 17,
+    "text": "lit up",
+    "es": "se iluminaron"
+   }
+  },
+  {
    "p": 36,
    "start": 10,
    "end": 18,
@@ -1661,6 +2168,19 @@
    "end": 57,
    "text": "plantains",
    "sense": "plantain"
+  },
+  {
+   "p": 37,
+   "start": 71,
+   "end": 74,
+   "text": "red",
+   "sense": "pepper_sauce",
+   "chunk": {
+    "start": 71,
+    "end": 87,
+    "text": "red pepper sauce",
+    "es": "salsa de chile rojo"
+   }
   },
   {
    "p": 37,
@@ -1677,10 +2197,62 @@
   },
   {
    "p": 37,
+   "start": 82,
+   "end": 87,
+   "text": "sauce",
+   "sense": "pepper_sauce",
+   "chunk": {
+    "start": 71,
+    "end": 87,
+    "text": "red pepper sauce",
+    "es": "salsa de chile rojo"
+   }
+  },
+  {
+   "p": 37,
    "start": 307,
    "end": 313,
    "text": "handed",
    "sense": "hand_give"
+  },
+  {
+   "p": 38,
+   "start": 63,
+   "end": 65,
+   "text": "at",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 63,
+    "end": 79,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 38,
+   "start": 66,
+   "end": 69,
+   "text": "the",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 63,
+    "end": 79,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
+  },
+  {
+   "p": 38,
+   "start": 70,
+   "end": 74,
+   "text": "same",
+   "sense": "at_same_time",
+   "chunk": {
+    "start": 63,
+    "end": 79,
+    "text": "at the same time",
+    "es": "a la vez"
+   }
   },
   {
    "p": 38,
@@ -1701,6 +2273,19 @@
    "end": 99,
    "text": "still",
    "sense": "still_yet"
+  },
+  {
+   "p": 40,
+   "start": 204,
+   "end": 210,
+   "text": "turned",
+   "sense": "turn_red",
+   "chunk": {
+    "start": 204,
+    "end": 221,
+    "text": "turned slowly red",
+    "es": "se puso rojo poco a poco"
+   }
   },
   {
    "p": 40,
@@ -1750,6 +2335,19 @@
   },
   {
    "p": 41,
+   "start": 8,
+   "end": 15,
+   "text": "through",
+   "sense": "halfway_through",
+   "chunk": {
+    "start": 0,
+    "end": 24,
+    "text": "Halfway through the meal",
+    "es": "A mitad de la comida"
+   }
+  },
+  {
+   "p": 41,
    "start": 119,
    "end": 124,
    "text": "notes",
@@ -1760,6 +2358,19 @@
    "start": 106,
    "end": 109,
    "text": "put",
+   "sense": "put_down",
+   "chunk": {
+    "start": 106,
+    "end": 124,
+    "text": "put down his spoon",
+    "es": "dejó la cuchara"
+   }
+  },
+  {
+   "p": 42,
+   "start": 110,
+   "end": 114,
+   "text": "down",
    "sense": "put_down",
    "chunk": {
     "start": 106,
@@ -1790,6 +2401,32 @@
   },
   {
    "p": 46,
+   "start": 10,
+   "end": 13,
+   "text": "out",
+   "sense": "turn_out",
+   "chunk": {
+    "start": 0,
+    "end": 13,
+    "text": "It turned out",
+    "es": "Resultó"
+   }
+  },
+  {
+   "p": 46,
+   "start": 55,
+   "end": 57,
+   "text": "Or",
+   "sense": "or_rather",
+   "chunk": {
+    "start": 55,
+    "end": 64,
+    "text": "Or rather",
+    "es": "O mejor dicho"
+   }
+  },
+  {
+   "p": 46,
    "start": 58,
    "end": 64,
    "text": "rather",
@@ -1806,6 +2443,19 @@
    "start": 76,
    "end": 84,
    "text": "admitted",
+   "sense": "admit_to",
+   "chunk": {
+    "start": 76,
+    "end": 91,
+    "text": "admitted to one",
+    "es": "reconoció haber escrito una"
+   }
+  },
+  {
+   "p": 46,
+   "start": 85,
+   "end": 87,
+   "text": "to",
    "sense": "admit_to",
    "chunk": {
     "start": 76,
@@ -1898,6 +2548,19 @@
    }
   },
   {
+   "p": 55,
+   "start": 293,
+   "end": 295,
+   "text": "as",
+   "sense": "count_as",
+   "chunk": {
+    "start": 285,
+    "end": 295,
+    "text": "counted as",
+    "es": "contaba como"
+   }
+  },
+  {
    "p": 56,
    "start": 37,
    "end": 42,
@@ -1952,6 +2615,19 @@
    "end": 197,
    "text": "kept",
    "sense": "keep_promise2"
+  },
+  {
+   "p": 57,
+   "start": 269,
+   "end": 276,
+   "text": "working",
+   "sense": "working_days",
+   "chunk": {
+    "start": 269,
+    "end": 281,
+    "text": "working days",
+    "es": "días laborables"
+   }
   },
   {
    "p": 57,
@@ -2044,6 +2720,19 @@
   },
   {
    "p": 64,
+   "start": 295,
+   "end": 299,
+   "text": "only",
+   "sense": "only_just",
+   "chunk": {
+    "start": 295,
+    "end": 304,
+    "text": "only just",
+    "es": "por los pelos"
+   }
+  },
+  {
+   "p": 64,
    "start": 300,
    "end": 304,
    "text": "just",
@@ -2070,6 +2759,19 @@
   },
   {
    "p": 67,
+   "start": 25,
+   "end": 29,
+   "text": "head",
+   "sense": "shake_head",
+   "chunk": {
+    "start": 15,
+    "end": 29,
+    "text": "shook his head",
+    "es": "negó con la cabeza"
+   }
+  },
+  {
+   "p": 67,
    "start": 97,
    "end": 102,
    "text": "dying",
@@ -2080,6 +2782,19 @@
    "start": 73,
    "end": 78,
    "text": "meant",
+   "sense": "mean_to_do",
+   "chunk": {
+    "start": 73,
+    "end": 87,
+    "text": "meant to write",
+    "es": "había tenido intención de escribir"
+   }
+  },
+  {
+   "p": 68,
+   "start": 79,
+   "end": 81,
+   "text": "to",
    "sense": "mean_to_do",
    "chunk": {
     "start": 73,
@@ -2117,9 +2832,35 @@
   },
   {
    "p": 69,
+   "start": 114,
+   "end": 117,
+   "text": "off",
+   "sense": "take_off_clothes",
+   "chunk": {
+    "start": 109,
+    "end": 126,
+    "text": "took off her coat",
+    "es": "se quitó el abrigo"
+   }
+  },
+  {
+   "p": 69,
    "start": 179,
    "end": 182,
    "text": "lay",
+   "sense": "lie_down",
+   "chunk": {
+    "start": 179,
+    "end": 187,
+    "text": "lay down",
+    "es": "se acostó"
+   }
+  },
+  {
+   "p": 69,
+   "start": 183,
+   "end": 187,
+   "text": "down",
    "sense": "lie_down",
    "chunk": {
     "start": 179,
@@ -2144,6 +2885,19 @@
   },
   {
    "p": 71,
+   "start": 30,
+   "end": 34,
+   "text": "ever",
+   "sense": "ever_since",
+   "chunk": {
+    "start": 30,
+    "end": 40,
+    "text": "ever since",
+    "es": "desde entonces"
+   }
+  },
+  {
+   "p": 71,
    "start": 35,
    "end": 40,
    "text": "since",
@@ -2157,6 +2911,19 @@
   },
   {
    "p": 71,
+   "start": 114,
+   "end": 121,
+   "text": "changed",
+   "sense": "change_back",
+   "chunk": {
+    "start": 114,
+    "end": 126,
+    "text": "changed back",
+    "es": "ha vuelto a ser como antes"
+   }
+  },
+  {
+   "p": 71,
    "start": 122,
    "end": 126,
    "text": "back",
@@ -2166,6 +2933,19 @@
     "end": 126,
     "text": "changed back",
     "es": "ha vuelto a ser como antes"
+   }
+  },
+  {
+   "p": 72,
+   "start": 116,
+   "end": 119,
+   "text": "pea",
+   "sense": "pea_soup",
+   "chunk": {
+    "start": 116,
+    "end": 124,
+    "text": "pea soup",
+    "es": "sopa de arvejas"
    }
   },
   {
@@ -2203,9 +2983,35 @@
   },
   {
    "p": 72,
+   "start": 245,
+   "end": 247,
+   "text": "to",
+   "sense": "introduce_to",
+   "chunk": {
+    "start": 229,
+    "end": 247,
+    "text": "introduced them to",
+    "es": "les dio a conocer"
+   }
+  },
+  {
+   "p": 72,
    "start": 248,
    "end": 254,
    "text": "jollof",
+   "sense": "jollof",
+   "chunk": {
+    "start": 248,
+    "end": 259,
+    "text": "jollof rice",
+    "es": "arroz jollof"
+   }
+  },
+  {
+   "p": 72,
+   "start": 255,
+   "end": 259,
+   "text": "rice",
    "sense": "jollof",
    "chunk": {
     "start": 248,
@@ -2220,6 +3026,19 @@
    "end": 296,
    "text": "argument",
    "sense": "argument_quarrel"
+  },
+  {
+   "p": 72,
+   "start": 431,
+   "end": 433,
+   "text": "by",
+   "sense": "by_mail",
+   "chunk": {
+    "start": 431,
+    "end": 438,
+    "text": "by mail",
+    "es": "por correo"
+   }
   },
   {
    "p": 72,
@@ -2257,6 +3076,32 @@
   },
   {
    "p": 74,
+   "start": 22,
+   "end": 27,
+   "text": "Bring",
+   "sense": "bring_appetite",
+   "chunk": {
+    "start": 22,
+    "end": 39,
+    "text": "Bring an appetite",
+    "es": "Vengan con hambre"
+   }
+  },
+  {
+   "p": 74,
+   "start": 28,
+   "end": 30,
+   "text": "an",
+   "sense": "bring_appetite",
+   "chunk": {
+    "start": 22,
+    "end": 39,
+    "text": "Bring an appetite",
+    "es": "Vengan con hambre"
+   }
+  },
+  {
+   "p": 74,
    "start": 31,
    "end": 39,
    "text": "appetite",
@@ -2274,6 +3119,19 @@
    "end": 37,
    "text": "downstairs",
    "sense": "downstairs"
+  },
+  {
+   "p": 76,
+   "start": 49,
+   "end": 51,
+   "text": "do",
+   "sense": "do_great",
+   "chunk": {
+    "start": 49,
+    "end": 57,
+    "text": "do great",
+    "es": "te irá genial"
+   }
   },
   {
    "p": 76,
@@ -2310,6 +3168,32 @@
   },
   {
    "p": 78,
+   "start": 111,
+   "end": 116,
+   "text": "along",
+   "sense": "get_along",
+   "chunk": {
+    "start": 103,
+    "end": 121,
+    "text": "getting along with",
+    "es": "se llevaba con"
+   }
+  },
+  {
+   "p": 78,
+   "start": 117,
+   "end": 121,
+   "text": "with",
+   "sense": "get_along",
+   "chunk": {
+    "start": 103,
+    "end": 121,
+    "text": "getting along with",
+    "es": "se llevaba con"
+   }
+  },
+  {
+   "p": 78,
    "start": 126,
    "end": 135,
    "text": "roommates",
@@ -2330,6 +3214,32 @@
   },
   {
    "p": 79,
+   "start": 41,
+   "end": 43,
+   "text": "in",
+   "sense": "move_in",
+   "chunk": {
+    "start": 35,
+    "end": 48,
+    "text": "moved in with",
+    "es": "me había ido a vivir con"
+   }
+  },
+  {
+   "p": 79,
+   "start": 44,
+   "end": 48,
+   "text": "with",
+   "sense": "move_in",
+   "chunk": {
+    "start": 35,
+    "end": 48,
+    "text": "moved in with",
+    "es": "me había ido a vivir con"
+   }
+  },
+  {
+   "p": 79,
    "start": 55,
    "end": 64,
    "text": "strangers",
@@ -2340,6 +3250,32 @@
    "start": 108,
    "end": 113,
    "text": "moved",
+   "sense": "move_in",
+   "chunk": {
+    "start": 108,
+    "end": 121,
+    "text": "moved in with",
+    "es": "me había ido a vivir con"
+   }
+  },
+  {
+   "p": 79,
+   "start": 114,
+   "end": 116,
+   "text": "in",
+   "sense": "move_in",
+   "chunk": {
+    "start": 108,
+    "end": 121,
+    "text": "moved in with",
+    "es": "me había ido a vivir con"
+   }
+  },
+  {
+   "p": 79,
+   "start": 117,
+   "end": 121,
+   "text": "with",
    "sense": "move_in",
    "chunk": {
     "start": 108,

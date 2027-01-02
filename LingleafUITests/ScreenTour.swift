@@ -18,9 +18,11 @@ final class ScreenTour: XCTestCase {
         let remembered: String
         let knowIt: String
         let privacyPolicy: String
-        let get: String
-        let read: String
         let listen: String
+        let remove: String
+        let delete: String
+        /// "Continue", a word of the language.
+        let goOn: String
         /// A rule of the Grammar list, by the start of its row's label.
         let grammarRule: String
         let grammarTab: String
@@ -29,12 +31,12 @@ final class ScreenTour: XCTestCase {
     private static let english = Labels(
         language: "en", saveWord: "Save word", undo: "Undo", reviewNow: "Review now", showMeaning: "Show meaning",
         remembered: "I remembered", knowIt: "I know it", privacyPolicy: "Privacy policy",
-        get: "Get", read: "Read", listen: "Listen", grammarRule: "His, her, its", grammarTab: "Grammar"
+        listen: "Listen", remove: "Remove", delete: "Delete", goOn: "Continue", grammarRule: "His, her, its", grammarTab: "Grammar"
     )
     private static let spanish = Labels(
         language: "es", saveWord: "Guardar palabra", undo: "Deshacer", reviewNow: "Repasar ahora", showMeaning: "Mostrar significado",
         remembered: "Lo recordé", knowIt: "Ya la sé", privacyPolicy: "Política de privacidad",
-        get: "Obtener", read: "Leer", listen: "Escuchar", grammarRule: "His, her, its", grammarTab: "Gramática"
+        listen: "Escuchar", remove: "Quitar", delete: "Eliminar", goOn: "Continuar", grammarRule: "His, her, its", grammarTab: "Gramática"
     )
     /// The largest accessibility text size (AX5).
     private static let largestText = ["-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL"]
@@ -64,18 +66,20 @@ final class ScreenTour: XCTestCase {
         readingsTour(labels, extra: Self.largestText, unsureChosen: true, expression: true)
         reviewUnsure(labels, extra: Self.largestText)
         correctionsTour(labels, count: 1, extra: Self.largestText, undo: false)
-        // Discover and About at the largest size: the screens whose rows wrap the most.
+        // The Library and About at the largest size: the screens whose rows wrap the most.
         launch(labels, ["-ui-testing"] + Self.largestText)
-        tab(1)
-        _ = app.buttons["level-filter-all"].waitForExistence(timeout: 10)
-        snap("48-discover-ax5")
-        tab(4)
+        snap("48-library-ax5")
+        app.swipeUp()
+        snap("48b-library-stories-ax5")
+        libraryLargestTour(labels, extra: Self.largestText)
+        launch(labels, ["-ui-testing"] + Self.largestText)
+        tab(3)
         let privacy = app.buttons[labels.privacyPolicy].exists ? app.buttons[labels.privacyPolicy] : app.links[labels.privacyPolicy]
         for _ in 0..<12 where !privacy.isHittable { app.swipeUp() }
         snap("49-settings-about-ax5")
         // Grammar at the largest size: the list, and the question first (Skip moves to the navigation bar).
         launch(labels, ["-ui-testing"] + Self.largestText)
-        tab(3)
+        tab(2)
         _ = app.buttons["grammar-irregular-verbs"].waitForExistence(timeout: 10)
         snap("60-grammar-list-ax5")
         // The rule is on its category page: this snapshot is that page, not the list.
@@ -93,7 +97,7 @@ final class ScreenTour: XCTestCase {
     /// Review of a word saved unsure: both readings and, below, the answers.
     private func reviewUnsure(_ labels: Labels, extra: [String]) {
         launch(labels, ["-ui-testing", "-ui-testing-due-unsure"] + extra)
-        tab(2)
+        tab(1)
         // The word saved unsure as Words lists it: both readings in its row.
         snap("40-words-unsure-row")
         startReview(labels)
@@ -137,7 +141,7 @@ final class ScreenTour: XCTestCase {
         snap("05-reader-with-marked-word")
         goBack()
 
-        tab(2)
+        tab(1)
         snap("06-words")
         let review = app.buttons["words-review"]
         if review.waitForExistence(timeout: 5) {
@@ -150,28 +154,8 @@ final class ScreenTour: XCTestCase {
             goBack()
         }
 
-        tab(1)
-        _ = app.buttons["level-filter-all"].waitForExistence(timeout: 10)
-        snap("10-discover")
-        // A downloaded book: Get turns into the Read pill (the fake catalog answers at once).
-        let get = app.buttons["\(labels.get) Little Wizard Stories of Oz"]
-        if get.waitForExistence(timeout: 5) {
-            tapWhenHittable(get)
-            _ = app.buttons["\(labels.read) Little Wizard Stories of Oz"].waitForExistence(timeout: 10)
-            snap("10b-discover-downloaded-book")
-        }
-        tapWhenHittable(app.buttons["level-filter-A2"])
-        snap("11-discover-level-filter")
-        tapWhenHittable(app.buttons["level-filter-all"])
-        // A search (the fake catalog answers any query): results end with the public-domain notice.
-        let search = app.searchFields.firstMatch
-        if search.waitForExistence(timeout: 5) {
-            tapWhenHittable(search)
-            search.typeText("oz\n")
-            _ = app.staticTexts["The Marvelous Land of Oz"].waitForExistence(timeout: 10)
-            snap("11b-discover-search-results")
-        }
-        tab(4)
+        libraryTour(labels)
+        tab(3)
         snap("12-settings")
         let privacy = app.buttons[labels.privacyPolicy].exists ? app.buttons[labels.privacyPolicy] : app.links[labels.privacyPolicy]
         for _ in 0..<6 where !privacy.isHittable { app.swipeUp() }
@@ -270,24 +254,11 @@ final class ScreenTour: XCTestCase {
         }
     }
 
-    /// Screens the main tour doesn't reach: Words with nothing saved, Discover offline and with a
-    /// download that fails, a library of long titles, resuming a book, and where the privacy link goes.
+    /// Screens the main tour doesn't reach: Words with nothing saved, a library of long titles, resuming a book, and where the privacy link goes.
     private func moreScreens(_ labels: Labels) {
         launch(labels, ["-ui-testing"])
-        tab(2)
+        tab(1)
         snap("41-words-empty")
-        launch(labels, ["-ui-testing-offline"])
-        tab(1)
-        snap("42-discover-offline")
-        // The fake catalog has one book that is "not available right now": its row says so.
-        launch(labels, ["-ui-testing"])
-        tab(1)
-        let unavailable = app.buttons["\(labels.get) The Marvelous Land of Oz"]
-        if unavailable.waitForExistence(timeout: 10) {
-            tapWhenHittable(unavailable)
-            RunLoop.current.run(until: Date().addingTimeInterval(2))
-            snap("43-discover-download-failed")
-        }
         launch(labels, ["-ui-testing", "-ui-testing-long-titles"])
         _ = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "The Extraordinary")).firstMatch.waitForExistence(timeout: 10)
         snap("44-library-long-titles")
@@ -317,7 +288,7 @@ final class ScreenTour: XCTestCase {
     /// The privacy link opens the policy in the app's browser view, at the Spanish summary in Spanish.
     private func privacyPolicyPage(_ labels: Labels) {
         launch(labels, ["-ui-testing"])
-        tab(4)
+        tab(3)
         let privacy = app.buttons[labels.privacyPolicy].exists ? app.buttons[labels.privacyPolicy] : app.links[labels.privacyPolicy]
         for _ in 0..<12 where !privacy.isHittable { app.swipeUp() }
         guard privacy.exists else { return }
@@ -348,7 +319,7 @@ final class ScreenTour: XCTestCase {
             if app.buttons[labels.saveWord].waitForExistence(timeout: 5) { tapWhenHittable(app.buttons[labels.saveWord]) }
         }
         goBack()
-        tab(2)
+        tab(1)
         if expression { snap("18-words-senses") }
         startReview(labels)
         snap("21-review-prompt-sentence")
@@ -357,7 +328,7 @@ final class ScreenTour: XCTestCase {
     /// Words with the corrections card for `count` words; with `undo`, after Undo too.
     private func correctionsTour(_ labels: Labels, count: Int, extra: [String], undo: Bool) {
         launch(labels, ["-ui-testing", "-ui-testing-corrections-\(count)"] + extra)
-        tab(2)
+        tab(1)
         let cardUndo = app.buttons[labels.undo].firstMatch
         _ = cardUndo.waitForExistence(timeout: 10)
         snap(count == 1 ? "19-words-corrections" : "19-words-corrections-\(count)")

@@ -13,6 +13,7 @@ evidence, never on Instagram-style claims.
 | Release | Scope |
 |---|---|
 | 0.5.1 | What 0.5.0 held back, except "In your books" (S23): Review for rules (S25), verb sentences and Save word (S24), the word card's link to a verb page. Phrasal verbs. Visual signals from the UX review (below). |
+| 0.5.2 | Own stories only (maintainer, 2026-12-30): 13 new ones, all in the Library by level; Discover and the Gutenberg downloads are removed. |
 | 0.6 | Grammar wave 2a (A2 and B1). False friends. First 5 shortcuts. |
 | 0.7 | Grammar wave 2b (B2). Word parts (affixes). The other shortcuts. |
 | 0.8 | Grammar wave 2c (C1 and C2), shipped with the S23 matcher. |
@@ -31,7 +32,7 @@ Colour, icons and pictures only when they carry meaning. No decoration.
    `ContentUnavailableView` ("No words yet", "Open a story").
 4. Library covers: skip a leading "A", "An" or "The" when choosing the initial. Illustrations for our own stories
    are a separate decision (style and budget).
-5. CEFR codes never shown alone in Discover chips ("A1 · Beginner"); badge accessibility labels say the name.
+5. CEFR codes never shown alone in the level menu ("A1 · Beginner"); badge accessibility labels say the name.
 6. Grammar list: the "Practiced" check tinted green, the word stays.
 7. Daily goal ring: a check inside when the goal is met.
 
@@ -119,8 +120,8 @@ Word parts (0.7), ranked by Bauer & Nation levels: un-, -ly, -er/-or, -less, -fu
 
 Data: one bundled `shortcuts.json` with its SHA-256 in SPEC.md, read bounded and strictly like the other files.
 Every match is an explicit word or chunk list with a sense condition, never a regular expression ("-ty" would
-catch pretty and party; "-ly" would call friendly an adverb). Precision of at least 98% on the bundled stories and
-the recommended books, false friends checked by hand. What the learner has seen is stored on the device only.
+catch pretty and party; "-ly" would call friendly an adverb). Precision of at least 98% on the bundled
+stories, false friends checked by hand. What the learner has seen is stored on the device only.
 
 Never shipped: "everything that ends in X means Y" wording; a shortcut hint on a word that is not on the list or
 is an exception; a cognate hint on a false friend; hints before recall in Review; anything drawn over the reader

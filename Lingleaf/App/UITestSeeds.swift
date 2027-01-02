@@ -17,8 +17,32 @@ extension Library {
         return ([line, line, line, "Some left early."] + Array(repeating: line, count: 12)).joined(separator: "\n\n")
     }()
 
+    /// What an install of 0.5.1 can hold (`-ui-testing-own-books`), before the app loads it: five classics it downloaded
+    /// and two imported files, one of them half read.
+    static func storeOwnBooksForUITests(in storage: Storage) {
+        let classics = [
+            (486, "Ozma of Oz", "L. Frank Baum", "B1"), (1874, "The Railway Children", "E. Nesbit", "B2"),
+            (11, "Alice's Adventures in Wonderland", "Lewis Carroll", "B2"), (208, "Daisy Miller", "Henry James", "C1"),
+            (209, "The Turn of the Screw", "Henry James", "C2"),
+        ]
+        var rows = classics.enumerated().map { index, book in
+            #"{"id": "\#(index)", "title": "\#(book.1)", "author": "\#(book.2)", "fileName": "book-\#(index).txt", "paragraphCount": 3, "#
+                + #""level": "\#(book.3)", "gutenbergID": \#(book.0), "progressParagraph": 0, "#
+                + #""addedAt": "2026-10-0\#(index + 1)T10:00:00Z"}"#
+        }
+        rows.append(#"{"id": "5", "title": "My first letters", "author": "—", "fileName": "book-5.txt", "paragraphCount": 3, "#
+            + #""addedAt": "2026-10-06T10:00:00Z", "progressParagraph": 0}"#)
+        rows.append(#"{"id": "6", "title": "Recipes", "author": "—", "fileName": "book-6.txt", "paragraphCount": 3, "#
+            + #""addedAt": "2026-10-07T10:00:00Z", "lastOpenedAt": "2026-10-08T10:00:00Z", "progressParagraph": 1}"#)
+        for index in rows.indices { storage.write("book-\(index).txt", testStory + "\n\nThe ship came home.") }
+        storage.write("books.json", "[" + rows.joined(separator: ",") + "]")
+    }
+
     func seedForUITests(_ arguments: [String], offline: Bool) {
         let spanish: (String) -> String? = { offline ? nil : $0 }
+        if arguments.contains("-ui-testing-removed-story"), let boat = BundledStory.libraryCopy(of: "The Red Boat", in: state.books) {
+            deleteBook(boat.id)
+        }
         if arguments.contains("-ui-testing-tour") {
             addBook(title: "Test Story", author: "Lingleaf", text: Self.testStory, level: "A1")
             // One spelling saved as two senses: Words shows "the wind" and "to wind".

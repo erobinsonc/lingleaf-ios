@@ -19,8 +19,7 @@ SPEC.md Shared logic is the contract (this repo's SPEC.md, "Shared logic", is th
 - Dictionary: `^\p{IsLatin}(?:\p{IsLatin}|\p{M}|['’])*\z`, ≤ 50 UTF-16 units on the key ("cat\n" is not looked up).
 - Address text: UTF-8 percent-encoding, only A-Z a-z 0-9 literal, uppercase hex, space = %20 (`URLEncoder` gives `+`: custom
   encoder). A lone surrogate becomes U+FFFD (%EF%BF%BD) — `String.getBytes(UTF_8)` would give `?`: use a REPLACE encoder with
-  "\uFFFD". Gutenberg search is cut to 200 units first: `search("Les Misérables 東京")` →
-  `search=Les%20Mis%C3%A9rables%20%E6%9D%B1%E4%BA%AC`; dictionary "café" → `caf%C3%A9`.
+  "\uFFFD". Dictionary "café" → `caf%C3%A9`.
 - Cuts: up to 6 units back, never below start+1; continuation = trail surrogate, Mn/Mc/Me (BMP), U+FE00–FE0F, ZWJ and the unit
   after it. Residual: supplementary-plane marks.
 - Sentence ends also `[。！？؟]+` plus closing marks (`"` `”` `’` `)` `]`, and 」』 after the full-width marks), no space needed.

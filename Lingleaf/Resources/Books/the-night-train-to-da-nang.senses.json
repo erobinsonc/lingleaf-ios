@@ -1,0 +1,2860 @@
+{
+ "schemaVersion": 1,
+ "story": "the-night-train-to-da-nang",
+ "senses": {
+  "pack": {
+   "lemma": "pack",
+   "pos": "verb",
+   "ipa": "pæk",
+   "es": "empacar, hacer (la maleta)",
+   "kind": "word"
+  },
+  "one_way": {
+   "lemma": "one way",
+   "pos": "phrase",
+   "ipa": "wʌn weɪ",
+   "es": "solo de ida",
+   "kind": "chunk"
+  },
+  "leave_depart": {
+   "lemma": "leave",
+   "pos": "verb",
+   "ipa": "liv",
+   "es": "salir (de viaje)",
+   "kind": "word"
+  },
+  "half_past": {
+   "lemma": "half past",
+   "pos": "phrase",
+   "ipa": "hæf pæst",
+   "es": "y media (la hora)",
+   "kind": "chunk"
+  },
+  "used_to": {
+   "lemma": "used to",
+   "pos": "phrase",
+   "ipa": "juzd tu",
+   "es": "soler (antes)",
+   "kind": "chunk"
+  },
+  "lose_game": {
+   "lemma": "lose",
+   "pos": "verb",
+   "ipa": "luz",
+   "es": "perder (un juego)",
+   "kind": "word"
+  },
+  "reason": {
+   "lemma": "reason",
+   "pos": "noun",
+   "ipa": "ˈrizən",
+   "es": "razón, motivo",
+   "kind": "word"
+  },
+  "trip": {
+   "lemma": "trip",
+   "pos": "noun",
+   "ipa": "trɪp",
+   "es": "viaje",
+   "kind": "word"
+  },
+  "take_a_plane": {
+   "lemma": "take a plane",
+   "pos": "phrase",
+   "ipa": "teɪk ə pleɪn",
+   "es": "ir en avión",
+   "kind": "chunk"
+  },
+  "seat_belt": {
+   "lemma": "seat belt",
+   "pos": "noun",
+   "ipa": "sit bɛlt",
+   "es": "cinturón de seguridad",
+   "kind": "chunk"
+  },
+  "platform_train": {
+   "lemma": "platform",
+   "pos": "noun",
+   "ipa": "ˈplætˌfɔrm",
+   "es": "andén",
+   "kind": "word"
+  },
+  "corner_box": {
+   "lemma": "corner",
+   "pos": "noun",
+   "ipa": "ˈkɔrnər",
+   "es": "esquina (de una caja)",
+   "kind": "word"
+  },
+  "piece_chess": {
+   "lemma": "piece",
+   "pos": "noun",
+   "ipa": "pis",
+   "es": "pieza (de ajedrez)",
+   "kind": "word"
+  },
+  "compartment": {
+   "lemma": "compartment",
+   "pos": "noun",
+   "ipa": "kəmˈpɑrtmənt",
+   "es": "compartimento (de un tren)",
+   "kind": "word"
+  },
+  "ear": {
+   "lemma": "ear",
+   "pos": "noun",
+   "ipa": "ir",
+   "es": "oreja",
+   "kind": "word"
+  },
+  "bother": {
+   "lemma": "bother",
+   "pos": "verb",
+   "ipa": "ˈbɑðər",
+   "es": "molestar",
+   "kind": "word"
+  },
+  "serious": {
+   "lemma": "serious",
+   "pos": "adjective",
+   "ipa": "ˈsɪriəs",
+   "es": "serio",
+   "kind": "word"
+  },
+  "closer": {
+   "lemma": "close",
+   "pos": "adverb",
+   "ipa": "kloʊs",
+   "es": "cerca",
+   "kind": "word"
+  },
+  "train_tracks": {
+   "lemma": "tracks",
+   "pos": "noun",
+   "ipa": "træks",
+   "es": "vías (del tren)",
+   "kind": "word"
+  },
+  "turn_off": {
+   "lemma": "turn off",
+   "pos": "phrasal verb",
+   "ipa": "tɝn ɔf",
+   "es": "apagar",
+   "kind": "chunk"
+  },
+  "snore": {
+   "lemma": "snore",
+   "pos": "verb",
+   "ipa": "snɔr",
+   "es": "roncar",
+   "kind": "word"
+  },
+  "pillow": {
+   "lemma": "pillow",
+   "pos": "noun",
+   "ipa": "ˈpɪloʊ",
+   "es": "almohada",
+   "kind": "word"
+  },
+  "whisper": {
+   "lemma": "whisper",
+   "pos": "verb",
+   "ipa": "ˈwɪspər",
+   "es": "susurrar",
+   "kind": "word"
+  },
+  "shout": {
+   "lemma": "shout",
+   "pos": "verb",
+   "ipa": "ʃaʊt",
+   "es": "gritar",
+   "kind": "word"
+  },
+  "go_over_bridge": {
+   "lemma": "go over",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ ˈoʊvər",
+   "es": "pasar por encima de",
+   "kind": "chunk"
+  },
+  "say_hello": {
+   "lemma": "say hello",
+   "pos": "phrase",
+   "ipa": "seɪ həˈloʊ",
+   "es": "saludar",
+   "kind": "chunk"
+  },
+  "neither_do_i": {
+   "lemma": "neither do I",
+   "pos": "phrase",
+   "ipa": "ˈniðər du aɪ",
+   "es": "yo tampoco",
+   "kind": "chunk"
+  },
+  "silence": {
+   "lemma": "silence",
+   "pos": "noun",
+   "ipa": "ˈsaɪləns",
+   "es": "silencio",
+   "kind": "word"
+  },
+  "dim": {
+   "lemma": "dim",
+   "pos": "adjective",
+   "ipa": "dɪm",
+   "es": "tenue, débil (la luz)",
+   "kind": "word"
+  },
+  "reach_for": {
+   "lemma": "reach",
+   "pos": "verb",
+   "ipa": "ritʃ",
+   "es": "estirar el brazo, alcanzar",
+   "kind": "word"
+  },
+  "promise": {
+   "lemma": "promise",
+   "pos": "noun",
+   "ipa": "ˈprɑməs",
+   "es": "promesa",
+   "kind": "word"
+  },
+  "break_promise": {
+   "lemma": "break",
+   "pos": "verb",
+   "ipa": "breɪk",
+   "es": "romper (una promesa)",
+   "kind": "word"
+  },
+  "turn_on": {
+   "lemma": "turn on",
+   "pos": "phrasal verb",
+   "ipa": "tɝn ɑn",
+   "es": "encender",
+   "kind": "chunk"
+  },
+  "reading_light": {
+   "lemma": "reading light",
+   "pos": "noun",
+   "ipa": "ˈridɪŋ laɪt",
+   "es": "luz de lectura",
+   "kind": "chunk"
+  },
+  "lid": {
+   "lemma": "lid",
+   "pos": "noun",
+   "ipa": "lɪd",
+   "es": "tapa",
+   "kind": "word"
+  },
+  "board_chess": {
+   "lemma": "board",
+   "pos": "noun",
+   "ipa": "bɔrd",
+   "es": "tablero (de ajedrez)",
+   "kind": "word"
+  },
+  "back_reverse": {
+   "lemma": "back",
+   "pos": "noun",
+   "ipa": "bæk",
+   "es": "reverso, parte de atrás",
+   "kind": "word"
+  },
+  "draw_line": {
+   "lemma": "draw",
+   "pos": "verb",
+   "ipa": "drɔ",
+   "es": "dibujar, trazar",
+   "kind": "word"
+  },
+  "exactly": {
+   "lemma": "exactly",
+   "pos": "adverb",
+   "ipa": "ɪɡˈzæktli",
+   "es": "exacto",
+   "kind": "word"
+  },
+  "rook": {
+   "lemma": "rook",
+   "pos": "noun",
+   "ipa": "rʊk",
+   "es": "torre (en ajedrez)",
+   "kind": "word"
+  },
+  "straight": {
+   "lemma": "straight",
+   "pos": "adverb",
+   "ipa": "streɪt",
+   "es": "recto, en línea recta",
+   "kind": "word"
+  },
+  "bishop": {
+   "lemma": "bishop",
+   "pos": "noun",
+   "ipa": "ˈbɪʃəp",
+   "es": "alfil (en ajedrez; no «obispo»)",
+   "kind": "word",
+   "en": "a chess piece that moves diagonally"
+  },
+  "knight": {
+   "lemma": "knight",
+   "pos": "noun",
+   "ipa": "naɪt",
+   "es": "caballo (en ajedrez; no «caballero»)",
+   "kind": "word",
+   "en": "a chess piece shaped like a horse"
+  },
+  "pawn": {
+   "lemma": "pawn",
+   "pos": "noun",
+   "ipa": "pɔn",
+   "es": "peón (en ajedrez)",
+   "kind": "word"
+  },
+  "step_walk": {
+   "lemma": "step",
+   "pos": "noun",
+   "ipa": "stɛp",
+   "es": "paso",
+   "kind": "word"
+  },
+  "go_back": {
+   "lemma": "go back",
+   "pos": "phrasal verb",
+   "ipa": "ɡoʊ bæk",
+   "es": "retroceder, volver atrás",
+   "kind": "chunk"
+  },
+  "other_side": {
+   "lemma": "other side",
+   "pos": "phrase",
+   "ipa": "ˈʌðər saɪd",
+   "es": "otro lado",
+   "kind": "chunk"
+  },
+  "wonderful": {
+   "lemma": "wonderful",
+   "pos": "adjective",
+   "ipa": "ˈwʌndərfəl",
+   "es": "maravilloso",
+   "kind": "word"
+  },
+  "hold_up": {
+   "lemma": "hold up",
+   "pos": "phrasal verb",
+   "ipa": "hoʊld ʌp",
+   "es": "levantar, mostrar en alto",
+   "kind": "chunk"
+  },
+  "winner": {
+   "lemma": "winner",
+   "pos": "noun",
+   "ipa": "ˈwɪnər",
+   "es": "ganador",
+   "kind": "word"
+  },
+  "fall_asleep": {
+   "lemma": "fall asleep",
+   "pos": "phrase",
+   "ipa": "fɔl əˈslip",
+   "es": "quedarse dormido",
+   "kind": "chunk"
+  },
+  "enormous": {
+   "lemma": "enormous",
+   "pos": "adjective",
+   "ipa": "ɪˈnɔrməs",
+   "es": "enorme",
+   "kind": "word"
+  },
+  "along": {
+   "lemma": "along",
+   "pos": "preposition",
+   "ipa": "əˈlɔŋ",
+   "es": "a lo largo de",
+   "kind": "word"
+  },
+  "car": {
+   "lemma": "car",
+   "pos": "noun",
+   "ipa": "kɑr",
+   "es": "vagón",
+   "kind": "word"
+  },
+  "porridge": {
+   "lemma": "porridge",
+   "pos": "noun",
+   "ipa": "ˈpɔrədʒ",
+   "es": "papilla (de arroz)",
+   "kind": "word"
+  },
+  "worried": {
+   "lemma": "worried",
+   "pos": "adjective",
+   "ipa": "ˈwɝid",
+   "es": "preocupado",
+   "kind": "word"
+  },
+  "quarter_to": {
+   "lemma": "quarter to",
+   "pos": "phrase",
+   "ipa": "ˈkwɔrtər tu",
+   "es": "menos cuarto",
+   "kind": "chunk"
+  },
+  "pick_up_things": {
+   "lemma": "pick up",
+   "pos": "phrasal verb",
+   "ipa": "pɪk ʌp",
+   "es": "recoger, levantar",
+   "kind": "chunk"
+  },
+  "count": {
+   "lemma": "count",
+   "pos": "verb",
+   "ipa": "kaʊnt",
+   "es": "contar (números)",
+   "kind": "word"
+  },
+  "broken": {
+   "lemma": "broken",
+   "pos": "adjective",
+   "ipa": "ˈbroʊkən",
+   "es": "roto",
+   "kind": "word"
+  },
+  "hurt_ache": {
+   "lemma": "hurt",
+   "pos": "verb",
+   "ipa": "hɝt",
+   "es": "doler",
+   "kind": "word"
+  },
+  "turn_around": {
+   "lemma": "turn around",
+   "pos": "phrasal verb",
+   "ipa": "tɝn əˈraʊnd",
+   "es": "darse la vuelta",
+   "kind": "chunk"
+  },
+  "exit_door": {
+   "lemma": "exit",
+   "pos": "noun",
+   "ipa": "ˈɛɡzɪt",
+   "es": "salida (no «éxito»)",
+   "kind": "word",
+   "en": "the door you go out through"
+  },
+  "worse": {
+   "lemma": "worse",
+   "pos": "adjective",
+   "ipa": "wɝs",
+   "es": "peor",
+   "kind": "word"
+  },
+  "ridiculous": {
+   "lemma": "ridiculous",
+   "pos": "adjective",
+   "ipa": "rɪˈdɪkjələs",
+   "es": "ridículo",
+   "kind": "word"
+  },
+  "shake_hands": {
+   "lemma": "shake hands",
+   "pos": "phrase",
+   "ipa": "ʃeɪk hændz",
+   "es": "dar la mano",
+   "kind": "chunk"
+  },
+  "let_go": {
+   "lemma": "let go",
+   "pos": "phrase",
+   "ipa": "lɛt ɡoʊ",
+   "es": "soltar",
+   "kind": "chunk"
+  },
+  "candle": {
+   "lemma": "candle",
+   "pos": "noun",
+   "ipa": "ˈkændəl",
+   "es": "vela",
+   "kind": "word"
+  },
+  "at_all": {
+   "lemma": "at all",
+   "pos": "phrase",
+   "ipa": "æt ɔl",
+   "es": "en absoluto",
+   "kind": "chunk"
+  },
+  "afraid": {
+   "lemma": "afraid",
+   "pos": "adjective",
+   "ipa": "əˈfreɪd",
+   "es": "asustado, con miedo",
+   "kind": "word"
+  },
+  "hate": {
+   "lemma": "hate",
+   "pos": "verb",
+   "ipa": "heɪt",
+   "es": "odiar, detestar",
+   "kind": "word"
+  },
+  "bottle_cap": {
+   "lemma": "bottle cap",
+   "pos": "noun",
+   "ipa": "ˈbɑtəl kæp",
+   "es": "tapa de botella",
+   "kind": "chunk"
+  },
+  "knock": {
+   "lemma": "knock",
+   "pos": "noun",
+   "ipa": "nɑk",
+   "es": "golpe (en la puerta)",
+   "kind": "word"
+  },
+  "thing_fact": {
+   "lemma": "thing",
+   "pos": "noun",
+   "ipa": "θɪŋ",
+   "es": "cosa",
+   "kind": "word"
+  },
+  "bakery": {
+   "lemma": "bakery",
+   "pos": "noun",
+   "ipa": "ˈbeɪkəri",
+   "es": "panadería",
+   "kind": "word"
+  },
+  "at_once": {
+   "lemma": "at once",
+   "pos": "phrase",
+   "ipa": "æt wʌns",
+   "es": "enseguida",
+   "kind": "chunk"
+  },
+  "famous": {
+   "lemma": "famous",
+   "pos": "adjective",
+   "ipa": "ˈfeɪməs",
+   "es": "famoso",
+   "kind": "word"
+  },
+  "steal": {
+   "lemma": "steal",
+   "pos": "verb",
+   "ipa": "stil",
+   "es": "robar",
+   "kind": "word"
+  },
+  "stairs": {
+   "lemma": "stairs",
+   "pos": "noun",
+   "ipa": "stɛrz",
+   "es": "escaleras",
+   "kind": "word"
+  },
+  "climb": {
+   "lemma": "climb",
+   "pos": "verb",
+   "ipa": "klaɪm",
+   "es": "subirse, trepar",
+   "kind": "word"
+  },
+  "long_name": {
+   "lemma": "Long",
+   "pos": "proper noun",
+   "ipa": null,
+   "es": "nombre (apellido vietnamita; no «largo»)",
+   "kind": "name"
+  },
+  "the_last_time": {
+   "lemma": "the last time",
+   "pos": "phrase",
+   "ipa": "ðə læst taɪm",
+   "es": "la última vez",
+   "kind": "chunk"
+  },
+  "would_like_to": {
+   "lemma": "would like to",
+   "pos": "phrase",
+   "ipa": "wʊd laɪk tu",
+   "es": "gustaría, quisiera",
+   "kind": "chunk"
+  },
+  "be_made_to": {
+   "lemma": "be made to",
+   "pos": "phrase",
+   "ipa": "bi meɪd tu",
+   "es": "estar hecho para",
+   "kind": "chunk"
+  },
+  "a_week": {
+   "lemma": "a week",
+   "pos": "phrase",
+   "ipa": "ə wik",
+   "es": "por semana",
+   "kind": "chunk"
+  },
+  "all_the_time": {
+   "lemma": "all the time",
+   "pos": "phrase",
+   "ipa": "ɔl ðə taɪm",
+   "es": "todo el tiempo",
+   "kind": "chunk"
+  },
+  "at_a_time": {
+   "lemma": "at a time",
+   "pos": "phrase",
+   "ipa": "æt ə taɪm",
+   "es": "a la vez, cada vez",
+   "kind": "chunk"
+  },
+  "forget_about": {
+   "lemma": "forget about",
+   "pos": "phrasal verb",
+   "ipa": "fərˈɡɛt əˈbaʊt",
+   "es": "olvidarse de",
+   "kind": "chunk"
+  },
+  "all_the_way": {
+   "lemma": "all the way",
+   "pos": "phrase",
+   "ipa": "ɔl ðə weɪ",
+   "es": "hasta el final, todo el camino",
+   "kind": "chunk"
+  },
+  "for_a_long_time": {
+   "lemma": "for a long time",
+   "pos": "phrase",
+   "ipa": "fɔr ə lɔŋ taɪm",
+   "es": "(durante) mucho tiempo",
+   "kind": "chunk"
+  },
+  "in_the_air": {
+   "lemma": "in the air",
+   "pos": "phrase",
+   "ipa": "ɪn ðə ɛr",
+   "es": "en el aire",
+   "kind": "chunk"
+  },
+  "more_than_i_can_say_about": {
+   "lemma": "more than I can say about",
+   "pos": "phrase",
+   "ipa": "mɔr ðæn aɪ kæn seɪ əˈbaʊt",
+   "es": "más de lo que puedo decir de",
+   "kind": "chunk"
+  },
+  "run_after": {
+   "lemma": "run after",
+   "pos": "phrasal verb",
+   "ipa": "rʌn ˈæftər",
+   "es": "correr detrás de",
+   "kind": "chunk"
+  },
+  "full_of": {
+   "lemma": "full of",
+   "pos": "phrase",
+   "ipa": "fʊl əv",
+   "es": "lleno de",
+   "kind": "chunk"
+  },
+  "for_a_moment": {
+   "lemma": "for a moment",
+   "pos": "phrase",
+   "ipa": "fɔr ə ˈmoʊmənt",
+   "es": "por un momento",
+   "kind": "chunk"
+  },
+  "one_by_one": {
+   "lemma": "one by one",
+   "pos": "phrase",
+   "ipa": "wʌn baɪ wʌn",
+   "es": "uno por uno",
+   "kind": "chunk"
+  },
+  "look_for": {
+   "lemma": "look for",
+   "pos": "phrasal verb",
+   "ipa": "lʊk fɔr",
+   "es": "buscar",
+   "kind": "chunk"
+  },
+  "in_the_end": {
+   "lemma": "in the end",
+   "pos": "phrase",
+   "ipa": "ɪn ði ɛnd",
+   "es": "al final",
+   "kind": "chunk"
+  },
+  "take_with": {
+   "lemma": "take with",
+   "pos": "phrasal verb",
+   "ipa": "teɪk wɪð",
+   "es": "llevarse",
+   "kind": "chunk"
+  },
+  "pull_out": {
+   "lemma": "pull out",
+   "pos": "phrasal verb",
+   "ipa": "pʊl aʊt",
+   "es": "sacar, apartar",
+   "kind": "chunk"
+  },
+  "in_its_place": {
+   "lemma": "in its place",
+   "pos": "phrase",
+   "ipa": "ɪn ɪts pleɪs",
+   "es": "en su lugar",
+   "kind": "chunk"
+  },
+  "come_back": {
+   "lemma": "come back",
+   "pos": "phrasal verb",
+   "ipa": "kʌm bæk",
+   "es": "volver",
+   "kind": "chunk"
+  }
+ },
+ "entries": [
+  {
+   "p": 1,
+   "start": 116,
+   "end": 119,
+   "text": "the",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 116,
+    "end": 129,
+    "text": "the last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 1,
+   "start": 120,
+   "end": 124,
+   "text": "last",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 116,
+    "end": 129,
+    "text": "the last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 1,
+   "start": 125,
+   "end": 129,
+   "text": "time",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 116,
+    "end": 129,
+    "text": "the last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 1,
+   "start": 133,
+   "end": 139,
+   "text": "packed",
+   "sense": "pack"
+  },
+  {
+   "p": 2,
+   "start": 1,
+   "end": 4,
+   "text": "One",
+   "sense": "one_way",
+   "chunk": {
+    "start": 1,
+    "end": 8,
+    "text": "One way",
+    "es": "solo de ida"
+   }
+  },
+  {
+   "p": 2,
+   "start": 5,
+   "end": 8,
+   "text": "way",
+   "sense": "one_way",
+   "chunk": {
+    "start": 1,
+    "end": 8,
+    "text": "One way",
+    "es": "solo de ida"
+   }
+  },
+  {
+   "p": 2,
+   "start": 51,
+   "end": 58,
+   "text": "Leaving",
+   "sense": "leave_depart"
+  },
+  {
+   "p": 2,
+   "start": 72,
+   "end": 76,
+   "text": "half",
+   "sense": "half_past",
+   "chunk": {
+    "start": 72,
+    "end": 81,
+    "text": "half past",
+    "es": "a las siete y media"
+   }
+  },
+  {
+   "p": 2,
+   "start": 77,
+   "end": 81,
+   "text": "past",
+   "sense": "half_past",
+   "chunk": {
+    "start": 72,
+    "end": 81,
+    "text": "half past",
+    "es": "a las siete y media"
+   }
+  },
+  {
+   "p": 3,
+   "start": 72,
+   "end": 76,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 4,
+   "start": 4,
+   "end": 8,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 4,
+   "start": 34,
+   "end": 38,
+   "text": "used",
+   "sense": "used_to",
+   "chunk": {
+    "start": 34,
+    "end": 41,
+    "text": "used to",
+    "es": "solían jugar"
+   }
+  },
+  {
+   "p": 4,
+   "start": 39,
+   "end": 41,
+   "text": "to",
+   "sense": "used_to",
+   "chunk": {
+    "start": 34,
+    "end": 41,
+    "text": "used to",
+    "es": "solían jugar"
+   }
+  },
+  {
+   "p": 4,
+   "start": 115,
+   "end": 119,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 4,
+   "start": 193,
+   "end": 198,
+   "text": "three",
+   "sense": "a_week",
+   "chunk": {
+    "start": 193,
+    "end": 211,
+    "text": "three times a week",
+    "es": "tres veces por semana"
+   }
+  },
+  {
+   "p": 4,
+   "start": 205,
+   "end": 206,
+   "text": "a",
+   "sense": "a_week",
+   "chunk": {
+    "start": 193,
+    "end": 211,
+    "text": "three times a week",
+    "es": "tres veces por semana"
+   }
+  },
+  {
+   "p": 4,
+   "start": 207,
+   "end": 211,
+   "text": "week",
+   "sense": "a_week",
+   "chunk": {
+    "start": 193,
+    "end": 211,
+    "text": "three times a week",
+    "es": "tres veces por semana"
+   }
+  },
+  {
+   "p": 5,
+   "start": 23,
+   "end": 26,
+   "text": "all",
+   "sense": "all_the_time",
+   "chunk": {
+    "start": 23,
+    "end": 35,
+    "text": "all the time",
+    "es": "todo el tiempo"
+   }
+  },
+  {
+   "p": 5,
+   "start": 27,
+   "end": 30,
+   "text": "the",
+   "sense": "all_the_time",
+   "chunk": {
+    "start": 23,
+    "end": 35,
+    "text": "all the time",
+    "es": "todo el tiempo"
+   }
+  },
+  {
+   "p": 5,
+   "start": 31,
+   "end": 35,
+   "text": "time",
+   "sense": "all_the_time",
+   "chunk": {
+    "start": 23,
+    "end": 35,
+    "text": "all the time",
+    "es": "todo el tiempo"
+   }
+  },
+  {
+   "p": 6,
+   "start": 38,
+   "end": 42,
+   "text": "like",
+   "sense": "would_like_to",
+   "chunk": {
+    "start": 38,
+    "end": 49,
+    "text": "like to see",
+    "es": "me gustaría ver"
+   }
+  },
+  {
+   "p": 6,
+   "start": 43,
+   "end": 45,
+   "text": "to",
+   "sense": "would_like_to",
+   "chunk": {
+    "start": 38,
+    "end": 49,
+    "text": "like to see",
+    "es": "me gustaría ver"
+   }
+  },
+  {
+   "p": 6,
+   "start": 67,
+   "end": 72,
+   "text": "loses",
+   "sense": "lose_game"
+  },
+  {
+   "p": 7,
+   "start": 48,
+   "end": 54,
+   "text": "reason",
+   "sense": "reason"
+  },
+  {
+   "p": 7,
+   "start": 77,
+   "end": 81,
+   "text": "trip",
+   "sense": "trip",
+   "chunk": {
+    "start": 62,
+    "end": 81,
+    "text": "a sixteen-hour trip",
+    "es": "un viaje de dieciséis horas"
+   }
+  },
+  {
+   "p": 7,
+   "start": 105,
+   "end": 109,
+   "text": "take",
+   "sense": "take_a_plane",
+   "chunk": {
+    "start": 105,
+    "end": 117,
+    "text": "take a plane",
+    "es": "ir en avión"
+   }
+  },
+  {
+   "p": 7,
+   "start": 110,
+   "end": 111,
+   "text": "a",
+   "sense": "take_a_plane",
+   "chunk": {
+    "start": 105,
+    "end": 117,
+    "text": "take a plane",
+    "es": "ir en avión"
+   }
+  },
+  {
+   "p": 7,
+   "start": 112,
+   "end": 117,
+   "text": "plane",
+   "sense": "take_a_plane",
+   "chunk": {
+    "start": 105,
+    "end": 117,
+    "text": "take a plane",
+    "es": "ir en avión"
+   }
+  },
+  {
+   "p": 8,
+   "start": 11,
+   "end": 15,
+   "text": "were",
+   "sense": "be_made_to",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "were made to",
+    "es": "estuviera hecha para"
+   }
+  },
+  {
+   "p": 8,
+   "start": 16,
+   "end": 20,
+   "text": "made",
+   "sense": "be_made_to",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "were made to",
+    "es": "estuviera hecha para"
+   }
+  },
+  {
+   "p": 8,
+   "start": 21,
+   "end": 23,
+   "text": "to",
+   "sense": "be_made_to",
+   "chunk": {
+    "start": 11,
+    "end": 23,
+    "text": "were made to",
+    "es": "estuviera hecha para"
+   }
+  },
+  {
+   "p": 8,
+   "start": 72,
+   "end": 76,
+   "text": "seat",
+   "sense": "seat_belt",
+   "chunk": {
+    "start": 72,
+    "end": 82,
+    "text": "seat belts",
+    "es": "cinturones de seguridad"
+   }
+  },
+  {
+   "p": 8,
+   "start": 77,
+   "end": 82,
+   "text": "belts",
+   "sense": "seat_belt",
+   "chunk": {
+    "start": 72,
+    "end": 82,
+    "text": "seat belts",
+    "es": "cinturones de seguridad"
+   }
+  },
+  {
+   "p": 10,
+   "start": 40,
+   "end": 48,
+   "text": "platform",
+   "sense": "platform_train"
+  },
+  {
+   "p": 10,
+   "start": 109,
+   "end": 116,
+   "text": "corners",
+   "sense": "corner_box"
+  },
+  {
+   "p": 10,
+   "start": 202,
+   "end": 208,
+   "text": "pieces",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 10,
+   "start": 226,
+   "end": 230,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 11,
+   "start": 36,
+   "end": 40,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 12,
+   "start": 4,
+   "end": 15,
+   "text": "compartment",
+   "sense": "compartment"
+  },
+  {
+   "p": 12,
+   "start": 234,
+   "end": 237,
+   "text": "ear",
+   "sense": "ear"
+  },
+  {
+   "p": 13,
+   "start": 89,
+   "end": 95,
+   "text": "bother",
+   "sense": "bother"
+  },
+  {
+   "p": 15,
+   "start": 33,
+   "end": 40,
+   "text": "serious",
+   "sense": "serious"
+  },
+  {
+   "p": 15,
+   "start": 84,
+   "end": 90,
+   "text": "closer",
+   "sense": "closer"
+  },
+  {
+   "p": 16,
+   "start": 105,
+   "end": 111,
+   "text": "tracks",
+   "sense": "train_tracks"
+  },
+  {
+   "p": 18,
+   "start": 37,
+   "end": 48,
+   "text": "compartment",
+   "sense": "compartment"
+  },
+  {
+   "p": 18,
+   "start": 54,
+   "end": 60,
+   "text": "turned",
+   "sense": "turn_off",
+   "chunk": {
+    "start": 54,
+    "end": 64,
+    "text": "turned off",
+    "es": "estaban apagadas"
+   }
+  },
+  {
+   "p": 18,
+   "start": 61,
+   "end": 64,
+   "text": "off",
+   "sense": "turn_off",
+   "chunk": {
+    "start": 54,
+    "end": 64,
+    "text": "turned off",
+    "es": "estaban apagadas"
+   }
+  },
+  {
+   "p": 18,
+   "start": 111,
+   "end": 118,
+   "text": "snoring",
+   "sense": "snore"
+  },
+  {
+   "p": 19,
+   "start": 50,
+   "end": 56,
+   "text": "pillow",
+   "sense": "pillow"
+  },
+  {
+   "p": 20,
+   "start": 10,
+   "end": 19,
+   "text": "whispered",
+   "sense": "whisper"
+  },
+  {
+   "p": 23,
+   "start": 47,
+   "end": 55,
+   "text": "shouting",
+   "sense": "shout"
+  },
+  {
+   "p": 24,
+   "start": 79,
+   "end": 83,
+   "text": "went",
+   "sense": "go_over_bridge",
+   "chunk": {
+    "start": 79,
+    "end": 88,
+    "text": "went over",
+    "es": "pasaba por"
+   }
+  },
+  {
+   "p": 24,
+   "start": 84,
+   "end": 88,
+   "text": "over",
+   "sense": "go_over_bridge",
+   "chunk": {
+    "start": 79,
+    "end": 88,
+    "text": "went over",
+    "es": "pasaba por"
+   }
+  },
+  {
+   "p": 24,
+   "start": 141,
+   "end": 147,
+   "text": "saying",
+   "sense": "say_hello",
+   "chunk": {
+    "start": 141,
+    "end": 153,
+    "text": "saying hello",
+    "es": "saludando"
+   }
+  },
+  {
+   "p": 24,
+   "start": 148,
+   "end": 153,
+   "text": "hello",
+   "sense": "say_hello",
+   "chunk": {
+    "start": 141,
+    "end": 153,
+    "text": "saying hello",
+    "es": "saludando"
+   }
+  },
+  {
+   "p": 26,
+   "start": 34,
+   "end": 41,
+   "text": "Neither",
+   "sense": "neither_do_i",
+   "chunk": {
+    "start": 34,
+    "end": 46,
+    "text": "Neither do I",
+    "es": "yo tampoco"
+   }
+  },
+  {
+   "p": 26,
+   "start": 42,
+   "end": 44,
+   "text": "do",
+   "sense": "neither_do_i",
+   "chunk": {
+    "start": 34,
+    "end": 46,
+    "text": "Neither do I",
+    "es": "yo tampoco"
+   }
+  },
+  {
+   "p": 26,
+   "start": 45,
+   "end": 46,
+   "text": "I",
+   "sense": "neither_do_i",
+   "chunk": {
+    "start": 34,
+    "end": 46,
+    "text": "Neither do I",
+    "es": "yo tampoco"
+   }
+  },
+  {
+   "p": 27,
+   "start": 17,
+   "end": 24,
+   "text": "silence",
+   "sense": "silence"
+  },
+  {
+   "p": 27,
+   "start": 60,
+   "end": 63,
+   "text": "dim",
+   "sense": "dim"
+  },
+  {
+   "p": 32,
+   "start": 8,
+   "end": 15,
+   "text": "reached",
+   "sense": "reach_for"
+  },
+  {
+   "p": 32,
+   "start": 129,
+   "end": 136,
+   "text": "promise",
+   "sense": "promise"
+  },
+  {
+   "p": 32,
+   "start": 162,
+   "end": 167,
+   "text": "break",
+   "sense": "break_promise"
+  },
+  {
+   "p": 33,
+   "start": 56,
+   "end": 62,
+   "text": "turned",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 56,
+    "end": 65,
+    "text": "turned on",
+    "es": "encendió"
+   }
+  },
+  {
+   "p": 33,
+   "start": 63,
+   "end": 65,
+   "text": "on",
+   "sense": "turn_on",
+   "chunk": {
+    "start": 56,
+    "end": 65,
+    "text": "turned on",
+    "es": "encendió"
+   }
+  },
+  {
+   "p": 33,
+   "start": 76,
+   "end": 83,
+   "text": "reading",
+   "sense": "reading_light",
+   "chunk": {
+    "start": 76,
+    "end": 89,
+    "text": "reading light",
+    "es": "luz de lectura"
+   }
+  },
+  {
+   "p": 33,
+   "start": 84,
+   "end": 89,
+   "text": "light",
+   "sense": "reading_light",
+   "chunk": {
+    "start": 76,
+    "end": 89,
+    "text": "reading light",
+    "es": "luz de lectura"
+   }
+  },
+  {
+   "p": 33,
+   "start": 105,
+   "end": 108,
+   "text": "lid",
+   "sense": "lid"
+  },
+  {
+   "p": 36,
+   "start": 17,
+   "end": 22,
+   "text": "board",
+   "sense": "board_chess"
+  },
+  {
+   "p": 36,
+   "start": 36,
+   "end": 41,
+   "text": "board",
+   "sense": "board_chess"
+  },
+  {
+   "p": 36,
+   "start": 106,
+   "end": 110,
+   "text": "back",
+   "sense": "back_reverse"
+  },
+  {
+   "p": 36,
+   "start": 148,
+   "end": 152,
+   "text": "drew",
+   "sense": "draw_line"
+  },
+  {
+   "p": 36,
+   "start": 224,
+   "end": 229,
+   "text": "board",
+   "sense": "board_chess"
+  },
+  {
+   "p": 36,
+   "start": 235,
+   "end": 241,
+   "text": "pieces",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 38,
+   "start": 1,
+   "end": 8,
+   "text": "Exactly",
+   "sense": "exactly"
+  },
+  {
+   "p": 39,
+   "start": 23,
+   "end": 28,
+   "text": "piece",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 39,
+   "start": 40,
+   "end": 44,
+   "text": "rook",
+   "sense": "rook"
+  },
+  {
+   "p": 39,
+   "start": 50,
+   "end": 58,
+   "text": "straight",
+   "sense": "straight"
+  },
+  {
+   "p": 39,
+   "start": 78,
+   "end": 84,
+   "text": "bishop",
+   "sense": "bishop"
+  },
+  {
+   "p": 39,
+   "start": 136,
+   "end": 142,
+   "text": "knight",
+   "sense": "knight"
+  },
+  {
+   "p": 40,
+   "start": 59,
+   "end": 64,
+   "text": "piece",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 41,
+   "start": 11,
+   "end": 15,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 41,
+   "start": 59,
+   "end": 65,
+   "text": "forget",
+   "sense": "forget_about",
+   "chunk": {
+    "start": 59,
+    "end": 71,
+    "text": "forget about",
+    "es": "se olvidan de"
+   }
+  },
+  {
+   "p": 41,
+   "start": 66,
+   "end": 71,
+   "text": "about",
+   "sense": "forget_about",
+   "chunk": {
+    "start": 59,
+    "end": 71,
+    "text": "forget about",
+    "es": "se olvidan de"
+   }
+  },
+  {
+   "p": 41,
+   "start": 80,
+   "end": 84,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 41,
+   "start": 95,
+   "end": 99,
+   "text": "step",
+   "sense": "step_walk"
+  },
+  {
+   "p": 41,
+   "start": 100,
+   "end": 102,
+   "text": "at",
+   "sense": "at_a_time",
+   "chunk": {
+    "start": 100,
+    "end": 109,
+    "text": "at a time",
+    "es": "a la vez, cada vez"
+   }
+  },
+  {
+   "p": 41,
+   "start": 103,
+   "end": 104,
+   "text": "a",
+   "sense": "at_a_time",
+   "chunk": {
+    "start": 100,
+    "end": 109,
+    "text": "at a time",
+    "es": "a la vez, cada vez"
+   }
+  },
+  {
+   "p": 41,
+   "start": 105,
+   "end": 109,
+   "text": "time",
+   "sense": "at_a_time",
+   "chunk": {
+    "start": 100,
+    "end": 109,
+    "text": "at a time",
+    "es": "a la vez, cada vez"
+   }
+  },
+  {
+   "p": 41,
+   "start": 128,
+   "end": 130,
+   "text": "go",
+   "sense": "go_back",
+   "chunk": {
+    "start": 128,
+    "end": 135,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
+  },
+  {
+   "p": 41,
+   "start": 131,
+   "end": 135,
+   "text": "back",
+   "sense": "go_back",
+   "chunk": {
+    "start": 128,
+    "end": 135,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
+  },
+  {
+   "p": 43,
+   "start": 24,
+   "end": 27,
+   "text": "all",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 24,
+    "end": 35,
+    "text": "all the way",
+    "es": "hasta el final, todo el camino"
+   }
+  },
+  {
+   "p": 43,
+   "start": 28,
+   "end": 31,
+   "text": "the",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 24,
+    "end": 35,
+    "text": "all the way",
+    "es": "hasta el final, todo el camino"
+   }
+  },
+  {
+   "p": 43,
+   "start": 32,
+   "end": 35,
+   "text": "way",
+   "sense": "all_the_way",
+   "chunk": {
+    "start": 24,
+    "end": 35,
+    "text": "all the way",
+    "es": "hasta el final, todo el camino"
+   }
+  },
+  {
+   "p": 43,
+   "start": 43,
+   "end": 48,
+   "text": "other",
+   "sense": "other_side",
+   "chunk": {
+    "start": 43,
+    "end": 53,
+    "text": "other side",
+    "es": "otro lado"
+   }
+  },
+  {
+   "p": 43,
+   "start": 49,
+   "end": 53,
+   "text": "side",
+   "sense": "other_side",
+   "chunk": {
+    "start": 43,
+    "end": 53,
+    "text": "other side",
+    "es": "otro lado"
+   }
+  },
+  {
+   "p": 43,
+   "start": 65,
+   "end": 74,
+   "text": "wonderful",
+   "sense": "wonderful",
+   "chunk": {
+    "start": 55,
+    "end": 74,
+    "text": "something wonderful",
+    "es": "pasa algo maravilloso"
+   }
+  },
+  {
+   "p": 44,
+   "start": 25,
+   "end": 30,
+   "text": "piece",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 44,
+   "start": 43,
+   "end": 46,
+   "text": "for",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 43,
+    "end": 58,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 44,
+   "start": 47,
+   "end": 48,
+   "text": "a",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 43,
+    "end": 58,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 44,
+   "start": 49,
+   "end": 53,
+   "text": "long",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 43,
+    "end": 58,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 44,
+   "start": 54,
+   "end": 58,
+   "text": "time",
+   "sense": "for_a_long_time",
+   "chunk": {
+    "start": 43,
+    "end": 58,
+    "text": "for a long time",
+    "es": "(durante) mucho tiempo"
+   }
+  },
+  {
+   "p": 45,
+   "start": 65,
+   "end": 68,
+   "text": "The",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 65,
+    "end": 78,
+    "text": "The last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 45,
+   "start": 69,
+   "end": 73,
+   "text": "last",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 65,
+    "end": 78,
+    "text": "The last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 45,
+   "start": 74,
+   "end": 78,
+   "text": "time",
+   "sense": "the_last_time",
+   "chunk": {
+    "start": 65,
+    "end": 78,
+    "text": "The last time",
+    "es": "la última vez"
+   }
+  },
+  {
+   "p": 45,
+   "start": 92,
+   "end": 96,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 45,
+   "start": 115,
+   "end": 120,
+   "text": "board",
+   "sense": "board_chess"
+  },
+  {
+   "p": 45,
+   "start": 125,
+   "end": 129,
+   "text": "held",
+   "sense": "hold_up"
+  },
+  {
+   "p": 45,
+   "start": 133,
+   "end": 135,
+   "text": "up",
+   "sense": "in_the_air",
+   "chunk": {
+    "start": 133,
+    "end": 146,
+    "text": "up in the air",
+    "es": "en el aire"
+   }
+  },
+  {
+   "p": 45,
+   "start": 136,
+   "end": 138,
+   "text": "in",
+   "sense": "in_the_air",
+   "chunk": {
+    "start": 133,
+    "end": 146,
+    "text": "up in the air",
+    "es": "en el aire"
+   }
+  },
+  {
+   "p": 45,
+   "start": 139,
+   "end": 142,
+   "text": "the",
+   "sense": "in_the_air",
+   "chunk": {
+    "start": 133,
+    "end": 146,
+    "text": "up in the air",
+    "es": "en el aire"
+   }
+  },
+  {
+   "p": 45,
+   "start": 143,
+   "end": 146,
+   "text": "air",
+   "sense": "in_the_air",
+   "chunk": {
+    "start": 133,
+    "end": 146,
+    "text": "up in the air",
+    "es": "en el aire"
+   }
+  },
+  {
+   "p": 45,
+   "start": 154,
+   "end": 160,
+   "text": "winner",
+   "sense": "winner"
+  },
+  {
+   "p": 45,
+   "start": 176,
+   "end": 182,
+   "text": "asleep",
+   "sense": "fall_asleep"
+  },
+  {
+   "p": 45,
+   "start": 218,
+   "end": 222,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 47,
+   "start": 55,
+   "end": 63,
+   "text": "enormous",
+   "sense": "enormous"
+  },
+  {
+   "p": 47,
+   "start": 109,
+   "end": 114,
+   "text": "along",
+   "sense": "along"
+  },
+  {
+   "p": 47,
+   "start": 166,
+   "end": 169,
+   "text": "car",
+   "sense": "car"
+  },
+  {
+   "p": 48,
+   "start": 20,
+   "end": 28,
+   "text": "porridge",
+   "sense": "porridge"
+  },
+  {
+   "p": 48,
+   "start": 141,
+   "end": 148,
+   "text": "worried",
+   "sense": "worried"
+  },
+  {
+   "p": 49,
+   "start": 73,
+   "end": 77,
+   "text": "more",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 49,
+   "start": 78,
+   "end": 82,
+   "text": "than",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 49,
+   "start": 83,
+   "end": 84,
+   "text": "I",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 49,
+   "start": 85,
+   "end": 88,
+   "text": "can",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 49,
+   "start": 89,
+   "end": 92,
+   "text": "say",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 49,
+   "start": 93,
+   "end": 98,
+   "text": "about",
+   "sense": "more_than_i_can_say_about",
+   "chunk": {
+    "start": 73,
+    "end": 98,
+    "text": "more than I can say about",
+    "es": "más de lo que puedo decir de"
+   }
+  },
+  {
+   "p": 50,
+   "start": 5,
+   "end": 12,
+   "text": "quarter",
+   "sense": "quarter_to",
+   "chunk": {
+    "start": 5,
+    "end": 15,
+    "text": "quarter to",
+    "es": "a las doce menos cuarto"
+   }
+  },
+  {
+   "p": 50,
+   "start": 13,
+   "end": 15,
+   "text": "to",
+   "sense": "quarter_to",
+   "chunk": {
+    "start": 5,
+    "end": 15,
+    "text": "quarter to",
+    "es": "a las doce menos cuarto"
+   }
+  },
+  {
+   "p": 50,
+   "start": 101,
+   "end": 109,
+   "text": "platform",
+   "sense": "platform_train"
+  },
+  {
+   "p": 50,
+   "start": 178,
+   "end": 184,
+   "text": "picked",
+   "sense": "pick_up_things",
+   "chunk": {
+    "start": 178,
+    "end": 187,
+    "text": "picked up",
+    "es": "recogió"
+   }
+  },
+  {
+   "p": 50,
+   "start": 185,
+   "end": 187,
+   "text": "up",
+   "sense": "pick_up_things",
+   "chunk": {
+    "start": 178,
+    "end": 187,
+    "text": "picked up",
+    "es": "recogió"
+   }
+  },
+  {
+   "p": 50,
+   "start": 224,
+   "end": 227,
+   "text": "ran",
+   "sense": "run_after",
+   "chunk": {
+    "start": 224,
+    "end": 233,
+    "text": "ran after",
+    "es": "corrió detrás de"
+   }
+  },
+  {
+   "p": 50,
+   "start": 228,
+   "end": 233,
+   "text": "after",
+   "sense": "run_after",
+   "chunk": {
+    "start": 224,
+    "end": 233,
+    "text": "ran after",
+    "es": "corrió detrás de"
+   }
+  },
+  {
+   "p": 51,
+   "start": 22,
+   "end": 28,
+   "text": "pieces",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 51,
+   "start": 49,
+   "end": 56,
+   "text": "counted",
+   "sense": "count"
+  },
+  {
+   "p": 53,
+   "start": 119,
+   "end": 124,
+   "text": "piece",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 53,
+   "start": 137,
+   "end": 141,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 54,
+   "start": 27,
+   "end": 35,
+   "text": "platform",
+   "sense": "platform_train"
+  },
+  {
+   "p": 54,
+   "start": 40,
+   "end": 44,
+   "text": "full",
+   "sense": "full_of",
+   "chunk": {
+    "start": 40,
+    "end": 47,
+    "text": "full of",
+    "es": "lleno de"
+   }
+  },
+  {
+   "p": 54,
+   "start": 45,
+   "end": 47,
+   "text": "of",
+   "sense": "full_of",
+   "chunk": {
+    "start": 40,
+    "end": 47,
+    "text": "full of",
+    "es": "lleno de"
+   }
+  },
+  {
+   "p": 55,
+   "start": 22,
+   "end": 28,
+   "text": "pieces",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 55,
+   "start": 66,
+   "end": 72,
+   "text": "broken",
+   "sense": "broken"
+  },
+  {
+   "p": 55,
+   "start": 136,
+   "end": 140,
+   "text": "hurt",
+   "sense": "hurt_ache"
+  },
+  {
+   "p": 55,
+   "start": 142,
+   "end": 145,
+   "text": "For",
+   "sense": "for_a_moment",
+   "chunk": {
+    "start": 142,
+    "end": 154,
+    "text": "For a moment",
+    "es": "por un momento"
+   }
+  },
+  {
+   "p": 55,
+   "start": 146,
+   "end": 147,
+   "text": "a",
+   "sense": "for_a_moment",
+   "chunk": {
+    "start": 142,
+    "end": 154,
+    "text": "For a moment",
+    "es": "por un momento"
+   }
+  },
+  {
+   "p": 55,
+   "start": 148,
+   "end": 154,
+   "text": "moment",
+   "sense": "for_a_moment",
+   "chunk": {
+    "start": 142,
+    "end": 154,
+    "text": "For a moment",
+    "es": "por un momento"
+   }
+  },
+  {
+   "p": 58,
+   "start": 17,
+   "end": 25,
+   "text": "platform",
+   "sense": "platform_train"
+  },
+  {
+   "p": 58,
+   "start": 26,
+   "end": 32,
+   "text": "turned",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 26,
+    "end": 39,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 58,
+   "start": 33,
+   "end": 39,
+   "text": "around",
+   "sense": "turn_around",
+   "chunk": {
+    "start": 26,
+    "end": 39,
+    "text": "turned around",
+    "es": "se dio la vuelta"
+   }
+  },
+  {
+   "p": 58,
+   "start": 45,
+   "end": 49,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 58,
+   "start": 75,
+   "end": 79,
+   "text": "exit",
+   "sense": "exit_door"
+  },
+  {
+   "p": 58,
+   "start": 117,
+   "end": 122,
+   "text": "worse",
+   "sense": "worse"
+  },
+  {
+   "p": 59,
+   "start": 28,
+   "end": 32,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 60,
+   "start": 10,
+   "end": 20,
+   "text": "ridiculous",
+   "sense": "ridiculous"
+  },
+  {
+   "p": 61,
+   "start": 10,
+   "end": 15,
+   "text": "shook",
+   "sense": "shake_hands",
+   "chunk": {
+    "start": 10,
+    "end": 21,
+    "text": "shook hands",
+    "es": "se dieron la mano"
+   }
+  },
+  {
+   "p": 61,
+   "start": 16,
+   "end": 21,
+   "text": "hands",
+   "sense": "shake_hands",
+   "chunk": {
+    "start": 10,
+    "end": 21,
+    "text": "shook hands",
+    "es": "se dieron la mano"
+   }
+  },
+  {
+   "p": 61,
+   "start": 76,
+   "end": 79,
+   "text": "let",
+   "sense": "let_go",
+   "chunk": {
+    "start": 76,
+    "end": 82,
+    "text": "let go",
+    "es": "soltar"
+   }
+  },
+  {
+   "p": 61,
+   "start": 80,
+   "end": 82,
+   "text": "go",
+   "sense": "let_go",
+   "chunk": {
+    "start": 76,
+    "end": 82,
+    "text": "let go",
+    "es": "soltar"
+   }
+  },
+  {
+   "p": 61,
+   "start": 83,
+   "end": 86,
+   "text": "for",
+   "sense": "for_a_long_time"
+  },
+  {
+   "p": 62,
+   "start": 94,
+   "end": 101,
+   "text": "candles",
+   "sense": "candle"
+  },
+  {
+   "p": 63,
+   "start": 4,
+   "end": 8,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 63,
+   "start": 63,
+   "end": 69,
+   "text": "pieces",
+   "sense": "piece_chess"
+  },
+  {
+   "p": 63,
+   "start": 70,
+   "end": 73,
+   "text": "one",
+   "sense": "one_by_one",
+   "chunk": {
+    "start": 70,
+    "end": 80,
+    "text": "one by one",
+    "es": "una por una"
+   }
+  },
+  {
+   "p": 63,
+   "start": 74,
+   "end": 76,
+   "text": "by",
+   "sense": "one_by_one",
+   "chunk": {
+    "start": 70,
+    "end": 80,
+    "text": "one by one",
+    "es": "una por una"
+   }
+  },
+  {
+   "p": 63,
+   "start": 77,
+   "end": 80,
+   "text": "one",
+   "sense": "one_by_one",
+   "chunk": {
+    "start": 70,
+    "end": 80,
+    "text": "one by one",
+    "es": "una por una"
+   }
+  },
+  {
+   "p": 63,
+   "start": 122,
+   "end": 124,
+   "text": "at",
+   "sense": "at_all",
+   "chunk": {
+    "start": 122,
+    "end": 128,
+    "text": "at all",
+    "es": "en absoluto"
+   }
+  },
+  {
+   "p": 63,
+   "start": 125,
+   "end": 128,
+   "text": "all",
+   "sense": "at_all",
+   "chunk": {
+    "start": 122,
+    "end": 128,
+    "text": "at all",
+    "es": "en absoluto"
+   }
+  },
+  {
+   "p": 64,
+   "start": 57,
+   "end": 61,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 65,
+   "start": 36,
+   "end": 40,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 66,
+   "start": 58,
+   "end": 63,
+   "text": "board",
+   "sense": "board_chess"
+  },
+  {
+   "p": 66,
+   "start": 117,
+   "end": 123,
+   "text": "afraid",
+   "sense": "afraid"
+  },
+  {
+   "p": 66,
+   "start": 161,
+   "end": 165,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 69,
+   "start": 59,
+   "end": 64,
+   "text": "hated",
+   "sense": "hate"
+  },
+  {
+   "p": 69,
+   "start": 140,
+   "end": 146,
+   "text": "bottle",
+   "sense": "bottle_cap",
+   "chunk": {
+    "start": 140,
+    "end": 150,
+    "text": "bottle cap",
+    "es": "tapa de botella"
+   }
+  },
+  {
+   "p": 69,
+   "start": 147,
+   "end": 150,
+   "text": "cap",
+   "sense": "bottle_cap",
+   "chunk": {
+    "start": 140,
+    "end": 150,
+    "text": "bottle cap",
+    "es": "tapa de botella"
+   }
+  },
+  {
+   "p": 69,
+   "start": 167,
+   "end": 171,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 69,
+   "start": 181,
+   "end": 185,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 70,
+   "start": 35,
+   "end": 40,
+   "text": "knock",
+   "sense": "knock"
+  },
+  {
+   "p": 71,
+   "start": 14,
+   "end": 21,
+   "text": "looking",
+   "sense": "look_for",
+   "chunk": {
+    "start": 14,
+    "end": 29,
+    "text": "looking for you",
+    "es": "buscándolo"
+   }
+  },
+  {
+   "p": 71,
+   "start": 22,
+   "end": 25,
+   "text": "for",
+   "sense": "look_for",
+   "chunk": {
+    "start": 14,
+    "end": 29,
+    "text": "looking for you",
+    "es": "buscándolo"
+   }
+  },
+  {
+   "p": 71,
+   "start": 94,
+   "end": 100,
+   "text": "things",
+   "sense": "thing_fact",
+   "chunk": {
+    "start": 90,
+    "end": 100,
+    "text": "two things",
+    "es": "dos cosas"
+   }
+  },
+  {
+   "p": 71,
+   "start": 215,
+   "end": 217,
+   "text": "In",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 215,
+    "end": 225,
+    "text": "In the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 71,
+   "start": 218,
+   "end": 221,
+   "text": "the",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 215,
+    "end": 225,
+    "text": "In the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 71,
+   "start": 222,
+   "end": 225,
+   "text": "end",
+   "sense": "in_the_end",
+   "chunk": {
+    "start": 215,
+    "end": 225,
+    "text": "In the end",
+    "es": "al final"
+   }
+  },
+  {
+   "p": 71,
+   "start": 244,
+   "end": 250,
+   "text": "bakery",
+   "sense": "bakery"
+  },
+  {
+   "p": 71,
+   "start": 256,
+   "end": 258,
+   "text": "at",
+   "sense": "at_once",
+   "chunk": {
+    "start": 256,
+    "end": 263,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 71,
+   "start": 259,
+   "end": 263,
+   "text": "once",
+   "sense": "at_once",
+   "chunk": {
+    "start": 256,
+    "end": 263,
+    "text": "at once",
+    "es": "enseguida"
+   }
+  },
+  {
+   "p": 72,
+   "start": 4,
+   "end": 8,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 72,
+   "start": 35,
+   "end": 41,
+   "text": "famous",
+   "sense": "famous"
+  },
+  {
+   "p": 73,
+   "start": 60,
+   "end": 64,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 73,
+   "start": 134,
+   "end": 138,
+   "text": "took",
+   "sense": "take_with",
+   "chunk": {
+    "start": 134,
+    "end": 149,
+    "text": "took it with me",
+    "es": "me lo llevé"
+   }
+  },
+  {
+   "p": 73,
+   "start": 142,
+   "end": 146,
+   "text": "with",
+   "sense": "take_with",
+   "chunk": {
+    "start": 134,
+    "end": 149,
+    "text": "took it with me",
+    "es": "me lo llevé"
+   }
+  },
+  {
+   "p": 73,
+   "start": 168,
+   "end": 173,
+   "text": "steal",
+   "sense": "steal"
+  },
+  {
+   "p": 74,
+   "start": 22,
+   "end": 26,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 76,
+   "start": 31,
+   "end": 37,
+   "text": "stairs",
+   "sense": "stairs"
+  },
+  {
+   "p": 78,
+   "start": 33,
+   "end": 37,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 79,
+   "start": 15,
+   "end": 19,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 79,
+   "start": 26,
+   "end": 28,
+   "text": "go",
+   "sense": "go_back",
+   "chunk": {
+    "start": 26,
+    "end": 33,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
+  },
+  {
+   "p": 79,
+   "start": 29,
+   "end": 33,
+   "text": "back",
+   "sense": "go_back",
+   "chunk": {
+    "start": 26,
+    "end": 33,
+    "text": "go back",
+    "es": "retroceder, volver atrás"
+   }
+  },
+  {
+   "p": 80,
+   "start": 16,
+   "end": 20,
+   "text": "Long",
+   "sense": "long_name"
+  },
+  {
+   "p": 80,
+   "start": 25,
+   "end": 31,
+   "text": "pulled",
+   "sense": "pull_out",
+   "chunk": {
+    "start": 25,
+    "end": 43,
+    "text": "pulled out a chair",
+    "es": "sacó una silla"
+   }
+  },
+  {
+   "p": 80,
+   "start": 32,
+   "end": 35,
+   "text": "out",
+   "sense": "pull_out",
+   "chunk": {
+    "start": 25,
+    "end": 43,
+    "text": "pulled out a chair",
+    "es": "sacó una silla"
+   }
+  },
+  {
+   "p": 81,
+   "start": 4,
+   "end": 11,
+   "text": "climbed",
+   "sense": "climb"
+  },
+  {
+   "p": 81,
+   "start": 50,
+   "end": 54,
+   "text": "pawn",
+   "sense": "pawn"
+  },
+  {
+   "p": 81,
+   "start": 65,
+   "end": 67,
+   "text": "in",
+   "sense": "in_its_place",
+   "chunk": {
+    "start": 65,
+    "end": 77,
+    "text": "in its place",
+    "es": "en su lugar"
+   }
+  },
+  {
+   "p": 81,
+   "start": 68,
+   "end": 71,
+   "text": "its",
+   "sense": "in_its_place",
+   "chunk": {
+    "start": 65,
+    "end": 77,
+    "text": "in its place",
+    "es": "en su lugar"
+   }
+  },
+  {
+   "p": 81,
+   "start": 72,
+   "end": 77,
+   "text": "place",
+   "sense": "in_its_place",
+   "chunk": {
+    "start": 65,
+    "end": 77,
+    "text": "in its place",
+    "es": "en su lugar"
+   }
+  },
+  {
+   "p": 83,
+   "start": 255,
+   "end": 259,
+   "text": "come",
+   "sense": "come_back",
+   "chunk": {
+    "start": 255,
+    "end": 264,
+    "text": "come back",
+    "es": "volveré"
+   }
+  },
+  {
+   "p": 83,
+   "start": 260,
+   "end": 264,
+   "text": "back",
+   "sense": "come_back",
+   "chunk": {
+    "start": 255,
+    "end": 264,
+    "text": "come back",
+    "es": "volveré"
+   }
+  }
+ ]
+}

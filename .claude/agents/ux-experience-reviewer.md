@@ -80,7 +80,7 @@ recommendation and the options.
 |---|---|---|
 | J1 | First launch → open a story → tap a word → hear it → Learn | ≤ 3 taps after launch; no sign-up, no setup screen |
 | J2 | See what the word means in my language | 0 extra taps: it's on the card |
-| J3 | Find a book at my level in Discover → download → start reading | ≤ 3 taps |
+| J3 | Find a story at my level in the Library → start reading | ≤ 3 taps |
 | J4 | Come back tomorrow → continue where I left off | 1 tap |
 | J5 | Daily review: start → answer → finish → back | 1 tap to start; 1 tap per answer |
 | J6 | Change translation language / text size | ≤ 3 taps; the change shows immediately |

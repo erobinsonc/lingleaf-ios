@@ -170,6 +170,19 @@
    }
   },
   {
+   "p": 9,
+   "start": 33,
+   "end": 36,
+   "text": "for",
+   "sense": "look_for",
+   "chunk": {
+    "start": 28,
+    "end": 36,
+    "text": "Look for",
+    "es": "buscar"
+   }
+  },
+  {
    "p": 10,
    "start": 6,
    "end": 11,
@@ -202,6 +215,19 @@
    "end": 19,
    "text": "Look",
    "sense": "look_search"
+  },
+  {
+   "p": 19,
+   "start": 26,
+   "end": 29,
+   "text": "for",
+   "sense": "for_sale",
+   "chunk": {
+    "start": 26,
+    "end": 34,
+    "text": "for sale",
+    "es": "a la venta"
+   }
   },
   {
    "p": 19,
@@ -244,6 +270,19 @@
   },
   {
    "p": 21,
+   "start": 43,
+   "end": 45,
+   "text": "on",
+   "sense": "come_on",
+   "chunk": {
+    "start": 38,
+    "end": 45,
+    "text": "Come on",
+    "es": "¡vamos!"
+   }
+  },
+  {
+   "p": 21,
    "start": 58,
    "end": 61,
    "text": "Get",
@@ -266,6 +305,58 @@
     "end": 25,
     "text": "run out of the house",
     "es": "salen corriendo de la casa"
+   }
+  },
+  {
+   "p": 22,
+   "start": 9,
+   "end": 12,
+   "text": "out",
+   "sense": "run_out_of",
+   "chunk": {
+    "start": 5,
+    "end": 25,
+    "text": "run out of the house",
+    "es": "salen corriendo de la casa"
+   }
+  },
+  {
+   "p": 22,
+   "start": 13,
+   "end": 15,
+   "text": "of",
+   "sense": "run_out_of",
+   "chunk": {
+    "start": 5,
+    "end": 25,
+    "text": "run out of the house",
+    "es": "salen corriendo de la casa"
+   }
+  },
+  {
+   "p": 23,
+   "start": 35,
+   "end": 39,
+   "text": "just",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 35,
+    "end": 47,
+    "text": "just in time",
+    "es": "justo a tiempo"
+   }
+  },
+  {
+   "p": 23,
+   "start": 40,
+   "end": 42,
+   "text": "in",
+   "sense": "just_in_time",
+   "chunk": {
+    "start": 35,
+    "end": 47,
+    "text": "just in time",
+    "es": "justo a tiempo"
    }
   },
   {
@@ -296,6 +387,19 @@
   },
   {
    "p": 24,
+   "start": 17,
+   "end": 19,
+   "text": "on",
+   "sense": "get_on",
+   "chunk": {
+    "start": 13,
+    "end": 27,
+    "text": "get on the bus",
+    "es": "suben al autobús"
+   }
+  },
+  {
+   "p": 24,
    "start": 35,
    "end": 40,
    "text": "waves",
@@ -316,9 +420,35 @@
   },
   {
    "p": 25,
+   "start": 11,
+   "end": 15,
+   "text": "back",
+   "sense": "go_back",
+   "chunk": {
+    "start": 6,
+    "end": 15,
+    "text": "goes back",
+    "es": "vuelve"
+   }
+  },
+  {
+   "p": 25,
    "start": 35,
    "end": 39,
    "text": "sits",
+   "sense": "sit_down",
+   "chunk": {
+    "start": 35,
+    "end": 44,
+    "text": "sits down",
+    "es": "se sienta"
+   }
+  },
+  {
+   "p": 25,
+   "start": 40,
+   "end": 44,
+   "text": "down",
    "sense": "sit_down",
    "chunk": {
     "start": 35,

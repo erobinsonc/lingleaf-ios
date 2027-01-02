@@ -16,8 +16,7 @@ Android version: [lingleaf-android](https://github.com/erobinsonc/lingleaf-andro
 - **Learn / Learned**: words you're learning get a yellow underline in every book, inflected forms too.
 - **Review** with spaced repetition (1, 3, 7, 14, 30 days).
 - **Read aloud** a word, a sentence or a paragraph (works with the ringer muted).
-- **Thousands of free books** from Project Gutenberg, plus 3 original graded stories (A1–B1). Import your own `.txt`.
-- **Recommended classics from B1 to C2**, public domain in almost every country (authors who died in 1925 or earlier), filterable by level in Discover with the original stories (A1–B1).
+- **Our own graded stories from A1 to C2**, in the app from the first launch, by level. Import your own `.txt` books.
 - **Daily goal and streak.**
 - No accounts, no ads, no tracking.
 
@@ -37,7 +36,7 @@ Apple Translation doesn't run in the Simulator; try translations on a real devic
 ## Architecture
 
 - `LingleafCore/` — Swift package, Foundation only: text tools, base forms, spaced repetition,
-  streak, Gutenberg catalog, dictionary client, library storage. Irregular verbs come from one
+  streak, dictionary client, library storage. Irregular verbs come from one
   bundled table, `Resources/irregular-verbs.json` (identical in lingleaf-android), read strictly; Grammar rules come from
   `Resources/grammar-rules.json` and the irregular-verb sentences from `Resources/irregular-verb-sentences.json` (identical too, read strictly, no download). Same rules and tests as
   `core/` in lingleaf-android. ≥90% line coverage is enforced.
@@ -64,10 +63,8 @@ Dependabot bumps to pinned CI actions are verified by hand first: see [docs/depe
 ## Privacy
 
 Lingleaf has no accounts, ads or analytics, and keeps your books and words on your
-device (and in your iCloud/device backup, if you use one). Lingleaf is for ages 13 and up
-(the open Project Gutenberg catalog includes books for adults). The app itself talks only to
-`gutendex.com` / `www.gutenberg.org` (books) and `api.dictionaryapi.dev` (definitions),
-always over HTTPS.
+device (and in your iCloud/device backup, if you use one). Lingleaf is for ages 13 and up.
+The app itself talks only to `api.dictionaryapi.dev` (definitions), always over HTTPS; it downloads no books.
 
 Translation runs on the device with Apple Translation; iOS downloads each language
 from Apple the first time (it asks you first). Words, sentences and the Grammar tab's examples
@@ -86,10 +83,8 @@ Definitions come from [Wiktionary](https://en.wiktionary.org/) under
 
 [MIT](LICENSE) for the code. The MIT license does not cover the Lingleaf name and icon:
 please don't use them for your own builds or forks. Bundled stories in `Lingleaf/Resources/Books`
-(21: three a level from A1 to C2 with word-by-word senses, plus the first three) are original and
+(34, from A1 to C2, each with word-by-word senses) are original and
 dedicated to the public domain ([CC0 1.0](Lingleaf/Resources/Books/LICENSE)); all were written
-with AI assistance (Claude, Anthropic) and reviewed by the maintainer, and the app says so in Settings and Discover.
+with AI assistance (Claude, Anthropic), and the app says so in Settings and the Library.
 Their originality checks are in [docs/stories-provenance.md](docs/stories-provenance.md). That
 license file stays in the repository and is not copied into the app (`project.yml` excludes it).
-Project Gutenberg books are public domain in the US; outside the US, check your country's laws.
-The recommended books are public domain in almost every country (authors who died in 1925 or earlier).

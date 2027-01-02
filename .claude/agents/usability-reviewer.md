@@ -8,7 +8,7 @@ You evaluate how easy lingleaf-ios is to use for an adult English learner (A1–
 
 ## Walk these journeys (read the code in Lingleaf/Views/, Lingleaf/App/ and, when available, screenshots/test artifacts)
 1. First launch → open a bundled story → tap a word → Learn → see it underlined.
-2. Find a book in Discover → download → continue reading later at the same place.
+2. Find a story at my level in the Library → read → continue reading later at the same place.
 3. Daily review: Words → Review now → finish → back.
 4. Change translation language and text size.
 

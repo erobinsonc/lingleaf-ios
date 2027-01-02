@@ -5,9 +5,10 @@ import XCTest
 extension LingleafUITests {
     /// Every audited screen, in the order the walk opens them.
     static let auditedScreens = [
-        "Library", "Discover", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
+        "Library", "Words", "Grammar", "Settings", "Grammar category", "Grammar pretest", "Grammar rule", "Verb page",
         "Reader", "Word card (half height)", "Word card", "Reader with a learning word and the Undo message",
         "Words with a word", "Words with a word due", "Review", "Review with the meaning",
+        "Library with own books", "Your books", "Removed stories",
     ]
 
     /// Element types whose text is measured: texts, words in the reader (links) and buttons.
@@ -23,7 +24,7 @@ extension LingleafUITests {
     static let systemLabels: Set<String> = ["Sheet Grabber"]
     /// The most drags a scrolling screen gets to reach its end (each moves about a third of the screen): Library's rows at
     /// the largest size take about one drag each. A screen that does not reach its end fails: the rest was not measured.
-    static let maxDrags = 60
+    static let maxDrags = 90
     /// How many times a button's first line of ink is measured (on different elements with its label, or as it scrolls).
     static let inkSamples = 4
 
@@ -31,10 +32,11 @@ extension LingleafUITests {
     /// exist only while on screen, or a page longer than the screen at the largest size). The word card (a sheet: a drag
     /// changes its height or closes it), the reader (a whole book) and Review are not scrolled: what lies beyond their
     /// first screen is not measured, so an audit finding there is never refuted and counts. `launch` starts the app afresh
-    /// with the given arguments; the walk launches it twice (a word due for review needs its own launch argument).
+    /// with the given arguments; the walk launches it three times (a word due for review, and own books with a removed story, need
+    /// their own launch arguments).
     func walkAuditedScreens(launch: ([String]) -> Void, visit: (_ screen: String, _ scrolls: Bool) throws -> Void) rethrows {
         launch(["-ui-testing"])
-        for tab in ["Library", "Discover", "Words", "Grammar", "Settings"] {
+        for tab in ["Library", "Words", "Grammar", "Settings"] {
             app.returnToFront(before: "the \(tab) tab")
             app.tabBars.buttons[tab].tap()
             // The tab's own screen is there (its title), then still: another screen must not be audited in its place.
@@ -81,7 +83,15 @@ extension LingleafUITests {
         // The audit has just changed the text size and put it back: the page can still be moving (run 52895005228).
         app.tapAtRest(app.links["beach"].firstMatch)
         let cardOpened = app.buttons["Save word"].waitForExistence(timeout: 10)
-        if !cardOpened { app.logWhatIsInFront("no word card after tapping \"beach\"") }
+        if !cardOpened {
+            app.logWhatIsInFront("no word card after tapping \"beach\"")
+            // Cause unknown (0 in 146 tries, twice in CI). For the log only, the test fails all the same: was one tap lost, or
+            // does the page no longer answer?
+            let beach = app.links["beach"].firstMatch
+            print("LOSTTAP frame \(beach.frame), hittable \(beach.isHittable)")
+            beach.tap()
+            print("LOSTTAP a second tap opens the card: \(app.buttons["Save word"].waitForExistence(timeout: 10))")
+        }
         XCTAssertTrue(cardOpened, "the word card opens")
         // The card as learners first see it: half height, on iOS 26 a glass sheet over the book.
         try visit("Word card (half height)", false)
@@ -109,6 +119,33 @@ extension LingleafUITests {
         app.buttons["Show meaning"].tap()
         XCTAssertTrue(app.staticTexts["ES: sea"].waitForExistence(timeout: 5))
         try visit("Review with the meaning", false)
+        // The Library of a learner with books of their own who removed a story. Its rows are measured on "Your books" and
+        // "Library": here only the first screen.
+        launch(["-ui-testing", "-ui-testing-own-books", "-ui-testing-removed-story"])
+        app.tabBars.buttons["Library"].tap()
+        let all = app.buttons["library-see-all"]
+        app.scroll(to: all)
+        try visit("Library with own books", false)
+        app.tapAtRest(all)
+        XCTAssertTrue(app.navigationBars["Your books"].waitForExistence(timeout: 10))
+        try visit("Your books", true)
+        app.navigationBars.buttons.element(boundBy: 0).tap()
+        // The shortest level: the link is below the stories.
+        let level = app.buttons["library-level"].firstMatch
+        dragDown(to: level)
+        app.tapAtRest(level)
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "A1 ")).firstMatch.tap()
+        let removed = app.buttons["library-removed-stories"]
+        dragDown(to: removed)
+        app.tapAtRest(removed)
+        XCTAssertTrue(app.navigationBars["Removed stories"].waitForExistence(timeout: 10))
+        try visit("Removed stories", true)
+    }
+
+    /// Goes down a list to an element below, a third of a screen at a time and held so it does not glide: at the largest size a
+    /// flick carried the level menu from below the screen to above it, each way, and it was never seen (run 53236226302).
+    private func dragDown(to element: XCUIElement) {
+        for _ in 0..<40 where !element.exists { drag(from: 0.7, to: 0.4, held: true) }
     }
 
     /// Drags the open word card to full height. A slow drag, not a swipe: the card's ScrollView takes a swipe as a scroll
@@ -145,7 +182,7 @@ extension LingleafUITests {
         var sizes = TypeSizes()
         _ = waitUntilSettled()
         var seen = collectMeasures(into: &sizes)
-        // Rows that scroll sideways (Discover's level filters) are measured to their end first, at the top of the screen.
+        // Rows that scroll sideways are measured to their end first, at the top of the screen.
         if scrolls { measureSideways(into: &sizes) }
         var drags = 0
         while scrolls, drags < Self.maxDrags {

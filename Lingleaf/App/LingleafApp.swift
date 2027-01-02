@@ -35,13 +35,9 @@ struct LingleafApp: App {
                 .preferredColorScheme(Self.forcedColorScheme)
                 // Grammar progress is saved at show and at answer; this catches what a failed save left behind.
                 .onChange(of: scenePhase, initial: true) { _, phase in
-                    if phase == .active {
-                        model.reloadIfLocked()
-                        grammar.reloadIfLocked()
-                    } else {
-                        grammar.flush()
-                    }
+                    if phase == .active { model.readLockedFiles(grammar) } else { grammar.flush() }
                 }
+                .lockedDataAlert(model, grammar)
         }
     }
 
@@ -63,16 +59,16 @@ final class AppModel {
     private(set) var state: LibraryState
     /// The tab on screen; a screen can send the learner to another one ("Open a story" in Words).
     var selectedTab: AppTab = .library
+    /// The alert that says some files can't be read (`readLockedFiles`).
+    var showsLockedAlert = false
+    private var toldOfLockedFiles = false
     let library: Library
     let dictionary: DictionaryClient
-    let gutenberg: GutenbergClient
     let speaker: Speaker
     /// UI tests replace on-device translation with this function; it throws to simulate being offline.
     let fakeTranslator: (@Sendable (String) throws -> String)?
     /// The language picked from the device's preferred languages; nil when none is supported (then the app asks).
     let autoLanguage: String?
-    /// Book covers from Project Gutenberg; nil in UI tests, so they never depend on the network.
-    let covers: CoverLoader?
     /// Drives `TranslationWorker`: each new or invalidated value translates the saved words that need it.
     private(set) var workerConfiguration: TranslationSession.Configuration?
     /// UI tests only: the last text handed to the fake speaker, shown by `LastSpokenProbe`.
@@ -90,19 +86,16 @@ final class AppModel {
 
     init(
         library: Library, http: HttpFetcher, speaker: Speaker, autoLanguage: String?,
-        fakeTranslator: (@Sendable (String) throws -> String)? = nil, covers: CoverLoader? = CoverLoader()
+        fakeTranslator: (@Sendable (String) throws -> String)? = nil
     ) {
-        self.covers = covers
         self.library = library
         self.dictionary = DictionaryClient(http: http)
-        self.gutenberg = GutenbergClient(http: http)
         self.speaker = speaker
         self.fakeTranslator = fakeTranslator
         self.autoLanguage = autoLanguage
         library.load()
-        library.seedIfNeeded(Self.bundledStories)
-        // An install from before the stories with senses gets them once, below its books.
-        library.addNewStoriesIfNeeded(Self.bundledStories)
+        // Every story of the app on a first launch; after an update, the ones this install never had.
+        library.addNewStories(text: Self.storyText)
         self.state = library.state
         library.onChange = { [weak self] newState in
             MainActor.assumeIsolated { self?.state = newState }
@@ -126,8 +119,26 @@ final class AppModel {
     }
 
     /// iOS can start the app before the first unlock after a restart, when its files can't be read yet: they are read
-    /// again when the learner opens it.
-    func reloadIfLocked() { library.reloadIfLocked(Self.bundledStories) }
+    /// again when the learner opens it. If they still can't be, the learner is told, once unless they ask again: an empty
+    /// library looks like a lost one.
+    func readLockedFiles(_ grammar: GrammarModel, asked: Bool = false) {
+        guard library.hasLockedFiles || grammar.isLocked else { return }
+        library.reloadIfLocked(text: Self.storyText)
+        grammar.reloadIfLocked()
+        translateMissing()
+        guard library.hasLockedFiles || grammar.isLocked else {
+            // The row or the alert that VoiceOver was on is gone.
+            if asked { announceNow(String(localized: "Your data is open again.")) }
+            return
+        }
+        guard asked || !toldOfLockedFiles else { return }
+        toldOfLockedFiles = true
+        Task {
+            // "Try again" is closing this same alert: shown again before it is gone, SwiftUI can drop it.
+            if asked { try? await Task.sleep(for: .milliseconds(700)) }
+            showsLockedAlert = true
+        }
+    }
 
     static func make() -> AppModel {
         #if DEBUG
@@ -156,18 +167,16 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// Fresh, offline and deterministic: canned dictionary answers, catalog, book text
+    /// Fresh, offline and deterministic: canned dictionary answers
     /// and translations. With `offline`, every request fails and translation throws,
     /// as on a device without internet. The speaker records instead of speaking.
     /// `language` is saved as the translation language; nothing is picked from the device.
     private static func uiTesting(offline: Bool, language: String?, due: Bool) -> AppModel {
-        let dir = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString, directoryHint: .isDirectory)
+        // With -ui-testing-folder=<UUID> a second launch finds the files of the first.
+        let folder = UITestMode.folder ?? UUID()
+        let dir = FileManager.default.temporaryDirectory.appending(path: folder.uuidString, directoryHint: .isDirectory)
         let http = ClosureFetcher { url in
             if offline { throw NetworkError("The Internet connection appears to be offline.") }
-            if url.contains("gutendex") { return HttpResponse(status: 200, text: fakeCatalog) }
-            // The Marvelous Land of Oz is "not available right now", to show that message.
-            if url.contains("gutenberg.org/cache/epub/54/") { return HttpResponse(status: 404, text: "") }
-            if url.contains("gutenberg.org/cache/epub/") { return HttpResponse(status: 200, text: fakeBookText) }
             guard url.contains("dictionaryapi.dev") else { return HttpResponse(status: 404, text: "") }
             // With -ui-testing-slow-dictionary its answer comes after the card took its height.
             if UITestMode.arguments.contains("-ui-testing-slow-dictionary") { try await Task.sleep(for: .seconds(15)) }
@@ -184,8 +193,20 @@ final class AppModel {
             translator = { text in "ES: \(text)" }
         }
         let speaker = Speaker()
-        let library = Library(storage: FileStorage(directory: dir))
-        let model = AppModel(library: library, http: http, speaker: speaker, autoLanguage: nil, fakeTranslator: translator, covers: nil)
+        let storage = FileStorage(directory: dir)
+        if UITestMode.arguments.contains("-ui-testing-own-books") { Library.storeOwnBooksForUITests(in: storage) }
+        if UITestMode.arguments.contains("-ui-testing-locked-words") {
+            // A learner who used the app before: with a file locked, a library without stories gets none (`addNewStories`).
+            let earlier = Library(storage: storage)
+            earlier.load()
+            earlier.addNewStories(text: Self.storyText)
+        }
+        for name in ["books", "words"] where UITestMode.arguments.contains("-ui-testing-locked-\(name)") {
+            // A folder at the file's name: it is there and can't be read.
+            try? FileManager.default.createDirectory(at: dir.appending(path: "\(name).json"), withIntermediateDirectories: true)
+        }
+        let library = Library(storage: storage)
+        let model = AppModel(library: library, http: http, speaker: speaker, autoLanguage: nil, fakeTranslator: translator)
         speaker.record = { [weak model] text in model?.recordSpoken(text) }
         if let language { library.updateSettings { $0.targetLanguage = language } }
         if due {
@@ -208,44 +229,12 @@ final class AppModel {
             + "rivers and seas; it is used to make glass and concrete, and children build castles with it.",
         "waves": String(repeating: "A moving ridge of water on the surface of the sea or a lake, raised by the wind. ", count: 8),
     ]
-
-    /// A small Gutendex answer so Discover has books to show in UI tests.
-    nonisolated private static let fakeCatalog = #"""
-    {"results": [
-      {"id": 25519, "title": "Little Wizard Stories of Oz", "authors": [{"name": "Baum, L. Frank"}],
-       "formats": {"text/plain; charset=us-ascii": "https://www.gutenberg.org/ebooks/25519.txt.utf-8"}},
-      {"id": 55, "title": "The Wonderful Wizard of Oz", "authors": [{"name": "Baum, L. Frank"}],
-       "formats": {"text/plain; charset=us-ascii": "https://www.gutenberg.org/ebooks/55.txt.utf-8"}},
-      {"id": 54, "title": "The Marvelous Land of Oz", "authors": [{"name": "Baum, L. Frank"}],
-       "formats": {"text/plain; charset=us-ascii": "https://www.gutenberg.org/ebooks/54.txt.utf-8"}},
-      {"id": 2701, "title": "Moby-Dick; Or, The Whale", "authors": [{"name": "Melville, Herman"}],
-       "formats": {"text/plain; charset=us-ascii": "https://www.gutenberg.org/ebooks/2701.txt.utf-8"}}
-    ]}
-    """#
-
-    /// What the fake http answers for any book's text: a short Gutenberg-style file.
-    nonisolated private static let fakeBookText = """
-    The Project Gutenberg eBook
-    License header.
-    *** START OF THE PROJECT GUTENBERG EBOOK TEST ***
-
-    The Fox and the Grapes
-
-    A fox saw some grapes hanging high on a vine. He jumped, but he could not reach them.
-
-    *** END OF THE PROJECT GUTENBERG EBOOK TEST ***
-    License footer.
-    """
     #endif
 
-    private static func bundledStories() -> [BundledStory] {
-        BundledStory.shelf.compactMap(bundledStory)
-    }
-
-    private static func bundledStory(_ entry: ShelfStory) -> BundledStory? {
-        guard let url = Bundle.main.url(forResource: entry.resource, withExtension: "txt"),
-              let text = try? String(contentsOf: url, encoding: .utf8) else { return nil }
-        return BundledStory(title: entry.title, level: entry.level, text: text, hasSenses: entry.hasSenses)
+    /// The text of one of the app's own stories, from the app's bundle.
+    private static func storyText(_ story: ShelfStory) -> String? {
+        guard let url = Bundle.main.url(forResource: story.resource, withExtension: "txt") else { return nil }
+        return try? String(contentsOf: url, encoding: .utf8)
     }
 
     /// The senses of a bundled story's copy in the library (SPEC S19), read strictly against the book's own
@@ -263,10 +252,9 @@ final class AppModel {
         return StorySenses.load(data, story: entry.resource, paragraphs: paragraphs, bundledText: bundledText)
     }
 
-    /// Puts a bundled story back in the library (the learner deleted it) and returns its id.
-    func restoreBundledStory(_ entry: ShelfStory) -> String? {
-        guard let story = Self.bundledStory(entry) else { return nil }
-        return library.addBook(title: story.title, author: BundledStory.author, text: story.text, level: story.level).id
+    /// Puts a story the learner removed back in the library, at their place in it.
+    func restoreStory(_ story: ShelfStory) -> Book? {
+        library.restoreStory(story) { Self.storyText(story) }
     }
 
     /// The words of `text` (`words`: its `wordRanges`) that are forms of words being learned,
@@ -419,4 +407,4 @@ private struct LastSpokenProbe: View {
 #endif
 
 /// The app's tabs, in order.
-enum AppTab: Hashable { case library, discover, words, grammar, settings }
+enum AppTab: Hashable { case library, words, grammar, settings }

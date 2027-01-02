@@ -11,6 +11,8 @@ final class GrammarModel {
     private let store: GrammarStore
     /// What the views read. The store's progress, copied after each change so SwiftUI sees it.
     private(set) var progress: GrammarProgress
+    /// The saved progress is there and can't be read now: what is here is not all of it.
+    private(set) var isLocked: Bool
 
     var grammar: GrammarRules { store.grammar }
     /// The Grammar day number now (a day starts at 04:00).
@@ -19,13 +21,7 @@ final class GrammarModel {
     init(store: GrammarStore) {
         self.store = store
         progress = store.progress
-    }
-
-    /// See `AppModel.reloadIfLocked`.
-    func reloadIfLocked() {
-        guard store.isLocked else { return }
-        store.reloadIfLocked()
-        progress = store.progress
+        isLocked = store.isLocked
     }
 
     // MARK: Changes
@@ -102,6 +98,12 @@ final class GrammarModel {
     /// The app is leaving the foreground: save what has not been saved.
     func flush() {
         store.flush()
+    }
+
+    func reloadIfLocked() {
+        store.reloadIfLocked()
+        progress = store.progress
+        isLocked = store.isLocked
     }
 
     // MARK: Making it
