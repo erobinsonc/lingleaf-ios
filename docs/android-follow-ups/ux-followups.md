@@ -68,7 +68,8 @@ Not done: item 15 (the maintainer does not understand "keep before[] of merged c
   the furthest, only when the resume place changes.
 - **Stripped text:** when a stored book loses invisible-only paragraphs, the resume place and the furthest each move back by
   the number of such paragraphs before them, counted for each alone (nil stays nil).
-- **Android:** call `raise` for every visible index of the list (`LazyListState.layoutInfo.visibleItemsInfo`), including the
+- **Android:** call `raise` for every index of the list whose first line is in view (`LazyListState.layoutInfo.visibleItemsInfo`, where
+  the item's `offset` plus a line of text fits in the viewport: that list also has items showing a single pixel), including the
   last one, not only the first; clamp to the book; in memory, persisted by `flush()`; keep it out of Compose state that recomposes the list on every scroll step. Core tests to mirror:
   `testProgressFollowsTheFurthestParagraphSeenAndNeverGoesBack`, `testAOneParagraphBookIsReadOnceItHasBeenOnScreen`,
   `testABookSavedBeforeFurthestParagraphLoadsWithItsPlaceAndAValueOutsideTheBookIsBroughtIn`,

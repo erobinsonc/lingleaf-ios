@@ -144,6 +144,8 @@ final class LibraryStoriesUITests: XCTestCase {
         openTheStory()
         XCTAssertGreaterThanOrEqual(progress(), reached)
         XCTAssertFalse(isAtTheBeginning(), "it opens where the learner was, not only with its bar as it was")
+        for _ in 0..<4 { app.swipeUp() }
+        XCTAssertEqual(progress(), 100, "the last paragraph is on screen: the story is read")
     }
 
     /// A library that can't be read looks like a lost one: the app says it isn't, and offers to read it again.

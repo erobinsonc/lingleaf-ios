@@ -216,6 +216,7 @@ struct ReaderView: View {
     private func reader(_ paragraphs: [String]) -> some View {
         let fontSize = model.state.settings.fontSize
         let height = viewportHeight
+        let line = UIFontMetrics(forTextStyle: .body).scaledValue(for: fontSize)
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: fontSize * 0.9) {
@@ -262,18 +263,16 @@ struct ReaderView: View {
                             // How much has been read follows the furthest paragraph seen, the last one included (the resume
                             // place is the top one, which is never the last). Measured, its first line in view: the lazy stack
                             // also prepares paragraphs below the screen, and a short story said 100% as it opened.
-                            .onGeometryChange(for: Bool.self) {
-                                $0.frame(in: .named(Self.readerSpace)).minY + fontSize <= height
-                            } action: { isSeen in
-                                if isSeen { model.library.markSeen(bookID, paragraph: index) }
+                            .onGeometryChange(for: ParagraphPlace.self) {
+                                ParagraphPlace($0.frame(in: .named(Self.readerSpace)), line: line, height: height)
+                            } action: { place in
+                                if place.isSeen { model.library.markSeen(bookID, paragraph: index) }
+                                // The sentence being read is back on screen: follow it again.
+                                if place.isInView, reading?.current?.paragraph == index { following = true }
                             }
                             // Near the screen, as the lazy stack prepares it (not `onScrollVisibilityChange`, which with
                             // `scrollPosition(id:)` kept the app busy after a flick).
-                            .onAppear {
-                                visible.indices.insert(index)
-                                // The sentence being read is back on screen: follow it again.
-                                if reading?.current?.paragraph == index { following = true }
-                            }
+                            .onAppear { visible.indices.insert(index) }
                             .onDisappear { visible.indices.remove(index) }
                     }
                 }
@@ -582,7 +581,20 @@ private struct BarBackground: ViewModifier {
     }
 }
 
-/// The paragraphs on screen, read only when reading aloud has to bring the next sentence into view.
+/// Where a paragraph is, from its frame in the reader; `line` is the height of a line of text.
+private struct ParagraphPlace: Equatable, Sendable {
+    /// Its first line is, or has been, above the bottom of the reader.
+    let isSeen: Bool
+    /// Some of it is on screen now, its first line at least when it comes from below.
+    let isInView: Bool
+
+    nonisolated init(_ frame: CGRect, line: CGFloat, height: CGFloat) {
+        isSeen = frame.minY + line <= height
+        isInView = isSeen && frame.maxY > 0
+    }
+}
+
+/// The paragraphs on screen or about to be, read only when reading aloud has to bring the next sentence into view.
 /// A class on purpose: as `@State` every visibility change during a scroll re-ran the whole reader, and with
 /// `scrollPosition(id:)` a fast flick left the app busy for minutes (XCUITest never saw it idle; found by
 /// switching each scroll feature off in turn on CI).
