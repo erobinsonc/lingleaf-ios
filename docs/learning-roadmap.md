@@ -13,6 +13,7 @@ evidence, never on Instagram-style claims.
 | Release | Scope |
 |---|---|
 | 0.5.1 | What 0.5.0 held back, except "In your books" (S23): Review for rules (S25), verb sentences and Save word (S24), the word card's link to a verb page. Phrasal verbs. Visual signals from the UX review (below). |
+| 0.5.2 | Own stories only (maintainer, 2026-12-30): 13 new ones, all in the Library by level; Discover and the Gutenberg downloads are removed. |
 | 0.6 | Grammar wave 2a (A2 and B1). False friends. First 5 shortcuts. |
 | 0.7 | Grammar wave 2b (B2). Word parts (affixes). The other shortcuts. |
 | 0.8 | Grammar wave 2c (C1 and C2), shipped with the S23 matcher. |
