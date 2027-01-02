@@ -6,6 +6,7 @@ import LingleafCore
 /// stories by level.
 struct LibraryView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var importing = false
     @State private var message: String?
     /// The book just imported: its message offers to open it, because its row is far above the stories.
@@ -74,6 +75,8 @@ struct LibraryView: View {
             ForEach(BundledStory.levels, id: \.self) { Text(verbatim: GrammarLabels.level($0)).tag(String?.some($0)) }
         }
         .pickerStyle(.menu)
+        // On two lines at the largest text sizes its first letters touched the card's edge.
+        .padding(.vertical, typeSize.isAccessibilitySize ? 8 : 0)
         .accessibilityIdentifier("library-level")
         ForEach(stories) { bookLink($0) }
         if stories.isEmpty, !state.booksAreLocked {
