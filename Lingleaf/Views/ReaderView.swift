@@ -342,6 +342,7 @@ struct ReaderView: View {
     }
 
     private func scrolled(_ phase: ScrollPhase) {
+        Diag.log("PHASE \(phase)")
         if phase == .interacting { following = false }
         switch phase {
         case .interacting, .decelerating, .animating:
@@ -357,6 +358,7 @@ struct ReaderView: View {
     }
 
     private func measureAtRest() {
+        Diag.log("MEASURE restored=\(restored) moving=\(visible.isMoving)")
         if restored, !visible.isMoving { rests += 1 }
     }
 
@@ -561,6 +563,7 @@ struct ReaderView: View {
     }
 
     private func handle(_ url: URL) {
+        Diag.log("LINK \(url)")
         guard url.scheme == "lingleaf",
               let items = URLComponents(url: url, resolvingAgainstBaseURL: false)?.queryItems,
               let index = items.first(where: { $0.name == "p" })?.value.flatMap(Int.init),

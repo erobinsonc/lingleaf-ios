@@ -1,0 +1,40 @@
+name: Diag lost tap
+# Temporary, never merged: how often is the first tap on a word lost after an accessibility audit, and where does it stop?
+on:
+  push:
+    branches: [diag/lost-tap]
+permissions:
+  contents: read
+jobs:
+  taps:
+    name: taps ${{ matrix.test }}
+    runs-on: macos-15
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        test: [testControl, testDynamicType, testWholeAudit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/use-xcode-26
+      - name: Install tools
+        run: brew install xcodegen
+      - name: Test
+        env:
+          TEST: ${{ matrix.test }}
+        run: |
+          set -o pipefail
+          xcodegen generate
+          read -r UDID RUNTIME < <(xcrun simctl list devices available -j | python3 -I -B .github/scripts/pick-simulator.py)
+          xcodebuild build-for-testing -project Lingleaf.xcodeproj -scheme Lingleaf -destination "id=$UDID" -derivedDataPath build CODE_SIGNING_ALLOWED=NO > build.log 2>&1 || { grep -E "error:" build.log | head -40; exit 1; }
+          xcrun simctl boot "$UDID" || true
+          xcrun simctl bootstatus "$UDID" -b > /dev/null
+          bash .github/scripts/settle-simulator.sh "$UDID"
+          RUNS=(build/Build/Products/*.xctestrun)
+          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/DiagLostTapTests/$TEST" > test.log 2>&1 || true
+          grep -E "^DIAG|error:|Executed" test.log
+      - name: What the app saw
+        if: always()
+        run: tail -n 6000 /tmp/lingleaf-diag.log || echo "nothing logged"
