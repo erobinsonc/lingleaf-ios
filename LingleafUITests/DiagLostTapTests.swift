@@ -66,8 +66,8 @@ final class DiagLostTapTests: XCTestCase {
         for _ in 0..<16 where add.waitForExistence(timeout: 3) && add.isEnabled { add.tap() }
         let house = app.links["house"].firstMatch
         for second in 0..<100 {
-            let seen = house.exists && house.isHittable
-            print("DIAG loop \(second) house \(seen) barks \(far.exists && far.isHittable)")
+            let seen = house.exists && house.frame.minY > 60 && house.frame.maxY < app.windows.firstMatch.frame.height
+            print("DIAG loop \(second) house \(seen)")
             RunLoop.current.run(until: Date().addingTimeInterval(1))
         }
     }

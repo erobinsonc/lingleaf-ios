@@ -36,7 +36,7 @@ jobs:
           if [ -n "$REDUCE" ]; then xcrun simctl spawn "$UDID" defaults write com.apple.Accessibility ReduceMotionEnabled -bool true; fi
           bash .github/scripts/settle-simulator.sh "$UDID"
           RUNS=(build/Build/Products/*.xctestrun)
-          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" > test.log 2>&1 || true
+          xcodebuild test-without-building -xctestrun "${RUNS[0]}" -destination "id=$UDID" "-only-testing:LingleafUITests/$TEST" "-only-testing:LingleafUITests/DiagLostTapTests/testLoopGoesBackFar" > test.log 2>&1 || true
           grep -E "^DIAG|error:|Executed|t = " test.log | tail -n 900
       - name: What the app saw
         if: always()
